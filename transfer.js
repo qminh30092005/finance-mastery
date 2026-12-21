@@ -1,4 +1,5 @@
-const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:(?:vcb|bidv|mt|gens)|plan:(?:vcb|bidv|mt|gens)|(?:fmcase10-|fm10:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
+const programIds=['mt','gens','vcb','bidv','case-mastery','cma']
+const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|hide20|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:[\w-]+|plan:[\w-]+|(?:fmcase10-|fm10:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
 function snapshot(){return Object.fromEntries(Object.keys(localStorage).filter(ours).map(k=>[k,localStorage[k]]))}
 function transferData(){
  screenEl.innerHTML=`<section><h1>Sao lưu và chuyển thiết bị</h1><p>Bản web và bản offline lưu riêng trong trình duyệt. Để chuyển dữ liệu, xuất bản sao tại nơi bạn đang học rồi nhập bản sao ở nơi mới.</p>
@@ -15,7 +16,7 @@ function transferData(){
 function personalDB(){return new Promise((ok,no)=>{let r=indexedDB.open('MTstudioNotebook',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 async function exportBundle(){
  const db=await personalDB(),docs=await new Promise((ok,no)=>{let r=db.transaction('docs').objectStore('docs').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});db.close()
- const archive={},meta={format:'mt-prep-3',state:snapshot(),docs:[]}
+ const archive={},meta={format:'mt-prep-3',exportedAt:new Date().toISOString(),origin:location.origin,state:snapshot(),docs:[]}
  for(let x of docs){archive['docs/'+x.id]=new Uint8Array(await x.file.arrayBuffer());meta.docs.push({id:x.id,title:x.title,lesson:x.lesson,goal:x.goal,topic:x.topic,name:x.file.name,type:x.file.type})}
  archive['studio.json']=fflate.strToU8(JSON.stringify(meta));return new Blob([fflate.zipSync(archive,{level:1})],{type:'application/zip'})
 }
@@ -26,7 +27,7 @@ async function parseBundle(file){
  const x=JSON.parse(fflate.strFromU8(raw['studio.json']))
  if(x.format!=='mt-prep-3'||!Array.isArray(x.docs)||!x.state||Object.entries(x.state).some(([k,v])=>!ours(k)||typeof v!=='string'))throw Error('Sai định dạng bản sao.')
  for(let k of ['fmXP','mt_bank_studio_v1','prodScore','nDone'])if(x.state[k])JSON.parse(x.state[k])
- if(x.state.track&&!['mt','gens','vcb','bidv'].includes(x.state.track))throw Error('Sai mục tiêu.')
+ if(x.state.track&&!programIds.includes(x.state.track))throw Error('Sai mục tiêu.')
  x.docs=x.docs.map(m=>{if(!Number.isInteger(m.id)||!raw['docs/'+m.id]||typeof m.title!=='string'||typeof m.name!=='string'||!/\.(pdf|pptx?|xlsx?|docx)$/i.test(m.name))throw Error('Thiếu tài liệu hợp lệ.');return {id:m.id,title:m.title,lesson:m.lesson,goal:m.goal,topic:m.topic,file:new File([raw['docs/'+m.id]],m.name,{type:m.type})}})
  return x
 }
