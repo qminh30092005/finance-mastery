@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>BIDV – Quy trình và thẩm định tín dụng</title>
+<style>
+@page{size:A4;margin:18mm 17mm 18mm 19mm}
+*{box-sizing:border-box}
+body{font-family:"Times New Roman",Times,serif;font-size:11.6pt;line-height:1.48;color:#17302b;margin:0}
+h1,h2,h3,h4{font-weight:700;color:#0f3f63;line-height:1.25;break-after:avoid}
+h2{font-size:19pt;margin:0 0 10pt;padding-bottom:5pt;border-bottom:2px solid #0f3f63;break-before:page}
+h3{font-size:14pt;margin:16pt 0 6pt}
+h4{font-size:12pt;margin:11pt 0 4pt;color:#1e5a86}
+p{margin:4pt 0}
+ul,ol{margin:3pt 0 6pt;padding-left:18pt}li{margin:2pt 0}
+.lead{color:#3e5a55;font-style:italic;margin-bottom:8pt}
+.box{border:1px solid #b9cde0;background:#f3f8fc;border-radius:6pt;padding:7pt 10pt;margin:8pt 0;break-inside:avoid}
+.box.warn{background:#fff6e8;border-color:#e3c48c}
+.box.law{background:#f4f6f1;border-color:#c3d0b4}
+.box b.t{display:block;color:#0f3f63;margin-bottom:2pt}
+.box.warn b.t{color:#8a5a00}.box.law b.t{color:#3f5a1c}
+table{border-collapse:collapse;width:100%;margin:6pt 0 8pt;font-size:10.6pt;break-inside:avoid}
+th,td{border:1px solid #c6d3dc;padding:3pt 6pt;text-align:left;vertical-align:top}
+th{background:#e7eff6;color:#0f3f63}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.08em}
+math[display=block]{display:block math;margin:7pt auto;text-align:center}
+.eq{background:#eef4f9;border-radius:5pt;padding:5pt 8pt;margin:6pt 0;break-inside:avoid}
+.vars{font-size:10.4pt;color:#3e5a55;margin:2pt 0 6pt 6pt}
+.fig{margin:8pt 0;text-align:center;break-inside:avoid}
+.fig figcaption{font-size:9.6pt;font-style:italic;color:#506a64;margin-top:3pt}
+.src{font-size:8.6pt;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:#5b6f68}
+.cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;border-left:10pt solid #0f3f63;padding:20mm 0 10mm 14mm}
+.cover .k{font-size:11pt;letter-spacing:.2em;color:#1e5a86}
+.cover h1{font-size:34pt;margin:10pt 0 6pt;color:#0f3f63}
+.cover .en{font-size:12pt;letter-spacing:.08em;color:#506a64}
+.toc a{color:#17302b;text-decoration:none}
+.toc ol{list-style:none;padding-left:0}.toc ol ol{padding-left:16pt}
+.toc li{margin:1.5pt 0}.toc .c{font-weight:700;margin-top:5pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.step{counter-increment:s}
+.small{font-size:10pt}
+.brk{break-before:page}
+.keep{break-inside:avoid}
+svg text{font-family:"Times New Roman",serif}
+</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH BIDV</div>
+<h1>Quy trình và thẩm định tín dụng</h1>
+<div class="en">CREDIT PROCESS &amp; APPRAISAL</div>
+<p style="margin-top:18pt;max-width:120mm">Handbook dành cho ứng viên đã nắm tài chính doanh nghiệp ở mức CFA cấp 1. Tài liệu đi theo đúng trình tự một hồ sơ tín dụng doanh nghiệp, từ tiếp nhận đến giám sát sau giải ngân, và kết thúc bằng một Master Case tính trọn bộ chỉ tiêu thẩm định.</p></div>
+<div class="small">
+<p><b>Căn cứ pháp lý đã đối chiếu:</b> Thông tư 39/2016/TT-NHNN theo Văn bản hợp nhất 86/VBHN-NHNN xác thực ngày 30/6/2026, bao gồm sửa đổi đến Thông tư 29/2026/TT-NHNN có hiệu lực từ 15/8/2026.</p>
+<p><b>Ngày cập nhật:</b> 21/12/2026.</p>
+<p><b>Lưu ý:</b> Công ty CP Bao bì Minh Phát và toàn bộ số liệu trong Master Case là giả định để học. Các ngưỡng ghi "giả định case" là chính sách nội bộ giả định, không phải quy định pháp luật hay quy định của BIDV.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol>
+<li>Đi đúng 7 bước cấp tín dụng và chỉ ra ai chịu trách nhiệm ở từng bước.</li>
+<li>Đọc hồ sơ theo 5C và tách nguồn trả nợ thứ nhất với nguồn trả nợ thứ hai.</li>
+<li>Tính và diễn giải CFO, chu kỳ chuyển đổi tiền mặt, nhu cầu vốn lưu động, hạn mức, DSCR, NPV, DTI.</li>
+<li>Kiểm tra độ nhạy và kịch bản bất lợi trước khi đề xuất.</li>
+<li>Nhận diện dấu hiệu cảnh báo sớm sau giải ngân và biết biện pháp xử lý tương ứng.</li>
+</ol>
+<div class="toc">
+<ol>
+<li class="c"><a href="#c1">Chương 1. Quy trình cấp tín dụng</a>
+<ol><li><a href="#s11">1.1. Khung pháp lý và quy định nội bộ</a></li><li><a href="#s12">1.2. Bảy bước cấp tín dụng</a></li><li><a href="#s13">1.3. Quyền của ngân hàng khi khách hàng vi phạm</a></li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Thẩm định khách hàng</a>
+<ol><li><a href="#s21">2.1. Mô hình 5C</a></li><li><a href="#s22">2.2. Năng lực pháp lý và thẩm quyền ký</a></li><li><a href="#s23">2.3. Nguồn trả nợ</a></li><li><a href="#s24">2.4. Các trường hợp đặc thù</a></li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Phân tích tài chính phục vụ thẩm định</a>
+<ol><li><a href="#s31">3.1. Dòng tiền từ hoạt động kinh doanh</a></li><li><a href="#s32">3.2. Khả năng thanh toán ngắn hạn</a></li><li><a href="#s33">3.3. Đòn bẩy và cơ cấu vốn</a></li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Cho vay vốn lưu động theo hạn mức</a>
+<ol><li><a href="#s41">4.1. Nhu cầu vốn lưu động</a></li><li><a href="#s42">4.2. Chu kỳ chuyển đổi tiền mặt</a></li><li><a href="#s43">4.3. Xác định và theo dõi hạn mức</a></li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Cho vay dự án và cho vay trung, dài hạn</a>
+<ol><li><a href="#s51">5.1. Mức cho vay và thời hạn</a></li><li><a href="#s52">5.2. Hệ số khả năng trả nợ</a></li><li><a href="#s53">5.3. NPV và IRR dưới góc nhìn ngân hàng</a></li><li><a href="#s54">5.4. Phân tích độ nhạy và kiểm tra giả định</a></li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Thẩm định tài sản bảo đảm</a>
+<ol><li><a href="#s61">6.1. Nội dung thẩm định</a></li><li><a href="#s62">6.2. Định giá bất động sản</a></li></ol></li>
+<li class="c"><a href="#c7">Chương 7. Giám sát sau giải ngân và cảnh báo sớm</a>
+<ol><li><a href="#s71">7.1. Nhóm dấu hiệu cảnh báo sớm</a></li><li><a href="#s72">7.2. Xử lý khi có dấu hiệu</a></li></ol></li>
+<li class="c"><a href="#cc">Master Case. Công ty CP Bao bì Minh Phát</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp công thức, ngưỡng và sơ đồ tư duy</a></li>
+</ol></div>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section id="c1">
+<h2>Chương 1. Quy trình cấp tín dụng</h2>
+<p class="lead">Thẩm định là một khâu trong chuỗi. Hiểu chuỗi trước thì mới biết tờ trình thẩm định phải trả lời câu hỏi gì, cho ai.</p>
+
+<h3 id="s11">1.1. Khung pháp lý và quy định nội bộ</h3>
+<h4>1.1.1. Văn bản điều chỉnh hoạt động cho vay</h4>
+<ul>
+<li>Luật Các tổ chức tín dụng số 32/2024/QH15, hiệu lực từ 01/7/2024: khung chung về cấp tín dụng và quyền, nghĩa vụ kiểm tra, giám sát vốn vay (khoản 1 Điều 102, được Thông tư 39 dẫn chiếu tại Điều 24).</li>
+<li>Thông tư 39/2016/TT-NHNN về hoạt động cho vay, sửa đổi bởi các Thông tư 06/2023, 10/2023, 12/2024, 52/2025 và 29/2026. Bản đọc chuẩn là Văn bản hợp nhất 86/VBHN-NHNN.</li>
+<li>Thông tư 31/2024/TT-NHNN về phân loại tài sản có, sửa đổi bởi Thông tư 37/2025/TT-NHNN có hiệu lực từ 15/12/2025: quyết định nhóm nợ và trích lập dự phòng.</li>
+</ul>
+<div class="box law"><b class="t">Điều kiện vay vốn – Điều 7 Thông tư 39</b>
+Ngân hàng xem xét cho vay khi khách hàng đủ 4 điều kiện:
+<ol><li>Có năng lực pháp luật dân sự (pháp nhân) hoặc năng lực hành vi dân sự theo độ tuổi luật định (cá nhân).</li>
+<li>Nhu cầu vay vốn để sử dụng vào mục đích hợp pháp.</li>
+<li>Có phương án sử dụng vốn khả thi. Điều kiện này không bắt buộc với khoản vay có giá trị nhỏ.</li>
+<li>Có khả năng tài chính để trả nợ.</li></ol>
+<span class="src">Nguồn: Điều 7 Thông tư 39/2016/TT-NHNN, VBHN 86/VBHN-NHNN · truy cập 21/12/2026</span></div>
+<p>Toàn bộ nội dung thẩm định ở Chương 2 đến Chương 6 thực chất là kiểm chứng 4 điều kiện này bằng số liệu. Điều kiện 3 tương ứng phương án và dự án. Điều kiện 4 tương ứng dòng tiền và tài sản.</p>
+
+<h4>1.1.2. Quy định nội bộ về cho vay</h4>
+<ul>
+<li>Điều 22 Thông tư 39 yêu cầu tổ chức tín dụng ban hành quy định nội bộ về cho vay, căn cứ Luật Các tổ chức tín dụng và Thông tư.</li>
+<li>Quy định nội bộ cụ thể hóa: tiêu chí xét duyệt, thẩm quyền phê duyệt theo mức dư nợ, hồ sơ, phương thức giải ngân, kiểm tra sau vay.</li>
+<li>Các ngưỡng như vốn chủ tối thiểu tham gia dự án, DSCR tối thiểu, LTV, DTI nằm ở tầng này, khác nhau giữa các ngân hàng và giữa các thời kỳ. Đề thi thường cho sẵn ngưỡng trong đề bài.</li>
+</ul>
+
+<h4>1.1.3. Nguyên tắc phân tách trách nhiệm</h4>
+<div class="box law"><b class="t">Điều 17 Thông tư 39</b>
+Tổ chức tín dụng phải tổ chức xét duyệt cho vay theo nguyên tắc phân định trách nhiệm giữa khâu thẩm định và quyết định cho vay. Khi thẩm định được dùng hệ thống xếp hạng tín dụng nội bộ, kết hợp thông tin của Trung tâm Thông tin tín dụng quốc gia (CIC) và các kênh khác. Nếu không cho vay, ngân hàng thông báo lý do khi khách hàng yêu cầu.
+<br><span class="src">Nguồn: Điều 17 Thông tư 39/2016/TT-NHNN, VBHN 86/VBHN-NHNN · truy cập 21/12/2026</span></div>
+<p>Trong mô hình phổ biến tại các ngân hàng thương mại, các chức năng được tách như sau:</p>
+<table><tr><th>Chức năng</th><th>Bộ phận điển hình</th><th>Đầu ra</th></tr>
+<tr><td>Đề xuất, quan hệ khách hàng</td><td>Phòng khách hàng (QHKH)</td><td>Hồ sơ và đề xuất tín dụng</td></tr>
+<tr><td>Thẩm định, đánh giá rủi ro độc lập</td><td>Bộ phận quản lý rủi ro hoặc thẩm định</td><td>Ý kiến thẩm định, xếp hạng tín dụng</td></tr>
+<tr><td>Quyết định</td><td>Cấp có thẩm quyền, hội đồng tín dụng</td><td>Phê duyệt, phê duyệt có điều kiện, từ chối</td></tr>
+<tr><td>Tác nghiệp, giải ngân</td><td>Bộ phận quản trị tín dụng</td><td>Kiểm tra điều kiện, giải ngân, lưu hồ sơ</td></tr></table>
+<p>Lý do kinh tế của việc tách: người đề xuất có động cơ tăng dư nợ. Người thẩm định độc lập giảm rủi ro đạo đức và lỗi chủ quan. Người quyết định không được đồng thời là người thẩm định cùng hồ sơ.</p>
+
+<h3 id="s12">1.2. Bảy bước cấp tín dụng</h3>
+<figure class="fig">
+<svg viewBox="0 0 700 330" width="100%">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0f3f63"/></marker></defs>
+<g font-size="11.5">
+<g fill="#e7eff6" stroke="#0f3f63">
+<rect x="10" y="20" width="120" height="54" rx="6"/><rect x="150" y="20" width="120" height="54" rx="6"/><rect x="290" y="20" width="120" height="54" rx="6"/><rect x="430" y="20" width="120" height="54" rx="6"/><rect x="570" y="20" width="120" height="54" rx="6"/>
+<rect x="430" y="150" width="120" height="54" rx="6"/><rect x="290" y="150" width="120" height="54" rx="6"/>
+</g>
+<g fill="#0f3f63" font-weight="700" text-anchor="middle">
+<text x="70" y="42">1. Tiếp nhận</text><text x="210" y="42">2. Thẩm định</text><text x="350" y="42">3. Phê duyệt</text><text x="490" y="42">4. Ký hợp đồng</text><text x="630" y="42">5. Giải ngân</text>
+<text x="490" y="172">6. Kiểm tra sau vay</text><text x="350" y="172">7. Thu nợ, thanh lý</text></g>
+<g fill="#3e5a55" text-anchor="middle" font-size="10">
+<text x="70" y="60">QHKH · hồ sơ</text><text x="210" y="60">Rủi ro · tờ trình</text><text x="350" y="60">Cấp thẩm quyền</text><text x="490" y="60">HĐTD, HĐBĐ, đăng ký</text><text x="630" y="60">Quản trị tín dụng</text>
+<text x="490" y="190">Mục đích, TSBĐ, tài chính</text><text x="350" y="190">Gốc, lãi, giải chấp</text></g>
+<g stroke="#0f3f63" stroke-width="1.4" marker-end="url(#ar)" fill="none">
+<line x1="130" y1="47" x2="148" y2="47"/><line x1="270" y1="47" x2="288" y2="47"/><line x1="410" y1="47" x2="428" y2="47"/><line x1="550" y1="47" x2="568" y2="47"/>
+<path d="M630,74 V177 H552"/><line x1="430" y1="177" x2="412" y2="177"/></g>
+<g stroke="#b8860b" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#ar)">
+<path d="M350,74 V110 H70 V76"/><path d="M490,204 V250 H210 V76"/></g>
+<g fill="#8a5a00" font-size="10" text-anchor="middle">
+<text x="200" y="105">Từ chối hoặc yêu cầu bổ sung → báo lý do khi khách hàng yêu cầu</text>
+<text x="350" y="245">Phát hiện vi phạm → thẩm định lại, chấm dứt cho vay, thu hồi trước hạn</text></g>
+<g fill="#fff6e8" stroke="#e3c48c"><rect x="10" y="270" width="680" height="50" rx="6"/></g>
+<g font-size="10.5" fill="#17302b"><text x="22" y="290">Luồng tiền: tài khoản cho vay → chuyển khoản thẳng cho bên thụ hưởng (nhà cung cấp) → hàng hóa, tài sản hình thành → doanh thu về tài khoản tại ngân hàng → thu nợ.</text>
+<text x="22" y="308">Luồng chứng từ: đề nghị giải ngân + hợp đồng mua bán, hóa đơn → kiểm tra điều kiện → lưu hồ sơ → chứng từ sử dụng vốn sau giải ngân.</text></g>
+</g></svg>
+<figcaption>Hình 1.1. Bảy bước cấp tín dụng, người thực hiện, nhánh không đạt và luồng tiền, chứng từ</figcaption></figure>
+
+<h4>1.2.1. Tiếp nhận nhu cầu và hồ sơ</h4>
+<ul><li>Hồ sơ pháp lý: đăng ký doanh nghiệp, điều lệ, người đại diện, nghị quyết vay vốn của cấp có thẩm quyền.</li>
+<li>Hồ sơ tài chính: báo cáo tài chính 2–3 năm gần nhất, báo cáo thuế, sao kê tài khoản tại các ngân hàng.</li>
+<li>Phương án hoặc dự án: mục đích, tổng nhu cầu vốn, vốn tự có, kế hoạch doanh thu, nguồn trả nợ.</li>
+<li>Hồ sơ tài sản bảo đảm: giấy tờ quyền sở hữu, hiện trạng, chứng thư định giá nếu có.</li></ul>
+<h4>1.2.2. Thẩm định</h4>
+<p>Thẩm định trả lời 4 câu hỏi theo Điều 7: khách hàng có tư cách vay không, mục đích có hợp pháp không, phương án có khả thi không, khách hàng có trả được nợ không. Đầu ra là tờ trình thẩm định với kết luận rõ: đề xuất cho vay, mức, thời hạn, lãi suất, điều kiện, hoặc đề xuất từ chối.</p>
+<h4>1.2.3. Phê duyệt</h4>
+<ul><li>Cấp phê duyệt xác định theo quy định nội bộ, thường phân theo tổng dư nợ của khách hàng và nhóm khách hàng liên quan.</li>
+<li>Ba nhánh: phê duyệt; phê duyệt kèm điều kiện (bổ sung tài sản bảo đảm, cam kết tài chính, giải ngân theo tiến độ); từ chối.</li></ul>
+<h4>1.2.4. Ký hợp đồng và hoàn thiện bảo đảm</h4>
+<ul><li>Thỏa thuận cho vay phải lập thành văn bản với các nội dung tối thiểu theo Điều 23 Thông tư 39, gồm cả cách giải ngân và phương tiện thanh toán dùng để giải ngân.</li>
+<li>Hợp đồng bảo đảm được ký, công chứng và đăng ký biện pháp bảo đảm theo pháp luật về giao dịch bảo đảm trước khi giải ngân.</li></ul>
+<h4>1.2.5. Giải ngân</h4>
+<ul><li>Bộ phận tác nghiệp kiểm tra điều kiện giải ngân đã phê duyệt: hồ sơ bảo đảm đã hoàn tất, chứng từ chứng minh mục đích, vốn đối ứng đã góp đủ.</li>
+<li>Điều 26 Thông tư 39 yêu cầu ngân hàng dùng phương tiện thanh toán để giải ngân theo quy định của NHNN về phương thức giải ngân vốn cho vay.</li>
+<li>Ưu tiên chuyển khoản thẳng cho bên thụ hưởng là người bán hàng, nhà thầu. Lý do: tiền đi đúng mục đích, có dấu vết, giảm rủi ro khách hàng chuyển vốn sang việc khác.</li></ul>
+<h4>1.2.6. Kiểm tra, giám sát sau giải ngân</h4>
+<ul><li>Điều 24 Thông tư 39: khách hàng có nghĩa vụ dùng vốn đúng mục đích và cung cấp tài liệu chứng minh. Ngân hàng có quyền, nghĩa vụ kiểm tra, giám sát việc dùng vốn và trả nợ.</li>
+<li>Ba trọng tâm: vốn có đi đúng mục đích không; tài sản bảo đảm còn nguyên giá trị, hiện trạng không; tình hình tài chính, dòng tiền có biến xấu không.</li></ul>
+<h4>1.2.7. Thu nợ, cơ cấu lại, xử lý và thanh lý</h4>
+<ul><li>Thu gốc, lãi theo lịch. Khoản nợ gốc không trả đúng hạn và không được cơ cấu lại thì chuyển nợ quá hạn (Điều 20).</li>
+<li>Cơ cấu lại thời hạn trả nợ khi khách hàng khó khăn tạm thời nhưng đánh giá vẫn có khả năng trả (Điều 19).</li>
+<li>Trả hết nợ thì giải chấp tài sản bảo đảm và thanh lý hợp đồng.</li></ul>
+
+<h3 id="s13">1.3. Quyền của ngân hàng khi khách hàng vi phạm</h3>
+<h4>1.3.1. Dùng vốn sai mục đích, cung cấp thông tin sai</h4>
+<div class="box law"><b class="t">Khoản 1 Điều 21 Thông tư 39</b>
+Ngân hàng có quyền chấm dứt cho vay, thu hồi nợ trước hạn theo thỏa thuận khi phát hiện khách hàng cung cấp thông tin sai sự thật, vi phạm thỏa thuận cho vay hoặc hợp đồng bảo đảm. Thông báo phải nêu tối thiểu: thời điểm chấm dứt, số dư gốc bị thu hồi, thời hạn hoàn trả, thời điểm chuyển nợ quá hạn và lãi suất áp dụng.
+<br><span class="src">Nguồn: Điều 21 Thông tư 39/2016/TT-NHNN, VBHN 86/VBHN-NHNN · truy cập 21/12/2026</span></div>
+<p>Dùng vốn sai mục đích là vi phạm thỏa thuận cho vay. Chuỗi xử lý: yêu cầu giải trình, dừng giải ngân tiếp, thu hồi trước hạn phần vốn sai mục đích, chuyển nợ quá hạn nếu khách hàng không hoàn trả đúng hạn thông báo.</p>
+<h4>1.3.2. Vi phạm cam kết tài chính</h4>
+<ul><li>Cam kết tài chính (COVENANT) là điều khoản trong hợp đồng buộc khách hàng duy trì chỉ tiêu, ví dụ DSCR không thấp hơn 1,2 lần, nợ vay trên EBITDA không vượt 3 lần, không chia cổ tức khi chưa trả đủ nợ.</li>
+<li>Vi phạm cam kết không tự động là nợ quá hạn. Hợp đồng quy định hậu quả: tăng lãi suất, bổ sung tài sản bảo đảm, giảm hạn mức, tới mức nặng nhất là thu hồi trước hạn.</li></ul>
+<div class="box warn"><b class="t">Bẫy trong đề</b>
+<ul><li>Đổi thứ tự "phê duyệt trước, thẩm định sau" hoặc "kiểm tra sau giải ngân trước giải ngân" là phương án sai.</li>
+<li>"Ngân hàng phải cho vay khi khách hàng đủ điều kiện" là sai: Điều 7 chỉ là điều kiện để ngân hàng xem xét, quyết định thuộc quyền tự chủ của tổ chức tín dụng.</li>
+<li>Cán bộ vừa thẩm định vừa quyết định cùng một hồ sơ là vi phạm nguyên tắc phân định trách nhiệm.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section id="c2">
+<h2>Chương 2. Thẩm định khách hàng</h2>
+<h3 id="s21">2.1. Mô hình 5C</h3>
+<table><tr><th style="width:22%">Yếu tố</th><th>Câu hỏi thẩm định</th><th style="width:34%">Bằng chứng</th></tr>
+<tr><td><b>Tư cách</b> (CHARACTER)</td><td>Khách hàng có thiện chí trả nợ không? Ban lãnh đạo có trung thực, có năng lực không?</td><td>Lịch sử CIC, quan hệ tín dụng, tranh chấp, uy tín chủ sở hữu, tính minh bạch của số liệu.</td></tr>
+<tr><td><b>Năng lực trả nợ</b> (CAPACITY)</td><td>Dòng tiền có đủ trả gốc và lãi đúng hạn không?</td><td>CFO, CFADS, DSCR, chu kỳ tiền mặt, kế hoạch kinh doanh.</td></tr>
+<tr><td><b>Vốn</b> (CAPITAL)</td><td>Chủ sở hữu chịu bao nhiêu rủi ro cùng ngân hàng?</td><td>Vốn chủ, đòn bẩy, vốn đối ứng của dự án.</td></tr>
+<tr><td><b>Tài sản bảo đảm</b> (COLLATERAL)</td><td>Nếu dòng tiền thất bại, ngân hàng thu hồi được bao nhiêu?</td><td>Pháp lý, giá trị, thanh khoản, LTV.</td></tr>
+<tr><td><b>Điều kiện</b> (CONDITIONS)</td><td>Môi trường bên ngoài tác động thế nào?</td><td>Chu kỳ ngành, giá đầu vào, chính sách, thị trường đầu ra, tỷ giá, lãi suất.</td></tr></table>
+<h4>2.1.1. Tư cách</h4>
+<p>Tư cách đo thiện chí, khác năng lực. Một doanh nghiệp có lãi vẫn có thể cố tình chậm trả. Tín hiệu xấu: nợ nhóm 2 trở lên trên CIC, báo cáo tài chính nộp ngân hàng khác báo cáo nộp thuế, chủ sở hữu từng có doanh nghiệp giải thể để lại nợ.</p>
+<h4>2.1.2. Năng lực trả nợ gắn với dòng tiền</h4>
+<p>Nợ được trả bằng tiền, không bằng lợi nhuận kế toán. Doanh nghiệp tăng trưởng nhanh, bán chịu nhiều có thể lãi lớn mà CFO âm. Vì vậy Capacity được đo bằng CFO và CFADS (Chương 3, Chương 5), không đo bằng LNST.</p>
+<h4>2.1.3. Vốn</h4>
+<p>Vốn chủ là lớp chịu lỗ đầu tiên. Vốn chủ mỏng làm chủ sở hữu dễ chấp nhận dự án rủi ro vì phần lỗ chủ yếu do ngân hàng gánh. Ngân hàng đặt tỷ lệ vốn chủ tối thiểu cho dự án để chủ sở hữu có lợi ích gắn với thành công của dự án.</p>
+<h4>2.1.4. Tài sản bảo đảm</h4>
+<p>Tài sản bảo đảm là lớp phòng thủ cuối, giảm tổn thất khi vỡ nợ (LGD), không làm tăng xác suất trả nợ (PD). Một phương án không khả thi không trở thành khả thi vì có tài sản bảo đảm lớn.</p>
+<h4>2.1.5. Điều kiện</h4>
+<p>Điều kiện là yếu tố khách hàng không kiểm soát. Thẩm định phải chỉ ra biến nào của môi trường tác động mạnh nhất lên dòng tiền, rồi đưa biến đó vào phân tích độ nhạy ở mục 5.4.</p>
+
+<h3 id="s22">2.2. Năng lực pháp lý và thẩm quyền ký</h3>
+<h4>2.2.1. Hồ sơ pháp lý và người đại diện</h4>
+<ul><li>Đối chiếu đăng ký doanh nghiệp với ngành nghề của phương án vay.</li>
+<li>Xác định người đại diện theo pháp luật và phạm vi đại diện ghi trong điều lệ.</li></ul>
+<h4>2.2.2. Thẩm quyền quyết định khoản vay</h4>
+<p>Luật Doanh nghiệp và điều lệ phân thẩm quyền theo giá trị giao dịch và loại hình công ty. Thẩm định viên đọc điều lệ để biết khoản vay, việc thế chấp tài sản thuộc thẩm quyền của ai: giám đốc, hội đồng quản trị, hội đồng thành viên hay đại hội đồng cổ đông.</p>
+<div class="box"><b class="t">Quy trình kiểm tra</b>
+<ol><li>Tính giá trị giao dịch: khoản vay, giá trị tài sản đem thế chấp.</li>
+<li>So với tổng tài sản trên báo cáo tài chính gần nhất và ngưỡng trong điều lệ.</li>
+<li>Xác định cơ quan có thẩm quyền và yêu cầu nghị quyết, biên bản họp đúng cơ quan đó.</li>
+<li>Kiểm tra số thành viên dự họp, tỷ lệ biểu quyết theo điều lệ.</li></ol></div>
+<h4>2.2.3. Ủy quyền và lỗi pháp lý hay gặp</h4>
+<ul><li>Giấy ủy quyền hết hạn hoặc vượt phạm vi.</li>
+<li>Nghị quyết của hội đồng quản trị trong khi giao dịch thuộc thẩm quyền đại hội đồng cổ đông.</li>
+<li>Thế chấp tài sản của công ty để bảo đảm cho khoản vay của thành viên mà không qua cơ quan có thẩm quyền.</li></ul>
+<p>Hậu quả: hợp đồng có nguy cơ vô hiệu, ngân hàng mất quyền xử lý tài sản. Lỗi pháp lý là lỗi chặn: chưa khắc phục thì không giải ngân.</p>
+
+<h3 id="s23">2.3. Nguồn trả nợ</h3>
+<div class="two">
+<div class="box"><b class="t">Nguồn trả nợ thứ nhất</b>Dòng tiền từ hoạt động kinh doanh hoặc từ phương án, dự án được tài trợ. Là căn cứ quyết định cho vay.</div>
+<div class="box"><b class="t">Nguồn trả nợ thứ hai</b>Tài sản bảo đảm, bảo lãnh của bên thứ ba. Chỉ dùng khi nguồn thứ nhất thất bại.</div></div>
+<h4>2.3.3. Tài sản bảo đảm không thay thế nguồn trả nợ và không đổi nhóm nợ</h4>
+<ul><li>Khoản vay quá hạn được phân nhóm theo số ngày quá hạn và đánh giá khả năng trả nợ theo Thông tư 31/2024/TT-NHNN. Tài sản bảo đảm tốt không đưa khoản nợ quá hạn về nhóm thấp hơn.</li>
+<li>Tài sản bảo đảm tác động tới số dự phòng cụ thể phải trích, vì giá trị khấu trừ của tài sản được trừ khi tính dự phòng.</li></ul>
+
+<h3 id="s24">2.4. Các trường hợp đặc thù</h3>
+<h4>2.4.1. Doanh nghiệp mới thành lập</h4>
+<p>Không có báo cáo tài chính lịch sử nên trọng tâm chuyển sang: năng lực và lịch sử của chủ sở hữu, ban điều hành; tính khả thi của phương án; hợp đồng đầu ra đã ký; vốn chủ thực góp; tài sản bảo đảm bổ sung. Ngân hàng thường giải ngân theo tiến độ và theo hợp đồng đầu ra cụ thể.</p>
+<h4>2.4.2. Khách hàng cá nhân vay tiêu dùng</h4>
+<ul><li>Nguồn trả nợ thứ nhất là thu nhập thường xuyên, ổn định: lương qua tài khoản, thu nhập cho thuê có hợp đồng, thu nhập kinh doanh có chứng từ.</li>
+<li>Hệ số nợ trên thu nhập (DTI – DEBT-TO-INCOME RATIO) đo phần thu nhập dùng trả nợ:</li></ul>
+<div class="eq"><math display="block"><mrow><mi>DTI</mi><mo>=</mo><mfrac><mrow><mtext>Tổng nghĩa vụ trả nợ hằng tháng</mtext></mrow><mrow><mtext>Thu nhập ròng hằng tháng</mtext></mrow></mfrac></mrow></math></div>
+<p>Từ ngưỡng DTI tối đa suy ra khoản trả góp tối đa, rồi suy ra số tiền vay tối đa bằng giá trị hiện tại của dòng trả góp đều:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>A</mi><mtext>max</mtext></msub><mo>=</mo><msub><mi>DTI</mi><mtext>max</mtext></msub><mo>×</mo><mi>I</mi><mo>−</mo><mi>O</mi></mrow></math>
+<math display="block"><mrow><msub><mi>L</mi><mtext>max</mtext></msub><mo>=</mo><msub><mi>A</mi><mtext>max</mtext></msub><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mi>r</mi></mfrac></mrow></math></div>
+<p class="vars"><i>I</i>: thu nhập ròng tháng; <i>O</i>: nghĩa vụ trả nợ hiện có mỗi tháng; <i>r</i>: lãi suất tháng; <i>n</i>: số kỳ trả.</p>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section id="c3">
+<h2>Chương 3. Phân tích tài chính phục vụ thẩm định</h2>
+<h3 id="s31">3.1. Dòng tiền từ hoạt động kinh doanh</h3>
+<h4>3.1.1. CFO theo phương pháp gián tiếp</h4>
+<div class="eq"><math display="block"><mrow><mi>CFO</mi><mo>=</mo><mi>LNST</mi><mo>+</mo><mi>KH</mi><mo>−</mo><mi>Δ</mi><mi>PT</mi><mo>−</mo><mi>Δ</mi><mi>HTK</mi><mo>+</mo><mi>Δ</mi><mi>PTr</mi></mrow></math></div>
+<p class="vars">LNST: lợi nhuận sau thuế; KH: khấu hao và chi phí không bằng tiền; ΔPT, ΔHTK: tăng phải thu, tăng hàng tồn kho (dùng tiền); ΔPTr: tăng phải trả người bán (nguồn tiền). Đây là dòng tiền hoạt động (CFO – CASH FLOW FROM OPERATIONS).</p>
+<p>Dấu của từng khoản điều chỉnh đi theo nguyên tắc: tài sản lưu động tăng thì tiền giảm, nợ phải trả tăng thì tiền tăng.</p>
+<h4>3.1.2. Chất lượng CFO</h4>
+<p>CFO tăng có thể đến từ 3 nguồn với chất lượng khác nhau:</p>
+<table><tr><th>Nguồn tăng CFO</th><th>Đánh giá</th></tr>
+<tr><td>LNST tăng do bán hàng tốt hơn, biên lợi nhuận cao hơn</td><td>Bền vững</td></tr>
+<tr><td>Thu tiền nhanh hơn, giảm tồn kho nhờ quản trị tốt</td><td>Bền vững nếu không do bán phá giá, cắt giảm dự trữ cần thiết</td></tr>
+<tr><td>Kéo dài kỳ trả nhà cung cấp</td><td>Không bền vững, đảo chiều khi nhà cung cấp siết, và có thể báo hiệu căng thẳng thanh khoản</td></tr></table>
+<p>Kỹ thuật kiểm tra: giữ số ngày phải trả ở mức năm trước để tính lại khoản phải trả, rồi tính "CFO lõi". Chênh lệch giữa CFO báo cáo và CFO lõi là phần dòng tiền vay tạm của nhà cung cấp.</p>
+<h4>3.1.3. Đối chiếu doanh thu với doanh số qua tài khoản</h4>
+<div class="eq"><math display="block"><mrow><mtext>Tiền thu dự kiến</mtext><mo>≈</mo><mo>(</mo><mtext>Doanh thu</mtext><mo>−</mo><mi>Δ</mi><mtext>Phải thu</mtext><mo>)</mo><mo>×</mo><mo>(</mo><mn>1</mn><mo>+</mo><mtext>thuế suất GTGT</mtext><mo>)</mo></mrow></math></div>
+<p>So với tổng tiền về trên sao kê của tất cả ngân hàng khách hàng giao dịch. Chênh lệch lớn mà không giải trình được (thu tiền mặt, bù trừ công nợ có hợp đồng) là dấu hiệu doanh thu bị thổi phồng hoặc dòng tiền đi qua tài khoản cá nhân.</p>
+
+<h3 id="s32">3.2. Khả năng thanh toán ngắn hạn</h3>
+<div class="eq"><math display="block"><mrow><msub><mi>K</mi><mtext>hiện hành</mtext></msub><mo>=</mo><mfrac><mtext>Tài sản ngắn hạn</mtext><mtext>Nợ ngắn hạn</mtext></mfrac><mspace width="2em"/><msub><mi>K</mi><mtext>nhanh</mtext></msub><mo>=</mo><mfrac><mrow><mtext>Tài sản ngắn hạn</mtext><mo>−</mo><mtext>Hàng tồn kho</mtext></mrow><mtext>Nợ ngắn hạn</mtext></mfrac></mrow></math></div>
+<h4>3.2.2. Bẫy tồn kho lớn</h4>
+<p>Hệ số hiện hành trên 1 chưa chứng minh được khả năng thanh toán khi tồn kho chiếm tỷ trọng lớn. Tồn kho phải qua bán hàng và thu tiền mới thành tiền, có thể lỗi thời, giảm giá. Hệ số thanh toán nhanh loại tồn kho ra nên phản ánh sát hơn. Cần đọc thêm cơ cấu tồn kho: nguyên liệu, bán thành phẩm, thành phẩm, hàng chậm luân chuyển.</p>
+
+<h3 id="s33">3.3. Đòn bẩy và cơ cấu vốn</h3>
+<div class="eq"><math display="block"><mrow><mfrac><mi>D</mi><mi>E</mi></mfrac><mo>=</mo><mfrac><mtext>Nợ phải trả</mtext><mtext>Vốn chủ sở hữu</mtext></mfrac><mspace width="2em"/><mfrac><mtext>Nợ vay</mtext><mi>EBITDA</mi></mfrac><mo>=</mo><mfrac><mrow><mtext>Vay ngắn hạn</mtext><mo>+</mo><mtext>Vay dài hạn</mtext></mrow><mi>EBITDA</mi></mfrac></mrow></math></div>
+<ul><li>D/E đo cấu trúc bảng cân đối. Nợ vay trên EBITDA đo số năm lợi nhuận trước lãi vay, thuế và khấu hao cần để trả hết nợ vay, nên gần với năng lực trả nợ hơn.</li>
+<li>Ngưỡng giới hạn nằm trong chính sách tín dụng của từng ngân hàng, thay đổi theo ngành. Không dùng một con số chung cho mọi ngành.</li></ul>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section id="c4">
+<h2>Chương 4. Cho vay vốn lưu động theo hạn mức</h2>
+<div class="box law"><b class="t">Cho vay theo hạn mức – khoản 4 Điều 27 Thông tư 39</b>
+Ngân hàng xác định và thỏa thuận với khách hàng hạn mức cho vay tối đa duy trì trong một khoảng thời gian. Ít nhất mỗi năm một lần, ngân hàng xem xét xác định lại hạn mức và thời gian duy trì. Thời hạn cho vay căn cứ chu kỳ kinh doanh, thời hạn thu hồi vốn và khả năng trả nợ (khoản 1 Điều 28).
+<br><span class="src">Nguồn: Điều 27, Điều 28 Thông tư 39/2016/TT-NHNN, VBHN 86/VBHN-NHNN · truy cập 21/12/2026</span></div>
+
+<h3 id="s41">4.1. Nhu cầu vốn lưu động</h3>
+<h4>4.1.1. Công thức theo vòng quay</h4>
+<div class="eq"><math display="block"><mrow><mtext>Nhu cầu VLĐ</mtext><mo>=</mo><mfrac><mtext>Chi phí hoạt động cần tài trợ trong kỳ</mtext><mtext>Vòng quay vốn lưu động</mtext></mfrac><mspace width="1.5em"/><mtext>Vòng quay</mtext><mo>=</mo><mfrac><mn>365</mn><mi>CCC</mi></mfrac></mrow></math></div>
+<p class="vars">Chi phí cần tài trợ = giá vốn + chi phí bán hàng, quản lý − khấu hao, vì khấu hao không cần tiền. Đơn vị: tỷ đồng/năm; vòng quay: vòng/năm.</p>
+<h4>4.1.2. Chọn vòng quay hợp lý</h4>
+<p>Vòng quay chậm do phải thu khó đòi, hàng tồn kém phẩm chất sẽ thổi phồng nhu cầu vốn. Ngân hàng không tài trợ phần vốn bị đọng này. Vòng quay dùng tính hạn mức nên là vòng quay bình thường: bình quân lịch sử đã loại khoản đọng, hoặc bình quân ngành.</p>
+
+<h3 id="s42">4.2. Chu kỳ chuyển đổi tiền mặt</h3>
+<div class="eq"><math display="block"><mrow><mi>CCC</mi><mo>=</mo><mi>DIO</mi><mo>+</mo><mi>DSO</mi><mo>−</mo><mi>DPO</mi></mrow></math>
+<math display="block"><mrow><mi>DIO</mi><mo>=</mo><mfrac><mtext>Hàng tồn kho</mtext><mtext>Giá vốn</mtext></mfrac><mo>×</mo><mn>365</mn><mspace width="1em"/><mi>DSO</mi><mo>=</mo><mfrac><mtext>Phải thu</mtext><mtext>Doanh thu</mtext></mfrac><mo>×</mo><mn>365</mn><mspace width="1em"/><mi>DPO</mi><mo>=</mo><mfrac><mtext>Phải trả</mtext><mtext>Giá vốn</mtext></mfrac><mo>×</mo><mn>365</mn></mrow></math></div>
+<p class="vars">Chu kỳ chuyển đổi tiền mặt (CCC – CASH CONVERSION CYCLE) đo số ngày tiền bị giữ trong vòng hàng – phải thu, sau khi trừ số ngày nhà cung cấp cho nợ.</p>
+<h4>4.2.2. Vốn giải phóng khi rút ngắn kỳ thu tiền</h4>
+<div class="eq"><math display="block"><mrow><mtext>Vốn giải phóng</mtext><mo>=</mo><mfrac><mtext>Doanh thu năm</mtext><mn>365</mn></mfrac><mo>×</mo><mi>Δ</mi><mi>DSO</mi></mrow></math></div>
+
+<h3 id="s43">4.3. Xác định và theo dõi hạn mức</h3>
+<div class="eq"><math display="block"><mrow><mtext>Hạn mức</mtext><mo>=</mo><mtext>Nhu cầu VLĐ</mtext><mo>−</mo><mtext>Vốn chủ tham gia VLĐ</mtext><mo>−</mo><mtext>Nguồn khác</mtext></mrow></math></div>
+<p class="vars">Vốn chủ tham gia vốn lưu động thường đo bằng vốn lưu động ròng: tài sản ngắn hạn − nợ ngắn hạn. Nguồn khác: vay tổ chức tín dụng khác, vốn huy động khác.</p>
+<ul><li>Không tài trợ phần vốn bị đọng (4.1.2).</li>
+<li>Hạn mức bị sử dụng tối đa liên tục, không có lúc giảm dư nợ theo chu kỳ bán hàng, cho thấy khoản vay ngắn hạn đang bị dùng như vốn dài hạn hoặc vốn bị đọng. Đây là dấu hiệu cảnh báo ở mục 7.1.</li></ul>
+<div class="box warn"><b class="t">Bẫy trong đề</b>
+<ul><li>Dùng vòng quay thực tế đang bị kéo chậm để tính hạn mức là sai, vì sẽ tài trợ phần vốn đọng.</li>
+<li>Quên trừ khấu hao khỏi chi phí cần tài trợ.</li>
+<li>Doanh thu giảm nhưng nhu cầu vốn thực tế tăng do kỳ thu tiền kéo dài. Đây là vốn đọng, không phải lý do để tăng hạn mức.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section id="c5">
+<h2>Chương 5. Cho vay dự án và cho vay trung, dài hạn</h2>
+<h3 id="s51">5.1. Mức cho vay và thời hạn</h3>
+<h4>5.1.1. Vốn chủ tối thiểu và mức cho vay</h4>
+<div class="eq"><math display="block"><mrow><msub><mi>L</mi><mtext>max</mtext></msub><mo>=</mo><mtext>Tổng vốn đầu tư</mtext><mo>×</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>e</mi><mtext>min</mtext></msub><mo>)</mo></mrow></math></div>
+<p class="vars"><i>e</i><sub>min</sub>: tỷ lệ vốn chủ tối thiểu theo chính sách của ngân hàng. Nếu vốn chủ khách hàng dự kiến thấp hơn mức này, ngân hàng không nâng khoản vay để bù. Khách hàng phải tăng vốn chủ hoặc thu nhỏ dự án.</p>
+<h4>5.1.2. Thời hạn cho vay khớp với tài sản được tài trợ</h4>
+<ul><li>Khoản 1 Điều 28 Thông tư 39: thời hạn căn cứ chu kỳ kinh doanh, thời hạn thu hồi vốn, khả năng trả nợ của khách hàng.</li>
+<li>Vay ngắn hạn 12 tháng để mua dây chuyền thu hồi vốn trong 5–6 năm là lệch kỳ hạn (MATURITY MISMATCH): đến hạn dòng tiền chưa đủ trả, khách hàng phải vay đảo nợ, rủi ro thanh khoản dồn vào ngân hàng.</li>
+<li>Thời hạn vay hợp lý: dài hơn thời gian hoàn vốn dự kiến, ngắn hơn thời gian khấu hao, đời sống kinh tế của tài sản.</li></ul>
+
+<h3 id="s52">5.2. Hệ số khả năng trả nợ</h3>
+<h4>5.2.1. Định nghĩa</h4>
+<div class="eq"><math display="block"><mrow><msub><mi>DSCR</mi><mi>t</mi></msub><mo>=</mo><mfrac><msub><mi>CFADS</mi><mi>t</mi></msub><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>+</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></mfrac><mspace width="2em"/><msub><mi>CFADS</mi><mi>t</mi></msub><mo>=</mo><msub><mi>EBITDA</mi><mi>t</mi></msub><mo>−</mo><msub><mtext>Thuế</mtext><mi>t</mi></msub><mo>−</mo><msub><mi>Δ</mi><mtext>VLĐ</mtext></msub><mo>−</mo><msub><mtext>Capex duy trì</mtext><mi>t</mi></msub></mrow></math></div>
+<p class="vars">Hệ số khả năng trả nợ (DSCR – DEBT SERVICE COVERAGE RATIO); CFADS: dòng tiền sẵn có để trả nợ (CASH FLOW AVAILABLE FOR DEBT SERVICE); <i>P</i><sub>t</sub>, <i>I</i><sub>t</sub>: gốc và lãi phải trả kỳ <i>t</i>. Đơn vị DSCR: lần. Tính theo từng năm, không lấy bình quân cả đời dự án.</p>
+<h4>5.2.2. Gốc trả tối đa để đạt DSCR tối thiểu</h4>
+<div class="eq"><math display="block"><mrow><msubsup><mi>P</mi><mi>t</mi><mtext>max</mtext></msubsup><mo>=</mo><mfrac><msub><mi>CFADS</mi><mi>t</mi></msub><msub><mi>DSCR</mi><mtext>min</mtext></msub></mfrac><mo>−</mo><msub><mi>I</mi><mi>t</mi></msub></mrow></math></div>
+<p>Ứng dụng: thiết kế lịch trả gốc tăng dần (SCULPTED REPAYMENT) theo dòng tiền dự án, thay cho trả gốc đều khi dòng tiền những năm đầu thấp.</p>
+<h4>5.2.3. Mức giảm doanh thu tối đa</h4>
+<p>Đặt CFADS là hàm của doanh thu, giải phương trình DSCR(<i>R</i>) = ngưỡng. Với cấu trúc chi phí gồm biến phí theo tỷ lệ <i>v</i> và định phí tiền mặt <i>F</i>, khi bỏ qua tác động thuế:</p>
+<div class="eq"><math display="block"><mrow><msup><mi>R</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>DSCR</mi><mtext>min</mtext></msub><mo>×</mo><mo>(</mo><mi>P</mi><mo>+</mo><mi>I</mi><mo>)</mo><mo>+</mo><mi>F</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>v</mi></mrow></mfrac><mspace width="2em"/><mtext>Mức giảm tối đa</mtext><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>R</mi><mo>*</mo></msup><msub><mi>R</mi><mn>0</mn></msub></mfrac></mrow></math></div>
+<p>Khi có thuế, phần lợi nhuận tăng thêm bị trừ thuế nên dùng hệ số (1 − <i>v</i>)(1 − <i>t</i>) cho phần trên ngưỡng chịu thuế. Master Case tính đủ cả thuế.</p>
+
+<h3 id="s53">5.3. NPV và IRR dưới góc nhìn ngân hàng</h3>
+<h4>5.3.1. Ghép đúng dòng tiền với suất chiết khấu</h4>
+<table><tr><th>Dòng tiền</th><th>Suất chiết khấu</th><th>Kết quả</th></tr>
+<tr><td>Dòng tiền cho toàn bộ vốn (FCFF – FREE CASH FLOW TO THE FIRM), trước lãi vay</td><td>Chi phí vốn bình quân (WACC)</td><td>NPV của dự án</td></tr>
+<tr><td>Dòng tiền cho chủ sở hữu (FCFE – FREE CASH FLOW TO EQUITY), sau lãi vay và gốc</td><td>Chi phí vốn chủ <i>r</i><sub>e</sub></td><td>NPV phần vốn chủ</td></tr></table>
+<p>Trừ lãi vay khỏi FCFF rồi chiết khấu bằng WACC là tính trùng chi phí nợ, vì WACC đã chứa chi phí nợ sau thuế.</p>
+<h4>5.3.2. NPV dương nhưng dòng tiền đầu kỳ không đủ trả nợ</h4>
+<p>NPV đo giá trị tạo ra cho cả vòng đời. Ngân hàng cần tiền đúng hạn từng kỳ. Dự án NPV dương vẫn có thể có DSCR dưới 1 ở năm đầu do công suất chưa đạt. Xử lý: ân hạn gốc, trả gốc tăng dần, tài khoản dự phòng trả nợ (DSRA – DEBT SERVICE RESERVE ACCOUNT) hoặc cam kết hỗ trợ của chủ sở hữu. NPV dương không đủ để quyết định cho vay.</p>
+<h4>5.3.3. Hạn chế của IRR</h4>
+<ul><li>Dòng tiền đổi dấu nhiều lần có thể cho nhiều IRR hoặc không có IRR.</li>
+<li>IRR ngầm giả định tái đầu tư dòng tiền với chính IRR, thường quá lạc quan.</li>
+<li>Không phản ánh quy mô: dự án nhỏ IRR cao có thể tạo ít giá trị hơn dự án lớn IRR thấp hơn.</li>
+<li>Không cho biết thời điểm dòng tiền về, điều ngân hàng quan tâm nhất khi đặt lịch trả nợ.</li></ul>
+
+<h3 id="s54">5.4. Phân tích độ nhạy và kiểm tra giả định</h3>
+<h4>5.4.1. Chọn biến nhạy</h4>
+<p>Mục đích của phân tích độ nhạy là tìm biến có tác động lớn nhất lên khả năng trả nợ và kiểm tra dự án còn trả được nợ khi biến đó xấu đi. Chọn biến vừa không chắc chắn vừa có ảnh hưởng mạnh: giá bán, sản lượng, công suất, giá đầu vào, lãi suất, tỷ giá, chi phí đầu tư.</p>
+<h4>5.4.2. Kiểm tra giả định</h4>
+<ul><li>Doanh thu kế hoạch so với công suất thiết kế, hợp đồng đầu ra, thị phần khả dĩ.</li>
+<li>Tốc độ đạt công suất so với dự án tương tự trong ngành.</li>
+<li>Biên lợi nhuận so với lịch sử của chính khách hàng.</li></ul>
+<h4>5.4.3. Điểm hòa vốn trả nợ</h4>
+<p>Là mức doanh thu tại đó DSCR = 1. Khoảng cách giữa doanh thu kế hoạch và điểm này là vùng đệm an toàn của ngân hàng.</p>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section id="c6">
+<h2>Chương 6. Thẩm định tài sản bảo đảm</h2>
+<p class="lead">Chương này dừng ở các nội dung người thẩm định tín dụng phải kiểm tra. Biện pháp bảo đảm, đăng ký và xử lý tài sản thuộc handbook "Bảo lãnh và bảo đảm tín dụng".</p>
+<h3 id="s61">6.1. Nội dung thẩm định</h3>
+<h4>6.1.1. Pháp lý</h4>
+<ul><li>Giấy chứng nhận quyền sở hữu, quyền sử dụng; chủ sở hữu đúng là bên bảo đảm.</li>
+<li>Không tranh chấp, không bị kê biên; được phép chuyển nhượng, thế chấp.</li>
+<li>Tài sản hình thành trong tương lai: kiểm tra hợp đồng mua bán, tiến độ, khả năng đăng ký.</li></ul>
+<h4>6.1.2. Giá trị và tính thanh khoản</h4>
+<div class="eq"><math display="block"><mrow><mi>LTV</mi><mo>=</mo><mfrac><mtext>Dư nợ được bảo đảm</mtext><mtext>Giá trị tài sản bảo đảm</mtext></mfrac></mrow></math></div>
+<p class="vars">Tỷ lệ cho vay trên giá trị tài sản (LTV – LOAN-TO-VALUE). Ngưỡng LTV do chính sách từng ngân hàng quy định theo loại tài sản. Tài sản chuyên dùng, khó bán có LTV thấp hơn tài sản phổ thông.</p>
+<h3 id="s62">6.2. Định giá bất động sản</h3>
+<h4>6.2.1. Phương pháp so sánh</h4>
+<p>Lấy giá giao dịch của tài sản tương tự gần thời điểm định giá, điều chỉnh theo vị trí, diện tích, pháp lý, hiện trạng. Phù hợp với tài sản có thị trường giao dịch sôi động như nhà ở, đất ở.</p>
+<h4>6.2.2. Phương pháp thu nhập</h4>
+<div class="eq"><math display="block"><mrow><mi>V</mi><mo>=</mo><mfrac><mi>NOI</mi><msub><mi>r</mi><mi>c</mi></msub></mfrac><mspace width="2em"/><mi>NOI</mi><mo>=</mo><mtext>Thu nhập cho thuê</mtext><mo>−</mo><mtext>Chi phí vận hành</mtext></mrow></math></div>
+<p class="vars"><i>NOI</i>: thu nhập hoạt động ròng mỗi năm (NET OPERATING INCOME); <i>r</i><sub>c</sub>: tỷ suất vốn hóa. Phù hợp với tài sản tạo thu nhập: nhà xưởng cho thuê, văn phòng, mặt bằng thương mại. Tỷ suất vốn hóa tăng 1 điểm phần trăm làm giá trị giảm đáng kể, nên phải kiểm tra nguồn của tỷ suất này.</p>
+</section>
+
+<!-- ================= CHƯƠNG 7 ================= -->
+<section id="c7">
+<h2>Chương 7. Giám sát sau giải ngân và cảnh báo sớm</h2>
+<h3 id="s71">7.1. Nhóm dấu hiệu cảnh báo sớm</h3>
+<table><tr><th style="width:24%">Nhóm</th><th>Dấu hiệu</th><th style="width:30%">Đọc ở đâu</th></tr>
+<tr><td>Tài chính, dòng tiền</td><td>Doanh số qua tài khoản giảm hoặc lệch xa doanh thu báo cáo; hạn mức luôn dùng tối đa; kỳ thu tiền, kỳ tồn kho kéo dài; chậm nộp báo cáo tài chính</td><td>Sao kê tài khoản, báo cáo dư nợ, báo cáo tài chính quý</td></tr>
+<tr><td>Quan hệ tín dụng</td><td>Trả lãi chậm vài ngày lặp lại; phát sinh nợ nhóm 2 ở tổ chức tín dụng khác; đề nghị cơ cấu, gia hạn</td><td>CIC, lịch sử trả nợ</td></tr>
+<tr><td>Phi tài chính</td><td>Đổi chủ sở hữu, kế toán trưởng; tranh chấp, khởi kiện; mất khách hàng lớn; tài sản bảo đảm xuống cấp</td><td>Kiểm tra thực địa, thông tin công khai</td></tr>
+<tr><td>Ngành, thị trường</td><td>Giá đầu vào tăng mạnh; chính sách bất lợi; nhu cầu ngành suy giảm</td><td>Báo cáo ngành, tin tức</td></tr></table>
+<h3 id="s72">7.2. Xử lý khi có dấu hiệu</h3>
+<h4>7.2.1. Biện pháp theo mức độ</h4>
+<ol><li>Tăng tần suất kiểm tra, yêu cầu giải trình bằng chứng từ.</li>
+<li>Dừng giải ngân tiếp, giảm hạn mức, yêu cầu bổ sung tài sản bảo đảm.</li>
+<li>Áp dụng chế tài khi vi phạm cam kết tài chính.</li>
+<li>Chấm dứt cho vay, thu hồi trước hạn theo khoản 1 Điều 21 Thông tư 39 khi có vi phạm.</li></ol>
+<h4>7.2.2. Phân loại nợ và trích lập dự phòng</h4>
+<p>Nhóm nợ, dự phòng chung và dự phòng cụ thể thực hiện theo Thông tư 31/2024/TT-NHNN, sửa đổi bởi Thông tư 37/2025/TT-NHNN. Hai nguyên tắc cần nhớ cho thẩm định:</p>
+<ul><li>Nhóm nợ phản ánh khả năng trả nợ và số ngày quá hạn, không phản ánh giá trị tài sản bảo đảm.</li>
+<li>Thông tin CIC được dùng để đối chiếu: khách hàng có nợ ở nhóm cao tại tổ chức tín dụng khác là tín hiệu cảnh báo cho cả khoản vay tại ngân hàng mình.</li></ul>
+</section>
+
+<!-- ================= MASTER CASE ================= -->
+<section id="cc">
+<h2>Master Case. Công ty CP Bao bì Minh Phát</h2>
+<p class="lead">Một bộ số liệu dùng xuyên suốt. Đơn vị: tỷ đồng, trừ khi ghi khác. Năm N là năm tài chính gần nhất. Công ty và số liệu là giả định.</p>
+<h3>C.1. Hồ sơ đề nghị</h3>
+<ul><li>Minh Phát sản xuất bao bì in cho doanh nghiệp thực phẩm, khách hàng mới chuyển quan hệ sang BIDV.</li>
+<li>Đề nghị 1: hạn mức vốn lưu động 12 tháng cho năm N+1, mức đề nghị 30.</li>
+<li>Đề nghị 2: vay trung hạn mua dây chuyền in flexo, tổng vốn đầu tư 60, vốn chủ dự kiến 12, vay 48, thời hạn 12 tháng có gia hạn.</li>
+<li>Tài sản bảo đảm: nhà xưởng cho thuê tại khu công nghiệp và dây chuyền hình thành từ vốn vay.</li>
+<li>Chủ doanh nghiệp đồng thời đề nghị vay cá nhân mua nhà.</li></ul>
+<div class="box"><b class="t">Chính sách tín dụng giả định case</b>Vốn chủ tối thiểu cho dự án 30 %; DSCR tối thiểu từng năm 1,2 lần; LTV tối đa nhà xưởng 70 %; DTI tối đa 50 %; CCC dùng tính hạn mức bằng bình quân ngành 75 ngày; WACC dự án 12 %.</div>
+
+<h3>C.2. Dữ liệu</h3>
+<div class="two">
+<table><tr><th>Kết quả kinh doanh</th><th class="n">N−1</th><th class="n">N</th></tr>
+<tr><td>Doanh thu thuần</td><td class="n">210,00</td><td class="n">240,00</td></tr>
+<tr><td>Giá vốn (gồm khấu hao 6,00)</td><td class="n">168,00</td><td class="n">192,00</td></tr>
+<tr><td>Chi phí bán hàng, quản lý</td><td class="n">–</td><td class="n">21,60</td></tr>
+<tr><td>EBIT</td><td class="n">–</td><td class="n">26,40</td></tr>
+<tr><td>Chi phí lãi vay</td><td class="n">–</td><td class="n">3,60</td></tr>
+<tr><td>Lợi nhuận trước thuế</td><td class="n">–</td><td class="n">22,80</td></tr>
+<tr><td>LNST (thuế 20 %)</td><td class="n">–</td><td class="n">18,24</td></tr>
+<tr><td>EBITDA</td><td class="n">–</td><td class="n">32,40</td></tr></table>
+<table><tr><th>Bảng cân đối, cuối kỳ</th><th class="n">N−1</th><th class="n">N</th></tr>
+<tr><td>Tiền</td><td class="n">–</td><td class="n">4,00</td></tr>
+<tr><td>Phải thu khách hàng</td><td class="n">29,92</td><td class="n">39,45</td></tr>
+<tr><td>Hàng tồn kho</td><td class="n">32,22</td><td class="n">37,87</td></tr>
+<tr><td>Tài sản ngắn hạn khác</td><td class="n">–</td><td class="n">2,00</td></tr>
+<tr><td>Tài sản dài hạn</td><td class="n">–</td><td class="n">62,00</td></tr>
+<tr><td><b>Tổng tài sản</b></td><td class="n">–</td><td class="n"><b>145,33</b></td></tr>
+<tr><td>Phải trả người bán</td><td class="n">17,95</td><td class="n">26,30</td></tr>
+<tr><td>Vay ngắn hạn</td><td class="n">–</td><td class="n">30,00</td></tr>
+<tr><td>Nợ ngắn hạn khác</td><td class="n">–</td><td class="n">5,00</td></tr>
+<tr><td>Vay dài hạn</td><td class="n">–</td><td class="n">10,00</td></tr>
+<tr><td>Vốn chủ sở hữu</td><td class="n">–</td><td class="n">74,02</td></tr></table></div>
+<ul class="small"><li>Sao kê 12 tháng năm N tại tất cả ngân hàng: tổng tiền về từ khách hàng 214,00 (đã gồm thuế GTGT 10 %).</li>
+<li>Điều lệ Minh Phát: giao dịch vay, thế chấp có giá trị từ 35 % tổng tài sản trở lên do đại hội đồng cổ đông quyết định. Hồ sơ nộp có nghị quyết hội đồng quản trị.</li>
+<li>Kế hoạch N+1: doanh thu 264 (+10 %), giá vốn 80 % doanh thu, chi phí bán hàng, quản lý 9 % doanh thu.</li></ul>
+
+<h3>C.3. Tính toán theo thứ tự quy trình</h3>
+<h4>Bước 1. 5C và pháp lý</h4>
+<ul><li>Giá trị giao dịch đề nghị: 48 + 30 = 78, bằng 78 / 145,33 = 53,7 % tổng tài sản, vượt ngưỡng 35 % của điều lệ. Kể cả theo mức ngân hàng sẽ duyệt ở các bước sau (42 + 25 = 67, tức 46,1 %) vẫn vượt.</li>
+<li>Kết luận: giao dịch thuộc thẩm quyền đại hội đồng cổ đông. Nghị quyết hội đồng quản trị không đủ. Đây là lỗi chặn, phải bổ sung nghị quyết đại hội đồng cổ đông trước khi ký hợp đồng.</li>
+<li>CIC: không có nợ nhóm 2 trở lên trong 12 tháng. Vốn chủ 74,02, D/E = 71,30 / 74,02 = 0,96 lần, nợ vay / EBITDA = 40 / 32,4 = 1,23 lần.</li></ul>
+
+<h4>Bước 2. CFO và chất lượng CFO</h4>
+<div class="eq"><math display="block"><mrow><mi>CFO</mi><mo>=</mo><mn>18,24</mn><mo>+</mo><mn>6,00</mn><mo>−</mo><mn>9,53</mn><mo>−</mo><mn>5,65</mn><mo>+</mo><mn>8,35</mn></mrow></math>
+<math display="block"><mrow><mi>CFO</mi><mo>=</mo><mn>17,40</mn></mrow></math></div>
+<ul><li>Số ngày: DSO tăng từ 52 lên 60 ngày, DIO từ 70 lên 72 ngày, DPO từ 39 lên 50 ngày.</li>
+<li>Nếu DPO giữ 39 ngày: phải trả = 192 × 39 / 365 = 20,52, thấp hơn thực tế 5,79.</li>
+<li>CFO lõi = 17,40 − 5,79 = 11,62. Một phần ba CFO năm N đến từ việc chậm trả nhà cung cấp.</li>
+<li>Tiền thu dự kiến = (240 − 9,53) × 1,1 = 253,51. Sao kê 214,00, thấp hơn 15,6 %. Yêu cầu giải trình: có thể một phần tiền về tài khoản cá nhân của chủ doanh nghiệp, hoặc doanh thu chưa thu thực tế.</li>
+<li>Thanh toán: hiện hành = 83,33 / 61,30 = 1,36 lần; nhanh = (83,33 − 37,87) / 61,30 = 0,74 lần. Tồn kho chiếm 45 % tài sản ngắn hạn.</li></ul>
+
+<h4>Bước 3. CCC, nhu cầu vốn lưu động, hạn mức</h4>
+<p>Chi phí cần tài trợ năm N+1 = 211,20 + 23,76 − 6,00 = 228,96. Vốn lưu động ròng cuối năm N = 83,33 − 61,30 = 22,02.</p>
+<table><tr><th>Phương án</th><th class="n">CCC (ngày)</th><th class="n">Vòng quay</th><th class="n">Nhu cầu VLĐ</th><th class="n">Hạn mức</th></tr>
+<tr><td>Theo CCC thực tế của khách hàng</td><td class="n">82</td><td class="n">4,45</td><td class="n">51,44</td><td class="n">29,41</td></tr>
+<tr><td>Theo CCC hợp lý (bình quân ngành)</td><td class="n">75</td><td class="n">4,87</td><td class="n">47,05</td><td class="n"><b>25,02</b></td></tr></table>
+<ul><li>Đề xuất hạn mức 25, không phải 30. Chênh lệch 4,4 là vốn đọng do kỳ thu tiền kéo dài, ngân hàng không tài trợ.</li>
+<li>Nếu Minh Phát đưa DSO từ 60 về 50 ngày: vốn giải phóng = 264 / 365 × 10 = 7,23.</li></ul>
+
+<figure class="fig">
+<svg viewBox="0 0 640 210" width="92%">
+<g font-size="11">
+<line x1="120" y1="20" x2="120" y2="180" stroke="#999"/>
+<g fill="#3e5a55" text-anchor="end"><text x="112" y="44">N−1</text><text x="112" y="84">N</text><text x="112" y="124">Mục tiêu</text><text x="112" y="164">Bất lợi</text></g>
+<!-- scale 3 px/day from x=120 -->
+<rect x="120" y="30" width="210" height="22" fill="#1e5a86"/><rect x="330" y="30" width="156" height="22" fill="#7fa7c9"/><rect x="369" y="54" width="117" height="6" fill="#c0392b"/>
+<rect x="120" y="70" width="216" height="22" fill="#1e5a86"/><rect x="336" y="70" width="180" height="22" fill="#7fa7c9"/><rect x="366" y="94" width="150" height="6" fill="#c0392b"/>
+<rect x="120" y="110" width="216" height="22" fill="#1e5a86"/><rect x="336" y="110" width="150" height="22" fill="#7fa7c9"/><rect x="345" y="134" width="141" height="6" fill="#c0392b"/>
+<rect x="120" y="150" width="216" height="22" fill="#1e5a86"/><rect x="336" y="150" width="240" height="22" fill="#7fa7c9"/><rect x="426" y="174" width="150" height="6" fill="#c0392b"/>
+<g fill="#fff" font-size="10"><text x="128" y="45">Tồn kho 70</text><text x="338" y="45">Phải thu 52</text><text x="128" y="85">Tồn kho 72</text><text x="344" y="85">Phải thu 60</text><text x="128" y="125">Tồn kho 72</text><text x="344" y="125">Phải thu 50</text><text x="128" y="165">Tồn kho 72</text><text x="344" y="165">Phải thu 80</text></g>
+<g font-size="10.5" fill="#17302b" font-weight="700"><text x="494" y="45">CCC 83</text><text x="524" y="85">CCC 82</text><text x="494" y="125">CCC 75</text><text x="584" y="165">CCC 102</text></g>
+</g></svg>
+<figcaption>Hình C.1. Cấu phần chu kỳ tiền mặt. Thanh xanh đậm: số ngày tồn kho; xanh nhạt: số ngày thu tiền; vạch đỏ: số ngày trả người bán được trừ. CCC: N−1 = 83, N = 82, mục tiêu = 75 với DSO 50 và DPO 47, bất lợi = 102 với DSO 80 và DPO 50.</figcaption></figure>
+
+<h4>Bước 4. Dự án dây chuyền in</h4>
+<ul><li>Vay tối đa = 60 × (1 − 30 %) = 42. Vốn chủ bắt buộc 18, Minh Phát phải tăng thêm 6 so với dự kiến 12.</li>
+<li>Thời gian hoàn vốn dự án 4,92 năm, khấu hao 10 năm. Đề nghị vay 12 tháng có gia hạn là lệch kỳ hạn. Đề xuất thời hạn 6 năm.</li>
+<li>Giả định dự án: doanh thu tăng thêm năm 1 là 47,5; năm 2 là 56,9; từ năm 3 là 60. Biến phí 60 % doanh thu, định phí tiền mặt 9 mỗi năm, khấu hao 6 mỗi năm, thanh lý 6 cuối năm 10, lãi vay 9 %/năm, thuế 20 %.</li></ul>
+<p><b>Phương án trả gốc đều 8,4 mỗi năm trong 5 năm:</b> DSCR năm 1 = 9,96 / 12,18 = 0,82 lần. Dự án không trả nổi nợ năm đầu dù NPV dương, đúng tình huống 5.3.2.</p>
+<p><b>Gốc tối đa năm 1 tại DSCR 1,2:</b></p>
+<div class="eq"><math display="block"><mrow><msubsup><mi>P</mi><mn>1</mn><mtext>max</mtext></msubsup><mo>=</mo><mfrac><mn>9,96</mn><mn>1,2</mn></mfrac><mo>−</mo><mn>3,78</mn></mrow></math>
+<math display="block"><mrow><msubsup><mi>P</mi><mn>1</mn><mtext>max</mtext></msubsup><mo>=</mo><mn>4,52</mn></mrow></math></div>
+<p><b>Lịch trả gốc đề xuất trong 6 năm:</b> 4,50 · 7,00 · 7,50 · 7,50 · 7,75 · 7,75.</p>
+<table><tr><th>Năm</th><th class="n">EBITDA</th><th class="n">Thuế</th><th class="n">CFADS</th><th class="n">Gốc</th><th class="n">Lãi</th><th class="n">Nghĩa vụ</th><th class="n">DSCR</th><th class="n">DSCR bất lợi</th></tr>
+<tr><td>1</td><td class="n">10,00</td><td class="n">0,04</td><td class="n">9,96</td><td class="n">4,50</td><td class="n">3,78</td><td class="n">8,28</td><td class="n">1,20</td><td class="n">0,86</td></tr>
+<tr><td>2</td><td class="n">13,75</td><td class="n">0,88</td><td class="n">12,88</td><td class="n">7,00</td><td class="n">3,38</td><td class="n">10,38</td><td class="n">1,24</td><td class="n">0,98</td></tr>
+<tr><td>3</td><td class="n">15,00</td><td class="n">1,25</td><td class="n">13,75</td><td class="n">7,50</td><td class="n">2,75</td><td class="n">10,25</td><td class="n">1,34</td><td class="n">1,06</td></tr>
+<tr><td>4</td><td class="n">15,00</td><td class="n">1,39</td><td class="n">13,61</td><td class="n">7,50</td><td class="n">2,07</td><td class="n">9,57</td><td class="n">1,42</td><td class="n">1,12</td></tr>
+<tr><td>5</td><td class="n">15,00</td><td class="n">1,52</td><td class="n">13,48</td><td class="n">7,75</td><td class="n">1,40</td><td class="n">9,15</td><td class="n">1,47</td><td class="n">1,16</td></tr>
+<tr><td>6</td><td class="n">15,00</td><td class="n">1,66</td><td class="n">13,34</td><td class="n">7,75</td><td class="n">0,70</td><td class="n">8,45</td><td class="n">1,58</td><td class="n">1,24</td></tr></table>
+<p class="small">Thuế tính trên EBITDA − khấu hao − lãi vay. CFADS = EBITDA − thuế, giả định không phát sinh thêm vốn lưu động và capex duy trì cho dự án. Cột bất lợi: doanh thu dự án giảm 15 % mọi năm.</p>
+<p><b>NPV và IRR (FCFF, WACC 12 %):</b> FCFF năm 0 là −60; năm 1: 9,2; năm 2: 12,2; năm 3–9: 13,2; năm 10: 19,2 gồm thanh lý. NPV = 12,15; IRR = 16,4 %.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 640 230" width="92%">
+<g font-size="11">
+<!-- y: DSCR 0 -> 200, 1.8 -> 20 ; scale 100px per 1.0 -->
+<line x1="60" y1="200" x2="620" y2="200" stroke="#999"/><line x1="60" y1="20" x2="60" y2="200" stroke="#999"/>
+<g fill="#506a64" text-anchor="end" font-size="10"><text x="54" y="204">0</text><text x="54" y="154">0,5</text><text x="54" y="104">1,0</text><text x="54" y="84">1,2</text><text x="54" y="54">1,5</text></g>
+<line x1="60" y1="100" x2="620" y2="100" stroke="#c0392b" stroke-dasharray="4 3"/><line x1="60" y1="80" x2="620" y2="80" stroke="#b8860b" stroke-dasharray="4 3"/>
+<g fill="#1e5a86">
+<rect x="85" y="80" width="30" height="120"/><rect x="175" y="76" width="30" height="124"/><rect x="265" y="66" width="30" height="134"/><rect x="355" y="58" width="30" height="142"/><rect x="445" y="53" width="30" height="147"/><rect x="535" y="42" width="30" height="158"/></g>
+<g fill="#e3a54a">
+<rect x="117" y="114" width="30" height="86"/><rect x="207" y="102" width="30" height="98"/><rect x="297" y="94" width="30" height="106"/><rect x="387" y="88" width="30" height="112"/><rect x="477" y="84" width="30" height="116"/><rect x="567" y="76" width="30" height="124"/></g>
+<g text-anchor="middle" fill="#17302b" font-size="10"><text x="116" y="216">Năm 1</text><text x="206" y="216">Năm 2</text><text x="296" y="216">Năm 3</text><text x="386" y="216">Năm 4</text><text x="476" y="216">Năm 5</text><text x="566" y="216">Năm 6</text></g>
+<g font-size="10"><rect x="400" y="14" width="10" height="10" fill="#1e5a86"/><text x="414" y="23">Cơ sở</text><rect x="470" y="14" width="10" height="10" fill="#e3a54a"/><text x="484" y="23">Bất lợi −15 %</text><line x1="230" y1="19" x2="252" y2="19" stroke="#b8860b" stroke-dasharray="4 3"/><text x="256" y="23" fill="#8a5a00">DSCR 1,2</text><line x1="310" y1="19" x2="332" y2="19" stroke="#c0392b" stroke-dasharray="4 3"/><text x="336" y="23" fill="#c0392b">DSCR 1,0</text></g>
+</g></svg>
+<figcaption>Hình C.2. DSCR theo năm với lịch trả gốc đề xuất. Kịch bản bất lợi xuống dưới 1 ở năm 1 và năm 2.</figcaption></figure>
+
+<h4>Bước 5. Tài sản bảo đảm</h4>
+<ul><li>Nhà xưởng cho thuê: thu nhập cho thuê 3,60 mỗi năm, chi phí vận hành 15 %. NOI = 3,06.</li>
+<li>Tỷ suất vốn hóa 9 %: giá trị = 3,06 / 0,09 = 34,00. Dư nợ tối đa được bảo đảm tại LTV 70 % là 23,80.</li>
+<li>Nếu tỷ suất vốn hóa là 10 %, giá trị chỉ còn 30,60, giảm 10 %. Cần nguồn tham chiếu cho tỷ suất này.</li></ul>
+
+<h4>Bước 6. DTI và khoản vay cá nhân của chủ doanh nghiệp</h4>
+<ul><li>Thu nhập ròng 85 triệu đồng/tháng, đang trả góp vay mua ô tô 12 triệu đồng/tháng.</li>
+<li>Trả góp tối đa = 50 % × 85 − 12 = 30,5 triệu đồng/tháng.</li>
+<li>Vay 20 năm, lãi 9 %/năm, trả góp đều hằng tháng, <i>r</i> = 0,75 %, <i>n</i> = 240:</li></ul>
+<div class="eq"><math display="block"><mrow><msub><mi>L</mi><mtext>max</mtext></msub><mo>=</mo><mn>30,5</mn><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mn>1,0075</mn><mrow><mo>−</mo><mn>240</mn></mrow></msup></mrow><mn>0,0075</mn></mfrac></mrow></math>
+<math display="block"><mrow><msub><mi>L</mi><mtext>max</mtext></msub><mo>≈</mo><mn>3,39</mn><mspace width="0.3em"/><mtext>tỷ đồng</mtext></mrow></math></div>
+<p>Lưu ý: thu nhập của chủ doanh nghiệp phụ thuộc vào Minh Phát. Khoản vay cá nhân và khoản vay doanh nghiệp có rủi ro tương quan, cần xem xét trong cùng nhóm khách hàng liên quan.</p>
+
+<h3>C.4. Kịch bản bất lợi</h3>
+<p>Doanh thu giảm 15 % so với kế hoạch, kỳ thu tiền tăng 20 ngày.</p>
+<table><tr><th>Chỉ tiêu</th><th class="n">Kế hoạch</th><th class="n">Bất lợi</th></tr>
+<tr><td>Doanh thu N+1 của công ty</td><td class="n">264,00</td><td class="n">224,40</td></tr>
+<tr><td>CCC thực tế (ngày)</td><td class="n">82</td><td class="n">102</td></tr>
+<tr><td>Nhu cầu VLĐ theo CCC thực tế</td><td class="n">51,44</td><td class="n">54,13</td></tr>
+<tr><td>Hạn mức tính theo CCC 75 ngày</td><td class="n">25,02</td><td class="n">17,78</td></tr>
+<tr><td>DSCR dự án năm 1 / năm 2</td><td class="n">1,20 / 1,24</td><td class="n">0,86 / 0,98</td></tr></table>
+<ul><li>Doanh thu giảm nhưng nhu cầu vốn thực tế tăng từ 51,44 lên 54,13 vì tiền nằm ở phải thu. Hạn mức hợp lý lại giảm còn 17,78. Vốn lưu động ròng 22,02 cộng hạn mức 17,78 chỉ che được 39,80; khoảng hở 14,33 là vốn đọng ở phải thu, công ty phải tự xoay, và hạn mức 25 sẽ bị dùng hết liên tục. Đây chính là dấu hiệu cảnh báo ở mục 7.1.</li>
+<li>Điểm hòa vốn trả nợ của dự án tại năm 3 (nghĩa vụ 10,25): doanh thu 49,06, tức chịu được mức giảm 18,2 %. Để giữ DSCR 1,2: doanh thu tối thiểu 55,47, chỉ cho phép giảm 7,6 %.</li></ul>
+
+<figure class="fig">
+<svg viewBox="0 0 640 170" width="88%">
+<g font-size="11">
+<line x1="250" y1="15" x2="250" y2="150" stroke="#999"/>
+<!-- scale: 20 px per 1 ty NPV, origin x=250 -->
+<g fill="#1e5a86"><rect x="250" y="20" width="243" height="22"/><rect x="250" y="55" width="124" height="22"/><rect x="250" y="90" width="123" height="22"/><rect x="250" y="125" width="99" height="22"/></g>
+<g text-anchor="end" fill="#17302b"><text x="242" y="35">Cơ sở</text><text x="242" y="70">WACC 14 %</text><text x="242" y="105">Vốn đầu tư +10 %</text><text x="242" y="140">Dòng tiền −10 %</text></g>
+<g fill="#17302b"><text x="500" y="35">12,15</text><text x="380" y="70">6,19</text><text x="379" y="105">6,15</text><text x="355" y="140">4,93</text></g>
+</g></svg>
+<figcaption>Hình C.3. Độ nhạy NPV (tỷ đồng). NPV vẫn dương ở cả 3 kịch bản, nhưng khả năng trả nợ năm đầu là điểm yếu chính.</figcaption></figure>
+
+<h3>C.5. Kết luận tín dụng</h3>
+<div class="box"><b class="t">Đề xuất: phê duyệt có điều kiện</b>
+<ol><li>Điều kiện tiên quyết: nghị quyết đại hội đồng cổ đông phê duyệt khoản vay và thế chấp.</li>
+<li>Hạn mức vốn lưu động 25, thời hạn duy trì 12 tháng, xem xét lại hằng năm. Cam kết DSO không vượt 60 ngày. Giải ngân chuyển khoản thẳng cho nhà cung cấp.</li>
+<li>Vay dự án 42, thời hạn 6 năm, trả gốc tăng dần 4,50 · 7,00 · 7,50 · 7,50 · 7,75 · 7,75. Minh Phát góp đủ vốn chủ 18 trước giải ngân lần đầu.</li>
+<li>Cam kết tài chính: DSCR từng năm không dưới 1,2 lần; không chia cổ tức tiền mặt khi DSCR dưới 1,3.</li>
+<li>Tài khoản dự phòng trả nợ bằng 1 kỳ nghĩa vụ năm 1 (8,28), để che kịch bản bất lợi năm 1 và năm 2.</li>
+<li>Tài sản bảo đảm: nhà xưởng (giá trị 34,00) và dây chuyền hình thành từ vốn vay.</li>
+<li>Giám sát: sao kê doanh số hằng quý; dòng tiền bán hàng tối thiểu 70 % qua tài khoản tại BIDV; báo cáo tài chính quý trong 30 ngày sau kỳ.</li>
+<li>Khoản vay cá nhân của chủ doanh nghiệp: tối đa 3,39 tỷ đồng, thẩm định cùng nhóm khách hàng liên quan.</li></ol></div>
+</section>
+
+<!-- ================= TỜ TỔNG HỢP ================= -->
+<section id="cd">
+<h2>Tờ tổng hợp công thức, ngưỡng và sơ đồ tư duy</h2>
+<table class="small">
+<tr><th style="width:24%">Chỉ tiêu</th><th>Công thức</th><th style="width:22%">Đơn vị, ghi nhớ</th></tr>
+<tr><td>CFO gián tiếp</td><td>LNST + KH − ΔPhải thu − ΔTồn kho + ΔPhải trả</td><td>Tỷ đồng; tách phần do kéo dài DPO</td></tr>
+<tr><td>DIO, DSO, DPO</td><td>Tồn kho / Giá vốn × 365; Phải thu / Doanh thu × 365; Phải trả / Giá vốn × 365</td><td>Ngày</td></tr>
+<tr><td>CCC</td><td>DIO + DSO − DPO</td><td>Ngày</td></tr>
+<tr><td>Vòng quay VLĐ</td><td>365 / CCC</td><td>Vòng/năm; dùng CCC hợp lý</td></tr>
+<tr><td>Nhu cầu VLĐ</td><td>(Giá vốn + CPBH, QL − KH) / Vòng quay</td><td>Tỷ đồng</td></tr>
+<tr><td>Hạn mức</td><td>Nhu cầu VLĐ − VLĐ ròng − Nguồn khác</td><td>Không tài trợ vốn đọng</td></tr>
+<tr><td>Vốn giải phóng</td><td>Doanh thu / 365 × ΔDSO</td><td>Tỷ đồng</td></tr>
+<tr><td>Thanh toán hiện hành, nhanh</td><td>TSNH / Nợ NH; (TSNH − Tồn kho) / Nợ NH</td><td>Lần</td></tr>
+<tr><td>Đòn bẩy</td><td>Nợ phải trả / VCSH; Nợ vay / EBITDA</td><td>Lần</td></tr>
+<tr><td>Mức cho vay dự án</td><td>Tổng vốn đầu tư × (1 − e<sub>min</sub>)</td><td>Thiếu vốn chủ thì khách hàng bù</td></tr>
+<tr><td>CFADS</td><td>EBITDA − Thuế − ΔVLĐ − Capex duy trì</td><td>Tỷ đồng/năm</td></tr>
+<tr><td>DSCR</td><td>CFADS<sub>t</sub> / (P<sub>t</sub> + I<sub>t</sub>)</td><td>Lần; tính từng năm</td></tr>
+<tr><td>Gốc tối đa</td><td>CFADS<sub>t</sub> / DSCR<sub>min</sub> − I<sub>t</sub></td><td>Thiết kế lịch trả gốc</td></tr>
+<tr><td>Doanh thu hòa vốn trả nợ</td><td>R* = [DSCR<sub>min</sub> × (P + I) + F] / (1 − v), chưa tính thuế</td><td>Mức giảm = 1 − R*/R<sub>0</sub></td></tr>
+<tr><td>NPV</td><td>Σ FCFF<sub>t</sub> / (1 + WACC)<sup>t</sup>; hoặc Σ FCFE<sub>t</sub> / (1 + r<sub>e</sub>)<sup>t</sup></td><td>Không ghép chéo</td></tr>
+<tr><td>Giá trị theo thu nhập</td><td>NOI / r<sub>c</sub></td><td>Kiểm tra nguồn của r<sub>c</sub></td></tr>
+<tr><td>LTV</td><td>Dư nợ / Giá trị tài sản bảo đảm</td><td>%</td></tr>
+<tr><td>DTI, khoản vay tối đa</td><td>Nghĩa vụ / Thu nhập; L = A × [1 − (1 + r)<sup>−n</sup>] / r</td><td>r, n theo tháng</td></tr>
+</table>
+<h4>Ngưỡng và căn cứ</h4>
+<table class="small"><tr><th>Nội dung</th><th>Mức</th><th>Nguồn</th></tr>
+<tr><td>Điều kiện vay vốn</td><td>4 điều kiện</td><td>Điều 7 Thông tư 39 (VBHN 86/VBHN-NHNN)</td></tr>
+<tr><td>Phân định thẩm định – quyết định</td><td>Bắt buộc</td><td>Khoản 2 Điều 17 Thông tư 39</td></tr>
+<tr><td>Xem xét lại hạn mức</td><td>Ít nhất 1 lần/năm</td><td>Khoản 4 Điều 27 Thông tư 39</td></tr>
+<tr><td>Hạn mức dự phòng</td><td>Hiệu lực không quá 1 năm</td><td>Khoản 5 Điều 27 Thông tư 39</td></tr>
+<tr><td>Thu hồi trước hạn khi vi phạm</td><td>Theo thỏa thuận, có thông báo</td><td>Khoản 1 Điều 21 Thông tư 39</td></tr>
+<tr><td>Vốn chủ 30 %, DSCR 1,2, LTV 70 %, DTI 50 %</td><td>Giả định case</td><td>Không phải quy định pháp luật</td></tr></table>
+
+<figure class="fig">
+<svg viewBox="0 0 680 250" width="100%">
+<g font-size="11" text-anchor="middle">
+<g stroke="#0f3f63" stroke-width="1.2"><line x1="340" y1="125" x2="110" y2="50"/><line x1="340" y1="125" x2="340" y2="35"/><line x1="340" y1="125" x2="570" y2="50"/><line x1="340" y1="125" x2="110" y2="205"/><line x1="340" y1="125" x2="340" y2="220"/><line x1="340" y1="125" x2="570" y2="205"/></g>
+<rect x="255" y="105" width="170" height="40" rx="20" fill="#0f3f63"/><text x="340" y="130" fill="#fff" font-weight="700">Thẩm định tín dụng</text>
+<g fill="#e7eff6" stroke="#0f3f63"><rect x="20" y="25" width="180" height="50" rx="6"/><rect x="250" y="5" width="180" height="50" rx="6"/><rect x="480" y="25" width="180" height="50" rx="6"/><rect x="20" y="180" width="180" height="50" rx="6"/><rect x="250" y="195" width="180" height="50" rx="6"/><rect x="480" y="180" width="180" height="50" rx="6"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="110" y="45">Quy trình</text><text x="340" y="25">Khách hàng</text><text x="570" y="45">Tài chính</text><text x="110" y="200">Giám sát</text><text x="340" y="215">Tài sản bảo đảm</text><text x="570" y="200">Phương án</text></g>
+<g font-size="9.5" fill="#3e5a55"><text x="110" y="62">7 bước · phân tách · Điều 17</text><text x="340" y="42">5C · pháp lý · thẩm quyền</text><text x="570" y="62">CFO lõi · CCC · đòn bẩy</text><text x="110" y="217">Cảnh báo sớm · Điều 21, 24</text><text x="340" y="232">LTV · NOI / r_c</text><text x="570" y="217">Hạn mức · DSCR · NPV · độ nhạy</text></g>
+</g></svg>
+<figcaption>Sơ đồ tư duy: thẩm định đi từ quy trình, qua khách hàng, tài chính, phương án, tài sản bảo đảm, tới giám sát</figcaption></figure>
+</section>
+</body></html>
