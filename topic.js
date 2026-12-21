@@ -45,7 +45,7 @@ async function programPage(){
  let stats=null
  if(tab==='analysis'){
   box.innerHTML='<p>Đang tổng hợp kết quả…</p>'
-  const qs=await fm21Questions([...new Set(list.flatMap(t=>t.chapters))],goal),chap=new Map(qs.map(q=>[q.id,q.chapter])),st=fm21Store(goal),last=new Map()
+  const qs=await fm21Questions([...new Set(list.flatMap(t=>t.chapters))],goal);if(!box.isConnected)return;const chap=new Map(qs.map(q=>[q.id,q.chapter])),st=fm21Store(goal),last=new Map()
   for(const a of st.attempts||[])if(a.picked&&chap.has(a.qid))last.set(a.qid,a.ok)
   stats=new Map(list.map(t=>{const ids=[...last.keys()].filter(id=>t.chapters.includes(chap.get(id)));return [t.id,{done:ids.length,ok:ids.filter(id=>last.get(id)).length}]}))
  }
@@ -70,6 +70,7 @@ async function topicPage(){
  const p=fm21Params(),goal=p.get('goal')||target.value,id=p.get('id'),tab=p.get('tab')||'theory'
  screenEl.innerHTML='<main class="desk20 fm21"><p>Đang tải chủ đề…</p></main>'
  const data=await fm21Topics(),t=data.topics.find(x=>x.id===id)
+ if(!location.hash.startsWith('#topic'))return
  if(!t){screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'">← Lộ trình</a><p>Không tìm thấy chủ đề.</p></main>';return}
  const base='#topic?goal='+goal+'&id='+encodeURIComponent(id)+'&tab={tab}'
  screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'&tab='+tab+'">← '+esc(roomNames[goal]||goal)+'</a>　<small>'+esc(t.area)+'</small><h1 class="title21">'+esc(t.title)+'</h1>'+(t.titleEn?'<p class="en21">'+esc(t.titleEn.toUpperCase())+'</p>':'')+fm21Head(goal,tab,base)+'<div id="tp21"></div></main>'
@@ -88,7 +89,7 @@ function topicTheory(box,t,goal,p){
   return
  }
  el.innerHTML='<p>Đang đọc tài liệu đã nạp…</p>'
- fm21Docs(t,goal).then(docs=>{
+ fm21Docs(t,goal).then(docs=>{if(!el.isConnected)return;
   el.innerHTML='<section class="card21"><h2>Tài liệu của tôi</h2>'+(docs.length?'':'<p>Chưa có tài liệu nào gắn với topic này trong trình duyệt.</p>')+'<div id="my21"></div><p><a href="#mine?goal='+goal+'&topic='+encodeURIComponent(t.id)+'">＋ Nạp tài liệu vào topic này</a></p></section>'
   const list=document.getElementById('my21')
   for(const d of docs){const row=document.createElement('div');row.className='doc17';const b=document.createElement('button');b.innerHTML='<small>'+esc(d.file.name.split('.').pop().toUpperCase())+'</small><span>'+esc(d.title)+'</span>';b.onclick=()=>/\.pdf$/i.test(d.file.name)?readPDF(d.file,d.title,'personal'+d.id):officeView(d.file,d.title);row.append(b);list.append(row)}
@@ -99,7 +100,7 @@ async function topicPractice(box,t,goal){
  if(!q){box.innerHTML='<section class="card21"><p>Topic này chưa có câu hỏi luyện tập.</p></section>';return}
  if(!EXAM21.includes(goal)){box.innerHTML='<section class="card21"><p>Phòng luyện cho lộ trình này sẽ mở ở giai đoạn sau.</p></section>';return}
  box.innerHTML='<p>Đang đếm câu theo chương…</p>'
- const qs=await fm21Questions(t.chapters,goal),st=fm21Store(goal),wrong=Object.values(st.mistakes||{}).filter(m=>!m.resolved&&qs.some(x=>x.id===m.qid)).map(m=>m.qid)
+ const qs=await fm21Questions(t.chapters,goal);if(!box.isConnected)return;const st=fm21Store(goal),wrong=Object.values(st.mistakes||{}).filter(m=>!m.resolved&&qs.some(x=>x.id===m.qid)).map(m=>m.qid)
  const by=new Map();for(const x of qs){by.set(x.chapter,(by.get(x.chapter)||0)+1)}
  box.innerHTML='<section class="card21"><h2>Luyện cả topic</h2><p>'+qs.length+' câu. Ưu tiên câu chưa làm, rồi đến câu đã làm lâu nhất.</p><p class="row21"><a class="go" href="'+fm21Drill(goal,t,{n:10})+'">10 câu</a><a class="go" href="'+fm21Drill(goal,t,{n:20})+'">20 câu</a><a class="go" href="'+fm21Drill(goal,t,{n:40})+'">40 câu</a>'+(wrong.length?'<a href="'+fm21Drill(goal,t,{ids:wrong.slice(0,30),title:t.title+' · câu sai'})+'">Làm lại '+Math.min(30,wrong.length)+' câu sai</a>':'')+'</p></section>'
   +(by.size>1?'<section class="card21"><h2>Luyện theo chương</h2>'+[...by].map(([c,n])=>'<div class="doc17"><span>'+esc(c)+' · '+n+' câu</span><a class="go" href="'+fm21Drill(goal,t,{ch:[c],n:15,title:t.title+' · '+c})+'">Luyện 15 câu</a></div>').join('')+'</section>':'')
@@ -133,7 +134,7 @@ function fm21Solution(q,docs){
 }
 async function topicSolutions(box,t,goal,p){
  box.innerHTML='<p>Đang tải lời giải…</p>'
- const [qs,docs]=await Promise.all([fm21Questions(t.chapters,goal),fm21Docs(t,goal)]),st=fm21Store(goal),last=new Map()
+ const [qs,docs]=await Promise.all([fm21Questions(t.chapters,goal),fm21Docs(t,goal)]);if(!box.isConnected)return;const st=fm21Store(goal),last=new Map()
  for(const a of st.attempts||[])if(a.picked)last.set(a.qid,a.ok)
  if(!qs.length){box.innerHTML='<section class="card21"><p>Topic này chưa có câu hỏi.</p></section>';return}
  box.innerHTML='<div class="filters21"><select id="f21" aria-label="Lọc câu"><option value="all">Tất cả ('+qs.length+')</option><option value="wrong">Làm sai lần gần nhất ('+qs.filter(q=>last.get(q.id)===false).length+')</option><option value="todo">Chưa làm ('+qs.filter(q=>!last.has(q.id)).length+')</option><option value="unv">CHƯA XÁC MINH ('+qs.filter(fm21Unverified).length+')</option><option value="added">Có bổ sung</option></select><input id="s21" placeholder="Tìm trong đề bài…" aria-label="Tìm câu"></div><div id="ql21"></div><p><button id="more21" hidden>Xem thêm</button></p>'
@@ -156,7 +157,7 @@ async function topicSolutions(box,t,goal,p){
 }
 async function topicAnalysis(box,t,goal){
  box.innerHTML='<p>Đang tổng hợp…</p>'
- const qs=await fm21Questions(t.chapters,goal),ids=new Set(qs.map(q=>q.id)),st=fm21Store(goal)
+ const qs=await fm21Questions(t.chapters,goal);if(!box.isConnected)return;const ids=new Set(qs.map(q=>q.id)),st=fm21Store(goal)
  const att=(st.attempts||[]).filter(a=>a.picked&&ids.has(a.qid)),last=new Map();for(const a of att)last.set(a.qid,a)
  const done=[...last.values()],ok=done.filter(a=>a.ok).length,wrong=done.filter(a=>!a.ok).map(a=>a.qid)
  const by=new Map();for(const q of qs){const r=by.get(q.chapter)||{n:0,d:0,ok:0};r.n++;const a=last.get(q.id);if(a){r.d++;if(a.ok)r.ok++}by.set(q.chapter,r)}
