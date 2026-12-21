@@ -1,5 +1,5 @@
 const programIds=['mt','gens','vcb','bidv','case-mastery','cma']
-const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|hide20|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:[\w-]+|plan:[\w-]+|(?:fmcase10-|fm10:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
+const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|hide20|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:[\w-]+|plan:[\w-]+|(?:fmcase10-|fm10:|sol:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
 function snapshot(){return Object.fromEntries(Object.keys(localStorage).filter(ours).map(k=>[k,localStorage[k]]))}
 function transferData(){
  screenEl.innerHTML=`<section><h1>Sao lưu và chuyển thiết bị</h1><p>Bản web và bản offline lưu riêng trong trình duyệt. Để chuyển dữ liệu, xuất bản sao tại nơi bạn đang học rồi nhập bản sao ở nơi mới.</p>
