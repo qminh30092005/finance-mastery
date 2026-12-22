@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Dữ liệu, SQL và báo cáo quản trị</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.33;font-size:11.2pt}.ex{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ex b.t{break-after:avoid}.ex p{orphans:3;widows:3}table{font-size:10pt;line-height:1.28;margin:4pt 0 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:.92em}pre{background:#f4f6f8;border-left:3px solid #1e5a86;padding:4pt 8pt;margin:4pt 0;line-height:1.3;font-size:9.2pt;break-inside:avoid;white-space:pre-wrap}.g{display:grid;break-inside:avoid;gap:10pt;align-items:start}.g table{margin-top:2pt}.nl{color:#b03a2e;font-style:italic}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>Dữ liệu, SQL và báo cáo quản trị</h1>
+<div class="en">DATA, SQL &amp; BUSINESS INTELLIGENCE</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách đọc một truy vấn và tính đúng bảng kết quả bằng tay, sau đó giải thích vì sao hai báo cáo lấy cùng một nguồn lại ra hai con số. Mỗi quy tắc đi với dữ liệu khoản vay, lệnh giao dịch hoặc số dư khách hàng. Master Case sửa một báo cáo phí giao dịch bị sai ở bốn chỗ.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Khóa, chuẩn hóa, ACID · Thứ tự thực thi SQL · CASE và NULL · JOIN và nhân bản dòng · Hàm cửa sổ và mốc thời gian · Kho dữ liệu, lịch sử, nạp tăng dần · Chỉ tiêu BI · Chất lượng và ẩn danh dữ liệu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi bảng dữ liệu, khách hàng và công ty trong ví dụ do handbook tự đặt. Cú pháp SQL theo PostgreSQL; chỗ khác giữa các hệ quản trị được ghi riêng.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tính bảng kết quả của truy vấn có WHERE, GROUP BY, HAVING, JOIN, CASE, hàm cửa sổ.</li>
+<li>Đoán đúng số dòng sau JOIN và phát hiện tổng tiền bị nhân bản.</li>
+<li>Xử lý NULL trong phép so sánh, hàm tổng hợp và <code>NOT IN</code>.</li>
+<li>Chọn nơi lưu, cách nạp và cách giữ lịch sử dữ liệu theo câu hỏi của nghiệp vụ.</li>
+<li>Chọn phép gộp đúng cho số dư, tỷ lệ, số khách hàng trên báo cáo quản trị.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Bảng, khóa và giao dịch</a></li>
+<li class="c"><a href="#c2">Chương 2. Thứ tự thực thi truy vấn</a></li>
+<li class="c"><a href="#c3">Chương 3. Giá trị NULL</a></li>
+<li class="c"><a href="#c4">Chương 4. Nối bảng và số dòng kết quả</a></li>
+<li class="c"><a href="#c5">Chương 5. Hàm cửa sổ và mốc thời gian</a></li>
+<li class="c"><a href="#c6">Chương 6. Kho dữ liệu và lịch sử</a></li>
+<li class="c"><a href="#c7">Chương 7. Chỉ tiêu quản trị và chất lượng dữ liệu</a></li>
+<li class="c"><a href="#cc">Master Case. Báo cáo phí tháng 11 của An Phát</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Chọn cách làm theo dấu hiệu</h4>
+<table class="small"><tr><th style="width:43%">Dấu hiệu trong đề</th><th>Việc làm đầu tiên</th><th style="width:10%">Mục</th></tr>
+<tr><td>"What does the query return?"</td><td>Viết lại theo thứ tự FROM, WHERE, GROUP BY, HAVING</td><td>2.1</td></tr>
+<tr><td>Bảng có ô NULL</td><td>Xét NULL ở từng phép so sánh và từng hàm</td><td>3.1</td></tr>
+<tr><td>"How many rows" cùng với JOIN</td><td>Đếm số dòng khớp theo từng giá trị khóa</td><td>4.1</td></tr>
+<tr><td>SUM trên hai bảng vừa nối</td><td>Kiểm tra khóa lặp ở cả hai phía</td><td>4.3</td></tr>
+<tr><td>"As of the trade date", "at that time"</td><td>Tìm bảng có ngày hiệu lực</td><td>6.3 – 6.4</td></tr>
+<tr><td>Số dư, tỷ lệ phần trăm trên dashboard</td><td>Hỏi chỉ tiêu có cộng theo thời gian được không</td><td>7.1</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Bảng, khóa và giao dịch</h2>
+<h3>1.1. Cơ sở dữ liệu quan hệ và cơ sở dữ liệu tài liệu</h3>
+<table class="small"><tr><th style="width:20%">Tiêu chí</th><th>Quan hệ (RELATIONAL DATABASE)</th><th>Tài liệu (DOCUMENT DATABASE, thuộc nhóm NoSQL)</th></tr>
+<tr><td>Cấu trúc</td><td>Bảng có cột và kiểu dữ liệu khai báo trước</td><td>Mỗi bản ghi có thể có trường khác nhau, thường ở dạng JSON</td></tr>
+<tr><td>Phù hợp</td><td>Sổ cái, lệnh, hợp đồng vay, đối chiếu</td><td>Hồ sơ sản phẩm nhiều biến thể, nhật ký ứng dụng</td></tr>
+<tr><td>Thay đổi cấu trúc</td><td>Phải đổi lược đồ (SCHEMA)</td><td>Thêm trường ở bản ghi mới, chương trình đọc phải tự kiểm tra</td></tr></table>
+<p>Phương án chứa "cannot under any configuration", "never", "only by its key" thường sai: Nhiều hệ tài liệu có giao dịch ACID và truy vấn theo trường; hệ quan hệ mở rộng được ra nhiều máy chủ.</p>
+<h3>1.2. Khóa và chỉ mục</h3>
+<table class="small"><tr><th style="width:27%">Thành phần</th><th style="width:37%">Ràng buộc</th><th>Khi vi phạm</th></tr>
+<tr><td>Khóa chính (PRIMARY KEY)</td><td>Duy nhất, không NULL</td><td>Từ chối dòng trùng mã hoặc thiếu mã</td></tr>
+<tr><td>Khóa ngoại (FOREIGN KEY)</td><td>Giá trị phải có trong bảng cha. Được phép lặp; được phép NULL nếu cột không khai báo NOT NULL</td><td>Từ chối khoản vay gắn với khách hàng không tồn tại</td></tr>
+<tr><td>Chỉ mục (INDEX)</td><td>Không có ràng buộc, trừ khi khai báo UNIQUE</td><td>Không từ chối gì. Tác dụng là tìm và nối nhanh hơn, đổi lại ghi chậm hơn và tốn chỗ</td></tr></table>
+<h3>1.3. Chuẩn hóa (NORMALISATION)</h3>
+<p>Kiểm theo thứ tự, dừng ở dạng chuẩn đầu tiên bị vi phạm:</p>
+<table class="small"><tr><th style="width:9%">Dạng</th><th style="width:43%">Câu kiểm tra</th><th>Ví dụ vi phạm</th></tr>
+<tr><td>1NF</td><td>Mỗi ô có đúng một giá trị?</td><td>Ô "Tài sản bảo đảm" ghi "Nhà, ô tô"</td></tr>
+<tr><td>2NF</td><td>Cột thường phụ thuộc vào <b>toàn bộ</b> khóa chính?</td><td>Khóa (mã hợp đồng, mã tài sản), nhưng ngày ký chỉ phụ thuộc mã hợp đồng</td></tr>
+<tr><td>3NF</td><td>Cột thường phụ thuộc trực tiếp vào khóa, không qua cột thường khác?</td><td>Khóa là mã khoản vay, nhưng số điện thoại khách hàng phụ thuộc mã khách hàng</td></tr></table>
+<ul><li>Khóa chính chỉ có một cột thì 2NF không thể bị vi phạm. Loại phương án này ngay.</li><li>Giá trị lặp ở nhiều dòng không vi phạm 1NF. Lặp là dấu hiệu nên kiểm 3NF.</li><li>Hậu quả của vi phạm 3NF: Khách đổi số điện thoại phải sửa mọi dòng, sót một dòng thì dữ liệu mâu thuẫn. Cách sửa: Tách bảng khách hàng, giữ mã khách hàng làm khóa ngoại.</li></ul>
+<h3>1.4. Giao dịch và ACID</h3>
+<table class="small"><tr><th style="width:27%">Thuộc tính</th><th style="width:35%">Bảo đảm</th><th>Dấu hiệu trong đề chuyển tiền</th></tr>
+<tr><td>Tính nguyên tử (ATOMICITY)</td><td>Làm trọn hoặc không làm gì</td><td>Sự cố <b>trước khi hoàn tất</b>: Không còn dấu vết của vế ghi nợ</td></tr>
+<tr><td>Tính nhất quán (CONSISTENCY)</td><td>Mọi ràng buộc vẫn đúng sau giao dịch</td><td>Lệnh làm số dư âm bị từ chối vì có ràng buộc</td></tr>
+<tr><td>Tính cô lập (ISOLATION)</td><td>Giao dịch đồng thời không thấy trạng thái dở dang của nhau</td><td>Hai lệnh rút cùng lúc không cùng dùng một số dư</td></tr>
+<tr><td>Tính bền vững (DURABILITY)</td><td>Đã commit thì không mất</td><td>Sự cố <b>sau khi hoàn tất</b>: Khởi động lại vẫn thấy giao dịch</td></tr></table>
+<figure data-flow="BEGIN|mở giao dịch > Ghi nợ|tài khoản tiền −50 > Ghi có|tài khoản ký quỹ +50 > COMMIT|ghi nhận vĩnh viễn"><figcaption>Hình 1.1. Sự cố trước COMMIT: Hoàn tác cả hai vế (tính nguyên tử). Sự cố sau COMMIT: Giữ cả hai vế (tính bền vững).</figcaption></figure>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Thứ tự thực thi truy vấn</h2>
+<h3>2.1. Thứ tự logic</h3>
+<figure data-flow="1. FROM, JOIN|lấy và nối bảng > 2. WHERE|lọc từng dòng > 3. GROUP BY|gom nhóm, tính tổng > 4. HAVING|lọc từng nhóm > 5. SELECT|tính cột, CASE > 6. DISTINCT|bỏ dòng trùng > 7. ORDER BY|sắp xếp > 8. LIMIT|cắt số dòng" data-per="4"><figcaption>Hình 2.1. Câu lệnh viết SELECT trước nhưng máy xử lý FROM trước. Hàm cửa sổ được tính ở bước 5.</figcaption></figure>
+<ul><li>WHERE chạy trước khi gom nhóm nên không chứa được <code>SUM(...)</code>. HAVING chạy sau nên lọc được tổng.</li><li>Tên đặt bằng AS dùng được trong ORDER BY, không dùng được trong WHERE. PostgreSQL cho dùng tên này trong GROUP BY; một số hệ khác yêu cầu viết lại cả biểu thức.</li><li>LIMIT cắt đúng số dòng, kể cả khi dòng kế tiếp có giá trị bằng dòng cuối.</li></ul>
+<span class="src">Thứ tự xử lý và quy tắc tên cột: postgresql.org/docs/current/sql-select.html · truy cập 22/12/2026</span>
+<div class="ex"><b class="t">Ví dụ 2.1. Chi nhánh có doanh số mua từ 75 tỷ đồng</b>
+<pre>SELECT branch, SUM(value) AS total
+FROM orders
+WHERE side = 'BUY'
+GROUP BY branch
+HAVING SUM(value) &gt;= 75
+ORDER BY total DESC, branch ASC
+LIMIT 3;</pre>
+<table class="small"><tr><th>order_id</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th></tr>
+<tr><td>branch</td><td class="n">HN</td><td class="n">HN</td><td class="n">HN</td><td class="n">DN</td><td class="n">HCM</td><td class="n">HCM</td><td class="n">DN</td><td class="n">CT</td></tr>
+<tr><td>side</td><td class="n">BUY</td><td class="n">SELL</td><td class="n">BUY</td><td class="n">BUY</td><td class="n">BUY</td><td class="n">SELL</td><td class="n">SELL</td><td class="n">BUY</td></tr>
+<tr><td>value (tỷ đồng)</td><td class="n">40</td><td class="n">70</td><td class="n">35</td><td class="n">75</td><td class="n">90</td><td class="n">30</td><td class="n">20</td><td class="n">75</td></tr></table>
+<ol><li>WHERE giữ lệnh 1, 3, 4, 5, 8.</li><li>GROUP BY: HN = 40 + 35 = 75; DN = 75; HCM = 90; CT = 75.</li><li>HAVING: Cả bốn nhóm đạt, vì 75 thỏa ">= 75".</li><li>ORDER BY: HCM, sau đó ba chi nhánh cùng 75 xếp theo tên: CT, DN, HN. LIMIT 3 cắt HN.</li></ol>
+<table class="small" style="width:46%"><tr><th>branch</th><th class="n">total</th></tr><tr><td>HCM</td><td class="n">90</td></tr><tr><td>CT</td><td class="n">75</td></tr><tr><td>DN</td><td class="n">75</td></tr></table>
+<p>Ba kết quả sai thường gặp: Quên WHERE (HN 145); đọc ">= 75" thành "> 75" (còn mình HCM); giữ thêm HN vì "Đồng hạng".</p></div>
+<h3>2.2. CASE WHEN dừng ở nhánh đúng đầu tiên</h3>
+<div class="ex"><b class="t">Ví dụ 2.2. Phân nhóm khoản vay theo số ngày quá hạn</b>
+<pre>SELECT CASE WHEN days &gt;= 1  THEN 'Theo doi'
+            WHEN days &gt;= 90 THEN 'Xu ly'
+            ELSE 'Binh thuong' END AS nhom,
+       COUNT(*) AS n, COUNT(DISTINCT client) AS kh
+FROM loans GROUP BY nhom;</pre>
+<div class="g" style="grid-template-columns:1.35fr 1fr"><table class="small"><tr><th>client</th><td>K1</td><td>K1</td><td>K2</td><td>K3</td><td>K4</td><td>K5</td></tr><tr><th>days</th><td>12</td><td>95</td><td>30</td><td>95</td><td>0</td><td class="nl">NULL</td></tr></table>
+<table class="small"><tr><th>nhom</th><th class="n">n</th><th class="n">kh</th></tr><tr><td>Theo doi</td><td class="n">4</td><td class="n">3</td></tr><tr><td>Binh thuong</td><td class="n">2</td><td class="n">2</td></tr></table></div>
+<ul><li>95 thỏa ">= 1" trước nên không bao giờ tới nhánh "Xu ly".</li><li>NULL không thỏa điều kiện nào nên rơi vào ELSE: Khoản thiếu dữ liệu bị báo là bình thường.</li></ul>
+<p>Sửa: Đặt <code>WHEN days IS NULL THEN 'Thieu du lieu'</code> đầu tiên, sau đó ngưỡng <b>lớn trước, nhỏ sau</b>. Kết quả đúng: Thiếu dữ liệu 1, Xử lý 2, Theo dõi 2, Bình thường 1.</p></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Giá trị NULL</h2>
+<h3>3.1. Logic ba giá trị (THREE-VALUED LOGIC)</h3>
+<p>NULL nghĩa là chưa biết, không phải số 0, không phải chuỗi rỗng. Mọi phép so sánh với NULL cho UNKNOWN, kể cả <code>NULL = NULL</code>. WHERE, HAVING và ON chỉ nhận TRUE.</p>
+<table class="small"><tr><th style="width:34%">Biểu thức</th><th class="c">Kết quả</th><th>Hệ quả</th></tr>
+<tr><td><code>TRUE AND UNKNOWN</code></td><td class="c">UNKNOWN</td><td>Dòng bị loại</td></tr>
+<tr><td><code>FALSE AND UNKNOWN</code></td><td class="c">FALSE</td><td>Dòng bị loại</td></tr>
+<tr><td><code>TRUE OR UNKNOWN</code></td><td class="c">TRUE</td><td>Dòng được giữ</td></tr>
+<tr><td><code>NOT UNKNOWN</code></td><td class="c">UNKNOWN</td><td>Đảo điều kiện không cứu được dòng NULL</td></tr>
+<tr><td><code>status &lt;&gt; 'CLOSED'</code></td><td class="c">UNKNOWN khi status là NULL</td><td>Khoản chưa có trạng thái biến mất khỏi báo cáo</td></tr>
+<tr><td><code>status IS NULL</code></td><td class="c">TRUE hoặc FALSE</td><td>Cách kiểm đúng</td></tr></table>
+<h3>3.2. Hàm tổng hợp bỏ qua NULL</h3>
+<div class="ex"><b class="t">Ví dụ 3.1. Sáu tài khoản, amount = 500, NULL, 0, 300, NULL, 400 (triệu đồng)</b>
+<table class="small"><tr><th>Biểu thức</th><th class="n">Kết quả</th><th>Cách tính</th></tr>
+<tr><td><code>COUNT(*)</code></td><td class="n">6</td><td>Đếm dòng</td></tr>
+<tr><td><code>COUNT(amount)</code></td><td class="n">4</td><td>Đếm giá trị khác NULL, có tính số 0</td></tr>
+<tr><td><code>SUM(amount)</code></td><td class="n">1.200</td><td>Bỏ NULL</td></tr>
+<tr><td><code>AVG(amount)</code></td><td class="n">300</td><td>1.200 / 4, không phải 1.200 / 6</td></tr>
+<tr><td><code>AVG(COALESCE(amount, 0))</code></td><td class="n">200</td><td>Đổi NULL thành 0 trước, sau đó 1.200 / 6</td></tr></table></div>
+<p>Chọn 300 hay 200 là quyết định nghiệp vụ. NULL nghĩa "Không có khoản vay" thì đổi thành 0; NULL nghĩa "Chưa nhập" thì không được đổi. Nhóm toàn NULL: SUM và AVG trả NULL, COUNT(cột) trả 0.</p>
+<h3>3.3. NOT IN gặp NULL</h3>
+<e>x "NOT IN" (a, "NULL") = (x ≠ a) " AND " (x ≠ "NULL") = (x ≠ a) " AND UNKNOWN"</e>
+<p>Vế cuối không bao giờ TRUE nên truy vấn trả 0 dòng, và không báo lỗi. <code>NOT EXISTS</code> so khớp từng dòng nên không bị ảnh hưởng.</p>
+<div class="ex"><b class="t">Ví dụ 3.2. Lọc khách hàng không bị hạn chế</b><p>Bảng clients: K1, K2, K3, K4. Bảng restricted, cột client_id: K2, NULL.</p>
+<table class="small"><tr><th>Điều kiện</th><th class="n" style="width:14%">Số dòng</th><th style="width:27%">Khách hàng</th></tr>
+<tr><td><code>client_id IN (SELECT client_id FROM restricted)</code></td><td class="n">1</td><td>K2</td></tr>
+<tr><td><code>client_id NOT IN (SELECT client_id FROM restricted)</code></td><td class="n"><b>0</b></td><td>Không có</td></tr>
+<tr><td><code>client_id NOT IN (SELECT client_id FROM restricted WHERE client_id IS NOT NULL)</code></td><td class="n">3</td><td>K1, K3, K4</td></tr>
+<tr><td><code>NOT EXISTS (SELECT 1 FROM restricted r WHERE r.client_id = c.client_id)</code></td><td class="n">3</td><td>K1, K3, K4</td></tr></table></div>
+<span class="src">NOT IN có NULL trả về null: postgresql.org/docs/current/functions-comparisons.html · truy cập 22/12/2026</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Nối bảng và số dòng kết quả</h2>
+<h3>4.1. Đếm dòng theo từng giá trị khóa</h3>
+<e>"INNER" = Σ_k {a_k * b_k};; "LEFT" = "INNER" + "Số dòng bảng trái không khớp"</e>
+<p class="vars"><i>k</i>: giá trị khóa; <i>a<sub>k</sub></i>, <i>b<sub>k</sub></i>: số dòng mang giá trị đó ở bảng trái và bảng phải. NULL ở cột khóa không khớp với gì.</p>
+<figure><svg viewBox="0 0 640 150" width="88%"><g font-size="11" text-anchor="middle">
+<text x="130" y="14" font-weight="700" fill="#0f3f63">clients (4 dòng)</text><text x="430" y="14" font-weight="700" fill="#0f3f63">loans (4 dòng)</text>
+<g stroke="#1e5a86" stroke-width="1.6"><path d="M185 36 L370 36"/><path d="M185 36 L370 67"/><path d="M185 67 L370 98"/></g>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="75" y="24" width="110" height="24" rx="4"/><rect x="75" y="55" width="110" height="24" rx="4"/><rect x="370" y="24" width="120" height="24" rx="4"/><rect x="370" y="55" width="120" height="24" rx="4"/><rect x="370" y="86" width="120" height="24" rx="4"/></g>
+<g fill="#fff6e8" stroke="#b98a35"><rect x="75" y="86" width="110" height="24" rx="4"/><rect x="75" y="117" width="110" height="24" rx="4"/><rect x="370" y="117" width="120" height="24" rx="4"/></g>
+<text x="130" y="40">K1</text><text x="130" y="71">K2</text><text x="130" y="102">K3</text><text x="130" y="133">K4</text><text x="430" y="40">L1 · K1</text><text x="430" y="71">L2 · K1</text><text x="430" y="102">L3 · K2</text><text x="430" y="133">L4 · K9</text>
+<g font-size="10" fill="#8a5a00"><text x="250" y="122">không khớp: K3, K4</text><text x="566" y="133">không khớp: L4</text></g></g></svg><figcaption>Hình 4.1. Mỗi đường nối là một dòng của INNER JOIN. Ô vàng chỉ xuất hiện trong phép nối giữ lại phía của ô đó.</figcaption></figure>
+<table class="small"><tr><th style="width:24%">Phép nối</th><th class="n" style="width:14%">Số dòng</th><th>Cách đếm với Hình 4.1</th></tr>
+<tr><td>INNER JOIN</td><td class="n">3</td><td>K1: 1 × 2; K2: 1 × 1</td></tr>
+<tr><td>LEFT JOIN</td><td class="n">5</td><td>3, thêm K3 và K4 với cột bảng phải là NULL</td></tr>
+<tr><td>RIGHT JOIN</td><td class="n">4</td><td>3, thêm L4</td></tr>
+<tr><td>FULL OUTER JOIN</td><td class="n">6</td><td>3 + 2 + 1</td></tr>
+<tr><td>CROSS JOIN</td><td class="n">16</td><td>4 × 4, không có điều kiện nối</td></tr></table>
+<h3>4.2. Điều kiện đặt ở WHERE hay ở ON</h3>
+<p>Yêu cầu: Liệt kê mọi khách hàng với số khoản vay ký năm 2026, kể cả khách có 0 khoản. Dữ liệu Hình 4.1, chỉ L2 ký năm 2026.</p>
+<div class="g" style="grid-template-columns:1fr 1fr"><div><pre>FROM clients c
+LEFT JOIN loans l
+  ON l.client_id = c.client_id
+WHERE l.year = 2026
+GROUP BY c.client_id</pre><p>Kết quả 1 dòng: K1 = 1. Dòng của K3, K4 có year là NULL nên bị WHERE loại. K2 bị loại vì khoản vay ký năm 2025. LEFT JOIN trở thành INNER JOIN.</p></div>
+<div><pre>FROM clients c
+LEFT JOIN loans l
+  ON l.client_id = c.client_id
+ AND l.year = 2026
+GROUP BY c.client_id</pre><p>Kết quả 4 dòng: K1 = 1; K2, K3, K4 = 0. Điều kiện chỉ lọc bảng phải trước khi nối, bảng trái được giữ đủ.</p></div></div>
+<ul><li>Đếm bằng <code>COUNT(l.loan_id)</code>. <code>COUNT(*)</code> cho 1 với khách không có khoản vay, vì dòng của khách vẫn tồn tại.</li><li>Trường hợp ngoại lệ: <code>WHERE l.loan_id IS NULL</code> đặt ở WHERE là đúng, dùng để tìm khách <b>chưa có</b> khoản vay.</li></ul>
+<h3>4.3. Nối làm nhân bản dòng (FAN-OUT)</h3>
+<p>Khóa lặp ở cả hai bảng thì mỗi dòng bên này ghép với mọi dòng cùng khóa bên kia, và SUM cộng lặp.</p>
+<e>"SUM sau nối" = "SUM thật của nhóm" * "Số dòng cùng khóa ở bảng kia"</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Hệ số cho vay trên giá trị tài sản (LTV – LOAN TO VALUE) bị sai</b><p>Khách K1 có 2 khoản vay: 100 và 150. Có 3 tài sản bảo đảm: 200, 120, 80 (tỷ đồng). Truy vấn nối loans với collateral theo client_id tạo 2 × 3 = 6 dòng.</p>
+<table class="small"><tr><th></th><th class="n">Dư nợ</th><th class="n">Tài sản</th><th class="n">LTV</th></tr><tr><td>Sau khi nối</td><td class="n">250 × 3 = 750</td><td class="n">400 × 2 = 800</td><td class="n">93,75 %</td></tr><tr><td>Đúng</td><td class="n">250</td><td class="n">400</td><td class="n"><b>62,50 %</b></td></tr></table>
+<pre>WITH l AS (SELECT client_id, SUM(amount) AS du_no FROM loans GROUP BY client_id),
+     t AS (SELECT client_id, SUM(value) AS tai_san FROM collateral GROUP BY client_id)
+SELECT l.client_id, l.du_no / t.tai_san AS ltv
+FROM l JOIN t ON t.client_id = l.client_id;</pre></div>
+<p><code>SUM(DISTINCT amount)</code> không phải cách sửa: Hai khoản vay cùng 100 tỷ đồng sẽ bị cộng một lần. Cách sửa là gộp mỗi bảng về một dòng cho mỗi khóa rồi mới nối.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Phương án "Theo nghiệp vụ" (250 và 400) luôn có mặt. Đề hỏi truy vấn <b>trả về</b> gì thì phải lấy số bị nhân bản.</li><li>Nhóm có một dòng ở cả hai bảng vẫn đúng, nên kiểm tra riêng một khách hàng như vậy không phát hiện được lỗi.</li><li>Chỉ một phía lặp thì chỉ tổng của phía <b>không lặp</b> bị sai.</li></ul></div>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Hàm cửa sổ và mốc thời gian</h2>
+<h3>5.1. Xếp hạng khi có giá trị bằng nhau</h3>
+<p>Hàm cửa sổ (WINDOW FUNCTION) tính trên nhóm dòng nhưng giữ nguyên số dòng. PARTITION BY chia nhóm và khởi động lại phép tính ở mỗi nhóm; ORDER BY trong OVER quyết định thứ tự tính.</p>
+<table class="small"><tr><th>Điểm tín dụng, giảm dần</th><th class="c">95</th><th class="c">90</th><th class="c">90</th><th class="c">80</th><th class="n">Số dòng khi ≤ 2</th><th class="n">Số dòng khi ≤ 3</th></tr>
+<tr><td><code>ROW_NUMBER()</code>: Đánh số liên tục</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>RANK()</code>: Bằng nhau cùng hạng, bỏ hạng kế tiếp</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">4</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>DENSE_RANK()</code>: Cùng hạng, không bỏ hạng</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">3</td><td class="n">3</td><td class="n">4</td></tr></table>
+<p>Lấy đúng N dòng mỗi nhóm: ROW_NUMBER. Lấy mọi người đạt N mức điểm cao nhất: DENSE_RANK. Với ROW_NUMBER, thêm cột phân định vào ORDER BY để kết quả không đổi giữa hai lần chạy.</p>
+<h3>5.2. So với dòng trước bằng LAG</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Đếm số phiên tăng giá</b>
+<pre>WITH d AS (
+  SELECT ticker, close - LAG(close) OVER (PARTITION BY ticker ORDER BY trade_date) AS chg
+  FROM prices)
+SELECT ticker, COUNT(*) AS up_days FROM d WHERE chg &gt; 0 GROUP BY ticker;</pre>
+<table class="small"><tr><th>Mã</th><th>Giá đóng cửa theo ngày</th><th>chg</th><th class="n">up_days</th></tr><tr><td>XXA</td><td>20 → 21 → 21 → 19 → 22</td><td><span class="nl">NULL</span>, +1, 0, −2, +3</td><td class="n">2</td></tr><tr><td>XXB</td><td>50 → 49 → 51</td><td><span class="nl">NULL</span>, −1, +2</td><td class="n">1</td></tr></table>
+<ol><li>Sắp lại theo ngày trong từng mã. Thứ tự lưu trong bảng không có ý nghĩa.</li><li>Dòng đầu mỗi mã không có dòng trước nên chg là NULL và bị loại. Thay đổi 0 cũng bị loại.</li><li>Bỏ PARTITION BY và sắp theo mã rồi ngày: Dòng đầu của XXB lấy 50 − 22 = +28, thành một phiên tăng giả.</li></ol>
+<p>Phải đặt LAG trong WITH vì WHERE chạy trước hàm cửa sổ.</p></div>
+<h3>5.3. BETWEEN trên cột có giờ</h3>
+<p><code>BETWEEN a AND b</code> gồm cả hai đầu. Khi cột là TIMESTAMP, chuỗi <code>'2026-10-31'</code> được hiểu là 00:00:00 của ngày đó, nên gần như cả ngày cuối kỳ bị bỏ.</p>
+<figure><svg viewBox="0 0 640 118" width="94%"><g font-size="10.5" text-anchor="middle"><line x1="20" y1="60" x2="620" y2="60" stroke="#444"/>
+<rect x="120" y="52" width="340" height="16" fill="#7fa7c9"/><rect x="460" y="52" width="90" height="16" fill="#e3a54a"/>
+<g stroke="#444"><line x1="120" y1="44" x2="120" y2="76"/><line x1="460" y1="44" x2="460" y2="76"/><line x1="550" y1="44" x2="550" y2="76"/></g>
+<g fill="#17302b"><circle cx="60" cy="60" r="4"/><circle cx="120" cy="60" r="4"/><circle cx="290" cy="60" r="4"/><circle cx="460" cy="60" r="4"/><circle cx="520" cy="60" r="4"/><circle cx="550" cy="60" r="4"/></g>
+<g font-weight="700"><text x="60" y="38">50</text><text x="120" y="38">120</text><text x="290" y="38">200</text><text x="456" y="38">80</text><text x="512" y="38">310</text><text x="556" y="38">60</text></g>
+<text x="60" y="90">30/09 18:00</text><text x="120" y="102">01/10 00:00</text><text x="290" y="90">17/10 09:30</text><text x="448" y="102">31/10 00:00</text><text x="514" y="90">31/10 15:10</text><text x="572" y="102">01/11 00:00</text>
+<text x="290" y="16" fill="#1e5a86">BETWEEN '2026-10-01' AND '2026-10-31'</text><text x="506" y="16" fill="#8a5a00">Phần bị bỏ sót</text></g></svg><figcaption>Hình 5.1. Giá trị giao dịch, tỷ đồng. Dùng BETWEEN chỉ cộng 120 + 200 + 80.</figcaption></figure>
+<table class="small"><tr><th>Điều kiện</th><th class="n">SUM</th><th>Nhận xét</th></tr>
+<tr><td><code>ts BETWEEN '2026-10-01' AND '2026-10-31'</code></td><td class="n">400</td><td>Thiếu 310 của chiều 31/10</td></tr>
+<tr><td><code>ts BETWEEN '2026-10-01' AND '2026-11-01'</code></td><td class="n">770</td><td>Thừa 60 lúc 00:00 ngày 01/11</td></tr>
+<tr><td><code>ts &gt;= '2026-10-01' AND ts &lt; '2026-11-01'</code></td><td class="n"><b>710</b></td><td>Khoảng nửa mở, đúng cho mọi tháng</td></tr></table>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Kho dữ liệu và lịch sử</h2>
+<h3>6.1. Chọn nơi lưu</h3>
+<table class="small"><tr><th style="width:27%">Nơi lưu</th><th>Dữ liệu và lược đồ</th><th style="width:34%">Dùng khi</th></tr>
+<tr><td>Cơ sở dữ liệu vận hành (OLTP)</td><td>Giao dịch hiện tại, ghi nhiều dòng nhỏ, chuẩn hóa cao</td><td>Nhập lệnh, hạch toán. Không chạy phân tích nặng tại đây</td></tr>
+<tr><td>Kho dữ liệu (DATA WAREHOUSE)</td><td>Dữ liệu đã làm sạch, áp lược đồ <b>khi ghi</b> (SCHEMA-ON-WRITE)</td><td>Báo cáo định kỳ, chỉ tiêu đã định nghĩa</td></tr>
+<tr><td>Hồ dữ liệu (DATA LAKE)</td><td>Mọi định dạng ở dạng gốc, áp lược đồ <b>khi đọc</b> (SCHEMA-ON-READ)</td><td>Ghi âm, ảnh chụp, JSON, mục đích chưa xác định</td></tr>
+<tr><td>Kho chủ đề (DATA MART)</td><td>Phần tổng hợp của kho cho một bộ phận</td><td>Báo cáo của riêng phòng bán lẻ</td></tr></table>
+<h3>6.2. Nạp tăng dần (INCREMENTAL LOAD)</h3>
+<p>Mỗi đêm chỉ lấy phần thay đổi sau một mốc. Chọn sai cột làm mốc thì bỏ sót dòng ghi muộn và dòng bị sửa.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Lần nạp trước: 18:00 ngày 09/12/2026. Lần này: 18:00 ngày 10/12/2026</b>
+<table class="small"><tr><th>Dòng</th><th>trade_date</th><th>last_updated_at</th><th>Sự kiện</th><th class="c"><code>trade_date &gt; 09/12</code></th><th class="c"><code>trade_date &gt;= 09/12</code></th><th class="c">Theo last_updated_at</th></tr>
+<tr><td>D1</td><td>09/12</td><td>09/12 19:10</td><td>Ghi sổ muộn</td><td class="c">Sót</td><td class="c">Có</td><td class="c">Có</td></tr>
+<tr><td>D2</td><td>07/12</td><td>10/12 09:40</td><td>Sửa giá</td><td class="c">Sót</td><td class="c">Sót</td><td class="c">Có</td></tr>
+<tr><td>D3</td><td>10/12</td><td>10/12 14:00</td><td>Mới</td><td class="c">Có</td><td class="c">Có</td><td class="c">Có</td></tr></table>
+<p>Dùng "≥" còn đọc lại mọi dòng ngày 09/12 đã nạp. Ghi bằng lệnh chèn thường sẽ tạo dòng trùng.</p></div>
+<p>Thiết kế đúng gồm hai phần: Mốc theo <b>thời điểm thay đổi</b>, và ghi theo khóa (UPSERT): Có mã thì cập nhật, chưa có thì chèn. Nhờ ghi theo khóa, chạy lại cùng một lần nạp không đổi kết quả. Dòng bị xóa ở nguồn không có thời điểm cập nhật để bắt, cần cờ xóa hoặc đối chiếu định kỳ số dòng.</p>
+<h3>6.3. Giữ lịch sử thuộc tính (SCD – SLOWLY CHANGING DIMENSION)</h3>
+<table class="small"><tr><th style="width:11%">Loại</th><th>Cách ghi khi khách đổi nhóm rủi ro</th><th>Trả lời được</th></tr>
+<tr><td>Loại 1</td><td>Ghi đè giá trị cũ</td><td>Chỉ hiện tại</td></tr>
+<tr><td>Loại 2</td><td>Thêm dòng mới có ngày bắt đầu, ngày kết thúc</td><td>Giá trị tại <b>mọi ngày</b> trong quá khứ</td></tr>
+<tr><td>Loại 3</td><td>Thêm cột "Giá trị trước đó"</td><td>Hiện tại và đúng một lần đổi gần nhất</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 6.2. Khách K7 đổi nhóm rủi ro hai lần trong năm 2025</b>
+<figure><svg viewBox="0 0 640 74" width="92%"><g font-size="10.5" text-anchor="middle"><rect x="20" y="22" width="180" height="22" fill="#b9cde0"/><rect x="200" y="22" width="210" height="22" fill="#7fa7c9"/><rect x="410" y="22" width="210" height="22" fill="#1e5a86"/><text x="110" y="37">Thận trọng</text><text x="305" y="37">Cân bằng</text><text x="515" y="37" fill="#fff">Tăng trưởng</text><text x="200" y="58">15/03/2025</text><text x="410" y="58">10/08/2025</text>
+<g fill="#c0392b"><path d="M150 20 l-5 -8 h10z"/><path d="M200 20 l-5 -8 h10z"/><path d="M460 20 l-5 -8 h10z"/><text x="132" y="10">Lệnh 10/02</text><text x="214" y="10">Lệnh 15/03</text><text x="466" y="10">Lệnh 02/09</text></g></g></svg></figure>
+<pre>JOIN dim_client d ON d.client_id = t.client_id
+ AND t.trade_date &gt;= d.valid_from AND t.trade_date &lt; d.valid_to</pre>
+<p>Kết quả: Thận trọng, Cân bằng, Tăng trưởng. Bảng ghi đè cho "Tăng trưởng" ở cả ba lệnh. Khoảng nửa mở bảo đảm lệnh đúng ngày 15/03 chỉ khớp một dòng.</p></div>
+<h3>6.4. Dữ liệu tại thời điểm (POINT-IN-TIME DATA)</h3>
+<p>Kiểm định lại chiến lược (BACKTEST) chỉ hợp lệ khi mỗi ngày dùng đúng thông tin <b>đã công bố</b> đến ngày đó. Dùng thông tin đến sau tạo thiên lệch nhìn trước (LOOK-AHEAD BIAS) và làm lợi suất đẹp giả tạo.</p>
+<div class="ex"><b class="t">Ví dụ 6.3. EPS của một công ty (đồng)</b><p>EPS 2024 là 2.900. EPS 2025: Công bố 20/03/2026 là 3.200, trình bày lại ngày 15/08/2026 còn 2.700.</p>
+<table class="small"><tr><th>Ngày ra quyết định</th><th class="n">Bảng ghi đè, gắn 31/12/2025</th><th class="n">Thông tin thật sự có</th><th>Sai ở đâu</th></tr>
+<tr><td>15/01/2026</td><td class="n">2.700</td><td class="n">EPS 2024: 2.900</td><td>Năm 2025 chưa công bố</td></tr>
+<tr><td>01/06/2026</td><td class="n">2.700</td><td class="n">3.200</td><td>Chưa có bản trình bày lại</td></tr>
+<tr><td>01/09/2026</td><td class="n">2.700</td><td class="n">2.700</td><td>Đúng</td></tr></table>
+<p>Dịch ngày thêm 90 ngày chỉ sửa dòng thứ nhất. Phải lưu mọi phiên bản cùng ngày công bố.</p></div>
+<p>Danh mục mẫu chỉ gồm cổ phiếu còn niêm yết hôm nay là một lỗi khác, gọi là thiên lệch sống sót (SURVIVORSHIP BIAS).</p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Chỉ tiêu quản trị và chất lượng dữ liệu</h2>
+<h3>7.1. Chỉ tiêu cộng được đến đâu</h3>
+<table class="small"><tr><th style="width:27%">Loại</th><th style="width:25%">Ví dụ</th><th class="c">Cộng theo chi nhánh</th><th class="c">Cộng theo ngày</th></tr>
+<tr><td>Cộng được hoàn toàn (ADDITIVE)</td><td>Doanh số, phí, số lệnh</td><td class="c">Có</td><td class="c">Có</td></tr>
+<tr><td>Bán cộng dồn (SEMI-ADDITIVE)</td><td>Số dư tiền, dư nợ, tồn kho</td><td class="c">Có</td><td class="c">Không: Lấy cuối kỳ hoặc bình quân</td></tr>
+<tr><td>Không cộng được (NON-ADDITIVE)</td><td>Tỷ lệ nợ xấu, biên lãi, số khách hàng duy nhất</td><td class="c">Không: Tính lại từ gốc</td><td class="c">Không: Tính lại từ gốc</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.1. Số dư tiền gửi ba ngày (tỷ đồng)</b><table class="small"><tr><th></th><th class="n">Ngày 1</th><th class="n">Ngày 2</th><th class="n">Ngày 3</th></tr><tr><td>Chi nhánh A</td><td class="n">200</td><td class="n">260</td><td class="n">230</td></tr><tr><td>Chi nhánh B</td><td class="n">100</td><td class="n">100</td><td class="n">130</td></tr><tr><td><b>Toàn hệ thống</b></td><td class="n">300</td><td class="n">360</td><td class="n">360</td></tr></table>
+<p>Cuối kỳ 360. Bình quân (300 + 360 + 360) / 3 = 340. Con số 1.020 trên dashboard đếm cùng một đồng tiền ba lần.</p></div>
+<h3>7.2. Tỷ lệ toàn hệ thống</h3>
+<e>"Tỷ lệ chung" = {Σ "Tử số" // Σ "Mẫu số"} ≠ "Trung bình cộng các tỷ lệ"</e>
+<div class="ex"><b class="t">Ví dụ 7.2. Tỷ lệ nợ xấu</b><table class="small"><tr><th></th><th class="n">Dư nợ (tỷ đồng)</th><th class="n">Nợ xấu (tỷ đồng)</th><th class="n">Tỷ lệ</th></tr><tr><td>Hà Nội</td><td class="n">4.000</td><td class="n">60</td><td class="n">1,50 %</td></tr><tr><td>TP. Hồ Chí Minh</td><td class="n">5.000</td><td class="n">50</td><td class="n">1,00 %</td></tr><tr><td>Cần Thơ</td><td class="n">400</td><td class="n">18</td><td class="n">4,50 %</td></tr><tr><td><b>Toàn hệ thống</b></td><td class="n">9.400</td><td class="n">128</td><td class="n"><b>1,36 %</b></td></tr></table>
+<p>Trung bình cộng cho 2,33 %, vì Cần Thơ chỉ chiếm 4 % dư nợ mà có trọng số một phần ba. Hai cách chỉ trùng nhau khi mọi mẫu số bằng nhau hoặc mọi tỷ lệ bằng nhau.</p></div>
+<h3>7.3. Một tên gọi, một định nghĩa</h3>
+<p>Hai dashboard đọc cùng một kho mà lệch nhau: So sánh định nghĩa trước khi tìm lỗi dữ liệu. "Khách hàng hoạt động" có thể là có giao dịch trong 30 ngày hoặc có đăng nhập trong 90 ngày. Cách sửa là một định nghĩa có chủ sở hữu, đặt trong lớp chỉ tiêu dùng chung (METRIC LAYER), và đổi tên chỉ tiêu còn lại. Lấy trung bình hai con số hoặc đổi công cụ không giải quyết nguyên nhân.</p>
+<h3>7.4. Các chiều chất lượng dữ liệu (DATA QUALITY DIMENSIONS)</h3>
+<table class="small"><tr><th style="width:27%">Chiều</th><th style="width:33%">Câu hỏi</th><th>Ví dụ lỗi</th></tr>
+<tr><td>Đầy đủ (COMPLETENESS)</td><td>Có ô trống không?</td><td>Hồ sơ thiếu số điện thoại</td></tr>
+<tr><td>Hợp lệ (VALIDITY)</td><td>Đúng định dạng, đúng miền giá trị?</td><td>Tháng sinh là 13</td></tr>
+<tr><td>Nhất quán (CONSISTENCY)</td><td>Hai hệ thống có khớp nhau?</td><td>Ngày sinh ở CRM khác ngày sinh ở hệ thống lõi</td></tr>
+<tr><td>Chính xác (ACCURACY)</td><td>Có đúng với thực tế, với giấy tờ gốc?</td><td>Cả hai hệ thống cùng ghi sai so với căn cước</td></tr>
+<tr><td>Kịp thời (TIMELINESS)</td><td>Có đủ mới cho mục đích dùng?</td><td>Hạn mức còn lại cập nhật chậm một ngày</td></tr>
+<tr><td>Duy nhất (UNIQUENESS)</td><td>Một đối tượng có đúng một bản ghi?</td><td>Một khách có hai mã khách hàng</td></tr></table>
+<p>Đề cho hai giá trị <b>mâu thuẫn</b>, cả hai đúng định dạng: Chọn nhất quán. Chỉ chọn kịp thời khi đề nói rõ một bên cập nhật muộn.</p>
+<h3>7.5. Dòng dữ liệu (DATA LINEAGE)</h3>
+<figure data-flow="Hệ thống lõi|bảng gốc > Tập lệnh 1|làm sạch > Kho dữ liệu|bảng dư nợ > Tập lệnh 2|gộp theo khách > Báo cáo|cơ quan quản lý, rủi ro"><figcaption>Hình 7.1. Truy ngược từ báo cáo sang trái để tìm nơi sinh lỗi. Truy xuôi từ nơi lỗi sang phải để biết báo cáo nào khác bị ảnh hưởng.</figcaption></figure>
+<p>Máy chủ mạnh hơn, biểu đồ đẹp hơn hay mã hóa mạnh hơn không trả lời hai câu hỏi trên.</p>
+<h3>7.6. Giả danh và ẩn danh</h3>
+<table class="small"><tr><th style="width:30%"></th><th>Giả danh (PSEUDONYMISATION)</th><th>Ẩn danh (ANONYMISATION)</th></tr>
+<tr><td>Cách làm</td><td>Thay tên bằng mã, giữ khả năng nối lại</td><td>Gộp nhóm, làm mờ, xóa đến mức không nhận ra ai</td></tr>
+<tr><td>Còn nhận ra người?</td><td>Có, qua bảng ánh xạ, qua dò mã hoặc ghép thuộc tính</td><td>Không, bằng phương tiện hợp lý</td></tr>
+<tr><td>Còn là dữ liệu cá nhân?</td><td>Có</td><td>Không</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.3. Vì sao băm số định danh không tạo ra dữ liệu ẩn danh</b><p>Số định danh 12 chữ số có tối đa 10<sup>12</sup> giá trị. Giả định máy băm được 10<sup>10</sup> giá trị mỗi giây:</p>
+<e>{10^12 // 10^10} = 100 "giây để băm mọi số có thể có"</e><p>So bảng băm với tập dữ liệu là tìm lại được số gốc, không cần đảo ngược hàm băm. Thêm muối bí mật (SALT) hoặc khóa làm việc dò khó hơn, nhưng tuổi, quận, quy mô danh mục vẫn có thể chỉ ra một người. Hợp đồng cấm nhận dạng lại và mã hóa ổ đĩa là biện pháp bảo vệ, không đổi bản chất dữ liệu.</p></div>
+<div class="box law"><b class="t">Căn cứ pháp luật Việt Nam</b><p>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực từ 01/01/2026, Điều 2: Dữ liệu cá nhân là thông tin xác định <b>hoặc giúp xác định</b> một con người cụ thể (khoản 1). Khử nhận dạng là quá trình thay đổi hoặc xóa thông tin để dữ liệu mới không xác định và không giúp xác định được người đó (khoản 11). Chỉ dữ liệu đã khử nhận dạng mới không còn là dữ liệu cá nhân.</p>
+<span class="src">hethongphapluat.com, trang Điều 2 của Luật · Chưa đối chiếu bản công báo · truy cập 22/12/2026</span></div>
+</section>
+
+<section id="cc">
+<h2>Master Case. Báo cáo phí tháng 11 của An Phát</h2>
+<p class="lead">Công ty Chứng khoán An Phát và mọi số liệu là giả định. Phí: nghìn đồng. Giá trị giao dịch: triệu đồng.</p>
+<h3>C.1. Dữ liệu và truy vấn đang dùng</h3>
+<p>Ban Giám đốc cần số khách hàng có giao dịch và phí giao dịch tháng 11/2026 theo chi nhánh.</p>
+<div class="g" style="grid-template-columns:1.9fr 1fr"><table class="small"><tr><th>trade</th><th>client</th><th>ts</th><th class="n">value</th><th class="n">fee</th></tr>
+<tr><td>T1</td><td>C1</td><td>2026-11-03 09:20</td><td class="n">400</td><td class="n">800</td></tr>
+<tr><td>T2</td><td>C1</td><td>2026-11-17 10:05</td><td class="n">600</td><td class="n">1.200</td></tr>
+<tr><td>T3</td><td>C2</td><td>2026-10-30 14:00</td><td class="n">500</td><td class="n">1.000</td></tr>
+<tr><td>T4</td><td>C3</td><td>2026-11-05 11:00</td><td class="n">1.000</td><td class="n">1.000</td></tr>
+<tr><td>T5</td><td>C3</td><td>2026-11-30 14:10</td><td class="n">800</td><td class="n">800</td></tr>
+<tr><td>T6</td><td>C4</td><td>2026-11-12 13:30</td><td class="n">200</td><td class="n">600</td></tr>
+<tr><td>T7</td><td>C5</td><td>2026-12-01 00:00</td><td class="n">300</td><td class="n">900</td></tr></table>
+<table class="small"><tr><th>client</th><th>branch</th><th class="n">Số dòng contacts</th></tr><tr><td>C1</td><td>HN</td><td class="n">2</td></tr><tr><td>C2</td><td>HN</td><td class="n">1</td></tr><tr><td>C3</td><td>HCM</td><td class="n">3</td></tr><tr><td>C4</td><td>HCM</td><td class="n">1</td></tr><tr><td>C5</td><td>DN</td><td class="n">1</td></tr></table></div>
+<pre>SELECT c.branch, COUNT(*) AS active, SUM(t.fee) AS fee
+FROM clients c
+LEFT JOIN trades t   ON t.client_id = c.client_id
+LEFT JOIN contacts k ON k.client_id = c.client_id
+WHERE t.ts BETWEEN '2026-11-01' AND '2026-11-30'
+GROUP BY c.branch;</pre>
+<h3>C.2. Kết quả truy vấn và bốn lỗi</h3>
+<p>Qua WHERE còn T1, T2, T4, T6. Nối contacts: T1, T2 thành 4 dòng; T4 thành 3 dòng; T6 giữ 1 dòng.</p>
+<table class="small"><tr><th></th><th class="n">HN</th><th class="n">HCM</th><th class="n">DN</th><th class="n">Tổng</th></tr>
+<tr><td>active trên báo cáo</td><td class="n">4</td><td class="n">4</td><td class="n">Mất dòng</td><td class="n">8</td></tr>
+<tr><td>active đúng</td><td class="n">1</td><td class="n">2</td><td class="n">0</td><td class="n">3</td></tr>
+<tr><td>fee trên báo cáo</td><td class="n">4.000</td><td class="n">3.600</td><td class="n">Mất dòng</td><td class="n">7.600</td></tr>
+<tr><td>fee đúng</td><td class="n">2.000</td><td class="n">2.400</td><td class="n">0</td><td class="n">4.400</td></tr></table>
+<table class="small"><tr><th style="width:39%">Lỗi</th><th>Tác động</th><th style="width:10%">Mục</th></tr>
+<tr><td>Nối contacts không cần thiết, khóa lặp</td><td>Phí C1 × 2, phí C3 × 3</td><td>4.3</td></tr>
+<tr><td>BETWEEN đến '2026-11-30'</td><td>Mất T5 lúc 14:10, phí 800</td><td>5.3</td></tr>
+<tr><td>Lọc ngày ở WHERE sau LEFT JOIN</td><td>Chi nhánh DN biến mất thay vì hiện số 0</td><td>4.2</td></tr>
+<tr><td><code>COUNT(*)</code> thay cho đếm khách duy nhất</td><td>Đếm số dòng, không đếm số khách</td><td>4.2, 7.1</td></tr></table>
+<figure><svg viewBox="0 0 640 160" width="74%"><g font-size="10.5" text-anchor="middle"><line x1="30" y1="130" x2="620" y2="130" stroke="#888"/>
+<rect x="50" y="64" width="80" height="66" fill="#1e5a86"/><rect x="170" y="64" width="80" height="12" fill="#c0392b"/><rect x="290" y="46" width="80" height="30" fill="#e3a54a"/><rect x="410" y="16" width="80" height="30" fill="#e3a54a"/><rect x="530" y="16" width="80" height="114" fill="#7fa7c9"/>
+<g stroke="#999" stroke-dasharray="3 3"><line x1="130" y1="64" x2="170" y2="64"/><line x1="250" y1="76" x2="290" y2="76"/><line x1="370" y1="46" x2="410" y2="46"/><line x1="490" y1="16" x2="530" y2="16"/></g>
+<g font-weight="700"><text x="90" y="58">4.400</text><text x="210" y="58">−800</text><text x="330" y="40">+2.000</text><text x="450" y="11">+2.000</text><text x="570" y="11">7.600</text></g>
+<text x="90" y="146">Phí đúng</text><text x="210" y="146">Sót T5</text><text x="330" y="146">C1 nhân 2</text><text x="450" y="146">C3 nhân 3</text><text x="570" y="146">Báo cáo</text></g></svg><figcaption>Hình C.1. Cầu nối từ phí đúng sang phí trên báo cáo, nghìn đồng. Hai lỗi ngược chiều che nhau một phần.</figcaption></figure>
+<h3>C.3. Truy vấn sửa</h3>
+<pre>SELECT c.branch,
+       COUNT(DISTINCT t.client_id) AS active,
+       COALESCE(SUM(t.fee), 0)     AS fee
+FROM clients c
+LEFT JOIN trades t ON t.client_id = c.client_id
+                  AND t.ts &gt;= '2026-11-01' AND t.ts &lt; '2026-12-01'
+GROUP BY c.branch;</pre>
+<p>COALESCE đổi tổng NULL của DN thành 0. <code>COUNT(DISTINCT ...)</code> bỏ qua NULL nên DN tự ra 0.</p>
+<h3>C.4. Tỷ lệ phí</h3>
+<p>Phí trên giá trị giao dịch: HN 2,0 / 1.000 = 0,200 %; HCM 2,4 / 2.000 = 0,120 %; toàn công ty 4,4 / 3.000 = <b>0,147 %</b>. Trung bình cộng 0,160 % là sai.</p>
+<h3>C.5. Tình huống bất lợi: Dữ liệu đổi sau ngày chốt</h3>
+<ul><li>Ngày 02/12, phí T4 được sửa từ 1.000 xuống 900. Kho nạp theo <code>ts</code> không lấy dòng này. Nạp theo thời điểm cập nhật và ghi theo khóa: Tổng phí đúng là 4.300.</li><li>Ngày 20/11, C3 chuyển từ HCM sang DN. Bảng clients ghi đè nên T4 ngày 05/11 bị tính nhầm cho DN.</li></ul>
+<table class="small"><tr><th>Phí sau khi sửa T4</th><th class="n">HN</th><th class="n">HCM</th><th class="n">DN</th><th class="n">Tổng</th></tr>
+<tr><td>Bảng ghi đè: T4 và T5 cùng thuộc DN</td><td class="n">2.000</td><td class="n">600</td><td class="n">1.700</td><td class="n">4.300</td></tr>
+<tr><td>SCD loại 2: T4 thuộc HCM, T5 thuộc DN</td><td class="n">2.000</td><td class="n">1.500</td><td class="n">800</td><td class="n">4.300</td></tr>
+<tr><td>Khách hoạt động theo SCD loại 2</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n"><b>3</b></td></tr></table>
+<p>Cộng ba chi nhánh ra 4 khách nhưng toàn công ty chỉ có 3, vì C3 giao dịch ở hai chi nhánh. Số khách duy nhất phải tính lại ở cấp công ty. Tổng phí không đổi giữa hai cách, nên kiểm tra tổng không phát hiện được lỗi phân bổ.</p>
+<div class="box"><b class="t">Kết luận trình Ban Giám đốc</b><ol><li>Thu hồi báo cáo cũ: Phí bị báo cao hơn 3.200 nghìn đồng, tương đương 73 % so với phí đúng tại ngày chốt.</li><li>Phát hành lại với phí 4.300 nghìn đồng, 3 khách hoạt động, ghi rõ định nghĩa: Có ít nhất một giao dịch trong tháng.</li><li>Kiểm soát hằng tháng: So tổng phí báo cáo với tổng phí bảng trades trước khi nối; so số dòng trước và sau mỗi phép nối.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:29%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>Thứ tự</td><td>FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</td></tr>
+<tr><td>CASE</td><td>Nhánh đúng đầu tiên. Ngưỡng lớn đặt trước. NULL rơi vào ELSE</td></tr>
+<tr><td>NULL</td><td>So sánh cho UNKNOWN. COUNT(*) đếm hết; COUNT(cột), SUM, AVG bỏ qua</td></tr>
+<tr><td>NOT IN có NULL</td><td>0 dòng. Thay bằng NOT EXISTS</td></tr>
+<tr><td>Số dòng JOIN</td><td>INNER = Σ a<sub>k</sub> × b<sub>k</sub>; LEFT = INNER + dòng trái không khớp</td></tr>
+<tr><td>LEFT JOIN</td><td>Lọc bảng phải ở ON. Lọc ở WHERE biến thành INNER JOIN</td></tr>
+<tr><td>Fan-out</td><td>SUM bị nhân với số dòng cùng khóa ở bảng kia. Gộp trước, nối sau</td></tr>
+<tr><td>95, 90, 90, 80</td><td>ROW_NUMBER 1 2 3 4 · RANK 1 2 2 4 · DENSE_RANK 1 2 2 3</td></tr>
+<tr><td>Thời gian</td><td><code>ts &gt;= đầu tháng AND ts &lt; đầu tháng sau</code></td></tr>
+<tr><td>Nạp tăng dần</td><td>Mốc theo thời điểm cập nhật, ghi theo khóa</td></tr>
+<tr><td>Lịch sử</td><td>SCD loại 1 ghi đè, loại 2 thêm dòng, loại 3 thêm cột</td></tr>
+<tr><td>Số dư, tỷ lệ</td><td>Số dư: Cuối kỳ hoặc bình quân. Tỷ lệ: Σ tử số / Σ mẫu số</td></tr>
+<tr><td>ACID</td><td>Hỏng trước commit: Atomicity. Còn sau commit: Durability</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 15 phút.</p>
+<ol class="quiz">
+<li>Column x holds 10, NULL, 20, 0. What does <code>SELECT COUNT(*), COUNT(x), AVG(x)</code> return? A. 4, 4, 7.5 · B. 4, 2, 15 · C. 4, 3, 10 · D. 3, 3, 10.</li>
+<li>Table clients has six rows, C1 to C6. Table loans has two rows for C1 and three rows for C4. How many rows does <code>clients LEFT JOIN loans</code> on client_id return? A. 9 · B. 5 · C. 6 · D. 11.</li>
+<li>Lệnh mua: X 50, X 50, Y 120, Z 30. Lệnh bán: Z 200. Truy vấn lọc <code>WHERE side = 'BUY'</code>, gom theo mã, <code>HAVING SUM(value) &gt;= 100</code>. Kết quả là: A. Chỉ Y · B. X, Y, Z · C. Y, Z · D. X, Y.</li>
+<li>Bảng staff có 10 mã, không NULL. Bảng inactive có 3 dòng: S1, S2, NULL. <code>WHERE staff_id NOT IN (SELECT staff_id FROM inactive)</code> trả về: A. 8 dòng · B. 0 dòng · C. 7 dòng · D. 10 dòng.</li>
+<li>Scores are 9, 9, 8, 8, 7. How many rows satisfy <code>RANK() OVER (ORDER BY score DESC) &lt;= 2</code>? A. 4 · B. 3 · C. 2 · D. 5.</li>
+<li>Một khách có 3 lệnh, tổng 600 triệu đồng, và 2 dòng địa chỉ. Nối orders với addresses theo mã khách rồi <code>SUM(amount)</code> cho: A. 1.200 · B. 600 · C. 1.800 · D. 3.600.</li>
+<li>Cột ts kiểu TIMESTAMP. Điều kiện lấy đủ và đúng tháng 02/2026 là: A. <code>ts BETWEEN '2026-02-01' AND '2026-02-28'</code> · B. <code>ts &gt; '2026-02-01' AND ts &lt;= '2026-03-01'</code> · C. <code>ts BETWEEN '2026-02-01' AND '2026-03-01'</code> · D. <code>ts &gt;= '2026-02-01' AND ts &lt; '2026-03-01'</code>.</li>
+<li>A dashboard sums month-end outstanding loans over 12 months to show "loans in 2026". The best correction is to: A. Keep the sum, as loans are additive · B. Show the year-end or average balance · C. Show the highest month · D. Remove the branch total as well.</li>
+<li>Sản phẩm A: Dư nợ 100, biên lãi 2 %. Sản phẩm B: Dư nợ 300, biên lãi 1 %. Biên lãi chung là: A. 1,50 % · B. 1,75 % · C. 1,25 % · D. 3,00 %.</li>
+<li>Kiểm toán hỏi hạng khách hàng <b>tại ngày ký</b> của từng hợp đồng trong ba năm. Khách có thể đổi hạng nhiều lần. Thiết kế phù hợp: A. Thêm dòng mới có ngày hiệu lực mỗi lần đổi · B. Ghi đè hạng mới nhất · C. Thêm một cột hạng trước đó · D. Lấy hạng hiện tại khi chạy báo cáo.</li>
+<li>A payment is committed and confirmed. One second later the server loses power. After restart the payment is still there. This shows: A. Atomicity · B. Isolation · C. Consistency · D. Durability.</li>
+<li>Bộ phận phân tích thay tên khách bằng mã ngẫu nhiên và giữ bảng ánh xạ ở máy chủ khác. Tập dữ liệu này: A. Ẩn danh, vì mã là ngẫu nhiên · B. Giả danh, vẫn là dữ liệu cá nhân · C. Ẩn danh, vì bảng ánh xạ để riêng · D. Không cần kiểm soát truy cập.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>C</td><td>AVG = (10 + 20 + 0) / 3. NULL bị bỏ, số 0 được tính</td></tr>
+<tr><td>2</td><td>A</td><td>2 + 3 dòng khớp, thêm C2, C3, C5, C6</td></tr>
+<tr><td>3</td><td>D</td><td>X = 100 thỏa ">= 100". Lệnh bán của Z đã bị loại ở WHERE</td></tr>
+<tr><td>4</td><td>B</td><td>So với NULL cho UNKNOWN nên không dòng nào đạt</td></tr>
+<tr><td>5</td><td>C</td><td>Hạng: 1, 1, 3, 3, 5</td></tr>
+<tr><td>6</td><td>A</td><td>600 × 2 dòng địa chỉ</td></tr>
+<tr><td>7</td><td>D</td><td>Khoảng nửa mở. Phương án B mất đúng 00:00 ngày 01/02 và thừa 00:00 ngày 01/03</td></tr>
+<tr><td>8</td><td>B</td><td>Dư nợ là số thời điểm, bán cộng dồn</td></tr>
+<tr><td>9</td><td>C</td><td>(2 + 3) / 400</td></tr>
+<tr><td>10</td><td>A</td><td>SCD loại 2. Phương án C chỉ giữ một lần đổi</td></tr>
+<tr><td>11</td><td>D</td><td>Sự cố xảy ra sau khi commit</td></tr>
+<tr><td>12</td><td>B</td><td>Còn bảng ánh xạ thì còn nhận ra người</td></tr></table></div>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Dữ liệu và SQL|đọc truy vấn · kiểm số · chọn thiết kế;Khóa và thiết kế|khóa ngoại chặn dòng mồ côi|3NF: không phụ thuộc bắc cầu;Thứ tự truy vấn|WHERE lọc dòng, HAVING lọc nhóm|LIMIT cắt cả dòng đồng hạng;NULL|so sánh cho UNKNOWN|NOT IN gặp NULL ra 0 dòng;Nối bảng|số dòng = tích theo khóa|gộp trước, nối sau;Cửa sổ, thời gian|RANK bỏ hạng, DENSE_RANK không|khoảng nửa mở cho TIMESTAMP;Kho dữ liệu|mốc theo thời điểm cập nhật|SCD loại 2, dữ liệu tại thời điểm;Chỉ tiêu|số dư không cộng theo ngày|tỷ lệ = tổng tử / tổng mẫu;Chất lượng, riêng tư|truy ngược nguồn, truy xuôi báo cáo|băm mã chỉ là giả danh"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Trí tuệ nhân tạo trong tài chính: mô hình, đánh giá và quản trị</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>@page{margin:16mm 17mm 15mm 19mm}body{font-size:10.7pt;line-height:1.28}figure[data-bars] svg{width:68%}figure[data-bars] svg text{font-size:11.8px}p,li{widows:2;orphans:2}table.sp{break-inside:auto!important}table{line-height:1.25;margin:4pt 0 5pt}table.small{font-size:9.8pt}p{margin:3pt 0}.run h2{margin-top:14pt;margin-bottom:6pt}.eq{margin:3pt 0;padding:1pt 8pt}math[display=block]{margin:5pt auto}math[display=block]:has(mfrac){margin:6pt auto}h3{margin:9pt 0 3pt}.fig,figure.fig{margin:4pt 0}.fig figcaption{margin-top:1pt}td,th{padding:1.5pt 5pt}.box,.ex{margin:5pt 0;padding:4pt 9pt}sup,sub{line-height:0}ol.small>li{margin-bottom:4pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>Trí tuệ nhân tạo<br>trong tài chính</h1>
+<div class="en">AI IN FINANCE: MODELS, EVALUATION &amp; GOVERNANCE</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách chọn loại mô hình, đọc kết quả kiểm thử, đặt ngưỡng theo chi phí, theo dõi mô hình sau triển khai và kiểm soát ứng dụng dựa trên mô hình ngôn ngữ lớn. Mọi khái niệm gắn với một quyết định trong ngân hàng hoặc công ty chứng khoán.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> loại bài toán học máy, rò rỉ dữ liệu, thước đo và ngưỡng, hiệu chuẩn, trôi dạt, công bằng, giải thích, RAG và tinh chỉnh, tác tử, người duyệt, chi phí và độ trễ, quản trị. Kỹ thuật viết câu lệnh nằm ở sách "AI tạo sinh trong công việc".</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi doanh nghiệp, đơn giá và số liệu trong ví dụ, Master Case và phần luyện đề do handbook tự đặt để học. Quy định pháp luật có ghi nguồn tại chỗ.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Xác định đúng loại bài toán và công cụ từ biến mục tiêu, nhãn và hậu quả khi sai.</li>
+<li>Phát hiện quá khớp, rò rỉ dữ liệu và con số tổng che nhóm yếu.</li>
+<li>Tính precision, recall, F1, PSI, tỷ lệ lỗi còn lại và chọn ngưỡng theo tổng chi phí có ràng buộc.</li>
+<li>Phân biệt xếp hạng với hiệu chuẩn, trôi dữ liệu với trôi khái niệm, các tiêu chí công bằng với nhau.</li>
+<li>Chọn giữa RAG, tinh chỉnh, gọi công cụ, quy trình cố định và tác tử.</li>
+<li>Thiết kế kiểm soát: kiểm thử hồi quy, người duyệt có đo lường, ra mắt theo giai đoạn, hồ sơ mô hình.</li></ol>
+<h4>Mục lục</h4>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Bài toán, công cụ và vòng đời</a></li>
+<li class="c"><a href="#c2">Chương 2. Quá khớp và rò rỉ dữ liệu</a></li>
+<li class="c"><a href="#c3">Chương 3. Thước đo, ngưỡng và hiệu chuẩn</a></li>
+<li class="c"><a href="#c4">Chương 4. Trôi dạt, công bằng và giải thích</a></li>
+<li class="c"><a href="#c5">Chương 5. Mô hình ngôn ngữ lớn, RAG và tinh chỉnh</a></li>
+<li class="c"><a href="#c6">Chương 6. Tác tử AI và an ninh</a></li>
+<li class="c"><a href="#c7">Chương 7. Đánh giá, người duyệt và triển khai</a></li>
+<li class="c"><a href="#c8">Chương 8. Chi phí và độ trễ</a></li>
+<li class="c"><a href="#c9">Chương 9. Quản trị và khung pháp lý</a></li>
+<li class="c"><a href="#cc">Master Case. Cảnh báo ký quỹ và trợ lý khách hàng tại Chứng khoán Lam Giang</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Từ khóa tiếng Anh trong đề</h4>
+<table class="small sp"><tr><th style="width:37%">Cụm từ</th><th>Việc phải làm</th></tr>
+<tr><td>best supported, most defensible</td><td>Chọn kết luận mà số liệu chứng minh được, bỏ phương án nói quá</td></tr>
+<tr><td>fully prevents, immune, proves, never, guarantees</td><td>Dấu hiệu phương án sai: biện pháp AI không có hiệu lực tuyệt đối</td></tr>
+<tr><td>root cause</td><td>Sửa dữ liệu, công cụ hoặc quy trình, không thêm lời nhắc</td></tr>
+<tr><td>subject to, at most, within capacity</td><td>Loại phương án vi phạm ràng buộc trước, tối ưu sau</td></tr>
+<tr><td>residual error rate</td><td>Lỗi còn lại sau mọi lớp kiểm soát, chia cho toàn bộ hồ sơ</td></tr>
+<tr><td>all runs · at least one run</td><td>pass^k · pass@k</td></tr>
+<tr><td>unlabelled, no predefined groups</td><td>Học không giám sát, phân cụm</td></tr></table>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Bài toán, công cụ và vòng đời</h2>
+<h3>1.1. AI, học máy, học sâu</h3>
+<figure><svg viewBox="0 0 640 128" width="94%"><g stroke="#1e5a86"><rect x="4" y="4" width="632" height="120" rx="8" fill="#f3f8fc"/><rect x="216" y="22" width="410" height="94" rx="8" fill="#e7eff6"/><rect x="426" y="42" width="190" height="66" rx="8" fill="#cfe0ee"/></g><g font-size="10.5" fill="#17302b"><text x="14" y="24" font-weight="700" fill="#0f3f63">Trí tuệ nhân tạo (AI)</text><text x="14" y="46">Gồm cả hệ quy tắc cứng:</text><text x="14" y="60">"tỷ lệ ký quỹ dưới 30 % thì cảnh báo".</text><text x="14" y="74">Không học từ dữ liệu.</text><text x="226" y="40" font-weight="700" fill="#0f3f63">Học máy (ML)</text><text x="226" y="60">Ước lượng quy luật từ dữ liệu:</text><text x="226" y="74">hồi quy logistic, cây quyết định,</text><text x="226" y="88">gradient boosting.</text><text x="436" y="60" font-weight="700" fill="#0f3f63">Học sâu (DL)</text><text x="436" y="78">Mạng nơ-ron nhiều lớp;</text><text x="436" y="92">gồm mô hình ngôn ngữ lớn.</text></g></svg><figcaption>Hình 1.1. Học sâu là tập con của học máy, học máy là tập con của AI. Chiều ngược lại không đúng.</figcaption></figure>
+<h3>1.2. Nhận loại bài toán từ tín hiệu học</h3>
+<p>Loại học máy do <b>tín hiệu học</b> quyết định, không do lĩnh vực. Hỏi hai câu: dữ liệu có nhãn không, biến mục tiêu liên tục hay rời rạc.</p>
+<table class="small sp"><tr><th style="width:23%">Loại</th><th>Tín hiệu</th><th>Ví dụ</th></tr>
+<tr><td>Có giám sát (SUPERVISED): hồi quy (REGRESSION)</td><td>Có nhãn, mục tiêu là số liên tục</td><td>Dự báo số dư tiền gửi tháng sau, tỷ lệ tổn thất khi vỡ nợ (LGD)</td></tr>
+<tr><td>Có giám sát: phân loại (CLASSIFICATION)</td><td>Có nhãn, mục tiêu là nhóm định trước, kể cả nhóm có thứ tự</td><td>Vỡ nợ hay không; hạng rủi ro Thấp, Trung bình, Cao</td></tr>
+<tr><td>Không giám sát (UNSUPERVISED): phân cụm (CLUSTERING)</td><td>Không nhãn, thuật toán tự tìm nhóm</td><td>Chia nhà đầu tư theo hành vi giao dịch bằng k-means</td></tr>
+<tr><td>Tăng cường (REINFORCEMENT)</td><td>Thử hành động, nhận phần thưởng</td><td>Chia nhỏ lệnh lớn để giảm trượt giá</td></tr></table>
+<p><b>Bẫy:</b> hồi quy logistic (LOGISTIC REGRESSION) là thuật toán <b>phân loại</b>. "Chia khách thành nhóm" là phân cụm khi chưa có nhóm; là phân loại khi mỗi khách đã được gán nhãn từ trước.</p>
+<h3>1.3. Chọn công cụ theo bản chất tác vụ</h3>
+<table class="small"><tr><th>Tác vụ</th><th>Công cụ</th><th>Lý do</th></tr>
+<tr><td>Công thức hoặc điều kiện đã quy định: lãi, phí, ký quỹ, hạn mức</td><td>Bộ quy tắc, mã lệnh</td><td>Cùng đầu vào luôn cho cùng kết quả, kiểm toán được</td></tr>
+<tr><td>Thao tác lặp trên màn hình ổn định, trường cố định</td><td>Tự động hóa quy trình bằng robot (RPA – ROBOTIC PROCESS AUTOMATION)</td><td>Không cần hiểu nội dung; hỏng khi giao diện đổi</td></tr>
+<tr><td>Dự báo từ dữ liệu bảng có nhãn</td><td>Học máy truyền thống</td><td>Cho xác suất, đo được bằng thước đo ở chương 3</td></tr>
+<tr><td>Văn bản tự do: email, hợp đồng, biên bản họp</td><td>Mô hình ngôn ngữ lớn (LLM – LARGE LANGUAGE MODEL)</td><td>Xử lý được diễn đạt đa dạng; phải kiểm chứng đầu ra</td></tr></table>
+<h3>1.4. Ứng dụng đầu tiên</h3>
+<p>Chọn tác vụ thỏa đủ bốn điều kiện: khối lượng lớn, nguồn thông tin được cung cấp sẵn, lỗi dễ thấy, có người duyệt trước khi kết quả tạo hậu quả. Ví dụ đạt: nháp email trả lời câu hỏi thường gặp; tóm tắt biên bản họp công bố kết quả kinh doanh dùng nội bộ. Ví dụ trượt: tự duyệt hạn mức, tự quyết việc báo cáo giao dịch đáng ngờ, nhớ lại lợi nhuận quý từ trí nhớ của mô hình. Phương án "tiết kiệm nhiều nhất" thường là phương án có hậu quả lớn nhất khi sai.</p>
+<h3>1.5. Vòng đời dự án học máy (ML LIFECYCLE)</h3>
+<figure data-flow="1. Bài toán|định nghĩa nhãn, tầm dự báo, hành động, thước đo > 2. Dữ liệu|có trước thời điểm dự báo, đại diện > 3. Mô hình|so với mốc đơn giản > 4. Thẩm định|người không xây mô hình > 5. Triển khai|chạy ẩn, mở dần > 6. Giám sát|đầu vào, kết quả, khiếu nại" data-per="6"><figcaption>Hình 1.2. Bước 6 quay lại bước 1 hoặc 2 khi vượt ngưỡng cảnh báo.</figcaption></figure>
+<p>Bước đầu tiên luôn là bài toán, không phải thuật toán. "Giảm khách rời bỏ" chưa huấn luyện được. "Khách không giao dịch và rút trên 90 % tài sản trong 60 ngày tới, dự báo vào ngày đầu tháng, để bộ phận chăm sóc gọi tối đa 500 khách" thì huấn luyện và đánh giá được: có nhãn, có tầm dự báo, có năng lực xử lý.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Quá khớp và rò rỉ dữ liệu</h2>
+<h3>2.1. Quá khớp (OVERFITTING) và dưới khớp (UNDERFITTING)</h3>
+<figure><svg viewBox="0 0 640 172" width="76%"><path d="M60 14 V140 H600" fill="none" stroke="#444" stroke-width="1.2"/><path d="M75 34 C170 82 300 116 590 130" fill="none" stroke="#1e5a86" stroke-width="2"/><path d="M75 28 C170 82 250 92 310 88 C400 80 500 52 590 26" fill="none" stroke="#d08a1d" stroke-width="2"/><line x1="290" y1="20" x2="290" y2="140" stroke="#888" stroke-dasharray="4 3"/><g font-size="12.5"><text x="66" y="12" font-style="italic">Sai số</text><text x="600" y="156" text-anchor="end" font-style="italic">Độ phức tạp của mô hình</text><text x="500" y="112" fill="#1e5a86">Tập huấn luyện</text><text x="470" y="36" fill="#8a5a00" text-anchor="end">Tập kiểm định</text><text x="165" y="134" text-anchor="middle">Dưới khớp: cả hai đều kém</text><text x="296" y="30">Điểm chọn</text><text x="455" y="92" text-anchor="middle">Quá khớp: khoảng cách mở rộng</text></g></svg><figcaption>Hình 2.1. Sai số huấn luyện luôn giảm khi mô hình phức tạp hơn. Chỉ sai số trên dữ liệu chưa thấy mới dùng để chọn.</figcaption></figure>
+<table class="small"><tr><th>Độ chính xác</th><th class="n">Huấn luyện</th><th class="n">Kiểm định</th><th class="n">Chênh, điểm %</th><th>Đọc</th></tr>
+<tr><td>Cây 2 tầng</td><td class="n">71 %</td><td class="n">70 %</td><td class="n">1</td><td>Dưới khớp: cả hai thấp</td></tr>
+<tr><td>Cây 6 tầng, có chính quy hóa</td><td class="n">86 %</td><td class="n">83 %</td><td class="n">3</td><td><b>Chọn</b></td></tr>
+<tr><td>Cây 30 tầng</td><td class="n">97 %</td><td class="n">75 %</td><td class="n">22</td><td>Quá khớp</td></tr></table>
+<p><b>Biện pháp:</b> đơn giản hóa, chính quy hóa (REGULARISATION), dừng sớm, thêm dữ liệu đại diện, kiểm định chéo (CROSS-VALIDATION). Huấn luyện lâu hơn hoặc thêm biến làm quá khớp nặng hơn.</p>
+<h3>2.2. Ba tập dữ liệu</h3>
+<p>Tập huấn luyện (TRAINING SET) ước lượng tham số. Tập kiểm định (VALIDATION SET) chọn mô hình và siêu tham số. Tập kiểm tra (TEST SET) chỉ dùng một lần để báo cáo. Dùng tập kiểm tra để chọn đi chọn lại thì nó trở thành tập kiểm định, và kết quả báo cáo bị lạc quan.</p>
+<h3>2.3. Rò rỉ dữ liệu (DATA LEAKAGE)</h3>
+<p>Mô hình được cấp thông tin không có tại thời điểm dự báo. Kết quả kiểm thử rất đẹp, kết quả thật kém. Rò rỉ không gây lỗi chương trình nên phải kiểm tra bằng câu hỏi: <b>giá trị này đã được ghi nhận lúc ra dự báo chưa?</b></p>
+<table class="small sp"><tr><th style="width:25%">Kiểu rò rỉ</th><th>Ví dụ</th><th>Cách chặn</th></tr>
+<tr><td>Đặc trưng xảy ra sau kết quả (FEATURE LEAKAGE)</td><td>Dự báo nợ quá hạn, đặc trưng có "phí nhắc nợ đã thu"</td><td>Dựng dữ liệu đúng thời điểm (POINT-IN-TIME)</td></tr>
+<tr><td>Xáo trộn chuỗi thời gian</td><td>Ngày kiểm tra nằm giữa các ngày huấn luyện, cùng chia sẻ trung bình động 20 ngày</td><td>Kiểm định cuốn chiếu (WALK-FORWARD), chừa khoảng trống bằng cửa sổ trượt</td></tr>
+<tr><td>Tiền xử lý trên toàn bộ dữ liệu</td><td>Chuẩn hóa bằng trung bình của cả tập kiểm tra</td><td>Tính tham số chỉ trên tập huấn luyện</td></tr>
+<tr><td>Cùng một khách ở hai tập</td><td>12 dòng theo tháng của một khách bị chia ngẫu nhiên</td><td>Chia theo khách hàng</td></tr>
+<tr><td>Báo cáo tài chính công bố trễ</td><td>Dùng số quý 4 từ ngày 31/12</td><td>Gắn theo ngày công bố</td></tr></table>
+<figure><svg viewBox="0 0 640 142" width="92%"><g font-size="10.5" fill="#17302b"><text x="4" y="14" font-weight="700" fill="#0f3f63">Chia ngẫu nhiên: sai với chuỗi thời gian</text><text x="4" y="62" font-weight="700" fill="#0f3f63">Cuốn chiếu: đúng</text></g><g stroke="#fff"><rect x="120" y="22" width="500" height="16" fill="#1e5a86"/><rect x="165" y="22" width="22" height="16" fill="#e3a54a"/><rect x="248" y="22" width="22" height="16" fill="#e3a54a"/><rect x="330" y="22" width="22" height="16" fill="#e3a54a"/><rect x="452" y="22" width="22" height="16" fill="#e3a54a"/><rect x="566" y="22" width="22" height="16" fill="#e3a54a"/><rect x="120" y="70" width="200" height="14" fill="#1e5a86"/><rect x="336" y="70" width="80" height="14" fill="#e3a54a"/><rect x="120" y="88" width="300" height="14" fill="#1e5a86"/><rect x="436" y="88" width="80" height="14" fill="#e3a54a"/><rect x="120" y="106" width="400" height="14" fill="#1e5a86"/><rect x="536" y="106" width="80" height="14" fill="#e3a54a"/></g><g font-size="10"><text x="112" y="81" text-anchor="end">Lượt 1</text><text x="112" y="99" text-anchor="end">Lượt 2</text><text x="112" y="117" text-anchor="end">Lượt 3</text><rect x="120" y="128" width="10" height="10" fill="#1e5a86"/><text x="134" y="137">Huấn luyện</text><rect x="210" y="128" width="10" height="10" fill="#e3a54a"/><text x="224" y="137">Kiểm tra</text><text x="290" y="137">Khoảng trắng: bỏ để tránh chồng cửa sổ trượt</text><text x="620" y="137" text-anchor="end">Thời gian →</text></g></svg><figcaption>Hình 2.2. Cuốn chiếu chỉ dùng quá khứ để dự báo tương lai. Kết quả chênh lớn giữa hai cách là dấu hiệu rò rỉ.</figcaption></figure>
+<p>Khi đề cho hai con số, ví dụ 70 % khi xáo trộn và 52 % khi cuốn chiếu, số thấp hơn phản ánh năng lực thật. Diện tích dưới đường ROC (AUC) trên 0,95 ở bài toán hành vi khách hàng là lý do để rà đặc trưng.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Thước đo, ngưỡng và hiệu chuẩn</h2>
+<h3>3.1. Ma trận nhầm lẫn (CONFUSION MATRIX)</h3>
+<table class="small"><tr><th>20.000 giao dịch, 200 gian lận</th><th class="n">Có cảnh báo</th><th class="n">Không cảnh báo</th><th class="n">Tổng</th></tr>
+<tr><td>Gian lận thật</td><td class="n">TP = 150</td><td class="n">FN = 50</td><td class="n">200</td></tr>
+<tr><td>Hợp lệ thật</td><td class="n">FP = 250</td><td class="n">TN = 19.550</td><td class="n">19.800</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">400</td><td class="n">19.600</td><td class="n">20.000</td></tr></table>
+<p>Đề thường chỉ cho tổng, số dương thật, số cảnh báo và số bắt đúng. Điền TP trước, rồi trừ ra FP, FN, TN.</p>
+<e>"Precision" = {TP // TP + FP} = {150 // 400} = 37,5"%";; "Recall" = {TP // TP + FN} = {150 // 200} = 75,0"%";; "F1" = {2TP // 2TP + FP + FN} = {300 // 600} = 0,50</e>
+<table class="small sp"><tr><th style="width:31%">Thước đo</th><th>Câu hỏi nó trả lời</th><th>Khi nào ưu tiên</th></tr>
+<tr><td>Độ chính xác của cảnh báo (PRECISION)</td><td>Trong số bị cảnh báo, bao nhiêu là thật</td><td>Cảnh báo sai đắt: khóa tài khoản khách</td></tr>
+<tr><td>Độ bao phủ (RECALL, TPR)</td><td>Trong số thật, bắt được bao nhiêu</td><td>Bỏ sót đắt: gian lận, rửa tiền, lạm dụng thị trường</td></tr>
+<tr><td>Tỷ lệ dương tính giả (FPR – FALSE POSITIVE RATE)</td><td>Trong số vô can, bao nhiêu bị cảnh báo: 250 / 19.800 = 1,3 %</td><td>Kiểm toán công bằng, đường ROC</td></tr>
+<tr><td>Độ chính xác chung (ACCURACY)</td><td>Tỷ lệ đoán đúng tất cả: 19.700 / 20.000 = 98,5 %</td><td>Chỉ khi hai lớp cân bằng và hai loại lỗi ngang nhau</td></tr></table>
+<p><b>Mốc ngây thơ (NAIVE BASELINE):</b> không bao giờ cảnh báo cho độ chính xác chung 99,0 %, cao hơn mô hình trên, nhưng recall bằng 0. Với sự kiện hiếm, luôn tính 1 − tỷ lệ nền trước khi tin vào độ chính xác chung.</p>
+<p><b>Tỷ lệ nền (BASE RATE) kéo precision:</b> giữ recall 75 % và FPR 1,26 % nhưng tỷ lệ gian lận giảm từ 1,0 % xuống 0,5 % thì precision từ 37,5 % còn 23,0 %. Precision đo trên tập kiểm tra được làm giàu mẫu gian lận không dùng được cho vận hành.</p>
+<p>Bài toán hồi quy dùng sai số tuyệt đối trung bình (MAE) hoặc căn sai số bình phương trung bình (RMSE). Sai số 2, −2, 10 cho MAE 4,7 và RMSE 6,0: RMSE phạt nặng sai số lớn.</p>
+<h3>3.2. Chọn ngưỡng (THRESHOLD) theo chi phí và năng lực</h3>
+<p>Hạ ngưỡng thì recall tăng hoặc giữ nguyên, số cảnh báo tăng, precision thường giảm. Ngưỡng là quyết định kinh doanh.</p>
+<e>"Tổng chi phí" = "Số bỏ sót" * L + "Số cảnh báo" * c</e>
+<p class="vars"><i>L</i>: tổn thất mỗi ca bỏ sót; <i>c</i>: chi phí rà soát mỗi cảnh báo.</p>
+<p><b>Chọn giữa hai mô hình:</b> kiểm tra năng lực trước, sau đó so recall nếu bỏ sót đắt. Một phương án có thể nêu đúng rằng accuracy của mô hình kia cao hơn, nhưng dùng nó làm lý do vẫn sai.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Bốn ngưỡng, 100 ca gian lận</b><p><i>L</i> = 30 triệu đồng, <i>c</i> = 0,2 triệu đồng, năng lực rà soát tối đa 1.000 cảnh báo mỗi tháng.</p>
+<table class="small"><tr><th>Ngưỡng</th><th class="n">Cảnh báo</th><th class="n">Bắt được</th><th class="n">Precision</th><th class="n">F1</th><th class="n">Bỏ sót × <i>L</i></th><th class="n">Rà soát</th><th class="n">Tổng, triệu đồng</th></tr>
+<tr><td>0,8</td><td class="n">120</td><td class="n">48</td><td class="n">40,0 %</td><td class="n"><b>0,44</b></td><td class="n">1.560</td><td class="n">24</td><td class="n">1.584</td></tr>
+<tr><td>0,6</td><td class="n">380</td><td class="n">72</td><td class="n">18,9 %</td><td class="n">0,30</td><td class="n">840</td><td class="n">76</td><td class="n">916</td></tr>
+<tr><td><b>0,4</b></td><td class="n">950</td><td class="n">90</td><td class="n">9,5 %</td><td class="n">0,17</td><td class="n">300</td><td class="n">190</td><td class="n"><b>490</b></td></tr>
+<tr><td>0,2</td><td class="n">2.100</td><td class="n">98</td><td class="n">4,7 %</td><td class="n">0,09</td><td class="n">60</td><td class="n">420</td><td class="n">480</td></tr></table>
+<p>Ngưỡng 0,2 rẻ nhất nhưng cần 2.100 lượt rà soát, vượt năng lực. Chọn 0,4. F1 cao nhất ở 0,8, nơi chi phí lớn gấp ba.</p></div>
+<p><b>Tính nhanh theo biên:</b> chỉ hạ ngưỡng khi precision của <b>phần cảnh báo tăng thêm</b> lớn hơn <i>c</i> / <i>L</i> = 0,2 / 30 = 0,67 %. Từ 0,6 xuống 0,4: 18 / 570 = 3,2 %, nên hạ. Nếu điểm số là xác suất đã hiệu chuẩn, ngưỡng tối ưu lý thuyết chính là <i>c</i> / <i>L</i>.</p>
+<h3>3.3. Xếp hạng: ROC và AUC</h3>
+<p>AUC là xác suất một ca dương ngẫu nhiên có điểm cao hơn một ca âm ngẫu nhiên. Điểm của ba ca vỡ nợ 0,9; 0,6; 0,4 và bốn ca tốt 0,7; 0,3; 0,2; 0,1: có 12 cặp, 10 cặp xếp đúng, AUC = 0,83. Mức 0,5 tương đương đoán ngẫu nhiên. AUC chỉ phụ thuộc <b>thứ tự</b>: chia đôi mọi xác suất thì AUC không đổi. Với sự kiện rất hiếm, dùng thêm diện tích dưới đường precision–recall (PR-AUC), có mốc ngẫu nhiên bằng tỷ lệ nền.</p>
+<h3>3.4. Hiệu chuẩn (CALIBRATION)</h3>
+<p>Mô hình được hiệu chuẩn khi nhóm khách có xác suất vỡ nợ (PD) dự báo 8 % thực sự vỡ nợ khoảng 8 %.</p>
+<table class="small"><tr><th>Nhóm, mỗi nhóm dư nợ 600 tỷ đồng</th><th class="n">Mô hình M</th><th class="n">Mô hình N</th><th class="n">Thực tế</th></tr>
+<tr><td>Thấp</td><td class="n">1,5 %</td><td class="n">3,0 %</td><td class="n">3,1 %</td></tr>
+<tr><td>Trung bình</td><td class="n">4,0 %</td><td class="n">8,0 %</td><td class="n">7,8 %</td></tr>
+<tr><td>Cao</td><td class="n">10,0 %</td><td class="n">20,0 %</td><td class="n">20,3 %</td></tr>
+<tr><td>Tổn thất dự kiến, LGD 45 %, tỷ đồng</td><td class="n"><b>41,9</b></td><td class="n">83,7</td><td class="n">84,2</td></tr></table>
+<div class="two" style="align-items:center"><figure><svg viewBox="0 0 310 190" width="98%"><path d="M40 12 V160 H290" fill="none" stroke="#444" stroke-width="1.2"/><line x1="40" y1="160" x2="280" y2="16" stroke="#888" stroke-dasharray="4 3"/><polyline points="54.4,142.1 78.4,115.1 136,43.1" fill="none" stroke="#d08a1d" stroke-width="2"/><polyline points="68.8,142.1 116.8,115.1 232,43.1" fill="none" stroke="#1e5a86" stroke-width="2"/><g fill="#d08a1d"><circle cx="54.4" cy="142.1" r="3"/><circle cx="78.4" cy="115.1" r="3"/><circle cx="136" cy="43.1" r="3"/></g><g fill="#1e5a86"><circle cx="68.8" cy="142.1" r="3"/><circle cx="116.8" cy="115.1" r="3"/><circle cx="232" cy="43.1" r="3"/></g><g font-size="10.5"><text x="46" y="14" font-style="italic">Tỷ lệ vỡ nợ thực tế</text><text x="290" y="186" text-anchor="end" font-style="italic">PD dự báo</text><text x="128" y="38" text-anchor="end" fill="#8a5a00" font-weight="700">M</text><text x="240" y="54" fill="#1e5a86" font-weight="700">N</text><g text-anchor="middle" font-size="9.5"><text x="40" y="173">0</text><text x="136" y="173">10 %</text><text x="232" y="173">20 %</text></g><g text-anchor="end" font-size="9.5"><text x="36" y="103">10 %</text><text x="36" y="44">20 %</text></g></g></svg><figcaption>Hình 3.1. Điểm nằm phía trên đường chéo nghĩa là đánh giá thấp rủi ro. M xếp hạng đúng nhưng PD chỉ bằng một nửa.</figcaption></figure>
+<table class="small"><tr><th>Mục đích sử dụng</th><th>Cần</th></tr>
+<tr><td>Gọi 200 khách rủi ro nhất, chọn danh sách ưu tiên</td><td>Xếp hạng tốt: AUC</td></tr>
+<tr><td>Trích lập dự phòng, định giá lãi suất, vốn, ngưỡng <i>c</i> / <i>L</i></td><td>Xếp hạng tốt <b>và</b> hiệu chuẩn</td></tr></table></div>
+<p>Hiệu chuẩn lại (RECALIBRATION) bằng phép biến đổi đơn điệu tăng nghiêm ngặt như Platt scaling sửa mức PD mà không đổi AUC. PD thấp hơn thực tế không phải là "thận trọng"; trong tín dụng, thận trọng là PD không thấp hơn thực tế.</p>
+<h3>3.5. Con số tổng che nhóm yếu</h3>
+<table class="small"><tr><th>Nguồn văn bản</th><th class="n">Mẫu</th><th class="n">Đúng</th><th class="n">Độ chính xác</th><th class="n">Tỷ trọng khi dùng thật</th></tr>
+<tr><td>Báo chí</td><td class="n">500</td><td class="n">460</td><td class="n">92 %</td><td class="n">10 %</td></tr>
+<tr><td>Mạng xã hội</td><td class="n">250</td><td class="n">160</td><td class="n"><b>64 %</b></td><td class="n">80 %</td></tr>
+<tr><td>Báo cáo phân tích</td><td class="n">250</td><td class="n">225</td><td class="n">90 %</td><td class="n">10 %</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">1.000</td><td class="n">845</td><td class="n">84,5 %</td><td class="n"></td></tr></table>
+<p>Tính lại theo tỷ trọng sử dụng thật: 9,2 + 51,2 + 9,0 = 69,4 %. Mẫu 250 không quá nhỏ: khoảng tin cậy 95 % của 64 % là khoảng 58 % đến 70 %, vẫn xa 84,5 %. Lập luận "mẫu nhỏ nên dùng số tổng" là phương án nhiễu quen thuộc.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Trôi dạt, công bằng và giải thích</h2>
+<h3>4.1. Hai loại trôi dạt (DRIFT)</h3>
+<table class="small"><tr><th style="width:22%">Loại</th><th>Cái gì đổi</th><th>Phát hiện bằng</th><th>Phản ứng</th></tr>
+<tr><td>Trôi dữ liệu (DATA DRIFT)</td><td>Phân bố đầu vào hoặc điểm: nhiều khách trẻ hơn, đòn bẩy cao hơn</td><td>PSI, thống kê đầu vào; có ngay, không cần nhãn</td><td>Rà nhóm mới, kiểm tra hiệu suất trên nhóm đó</td></tr>
+<tr><td>Trôi khái niệm (CONCEPT DRIFT)</td><td>Quan hệ giữa đầu vào và kết quả: cùng hồ sơ nhưng vỡ nợ nhiều hơn</td><td>AUC, tỷ lệ vỡ nợ thực tế trên dự báo; phải chờ nhãn</td><td>Hiệu chuẩn lại hoặc xây lại, thẩm định lại</td></tr></table>
+<h3>4.2. Chỉ số ổn định tổng thể (PSI – POPULATION STABILITY INDEX)</h3>
+<e>"PSI" = Σ(a_i - e_i) * ln{a_i // e_i}</e>
+<p class="vars"><i>a<sub>i</sub></i>: tỷ trọng nhóm <i>i</i> hiện tại; <i>e<sub>i</sub></i>: tỷ trọng trên mẫu xây dựng. Cả hai ở dạng thập phân.</p>
+<table class="small"><tr><th>Nhóm điểm</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">PSI</th></tr>
+<tr><td>Mẫu xây dựng</td><td class="n">20 %</td><td class="n">20 %</td><td class="n">20 %</td><td class="n">20 %</td><td class="n">20 %</td><td class="n"></td></tr>
+<tr><td>Quý A</td><td class="n">15 %</td><td class="n">18 %</td><td class="n">20 %</td><td class="n">22 %</td><td class="n">25 %</td><td class="n"></td></tr>
+<tr><td>Đóng góp quý A</td><td class="n">0,0144</td><td class="n">0,0021</td><td class="n">0</td><td class="n">0,0019</td><td class="n">0,0112</td><td class="n"><b>0,030</b></td></tr>
+<tr><td>Quý B</td><td class="n">10 %</td><td class="n">15 %</td><td class="n">20 %</td><td class="n">25 %</td><td class="n">30 %</td><td class="n"></td></tr>
+<tr><td>Đóng góp quý B</td><td class="n">0,0693</td><td class="n">0,0144</td><td class="n">0</td><td class="n">0,0112</td><td class="n">0,0405</td><td class="n"><b>0,135</b></td></tr></table>
+<p>Mỗi số hạng không âm vì hiệu và logarit cùng dấu. Quy ước phổ biến trong chấm điểm tín dụng: dưới 0,10 ổn định; 0,10 đến 0,25 theo dõi; trên 0,25 dịch chuyển lớn. Đây là kinh nghiệm thực hành, không phải chuẩn bắt buộc; đề cho ngưỡng khác thì dùng ngưỡng của đề. Thay 20 vào chỗ 0,20 làm PSI lớn gấp 100 lần.</p>
+<table class="small"><tr><th></th><th>Hiệu suất giữ nguyên</th><th>Hiệu suất giảm rõ</th></tr>
+<tr><td><b>PSI thấp</b></td><td>Tiếp tục giám sát</td><td>Trôi khái niệm: rà soát, xây lại, thẩm định độc lập</td></tr>
+<tr><td><b>PSI cao</b></td><td>Trôi dữ liệu chưa gây hại: tìm nguyên nhân, theo dõi sát</td><td>Có thể cả hai: hạn chế sử dụng trong khi xử lý</td></tr></table>
+<p>Trước khi kết luận hiệu suất giảm, xem số ca dương trong mẫu: 4.000 khoản vay có 200 ca vỡ nợ khác hẳn mẫu chỉ có 8 ca. <b>Phản ứng sai thường gặp:</b> coi thẩm định là việc làm một lần; tự động huấn luyện lại mỗi đêm rồi đưa thẳng vào vận hành không người rà soát; gọi hiện tượng này là quá khớp.</p>
+<h3>4.3. Thước đo công bằng</h3>
+<table class="small"><tr><th>Nhóm</th><th class="n">Hồ sơ</th><th class="n">Đủ tín nhiệm</th><th class="n">Được duyệt</th><th class="n">Đủ tín nhiệm và được duyệt</th></tr>
+<tr><td>Nhóm 1</td><td class="n">1.000</td><td class="n">800</td><td class="n">680</td><td class="n">640</td></tr>
+<tr><td>Nhóm 2</td><td class="n">500</td><td class="n">350</td><td class="n">260</td><td class="n">245</td></tr></table>
+<table class="small"><tr><th style="width:35%">Tiêu chí</th><th>Công thức</th><th class="n">Nhóm 1</th><th class="n">Nhóm 2</th><th>Kết quả</th></tr>
+<tr><td>Ngang bằng tỷ lệ duyệt (DEMOGRAPHIC PARITY)</td><td>Được duyệt / Hồ sơ</td><td class="n">68,0 %</td><td class="n">52,0 %</td><td>Tỷ số 0,76</td></tr>
+<tr><td>Cơ hội ngang nhau (EQUAL OPPORTUNITY)</td><td>Đủ tín nhiệm được duyệt / Đủ tín nhiệm</td><td class="n">80,0 %</td><td class="n">70,0 %</td><td>Chênh 10 điểm</td></tr>
+<tr><td>Tỷ lệ duyệt nhầm (FPR)</td><td>Không đủ mà được duyệt / Không đủ tín nhiệm</td><td class="n">20,0 %</td><td class="n">10,0 %</td><td>Chênh 10 điểm</td></tr>
+<tr><td>Ngang bằng dự báo (PREDICTIVE PARITY)</td><td>Đủ tín nhiệm được duyệt / Được duyệt</td><td class="n">94,1 %</td><td class="n">94,2 %</td><td><b>Gần bằng</b></td></tr></table>
+<p>Cân bằng cả hai tỷ lệ TPR và FPR gọi là cân bằng sai số (EQUALISED ODDS). Mô hình trên đạt một tiêu chí và trượt ba tiêu chí. Nguyên nhân nằm trong đẳng thức nối ba thước đo với tỷ lệ nền:</p>
+<e>"FPR" = {p // 1 - p} * {1 - "PPV" // "PPV"} * "TPR"</e>
+<p class="vars"><i>p</i>: tỷ lệ ca dương trong nhóm (ở đây 80 % và 70 %); PPV: precision. Nhóm 2: 2,333 × 0,0612 × 0,70 = 10,0 %.</p>
+<p>Khi <i>p</i> hai nhóm khác nhau và mô hình không hoàn hảo, không thể vừa bằng precision vừa bằng cả TPR và FPR. Vì vậy phải <b>chọn trước</b> tiêu chí theo loại thiệt hại và giải trình được. Câu nói "mọi tiêu chí đều đạt" chỉ dựa vào một cột là sai.</p>
+<div class="box warn"><b class="t">Đọc kỹ "dương" là gì</b><p>Có đề đặt dương là được duyệt, có đề đặt dương là bị gắn cờ rủi ro. Trường hợp sau, FPR là tỷ lệ người trả nợ tốt bị từ chối nhầm, tức thiệt hại rơi vào khách. Tỷ số tỷ lệ duyệt lấy nhóm bất lợi chia nhóm thuận lợi, nên nhỏ hơn 1. Mốc 0,80 là quy ước tuyển dụng của Mỹ (FOUR-FIFTHS RULE), không phải chuẩn tín dụng Việt Nam.</p></div>
+<h3>4.4. Biến đại diện và kiểm thử cặp</h3>
+<p>Bỏ giới tính và tuổi khỏi đầu vào không loại bỏ được thiên lệch. Quận cư trú, loại điện thoại, khung giờ giao dịch có thể là biến đại diện (PROXY). Phải đo ở <b>đầu ra</b>, theo nhóm, và lưu dữ liệu nhân khẩu học riêng chỉ để kiểm toán, đúng căn cứ xử lý dữ liệu cá nhân.</p>
+<p><b>Kiểm thử phản thực tế (COUNTERFACTUAL TEST)</b> cô lập ảnh hưởng của mô hình: tạo các cặp đầu vào giống hệt, chỉ khác tên và giới tính, rồi so đầu ra. Ví dụ 500 cặp: 80 cặp chỉ hồ sơ nữ bị gọi là "thận trọng", 20 cặp chỉ hồ sơ nam. Nếu mô hình trung lập, hai số phải xấp xỉ nhau. Thống kê (80 − 20)² / (80 + 20) = 36, vượt xa 3,84, nên lệch có ý nghĩa ở mức 5 %. So điểm trung bình của khách nam và nữ hiện có không cô lập được, vì hai nhóm khác nhau thật. Hỏi thẳng mô hình có thiên vị không thì không phải phép thử.</p>
+<h3>4.5. Khả năng giải thích (EXPLAINABILITY)</h3>
+<table class="small sp"><tr><th style="width:27%">Loại</th><th>Trả lời</th><th>Người dùng</th></tr>
+<tr><td>Toàn cục (GLOBAL)</td><td>Biến nào quan trọng nhất trên toàn danh mục</td><td>Hội đồng mô hình, thẩm định</td></tr>
+<tr><td>Cục bộ (LOCAL)</td><td>Vì sao <b>khách này</b> nhận kết quả này, yếu tố nào, theo chiều nào</td><td>Khách hàng, tuân thủ, xử lý khiếu nại</td></tr>
+<tr><td>Phản thực tế (COUNTERFACTUAL)</td><td>Thay đổi tối thiểu nào làm mô hình đổi kết quả</td><td>Tư vấn cho khách, sau khi kiểm tra khả thi</td></tr></table>
+<p>Giá trị SHAP chia chênh lệch giữa dự báo của một khách và mức cơ sở cho từng biến. Phải cộng <b>cả số dương và số âm</b>.</p>
+<e>"Dự báo" = "Giá trị cơ sở" + Σ"SHAP"_i = 5,0 + 2,8 + 1,6 - 0,9 - 0,5 = 8,0"%"</e>
+<figure><svg viewBox="0 0 640 150" width="78%"><g font-size="12.5" text-anchor="middle"><line x1="30" y1="124" x2="615" y2="124" stroke="#888"/><rect x="50" y="64" width="66" height="60" fill="#7fa7c9"/><rect x="146" y="30.4" width="66" height="33.6" fill="#c0563f"/><rect x="242" y="11.2" width="66" height="19.2" fill="#c0563f"/><rect x="338" y="11.2" width="66" height="10.8" fill="#5f8f6b"/><rect x="434" y="22" width="66" height="6" fill="#5f8f6b"/><rect x="530" y="28" width="66" height="96" fill="#1e5a86"/><g stroke="#888" stroke-dasharray="3 2"><path d="M116 64H146M212 30.4H242M308 11.2H338M404 22H434M500 28H530"/></g><g font-weight="700"><text x="83" y="59">5,0</text><text x="179" y="51" fill="#fff">+2,8</text><text x="275" y="25" fill="#fff">+1,6</text><text x="371" y="34">−0,9</text><text x="467" y="40">−0,5</text><text x="563" y="78" fill="#fff">8,0</text></g><text x="83" y="139">Cơ sở</text><text x="179" y="139">Dư nợ ký quỹ</text><text x="275" y="139">Lỗ gần đây</text><text x="371" y="139">Tuổi tài khoản</text><text x="467" y="139">Thu nhập</text><text x="563" y="139">PD của khách</text></g></svg><figcaption>Hình 4.1. SHAP của một khách, đơn vị điểm phần trăm PD. Đỏ đẩy PD lên, xanh lá kéo xuống.</figcaption></figure>
+<ul><li>SHAP mô tả <b>mô hình</b>, không chứng minh nhân quả. Không được nói "đưa dư nợ ký quỹ về 0 thì PD giảm đúng 2,8 điểm": khi một biến đổi, đóng góp của biến khác cũng đổi.</li>
+<li>Nhiều thư viện trả SHAP theo log-odds. Khi đó không cộng trực tiếp vào phần trăm.</li>
+<li>Câu trả lời cho khách: các yếu tố chính, chiều tác động, cách đề nghị xem xét lại, đã kiểm tra độ ổn định và có nhân viên duyệt. Mã nguồn, biểu đồ toàn cục hoặc "mô hình đúng 92 %" không giải thích quyết định cụ thể.</li></ul>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Mô hình ngôn ngữ lớn, RAG và tinh chỉnh</h2>
+<h3>5.1. Token và cửa sổ ngữ cảnh (CONTEXT WINDOW)</h3>
+<p>Mô hình đọc và viết theo token, là mẩu từ hoặc ký tự. Số token khác số từ và khác nhau giữa các mô hình. Trong bài thi, cửa sổ ngữ cảnh giới hạn <b>tổng</b> đầu vào và đầu ra:</p>
+<e>"Chỉ dẫn" + "Tài liệu" + "Lịch sử hội thoại" + "Đầu ra dự kiến" ≤ "Cửa sổ"</e>
+<p>Cửa sổ 32.000: chỉ dẫn 1.500, tài liệu 24.000, lịch sử 5.000, đầu ra 2.500, tổng 33.000, vượt 1.000 dù đầu vào mới 30.500. Khắc phục: rút gọn, chia đoạn (CHUNKING) rồi tóm tắt từng phần, hoặc chỉ truy xuất đoạn liên quan. Tham số temperature chỉ chỉnh độ ngẫu nhiên của cách chọn từ, không nén văn bản và không tăng độ đúng.</p>
+<p>Tài liệu 45.000 token, đoạn 1.000 token, chồng lấn 200: số đoạn = (45.000 − 200) / (1.000 − 200) = 56.</p>
+<h3>5.2. Véc‑tơ nhúng (EMBEDDING) và độ tương đồng cosine</h3>
+<p>Văn bản được đổi thành véc‑tơ sao cho nội dung gần nghĩa có hướng gần nhau. Tìm kiếm ngữ nghĩa so <b>hướng</b>, không so độ dài.</p>
+<e>cos(q, d) = {q · d // |q| * |d|}</e>
+<div class="two" style="align-items:center"><figure><svg viewBox="0 0 310 150" width="98%"><defs><marker id="vA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1e5a86"/></marker><marker id="vB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#d08a1d"/></marker></defs><path d="M20 10 V130 H300" fill="none" stroke="#444" stroke-width="1"/><g stroke="#d08a1d" stroke-width="2" marker-end="url(#vB)"><line x1="20" y1="130" x2="52" y2="34"/><line x1="20" y1="130" x2="276" y2="130"/></g><line x1="20" y1="130" x2="212" y2="34" stroke="#1e5a86" stroke-width="1.6" marker-end="url(#vA)"/><line x1="20" y1="130" x2="84" y2="98" stroke="#1e5a86" stroke-width="4"/><g font-size="11" font-weight="700"><text x="86" y="114" fill="#0f3f63">q (2, 1)</text><text x="216" y="32" fill="#0f3f63">A (6, 3)</text><text x="56" y="30" fill="#8a5a00">B (1, 3)</text><text x="238" y="122" fill="#8a5a00">C (8, 0)</text></g></svg><figcaption>Hình 5.1. A cùng hướng với q dù dài gấp ba.</figcaption></figure>
+<table class="small"><tr><th>q = (2, 1)</th><th class="n">Tích vô hướng</th><th class="n">Cosine</th></tr>
+<tr><td>A = (6, 3)</td><td class="n">15</td><td class="n"><b>1,00</b></td></tr>
+<tr><td>B = (1, 3)</td><td class="n">5</td><td class="n">0,71</td></tr>
+<tr><td>C = (8, 0)</td><td class="n"><b>16</b></td><td class="n">0,89</td></tr></table></div>
+<p>Tích vô hướng chọn C, cosine chọn A. Tính nhanh: véc‑tơ là bội dương của <i>q</i> luôn có cosine bằng 1. Nếu mọi véc‑tơ đã chuẩn hóa độ dài 1 thì hai cách xếp hạng như nhau.</p>
+<h3>5.3. Tạo sinh tăng cường truy xuất (RAG – RETRIEVAL-AUGMENTED GENERATION)</h3>
+<figure data-flow="Chuẩn bị|chia đoạn, gắn ngày hiệu lực, quyền xem, tạo véc‑tơ > Truy xuất|lấy các đoạn gần câu hỏi nhất theo quyền > Ghép|đưa đoạn vào ngữ cảnh > Trả lời|chỉ dựa vào đoạn, dẫn nguồn > Kiểm tra|đối chiếu trích dẫn, từ chối khi thiếu"><figcaption>Hình 5.2. Kiến thức nằm ở kho tài liệu, cập nhật kho là cập nhật câu trả lời, không cần huấn luyện lại.</figcaption></figure>
+<p>Khi RAG trả lời sai, xác định lỗi ở đâu trước khi sửa. Đoạn đúng <b>không</b> nằm trong kết quả truy xuất: sửa cách chia đoạn, chỉ mục, tài liệu hết hiệu lực. Đoạn đúng <b>có</b> trong ngữ cảnh mà câu trả lời vẫn sai: sửa phần tạo sinh và kiểm tra trích dẫn. RAG giảm ảo giác nhưng không loại bỏ: mô hình vẫn có thể diễn giải sai đoạn đúng.</p>
+<h3>5.4. Chọn RAG, tinh chỉnh hay cách khác</h3>
+<table class="small sp"><tr><th style="width:37%">Dấu hiệu trong đề</th><th style="width:22%">Chọn</th><th>Lý do</th></tr>
+<tr><td>Kiến thức thay đổi thường xuyên, phải dẫn nguồn, phân quyền theo tài liệu</td><td>RAG</td><td>Thiếu <b>kiến thức</b></td></tr>
+<tr><td>Mọi thông tin có sẵn trong đầu vào; cần hành vi, định dạng cố định; ví dụ lặp lại tốn token; có nhiều mẫu gán nhãn</td><td>Tinh chỉnh (FINE-TUNING)</td><td>Cần <b>hành vi</b> ổn định</td></tr>
+<tr><td>Chưa thử gì, khối lượng nhỏ</td><td>Câu lệnh trước</td><td>Rẻ nhất, sửa được ngay</td></tr>
+<tr><td>Một con số sống: biểu phí, lãi suất, số dư</td><td>Gọi công cụ (TOOL USE) tới cơ sở dữ liệu</td><td>Cần <b>giá trị chính xác hiện tại</b></td></tr>
+<tr><td>Huấn luyện từ đầu</td><td>Hầu như không</td><td>Chi phí rất lớn, vẫn không cập nhật hằng ngày</td></tr></table>
+<p><b>Bẫy:</b> "Có rất nhiều dữ liệu" không tự dẫn tới RAG. "Muốn mô hình biết tài liệu công ty" không tự dẫn tới tinh chỉnh.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Hoàn vốn của tinh chỉnh</b><p>300.000 email mỗi tháng, mỗi lần gửi 2.500 token ví dụ, giá giả định 1 USD mỗi triệu token đầu vào. Tinh chỉnh tốn 1.800 USD một lần, làm phí gọi mô hình tăng 150 USD mỗi tháng.</p>
+<e>"Tiết kiệm ròng" = {300.000 * 2.500 // 1.000.000} * 1 - 150 = 600 "USD mỗi tháng";; "Hoàn vốn" = {1.800 // 600} = 3 "tháng"</e></div>
+<h3>5.5. Ảo giác (HALLUCINATION, còn gọi là CONFABULATION)</h3>
+<p>Mô hình sinh chuỗi từ có xác suất cao theo ngữ cảnh, không tra cứu sự thật. Khi thiếu dữ liệu, nó vẫn có thể viết một câu trôi chảy có số lẻ và tên nguồn. Giọng văn chắc chắn không phải bằng chứng. Đây không phải lỗi tra nhầm bản ghi, cũng không phải cố ý lừa.</p>
+<table class="small sp"><tr><th style="width:27%">Dạng</th><th>Ví dụ</th><th>Cách kiểm</th></tr>
+<tr><td>Bịa số hoặc nguồn</td><td>Dẫn một báo cáo không tồn tại</td><td>Mở nguồn gốc</td></tr>
+<tr><td>Thêm nguyên nhân</td><td>"Lợi nhuận tăng <b>nhờ</b> chi phí lãi vay giảm" khi bảng không có chi phí lãi vay</td><td>Tìm từng mệnh đề trong nguồn</td></tr>
+<tr><td>Tính sai</td><td>Lẫn phần trăm với điểm phần trăm, sai mẫu số</td><td>Tính lại bằng mã lệnh</td></tr>
+<tr><td>Đúng cũ, sai nay</td><td>Biểu phí năm trước</td><td>Kiểm ngày hiệu lực</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.2. Bốn nhận định, một ảo giác</b><p>Nguồn: doanh thu 3.200 lên 3.680; biên gộp 28,0 % xuống 26,6 %; tồn kho 1.250 lên 1.500. Bản tóm tắt viết: doanh thu tăng 15 % (480 / 3.200, đúng); biên gộp giảm 1,4 điểm phần trăm (đúng); tồn kho tăng 20 % (250 / 1.250, đúng) <b>do chuẩn bị mùa cao điểm</b> (không có trong nguồn). Phần sai là lý giải, không phải con số.</p></div>
+<p><b>Chạy lặp nhiều lần (SELF-CONSISTENCY):</b> kết quả khác nhau là tín hiệu cần kiểm tra. Kết quả giống nhau chỉ làm giảm nghi ngờ, không chứng minh đúng, vì mô hình có thể lặp lại cùng một lỗi. Kết quả khác nhau cũng không chứng minh tài liệu thiếu điều khoản. Bằng chứng cuối cùng là trích nguyên văn kèm số trang.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Tác tử AI và an ninh</h2>
+<h3>6.1. Chatbot, quy trình cố định, tác tử</h3>
+<table class="small"><tr><th style="width:21%"></th><th>Ai quyết bước tiếp theo</th><th>Dùng khi</th></tr>
+<tr><td>Chatbot một lượt</td><td>Không có bước tiếp theo, không có công cụ</td><td>Hỏi đáp, soạn thảo</td></tr>
+<tr><td>Quy trình cố định (WORKFLOW)</td><td>Mã lệnh, theo trình tự định sẵn</td><td>Các bước giống nhau mỗi lần, cần dự đoán được</td></tr>
+<tr><td>Tác tử (AI AGENT)</td><td>LLM tự chọn bước và công cụ, lặp đến khi xong hoặc gặp điều kiện dừng</td><td>Số bước không biết trước, cần linh hoạt, có hàng rào</td></tr></table>
+<p>Chọn cấu trúc đơn giản nhất đạt yêu cầu. Lập 300 báo cáo hằng tháng cùng bốn bước là quy trình cố định: mã lệnh lấy dữ liệu và tính toán, LLM chỉ viết lời bình, chương trình đối chiếu từng con số trước khi phát hành. <span class="src">Nguồn: Anthropic, Building effective agents, truy cập 22/12/2026.</span></p>
+<h3>6.2. Lỗi thường nằm ở công cụ</h3>
+<p>Tác tử chỉ biết công cụ qua phần mô tả. Mô tả phải nêu đơn vị, múi giờ, loại giá, ý nghĩa khi trả về rỗng. Công cụ trả thêm trường giúp nhận ra tình huống bất thường.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Giá chưa điều chỉnh</b><p>Công cụ mô tả "Returns closing price". Giá đầu kỳ 48.000 đồng, cuối kỳ 42.000 đồng; giữa kỳ trả cổ tức bằng cổ phiếu 20 %. Tác tử báo −12,5 %.</p>
+<e>"Giá đầu kỳ điều chỉnh" = {48.000 // 1,20} = 40.000;; "Tỷ suất sinh lời" = {42.000 // 40.000} - 1 = 5,0"%"</e>
+<p>Sửa gốc: mô tả ghi rõ giá đã hay chưa điều chỉnh và trả thêm trường <code>adjusted_close</code>. Nhắc mô hình "kiểm tra kỹ" hoặc đổi sang mô hình lớn hơn không tạo ra dữ liệu bị thiếu.</p></div>
+<h3>6.3. Độ tin cậy qua nhiều lần chạy</h3>
+<e>"pass@k" = 1 - (1 - p)^k;; "pass^k" = p^k</e>
+<p class="vars"><i>p</i>: xác suất thành công một lần, các lần độc lập. pass@k: ít nhất một lần đúng. pass^k: mọi lần đều đúng.</p>
+<figure data-bars="1 lần=90,0/90,0;2 lần=99,0/81,0;3 lần=99,9/72,9;5 lần=100,0/59,0;8 lần=100,0/43,0" data-legend="pass@k/pass^k" data-unit="%, với p = 90 %"><figcaption>Hình 6.1. Cùng một tác tử, hai thước đo đi ngược chiều. Giá trị 100,0 là đã làm tròn.</figcaption></figure>
+<p>Công cụ gợi ý để người chọn một bản tốt: dùng pass@k. Vận hành tự động cần đúng mọi lần: dùng pass^k. Chuỗi 10 bước, mỗi bước đúng 98 %, chỉ hoàn tất đúng 0,98<sup>10</sup> = 81,7 %. Muốn 4 lần chạy đều đúng với xác suất 95 % thì mỗi lần phải đạt 0,95<sup>1/4</sup> = 98,7 %.</p>
+<h3>6.4. Chèn lệnh (PROMPT INJECTION) và quyền hạn</h3>
+<p>LLM đọc chỉ dẫn và dữ liệu trong cùng một ngữ cảnh, nên một câu ẩn trong email, trang web hoặc tệp đính kèm có thể được làm theo. Rủi ro cao nhất khi có đủ ba yếu tố: <b>đọc nội dung bên ngoài</b>, <b>tiếp cận dữ liệu riêng tư</b>, <b>có khả năng gửi hoặc sửa</b>. Bỏ một yếu tố thì hậu quả giảm mạnh.</p>
+<table class="small sp"><tr><th style="width:46%">Kiểm soát hiệu quả, nằm ngoài mô hình</th><th>Không đủ khi đứng một mình</th></tr>
+<tr><td>Coi nội dung bên ngoài là dữ liệu không tin cậy</td><td>Câu "không làm theo chỉ dẫn trong email" trong lời nhắc hệ thống</td></tr>
+<tr><td>Đặc quyền tối thiểu (LEAST PRIVILEGE): chỉ đọc theo mặc định</td><td>Đặt temperature bằng 0</td></tr>
+<tr><td>Người phê duyệt khi đổi thông tin khách, gửi dữ liệu, chuyển tiền</td><td>Đổi sang mô hình lớn hơn</td></tr>
+<tr><td>Danh sách người nhận cho phép, giới hạn số bước, nhật ký mọi lần gọi công cụ</td><td>Bộ lọc từ khóa</td></tr></table>
+<p>Danh mục rủi ro của OWASP cho ứng dụng LLM xếp chèn lệnh ở vị trí LLM01 trong cả bản 2025 và 2026. Quyền hạn quá mức (EXCESSIVE AGENCY) là LLM06 ở bản 2025 và LLM03 ở bản 2026. <span class="src">Nguồn: genai.owasp.org cho bản 2025; bản 2026 chỉ đọc qua bài tóm tắt của Cloud Security Alliance. Truy cập 22/12/2026.</span></p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Đánh giá, người duyệt và triển khai</h2>
+<h3>7.1. Định nghĩa đúng, sai trước khi đo</h3>
+<p>Đổi cách hỏi làm lật nhiều kết luận nghĩa là <b>nhiệm vụ chưa được định nghĩa</b>. Viết tiêu chí có ví dụ đạt và không đạt, cho chuyên gia gán nhãn, rồi đo độ khớp. Không chọn cách hỏi cho ra ít cờ hơn, không lấy trung bình hai cách hỏi.</p>
+<p>Độ khớp thô bị đẩy lên khi một loại nhãn chiếm đa số, nên dùng hệ số kappa (COHEN'S KAPPA). Ví dụ 200 thông điệp, khớp 88 %, chuyên gia gắn cờ 20 %, mô hình gắn cờ 24 %:</p>
+<e>p_e = 0,20 * 0,24 + 0,80 * 0,76 = 0,656;; κ = {0,88 - 0,656 // 1 - 0,656} = 0,65</e>
+<h3>7.2. Bộ kiểm thử hồi quy (REGRESSION TEST SET)</h3>
+<p>Mỗi thay đổi lời nhắc, mô hình, tài liệu hoặc công cụ là một lần phát hành phần mềm. Trước khi phát hành, chạy lại bộ câu hỏi cố định có đáp án đã duyệt, đặt điều kiện đạt <b>theo từng chủ đề</b>. Nút phản hồi của khách và bảng theo dõi chỉ phát hiện sau khi khách đã nhận câu trả lời sai. Mỗi lỗi thật gặp trong vận hành được thêm vào bộ kiểm thử.</p>
+<table class="small"><tr><th>Chỉ số</th><th class="n">Bản hiện tại</th><th class="n">Bản đề xuất</th><th>Đọc</th></tr>
+<tr><td>Hội thoại không cần nhân viên (CONTAINMENT)</td><td class="n">58 %</td><td class="n">74 %</td><td>Không cho biết trả lời đúng hay sai</td></tr>
+<tr><td>Trả lời đúng, 400 câu</td><td class="n">95 %</td><td class="n">89 %</td><td>Số câu sai: 20 lên 44</td></tr>
+<tr><td>Sai về ký quỹ, phí</td><td class="n">3</td><td class="n">18</td><td><b>Điều kiện chặn phát hành</b></td></tr>
+<tr><td>Điểm hài lòng, thang 5</td><td class="n">4,0</td><td class="n">4,2</td><td>Khách không biết mình nhận tin sai</td></tr></table>
+<h3>7.3. Chấm điểm có trọng số</h3>
+<p>Lỗi nghiêm trọng trừ 10, lỗi nhỏ trừ 1, mỗi điểm phần trăm thiếu bao phủ trừ 2. Mô hình P: 3 nặng, 4 nhẹ, 94 % cho 30 + 4 + 12 = 46. Mô hình Q: 1 nặng, 9 nhẹ, 91 % cho 10 + 9 + 18 = 37. Mô hình R: 2 nặng, 2 nhẹ, 97 % cho 20 + 2 + 6 = <b>28</b>. Chọn R, dù Q ít lỗi nặng nhất. Áp đúng quy tắc của đề, không chọn theo một cột nổi bật.</p>
+<h3>7.4. Người duyệt (HUMAN IN THE LOOP) phải được đo</h3>
+<p><b>Thiên kiến tự động hóa (AUTOMATION BIAS):</b> người duyệt tin đầu ra của máy và thôi kiểm tra. Đây là lỗi của <b>người dùng</b>, khác quá khớp và trôi dạt là vấn đề của mô hình hoặc dữ liệu. </p>
+<table class="small"><tr><th style="width:34%">Dấu hiệu duyệt hình thức</th><th>Cách đo và sửa</th></tr>
+<tr><td>Thời gian duyệt quá ngắn</td><td>Bản 900 từ, tốc độ đọc giả định 200 từ mỗi phút cần 4,5 phút; trung vị thực tế 40 giây là không đọc hết</td></tr>
+<tr><td>Gần như không sửa gì</td><td>Tỷ lệ chấp thuận cao không chứng minh chất lượng. Kiểm tra lại độc lập một mẫu ngẫu nhiên các bản đã duyệt</td></tr>
+<tr><td>Không biết khả năng phát hiện</td><td>Cài lỗi thử (SEEDED ERRORS): cài 40, bắt 26, tỷ lệ phát hiện 65 %</td></tr>
+<tr><td>Vẫn duyệt khi dữ liệu bị thiếu</td><td>Hệ thống chặn duyệt và cảnh báo khi nguồn vào thiếu</td></tr></table>
+<p>Nếu người duyệt tìm được 13 lỗi thật với tỷ lệ phát hiện 65 %, số lỗi thật ước khoảng 13 / 0,65 = 20, còn khoảng 7 lỗi lọt qua. Danh mục đối chiếu từng con số với nguồn có tác dụng hơn yêu cầu "duyệt kỹ". Một LLM thứ hai luôn đồng ý không phải lớp kiểm soát.</p>
+<h3>7.5. Định tuyến theo độ tự tin và lỗi còn lại</h3>
+<figure><svg viewBox="0 0 640 118" width="92%"><defs><marker id="rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g fill="#e7eff6" stroke="#1e5a86"><rect x="4" y="38" width="120" height="42" rx="6"/><rect x="170" y="4" width="286" height="46" rx="6"/><rect x="170" y="68" width="286" height="46" rx="6"/><rect x="502" y="38" width="134" height="42" rx="6"/></g><g stroke="#555" stroke-width="1.4" marker-end="url(#rt)"><line x1="124" y1="52" x2="168" y2="30"/><line x1="124" y1="66" x2="168" y2="90"/><line x1="456" y1="28" x2="500" y2="50"/><line x1="456" y1="90" x2="500" y2="68"/></g><g font-size="10.5" text-anchor="middle" fill="#17302b"><g font-weight="700" fill="#0f3f63"><text x="64" y="55">8.000 hồ sơ</text><text x="313" y="22">Tự tin cao: 6.400, tự động nhận</text><text x="313" y="86">Tự tin thấp: 1.600, người duyệt</text><text x="569" y="55">Còn 132 lỗi</text></g><text x="64" y="70">AI trích xuất</text><text x="313" y="39">Lỗi 1,5 %, còn nguyên 96 lỗi</text><text x="313" y="103">Lỗi 15 % là 240, bắt được 85 %, còn 36 lỗi</text><text x="569" y="70">132 / 8.000 = 1,65 %</text></g></svg><figcaption>Hình 7.1. Người duyệt chỉ sửa được lỗi trong nhánh họ xem.</figcaption></figure>
+<e>"Tỷ lệ lỗi còn lại" = s * e_1 + (1 - s) * e_2 * (1 - d)</e>
+<p class="vars"><i>s</i>: tỷ trọng tự động nhận; <i>e</i><sub>1</sub>, <i>e</i><sub>2</sub>: tỷ lệ lỗi hai nhánh; <i>d</i>: tỷ lệ phát hiện của người duyệt.</p>
+<p>Trước khi duyệt có 336 lỗi, 4,2 %. Nhánh tự động góp 96 / 132 = 73 % số lỗi còn lại, nên thuê thêm người duyệt nhánh thấp không giúp nhiều. Phải nâng ngưỡng tự tin hoặc lấy mẫu kiểm tra nhánh tự động.</p>
+<h3>7.6. Mẫu không có lỗi: quy tắc số 3 (RULE OF THREE)</h3>
+<p>Mẫu ngẫu nhiên <i>n</i> bản ghi không có lỗi nào. Cận trên 95 % của tỷ lệ lỗi xấp xỉ 3 / <i>n</i>, suy từ (1 − <i>p</i>)<sup><i>n</i></sup> = 0,05.</p>
+<p>Kiểm 150 trong 5.000 bản ghi, không lỗi: cận trên 2,0 %, tức tới khoảng 100 bản ghi. Muốn khẳng định dưới 1 % cần khoảng 300 bản ghi không lỗi. Ba kết luận sai: "0 lỗi", "tối đa 1 / 150", "không nói được gì". Quy tắc cần mẫu ngẫu nhiên và mẫu có từ khoảng 30 bản ghi.</p>
+<h3>7.7. Ra mắt theo giai đoạn</h3>
+<figure data-flow="Thử ngoại tuyến|bộ kiểm thử theo chủ đề > Chạy ẩn (SHADOW)|trả lời truy vấn thật, khách không thấy > Mở nhỏ (CANARY)|ví dụ 5 % khách, ngưỡng rút lui định trước > Mở rộng|25 %, rồi 100 %"><figcaption>Hình 7.2. Ở mọi bước, vượt ngưỡng thì rút lui (ROLLBACK) về bản cũ. Tiêu chí dừng viết trước khi mở.</figcaption></figure>
+<p>Gắn nhãn "beta" không chuyển trách nhiệm sang khách. Chờ tỷ lệ lỗi bằng 0 cũng sai, vì điều kiện đó không đạt được và vẫn bỏ sót câu hỏi thật.</p>
+<h3>7.8. Đọc chỉ số sau cập nhật</h3>
+<table class="small"><tr><th>Quan sát</th><th>Hai cách hiểu</th><th>Dữ liệu phân định</th></tr>
+<tr><td>Chuyển nhân viên (ESCALATION) giảm</td><td>Giải quyết tốt hơn, hoặc giữ khách không cho chuyển</td><td>Số lượt mỗi hội thoại, khiếu nại, liên hệ lại</td></tr>
+<tr><td>Tỷ lệ "thích" tăng</td><td>Khách hài lòng hơn, hoặc ít người không hài lòng còn chấm điểm</td><td>Tỷ lệ hội thoại được chấm</td></tr>
+<tr><td>Khiếu nại tăng</td><td>Chất lượng giảm, hoặc nhiều người dùng hơn</td><td>Khiếu nại trên 1.000 hội thoại</td></tr></table>
+<p>Khi một chỉ số trở thành mục tiêu tối ưu, nó mất dần giá trị đo lường. Kết luận đúng thường là: <b>đọc mẫu hội thoại trước khi tin chỉ số</b>, không phải tuyên bố thành công cũng không phải bỏ hết dữ liệu.</p>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Chi phí và độ trễ</h2>
+<h3>8.1. Chi phí một khối lượng công việc</h3>
+<e>"Chi phí" = "Số yêu cầu" * {"Token vào" * g_v + "Token ra" * g_r // 1.000.000}</e>
+<p class="vars"><i>g<sub>v</sub></i>, <i>g<sub>r</sub></i>: giá mỗi triệu token vào và ra. Đơn giá trong chương là giả định; bài thi luôn cho giá.</p>
+<p>2.500 báo cáo, 12.000 token vào, 600 token ra, giá 2 và 10 USD: vào 30 triệu × 2 = 60; ra 1,5 triệu × 10 = 15; tổng 75 USD.</p>
+<h3>8.2. Bốn đòn bẩy</h3>
+<table class="small sp"><tr><th style="width:23%">Đòn bẩy</th><th>Cơ chế</th><th>Dùng khi</th><th>Không dùng khi</th></tr>
+<tr><td>Xử lý theo lô (BATCH)</td><td>Gửi gộp, nhận sau, giá thấp hơn</td><td>Chờ được nhiều giờ: tóm tắt ban đêm</td><td>Khách đang chờ trả lời</td></tr>
+<tr><td>Bộ nhớ đệm lời nhắc (PROMPT CACHING)</td><td>Dùng lại phần đầu giống hệt nhau</td><td>Cùng một sổ tay dài trong mọi yêu cầu</td><td>Phần đầu thay đổi mỗi lần</td></tr>
+<tr><td>Định tuyến mô hình (MODEL ROUTING)</td><td>Câu dễ sang mô hình nhỏ, câu khó sang mô hình lớn</td><td>Đa số câu dễ, có kiểm tra chất lượng</td><td>Tỷ lệ chạy lại rất cao</td></tr>
+<tr><td>Rút ngắn đầu vào, đầu ra</td><td>Truy xuất đoạn liên quan</td><td>Tài liệu dài, câu hỏi hẹp</td><td>Cắt mất nội dung cần</td></tr></table>
+<p>Ví dụ thực tế về biểu giá: Claude API giảm 50 % cho xử lý theo lô, đa số lô xong trong 1 giờ. Ghi đệm 5 phút tính 1,25 lần giá đầu vào, 1 giờ tính 2 lần; đọc đệm từ 0,1 lần trở xuống tùy mô hình. <span class="src">Nguồn: platform.claude.com, mục Batch processing và Prompt caching, truy cập 22/12/2026.</span></p>
+<h3>8.3. Bộ nhớ đệm: thứ tự quyết định</h3>
+<p>Bộ đệm khớp theo <b>tiền tố</b>, từ ký tự đầu tiên. Dấu thời gian hoặc câu hỏi đứng trước sổ tay làm mọi yêu cầu khác nhau ngay từ đầu, nên không khớp được. Thứ tự đúng: phần cố định, điểm đánh dấu đệm, rồi mới đến dấu thời gian và câu hỏi.</p>
+<div class="ex"><b class="t">Ví dụ 8.1</b><p>Sổ tay 20.000 token, câu hỏi 500 token, 5.000 lượt mỗi ngày, giá vào 2 USD mỗi triệu token; ghi đệm 1,25 lần, đọc đệm 0,1 lần; 1 % lượt phải ghi lại. Bỏ qua chi phí đầu ra.</p>
+<table class="small"><tr><th>Khoản</th><th>Cách tính</th><th class="n">USD mỗi ngày</th></tr>
+<tr><td>Không đệm</td><td>5.000 × 20.500 = 102,5 triệu × 2</td><td class="n">205,0</td></tr>
+<tr><td>Ghi đệm</td><td>50 × 20.000 = 1 triệu × 2,5</td><td class="n">2,5</td></tr>
+<tr><td>Đọc đệm</td><td>4.950 × 20.000 = 99 triệu × 0,2</td><td class="n">19,8</td></tr>
+<tr><td>Câu hỏi</td><td>5.000 × 500 = 2,5 triệu × 2</td><td class="n">5,0</td></tr>
+<tr><td><b>Có đệm</b></td><td>Giảm 86,7 %</td><td class="n"><b>27,3</b></td></tr></table>
+<p>Hòa vốn ngay từ lượt thứ hai: 1,25 + 0,1 = 1,35, nhỏ hơn 2 lần giá thường.</p></div>
+<h3>8.4. Định tuyến lớn – nhỏ</h3>
+<e>"Chi phí mỗi truy vấn" = s * c_n + (1 - s) * c_l + s * r * c_l;; "Độ trễ bình quân" = s * t_n + (1 - s) * t_l + s * r * t_l</e>
+<p class="vars"><i>s</i>: tỷ trọng gửi mô hình nhỏ; <i>r</i>: tỷ lệ phải chạy lại trên mô hình lớn; <i>c</i>, <i>t</i>: chi phí và thời gian; chỉ số <i>n</i> nhỏ, <i>l</i> lớn.</p>
+<p>40.000 truy vấn; lớn 0,030 USD và 8 giây; nhỏ 0,003 USD và 1,5 giây; <i>s</i> = 80 %, <i>r</i> = 5 %. Chi phí 96 + 240 + 48 = <b>384 USD</b>, so với 1.200 USD nếu chỉ dùng mô hình lớn. Độ trễ 1,20 + 1,60 + 0,32 = <b>3,12 giây</b>. Lượt chạy lại cộng vào <b>cả</b> chi phí và thời gian, và vẫn phải trả lượt mô hình nhỏ. Độ trễ bình quân che đuôi: 4 % khách ở đây chờ 9,5 giây, nên theo dõi thêm phân vị 95 và 99.</p>
+<h3>8.5. Tổng chi phí gồm chi phí của lỗi</h3>
+<e>"Tổng chi phí" = "Chi phí mô hình và kiểm soát" + "Số lượng" * "Tỷ lệ lỗi" * "Chi phí mỗi lỗi"</e>
+<div class="ex"><b class="t">Ví dụ 8.2. 20.000 tài liệu, hạn 5 ngày, ngân sách mô hình 700 USD, mỗi lỗi 0,80 USD</b>
+<table class="small"><tr><th>Cấu hình</th><th class="n">Phí mỗi bản</th><th class="n">Lỗi</th><th class="n">Bản mỗi ngày</th><th class="n">Phí mô hình</th><th class="n">Phí lỗi</th><th class="n">Tổng</th><th>Ràng buộc</th></tr>
+<tr><td>Lớn, tức thời</td><td class="n">0,050</td><td class="n">2 %</td><td class="n">6.000</td><td class="n">1.000</td><td class="n">320</td><td class="n">1.320</td><td>Vượt ngân sách</td></tr>
+<tr><td>Nhỏ, tức thời</td><td class="n">0,006</td><td class="n">10 %</td><td class="n">15.000</td><td class="n">120</td><td class="n">1.600</td><td class="n">1.720</td><td>Đạt</td></tr>
+<tr><td><b>Nhỏ, có chuyển cấp</b></td><td class="n">0,014</td><td class="n">3 %</td><td class="n">5.000</td><td class="n">280</td><td class="n">480</td><td class="n"><b>760</b></td><td>Đạt, 4,0 ngày</td></tr>
+<tr><td>Lớn, theo lô</td><td class="n">0,025</td><td class="n">2 %</td><td class="n">3.500</td><td class="n">500</td><td class="n">320</td><td class="n">820</td><td>Trễ hạn, 5,7 ngày</td></tr></table>
+<p>Mô hình rẻ nhất cho tổng chi phí cao nhất.</p></div>
+<p>Cùng công thức dùng để chọn <b>biện pháp kiểm soát ảo giác</b>. 10.000 câu hỏi mỗi tháng, mỗi câu sai tốn 25 USD:</p>
+<figure data-bars="Không kiểm soát, sai 3 %=7.500/0;RAG, sai 1 %=2.500/400;Gọi công cụ, sai 0,2 %=500/1.100;Người duyệt mọi câu=0/4.000" data-legend="Phí lỗi/Phí kiểm soát" data-unit="USD mỗi tháng"><figcaption>Hình 8.1. Tổng lần lượt 7.500; 2.900; 1.600; 4.000. Gọi công cụ thắng dù có phí cố định cao hơn RAG và vẫn còn lỗi.</figcaption></figure>
+</section>
+
+<section id="c9" class="run">
+<h2>Chương 9. Quản trị và khung pháp lý</h2>
+<h3>9.1. Bộ kiểm soát tối thiểu</h3>
+<table class="small sp"><tr><th style="width:25%">Thành phần</th><th>Nội dung</th><th>Phương án sai hay gặp</th></tr>
+<tr><td>Danh mục mô hình (MODEL INVENTORY)</td><td>Mục đích, chủ sở hữu, phiên bản, dữ liệu, ngày rà soát; gồm cả công cụ AI mua ngoài</td><td>"Chỉ soạn văn bản nên là phần mềm văn phòng"</td></tr>
+<tr><td>Phân tầng rủi ro (RISK TIERING)</td><td>Theo hậu quả với khách, quy mô, mức tự động; tầng cao kiểm soát chặt hơn</td><td>Một mức kiểm soát cho mọi mô hình</td></tr>
+<tr><td>Thẩm định độc lập (INDEPENDENT VALIDATION)</td><td>Người thẩm định khách quan, đủ năng lực và đủ thẩm quyền để yêu cầu sửa</td><td>Đội phát triển tự duyệt vì hiểu rõ nhất</td></tr>
+<tr><td>Chủ sở hữu chịu trách nhiệm</td><td>Một người có tên, thuộc bộ phận kinh doanh sử dụng</td><td>"Nhà cung cấp chịu trách nhiệm"</td></tr>
+<tr><td>Giám sát và nhật ký</td><td>Hiệu suất, trôi dạt, sự cố, thay đổi phiên bản</td><td>Thẩm định một lần là đủ</td></tr></table>
+<h3>9.2. Mô hình của bên thứ ba (THIRD-PARTY MODEL)</h3>
+<p>Mua mô hình không chuyển được trách nhiệm. Bốn việc: yêu cầu tài liệu đủ hiểu mục đích, dữ liệu, giới hạn; thẩm định trên dữ liệu và nhóm khách <b>của mình</b>; quy định trong hợp đồng về thay đổi phiên bản, sự cố, chấm dứt; giám sát liên tục. "Chính xác 98 %" là tuyên bố cần kiểm chứng: nếu tỷ lệ vỡ nợ là 2 % thì mô hình không làm gì cũng đạt 98 %. Từ chối mọi mô hình không có mã nguồn cũng quá mức.</p>
+<h3>9.3. AI ngầm (SHADOW AI) và lưu vết</h3>
+<p>Nhân viên dán bản nháp báo cáo vào tài khoản AI cá nhân làm thông tin chưa công bố ra khỏi tầm kiểm soát, dù không có dữ liệu khách hàng. Cấm bằng một email không giải quyết nhu cầu. Phản ứng đúng gồm bốn phần: công cụ được duyệt có kiểm soát dữ liệu, chính sách phân loại dữ liệu, đào tạo, giám sát.</p>
+<p>Trao đổi của chatbot với khách là <b>kênh truyền đạt của công ty</b>. Để dựng lại một câu trả lời khi có khiếu nại sau nhiều tháng, mỗi bản ghi cần: thời điểm, câu hỏi, câu trả lời, phiên bản mô hình, phiên bản lời nhắc, đoạn tài liệu đã truy xuất, công cụ đã gọi, việc chuyển nhân viên. Thời hạn lưu theo chính sách lưu trữ, không theo nhu cầu gỡ lỗi.</p>
+<h3>9.4. Khung tham chiếu và pháp luật</h3>
+<table class="small sp"><tr><th style="width:27%">Văn bản</th><th>Nội dung cần nhớ</th></tr>
+<tr><td>Luật Trí tuệ nhân tạo 134/2025/QH15, hiệu lực 01/3/2026</td><td>Điều 9: ba mức rủi ro cao, trung bình, thấp. Điều 10: nhà cung cấp tự phân loại trước khi đưa vào sử dụng; mức trung bình và cao phải thông báo cho Bộ Khoa học và Công nghệ. Điều 11: người dùng phải nhận biết được khi đang tương tác với AI. Điều 13, 14: hệ thống rủi ro cao phải đánh giá sự phù hợp, lưu nhật ký, bảo đảm con người giám sát và can thiệp được; giải trình không buộc tiết lộ mã nguồn. Điều 35: hệ thống tài chính vận hành trước ngày hiệu lực có 18 tháng để tuân thủ. <span class="src">Đọc toàn văn trên bản đăng của LuatVietnam.</span></td></tr>
+<tr><td>Quyết định 33/2026/QĐ-TTg, danh mục AI rủi ro cao</td><td>Lĩnh vực ngân hàng có hai hệ thống: tự động thực hiện giao dịch điện tử và tự động quyết định cấp tín dụng. Hệ thống tài chính vận hành trước 15/8/2026 phải tuân thủ trước 01/9/2027. <span class="src">Chỉ đọc bản tóm tắt trên moj.gov.vn, chưa đọc toàn văn.</span></td></tr>
+<tr><td>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực 01/01/2026</td><td>Điều 30: xử lý dữ liệu cá nhân bằng AI phải đúng mục đích, có bảo mật, phân quyền và phân loại rủi ro. <span class="src">Chỉ đọc bản tóm tắt.</span></td></tr>
+<tr><td>SR 26-2 của Cục Dự trữ Liên bang Mỹ, 17/4/2026</td><td>Thay SR 11-7 năm 2011 về quản trị rủi ro mô hình. Giữ các ý chính: phản biện hiệu quả, thẩm định, giám sát, danh mục mô hình, thẩm định cả mô hình mua ngoài; mức độ theo tính trọng yếu. AI tạo sinh và tác tử <b>nằm ngoài phạm vi</b>, nhưng tổ chức vẫn phải tự đặt kiểm soát phù hợp. <span class="src">Đọc các phần chính trên federalreserve.gov, chưa đọc từng dòng.</span></td></tr>
+<tr><td>Đạo luật AI của EU, Phụ lục III</td><td>Chấm điểm tín dụng cá nhân là rủi ro cao; phát hiện gian lận tài chính được loại trừ. Quy định (EU) 2026/1744 lùi ngày áp dụng nhóm này sang 02/12/2027. <span class="src">Phụ lục đọc tại trang của Ủy ban châu Âu; ngày áp dụng chỉ đọc qua bản tóm tắt của các hãng luật.</span></td></tr>
+<tr><td>NIST AI RMF 1.0</td><td>Khung tự nguyện, bốn chức năng: quản trị (GOVERN), lập bản đồ (MAP), đo lường (MEASURE), quản lý (MANAGE). <span class="src">Viết theo kiến thức chung, chưa mở văn bản gốc.</span></td></tr></table>
+<p class="small">Các nguồn đã mở được truy cập ngày 22/12/2026. Câu hỏi soạn trước tháng 4/2026 có thể vẫn dẫn SR 11-7; nguyên tắc cần dùng để chọn đáp án không đổi.</p>
+<h3>9.5. Trình tự chọn đáp án cho câu quản trị</h3>
+<ol><li>Loại phương án chuyển trách nhiệm cho nhà cung cấp, khách hàng hoặc nhãn "beta".</li>
+<li>Loại phương án cực đoan: cấm hết, không làm gì, tin tuyệt đối, chờ hoàn hảo.</li>
+<li>Loại phương án đặt toàn bộ kiểm soát <b>bên trong</b> mô hình.</li>
+<li>Chọn phương án có đủ: người chịu trách nhiệm, kiểm tra độc lập, giám sát sau triển khai, tương xứng với rủi ro.</li></ol>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Cảnh báo ký quỹ và trợ lý khách hàng tại Chứng khoán Lam Giang</h2>
+<p class="lead">Công ty Chứng khoán Lam Giang (giả định) có 5.000 tài khoản ký quỹ. Mô hình cảnh báo dự báo xác suất khách mất khả năng bổ sung ký quỹ trong 90 ngày. Kết quả kiểm tra ngoài thời gian (OUT-OF-TIME): 300 ca xấu, tỷ lệ nền 6 %.</p>
+<table class="small"><tr><th>Nhóm PD</th><th class="n">Tài khoản</th><th class="n">PD bình quân</th><th class="n">Ca xấu dự báo</th><th class="n">Ca xấu thực tế</th><th class="n">Tỷ lệ thực tế</th></tr>
+<tr><td>A: từ 20 %</td><td class="n">300</td><td class="n">45,0 %</td><td class="n">135,0</td><td class="n">132</td><td class="n">44,0 %</td></tr>
+<tr><td>B: 10–20 %</td><td class="n">400</td><td class="n">14,0 %</td><td class="n">56,0</td><td class="n">58</td><td class="n">14,5 %</td></tr>
+<tr><td>C: 5–10 %</td><td class="n">800</td><td class="n">7,0 %</td><td class="n">56,0</td><td class="n">54</td><td class="n">6,8 %</td></tr>
+<tr><td>D: dưới 5 %</td><td class="n">3.500</td><td class="n">1,5 %</td><td class="n">52,5</td><td class="n">56</td><td class="n">1,6 %</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">5.000</td><td class="n">6,0 %</td><td class="n">299,5</td><td class="n">300</td><td class="n">6,0 %</td></tr></table>
+<h3>C.1. Rò rỉ và hiệu chuẩn</h3>
+<p>Bản đầu tiên có AUC 0,97 vì dùng biến "số lần bán giải chấp trong 90 ngày tới", chỉ biết sau khi sự kiện xảy ra. Bỏ biến này, AUC còn 0,79. Bảng trên cho tỷ số thực tế trên dự báo 300 / 299,5 = 1,00 và từng nhóm đều sát, nên PD dùng được cho dự phòng. Dư nợ bình quân 300 triệu đồng, LGD 20 %:</p>
+<e>"Tổn thất dự kiến" = 299,5 * 300 * 20"%" = 17.970 "triệu đồng" ≈ 18,0 "tỷ đồng"</e>
+<h3>C.2. Chọn ngưỡng</h3>
+<p>Mỗi ca bỏ sót tốn thêm 20 triệu đồng so với xử lý sớm; mỗi cảnh báo tốn 2 triệu đồng để liên hệ và lập phương án. Năng lực 800 cảnh báo mỗi quý.</p>
+<table class="small"><tr><th>Cảnh báo từ</th><th class="n">Số cảnh báo</th><th class="n">Bắt được</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Accuracy</th><th class="n">Tổng, triệu đồng</th></tr>
+<tr><td>PD 20 %</td><td class="n">300</td><td class="n">132</td><td class="n">44,0 %</td><td class="n">44,0 %</td><td class="n"><b>0,44</b></td><td class="n"><b>93,3 %</b></td><td class="n">3.960</td></tr>
+<tr><td><b>PD 10 %</b></td><td class="n">700</td><td class="n">190</td><td class="n">27,1 %</td><td class="n">63,3 %</td><td class="n">0,38</td><td class="n">87,6 %</td><td class="n"><b>3.600</b></td></tr>
+<tr><td>PD 5 %</td><td class="n">1.500</td><td class="n">244</td><td class="n">16,3 %</td><td class="n">81,3 %</td><td class="n">0,27</td><td class="n">73,8 %</td><td class="n">4.120</td></tr></table>
+<p>Chọn PD 10 %. Kết quả khớp lý thuyết <i>c</i> / <i>L</i> = 2 / 20 = 10 % vì PD đã hiệu chuẩn. Nhóm C có tỷ lệ 6,8 %, dưới 10 %, nên cảnh báo thêm nhóm này không đáng. F1 và accuracy đều chọn sai ngưỡng.</p>
+<h3>C.3. Giải thích và công bằng</h3>
+<p>Khách K có PD 14,0 %: cơ sở 6,0; tỷ lệ sử dụng ký quỹ +5,5; tập trung một mã +3,0; biến động danh mục +1,0; tuổi tài khoản −1,5. Nhân viên nói với khách hai yếu tố đẩy mạnh nhất và chiều tác động, không hứa "giảm dư nợ thì PD giảm 5,5 điểm".</p>
+<table class="small"><tr><th>Nhóm tuổi</th><th class="n">Tài khoản</th><th class="n">Ca xấu</th><th class="n">Cảnh báo</th><th class="n">Bắt đúng</th><th class="n">Recall</th><th class="n">Precision</th><th class="n">FPR</th></tr>
+<tr><td>Dưới 30</td><td class="n">1.500</td><td class="n">120</td><td class="n">330</td><td class="n">84</td><td class="n">70,0 %</td><td class="n">25,5 %</td><td class="n"><b>17,8 %</b></td></tr>
+<tr><td>Từ 30</td><td class="n">3.500</td><td class="n">180</td><td class="n">370</td><td class="n">106</td><td class="n">58,9 %</td><td class="n">28,6 %</td><td class="n"><b>8,0 %</b></td></tr></table>
+<p>Precision gần nhau nhưng khách trẻ không có vấn đề bị cảnh báo nhầm gấp 2,2 lần. Mức độ thiệt hại phụ thuộc hành động: nếu cảnh báo chỉ dẫn tới cuộc gọi tư vấn, thiệt hại nhỏ; nếu tự động cắt hạn mức, thiệt hại lớn. Quyết định: chỉ dùng cảnh báo để liên hệ, cắt hạn mức phải có người duyệt; rà các biến đại diện cho tuổi như kênh mở tài khoản.</p>
+<h3>C.4. Kịch bản bất lợi: hai quý sau</h3>
+<table class="small"><tr><th></th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">Tổng</th></tr>
+<tr><td>Tỷ trọng mẫu xây dựng</td><td class="n">6 %</td><td class="n">8 %</td><td class="n">16 %</td><td class="n">70 %</td><td class="n">100 %</td></tr>
+<tr><td>Tỷ trọng hiện tại</td><td class="n">9 %</td><td class="n">11 %</td><td class="n">20 %</td><td class="n">60 %</td><td class="n">100 %</td></tr>
+<tr><td>Đóng góp PSI</td><td class="n">0,0122</td><td class="n">0,0096</td><td class="n">0,0089</td><td class="n">0,0154</td><td class="n"><b>0,046</b></td></tr></table>
+<ul><li>PSI 0,046 dưới 0,10: phân bố điểm ổn định theo quy ước. AUC giảm từ 0,79 xuống 0,70 và tỷ số thực tế trên dự báo 1,60: <b>trôi khái niệm</b>.</li>
+<li>Dự phòng thiếu (630 − 394,5) × 300 × 20 % = 14.130 triệu đồng, khoảng 14,1 tỷ đồng.</li>
+<li>Cảnh báo ở ngưỡng cũ là 20 % × 5.000 = 1.000, vượt năng lực 800. Trước mắt xếp theo PD, xử lý 800 khách cao nhất và xin thêm nguồn lực.</li>
+<li>Hiệu chuẩn lại sửa được mức PD, không sửa được phần AUC mất. Cần xây lại, thẩm định độc lập, rồi chạy song song.</li></ul>
+<figure data-bars="Lúc thẩm định=299,5/300;Hai quý sau=394,5/630" data-legend="Ca xấu dự báo/Ca xấu thực tế" data-unit="tài khoản"><figcaption>Hình C.1. Mô hình bắt được một phần rủi ro tăng, nhưng thực tế gấp 1,60 lần dự báo.</figcaption></figure>
+<h3>C.5. Trợ lý trả lời khách</h3>
+<p>12.000 câu hỏi mỗi tháng về lãi suất và quy tắc ký quỹ, mỗi câu sai tốn 600 nghìn đồng.</p>
+<table class="small"><tr><th>Kiểm soát</th><th class="n">Tỷ lệ sai</th><th class="n">Phí lỗi, triệu đồng</th><th class="n">Phí kiểm soát</th><th class="n">Tổng</th></tr>
+<tr><td>Chỉ RAG</td><td class="n">1,5 %</td><td class="n">108,0</td><td class="n">8,0</td><td class="n">116,0</td></tr>
+<tr><td><b>RAG và công cụ tra lãi suất</b></td><td class="n">0,3 %</td><td class="n">21,6</td><td class="n">22,0</td><td class="n"><b>43,6</b></td></tr>
+<tr><td>Người duyệt mọi câu, 6 nghìn đồng mỗi câu</td><td class="n">0,0 %</td><td class="n">0,0</td><td class="n">72,0</td><td class="n">72,0</td></tr></table>
+<p>Nhà cung cấp đưa bằng chứng "200 câu mẫu, không câu nào sai". Theo quy tắc số 3, cận trên là 1,5 %, chưa đủ để tin mức 0,3 %. Muốn khẳng định dưới 0,5 % cần khoảng 600 câu không lỗi.</p>
+<div class="box"><b class="t">Quyết định của hội đồng mô hình</b><ol><li>Mô hình ký quỹ: tầng rủi ro cao, ngưỡng PD 10 %, chỉ dùng để liên hệ; sau hai quý chuyển sang xây lại.</li>
+<li>Điều kiện kích hoạt rà soát: PSI trên 0,10, hoặc thực tế trên dự báo ngoài khoảng 0,8–1,25, hoặc AUC giảm quá 0,05. Ba mức này do Lam Giang tự đặt.</li>
+<li>Trợ lý: quyền chỉ đọc, câu trả lời về lãi suất lấy từ công cụ, 600 câu kiểm thử trước mỗi lần cập nhật, mở 5 % khách trước.</li>
+<li>Lưu hội thoại cùng phiên bản mô hình, lời nhắc và nguồn. Trợ lý tự giới thiệu là AI ngay đầu hội thoại.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Công thức và lưu ý</th></tr>
+<tr><td>Precision · Recall · FPR</td><td>TP / (TP + FP) · TP / (TP + FN) · FP / (FP + TN)</td></tr>
+<tr><td>F1 · Accuracy</td><td>2TP / (2TP + FP + FN) · (TP + TN) / Tổng; so với 1 − tỷ lệ nền</td></tr>
+<tr><td>Tổng chi phí của ngưỡng</td><td>FN × <i>L</i> + Cảnh báo × <i>c</i>; hạ ngưỡng khi precision biên &gt; <i>c</i> / <i>L</i></td></tr>
+<tr><td>AUC</td><td>Số cặp dương – âm xếp đúng / Tổng số cặp; không đo mức xác suất</td></tr>
+<tr><td>Hiệu chuẩn · Tổn thất dự kiến</td><td>Thực tế / Dự báo theo nhóm, gần 1 · PD × LGD × Dư nợ</td></tr>
+<tr><td>PSI</td><td>Σ(a − e) × ln(a / e), dạng thập phân; quy ước 0,10 và 0,25</td></tr>
+<tr><td>Công bằng</td><td>Tỷ số tỷ lệ duyệt · chênh TPR · chênh FPR · chênh precision</td></tr>
+<tr><td>SHAP</td><td>Dự báo = Cơ sở + tổng mọi SHAP, kể cả số âm</td></tr>
+<tr><td>Cửa sổ ngữ cảnh</td><td>Token vào + Token ra ≤ Cửa sổ</td></tr>
+<tr><td>Cosine</td><td>q · d / (|q| × |d|)</td></tr>
+<tr><td>pass@k · pass^k</td><td>1 − (1 − p)<sup>k</sup> · p<sup>k</sup></td></tr>
+<tr><td>Lỗi còn lại</td><td>s × e<sub>1</sub> + (1 − s) × e<sub>2</sub> × (1 − d)</td></tr>
+<tr><td>Quy tắc số 3</td><td>Không lỗi trong n mẫu: cận trên 95 % khoảng 3 / n</td></tr>
+<tr><td>Chi phí LLM</td><td>Yêu cầu × (Vào × g<sub>v</sub> + Ra × g<sub>r</sub>) / 1.000.000</td></tr>
+<tr><td>Định tuyến</td><td>s × nhỏ + (1 − s) × lớn + s × r × lớn, cho cả chi phí và độ trễ</td></tr>
+<tr><td>Tổng chi phí AI</td><td>Mô hình + Kiểm soát + Số lượng × Tỷ lệ lỗi × Chi phí mỗi lỗi</td></tr></table>
+<h3>D.2. Quyết định nhanh</h3>
+<table class="small sp"><tr><th style="width:44%">Nếu đề nói</th><th>Chọn</th></tr>
+<tr><td>Kiến thức đổi hằng ngày, cần dẫn nguồn</td><td>RAG</td></tr>
+<tr><td>Hành vi cố định, ví dụ lặp lại đắt, có nhãn</td><td>Tinh chỉnh</td></tr>
+<tr><td>Con số sống, công thức quy định</td><td>Công cụ, bộ quy tắc</td></tr>
+<tr><td>Các bước giống nhau mỗi lần</td><td>Quy trình cố định, không dùng tác tử</td></tr>
+<tr><td>PD dùng để trích lập</td><td>Mô hình hiệu chuẩn tốt, AUC bằng nhau là chưa đủ</td></tr>
+<tr><td>PSI thấp, AUC giảm</td><td>Trôi khái niệm, xây lại</td></tr>
+<tr><td>Điểm kiểm thử quá đẹp</td><td>Tìm rò rỉ trước</td></tr>
+<tr><td>Email có chỉ dẫn ẩn</td><td>Quyền chỉ đọc và người phê duyệt</td></tr></table>
+<h3>D.3. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn. Thời gian gợi ý 15 phút.</p>
+<ol class="small">
+<li>A bank tests a fraud model on 8.000 payments, 100 of them fraudulent. It raises 250 alerts, 80 correct. Which is right? A. Precision 80 %, recall 32 % · B. Precision 32 %, recall 80 %, accuracy above the never-alert baseline · C. Precision 32 %, recall 80 %, accuracy below the never-alert baseline · D. Precision 32 %, recall 80 %, F1 0,56.</li>
+<li>100 ca gian lận. Mỗi ca bỏ sót tốn 50 triệu đồng, mỗi cảnh báo 0,5 triệu đồng, tối đa 1.000 cảnh báo. Ngưỡng X: 300 cảnh báo, bắt 80. Ngưỡng Y: 900, bắt 92. Ngưỡng Z: 1.600, bắt 97. Chọn: A. X, precision cao nhất · B. Y, tổng 850 triệu đồng · C. Z, tổng 950 triệu đồng · D. Z, recall cao nhất.</li>
+<li>Two PD models have equal AUC. Model S predicts 6 % for a band that defaults at 6,2 %; model T predicts 2,5 %. For loan pricing, choose: A. T, it is more prudent · B. Either, AUC is equal · C. S, its probabilities match outcomes · D. Neither until AUC differs.</li>
+<li>Phân bố điểm từ 30 %, 40 %, 30 % thành 20 %, 40 %, 40 %. PSI là: A. 0,000 · B. 0,069 · C. 0,200 · D. 6,931.</li>
+<li>Mô hình dự báo khách đóng tài khoản trong tháng tới có AUC 0,98. Đặc trưng nào đáng nghi nhất? A. Số lệnh 90 ngày trước · B. Tuổi tài khoản · C. Phí đóng tài khoản đã thu · D. Số dư tiền đầu tháng.</li>
+<li>Nhóm P: 600 hồ sơ, duyệt 270, 300 đủ tín nhiệm trong đó 240 được duyệt. Nhóm Q: 400 hồ sơ, duyệt 120, 150 đủ tín nhiệm trong đó 105 được duyệt. Nhận định đúng: A. Tỷ số tỷ lệ duyệt 1,50; TPR bằng nhau · B. Tỷ số 0,67; chênh TPR 10 điểm · C. Tỷ số 0,67; TPR bằng nhau · D. Tỷ số 0,44; chênh TPR 10 điểm.</li>
+<li>Query (3, 1). Notes: K (2, 1), L (6, 2), M (9, 0). Ranked by cosine similarity, first is: A. K · B. L · C. M · D. L and M tie.</li>
+<li>Trợ lý cần trả lời "lãi suất ký quỹ hôm nay" chính xác tuyệt đối theo hệ thống lõi. Thiết kế tốt nhất: A. Tinh chỉnh hằng tháng · B. Tăng cửa sổ ngữ cảnh · C. Gọi công cụ tra cơ sở dữ liệu lãi suất · D. Đặt temperature bằng 0.</li>
+<li>An agent succeeds in 92 % of independent runs. Operations needs all four daily runs correct. The relevant figure is: A. 92,0 % · B. 71,6 % · C. 99,996 % · D. 68,0 %.</li>
+<li>10.000 hồ sơ: 90 % tự động nhận, lỗi 1 %; 10 % qua người duyệt, lỗi 30 %, người bắt được 80 %. Tỷ lệ lỗi còn lại: A. 0,6 % · B. 0,9 % · C. 1,5 % · D. 3,9 %.</li>
+<li>Kiểm ngẫu nhiên 120 trong 6.000 bản ghi, không có lỗi. Với độ tin cậy 95 %, số bản ghi lỗi có thể tới khoảng: A. 0 · B. 50 · C. 150 · D. 300.</li>
+<li>50.000 queries; small model 0,001 USD and 1 s, large 0,010 USD and 5 s. 70 % go to the small model, 4 % of those are rerun on the large one. Cost and mean latency: A. 185 USD; 2,20 s · B. 199 USD; 2,20 s · C. 199 USD; 2,34 s · D. 500 USD; 5,00 s.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>Accuracy 97,6 % &lt; 98,75 %; F1 0,46</td><td>7</td><td>B</td><td>L = 2q nên cosine 1; tích vô hướng chọn nhầm M</td></tr>
+<tr><td>2</td><td>B</td><td>X 1.150; Y 850; Z 950 và vượt 1.000</td><td>8</td><td>C</td><td>Giá trị sống lấy từ hệ thống gốc</td></tr>
+<tr><td>3</td><td>C</td><td>Định giá cần mức PD đúng</td><td>9</td><td>B</td><td>0,92⁴; C là pass@4; D là 1 − 4 × 8 %</td></tr>
+<tr><td>4</td><td>B</td><td>0,0405 + 0 + 0,0288</td><td>10</td><td>C</td><td>90 + 1.000 × 30 % × 20 % = 150</td></tr>
+<tr><td>5</td><td>C</td><td>Phát sinh sau khi đã đóng tài khoản</td><td>11</td><td>C</td><td>3 / 120 = 2,5 % × 6.000</td></tr>
+<tr><td>6</td><td>B</td><td>30 % / 45 %; 80 % và 70 %</td><td>12</td><td>C</td><td>35 + 150 + 14; 0,70 + 1,50 + 0,14</td></tr></table>
+<div class="keep"><h3>D.4. Sơ đồ tư duy</h3>
+<figure data-mind="AI trong tài chính|quyết định · bằng chứng · trách nhiệm;Bài toán|nhãn và biến mục tiêu quyết định loại|định nghĩa trước, thuật toán sau;Dữ liệu|chỉ dùng thông tin có lúc dự báo|chuỗi thời gian: cuốn chiếu;Thước đo|sự kiện hiếm: không dùng accuracy|ngưỡng theo chi phí và năng lực;Xác suất|AUC là thứ tự, hiệu chuẩn là mức|PSI là đầu vào, AUC là quan hệ;Công bằng, giải thích|đo ở đầu ra, chọn tiêu chí trước|SHAP không phải nhân quả;LLM và tác tử|kiến thức dùng RAG, hành vi dùng tinh chỉnh|quyền tối thiểu, người phê duyệt;Đánh giá|kiểm thử hồi quy, chạy ẩn, mở nhỏ|đo cả người duyệt;Chi phí và quản trị|cộng chi phí của lỗi|danh mục, thẩm định độc lập, lưu vết"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc va bo cuc phuong an, theo quant.di */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('msup,msub,msubsup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;
+ const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}else if(/^ms/.test(p.localName)&&tx(p.firstElementChild)===')')d++;L.unshift(p);p=p.previousElementSibling}
+ L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){if(p.localName==='mo'&&tx(p)==='(')d++;if(p.localName==='mo'&&tx(p)===')'&&--d===0)break;if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='|'){m.setAttribute('stretchy','false');m.setAttribute('lspace','0');m.setAttribute('rspace','0');m.setAttribute('form','prefix')}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(/^(\u0394|ln|cos|TP|FP|FN|TN)$/.test(tx(m)))m.setAttribute('mathvariant','normal')});
+document.querySelectorAll('#cd ol.small>li').forEach(l=>{const m=/^([\s\S]*?)\s*A\. ([\s\S]*?) \u00B7 B\. ([\s\S]*?) \u00B7 C\. ([\s\S]*?) \u00B7 D\. ([\s\S]*?)\.?\s*$/.exec(l.innerHTML);if(!m)return;
+ const o=m.slice(2),k=Math.max(...o.map(x=>x.replace(/<[^>]+>/g,'').length));l.style.breakInside='avoid';
+ l.innerHTML=m[1]+'<div style="display:grid;grid-template-columns:repeat('+(k<20?4:k<46?2:1)+',1fr);column-gap:8pt">'+o.map((x,i)=>'<span>'+'ABCD'[i]+'. '+x+'</span>').join('')+'</div>'});
+})();
+</script></body></html>

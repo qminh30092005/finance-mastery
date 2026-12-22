@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Công nghệ giao dịch chứng khoán</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.36}table{font-size:10pt;line-height:1.28;margin:4pt 0 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}figure[data-bars] svg{width:74%}.src{display:block;margin:3pt 0 5pt;text-transform:none;letter-spacing:0;font-size:9pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>Công nghệ giao dịch<br>chứng khoán</h1>
+<div class="en">SECURITIES TRADING TECHNOLOGY</div>
+<p style="margin-top:18pt;max-width:122mm">Sách theo một lệnh từ lúc nhập, qua kiểm soát rủi ro, khớp định kỳ hoặc khớp liên tục, đến ký quỹ và thanh toán bù trừ. Mỗi cơ chế đi kèm quy tắc tính tay dùng được trong bài thi có giới hạn thời gian.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Quy định của HOSE, HNX, UPCoM · Loại lệnh · Khớp định kỳ · Khớp liên tục và sổ lệnh · Ký quỹ · Bù trừ, DvP · Kiểm soát trước giao dịch · VWAP và tư vấn tự động.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Quy định giao dịch có nguồn tại chỗ trích. Mã chứng khoán, sổ lệnh, quỹ và số liệu trong ví dụ do handbook tự đặt.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Kiểm một lệnh theo biên độ, bước giá và lô trong dưới một phút.</li>
+<li>Chọn loại lệnh theo hai tiêu chí: Bảo đảm giá hay bảo đảm khớp, khớp vào lúc nào.</li>
+<li>Xác định giá mở cửa và phân bổ khối lượng trong phiên định kỳ.</li>
+<li>Tính giá bị gọi ký quỹ, số tiền phải nộp và số cổ phiếu phải bán.</li>
+<li>Phân biệt rủi ro gốc với rủi ro chi phí thay thế trong thanh toán.</li>
+<li>Chạy bộ kiểm soát trước giao dịch theo đúng thứ tự lệnh.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Quy định giao dịch đang áp dụng</a></li>
+<li class="c"><a href="#c2">Chương 2. Loại lệnh</a></li>
+<li class="c"><a href="#c3">Chương 3. Khớp lệnh định kỳ</a></li>
+<li class="c"><a href="#c4">Chương 4. Khớp lệnh liên tục và sổ lệnh</a></li>
+<li class="c"><a href="#c5">Chương 5. Giao dịch ký quỹ</a></li>
+<li class="c"><a href="#c6">Chương 6. Bù trừ, thanh toán và DvP</a></li>
+<li class="c"><a href="#c7">Chương 7. Giao dịch thuật toán và tư vấn tự động</a></li>
+<li class="c"><a href="#cc">Master Case. Quỹ Sao Mai mua 40.000 cổ phiếu</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Tín hiệu tiếng Anh trong đề</h4>
+<table class="small"><tr><th style="width:43%">Cụm từ</th><th>Ý nghĩa cần dùng</th><th style="width:11%">Mục</th></tr>
+<tr><td>"at 25,000 or lower", "may not be filled"</td><td>Lệnh giới hạn: Bảo đảm giá, không bảo đảm khớp</td><td>2.1</td></tr>
+<tr><td>"whatever price the closing auction determines"</td><td>Lệnh ATC</td><td>2.1</td></tr>
+<tr><td>"becomes a market order when triggered"</td><td>Lệnh dừng: Có thể khớp xa giá kích hoạt</td><td>2.3</td></tr>
+<tr><td>"single price that maximises executed volume"</td><td>Khớp định kỳ, lập cung cầu lũy kế</td><td>3.1</td></tr>
+<tr><td>"resting order's price"</td><td>Giá khớp là giá của lệnh chờ sẵn trong sổ</td><td>4.1</td></tr>
+<tr><td>"resets its time priority"</td><td>Lệnh sửa xuống cuối hàng ở mức giá đó</td><td>4.2</td></tr>
+<tr><td>"most directly", "while it was occurring"</td><td>Kiểm soát tự động trước giao dịch</td><td>7.1</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Quy định giao dịch đang áp dụng</h2>
+<h3>1.1. Bối cảnh tháng 12/2026: Cổ phiếu HNX chuyển về HOSE</h3>
+<figure data-flow="23/12/2026|phiên cuối của cổ phiếu niêm yết tại HNX > 24 – 25/12|tạm ngừng để chuyển dữ liệu > 28/12/2026|phiên đầu tại HOSE, biên độ ±7 %, chỉ khớp lô chẵn > Phiên sau đó|thêm lô lẻ và thỏa thuận"><figcaption>Hình 1.1. Lịch chuyển 299 mã. Cổ phiếu trên UPCoM không thuộc diện chuyển.</figcaption></figure>
+<p>Từ 28/12/2026, bước giá, giờ giao dịch và loại lệnh của các mã chuyển sàn theo quy định của HOSE. Giá tham chiếu phiên đầu là giá đóng cửa ngày 23/12/2026 tại HNX. HOSE đồng thời chia cổ phiếu thành hai bảng Prime và Standard, cơ chế giao dịch của hai bảng giống nhau.</p>
+<span class="src">Nguồn: thoibaotaichinhvietnam.vn và doanhnhan.baophapluat.vn, tháng 12/2026, dẫn Thông tư 139/2025/TT-BTC; truy cập 22/12/2026. Chỉ đọc bản tin, chưa đọc toàn văn Thông tư.</span>
+<h3>1.2. Bảng so sánh ba sàn đối với cổ phiếu</h3>
+<table class="small"><tr><th style="width:21%">Nội dung</th><th>HOSE</th><th>HNX (đến hết 23/12/2026)</th><th>UPCoM</th></tr>
+<tr><td>Phiên mở cửa</td><td>09:00 – 09:15, định kỳ, LO và ATO</td><td>Không có</td><td>Không có</td></tr>
+<tr><td>Khớp liên tục</td><td>09:15 – 11:30 và 13:00 – 14:30</td><td>09:00 – 11:30 và 13:00 – 14:30</td><td>09:00 – 11:30 và 13:00 – 15:00</td></tr>
+<tr><td>Phiên đóng cửa</td><td>14:30 – 14:45, LO và ATC</td><td>14:30 – 14:45, LO và ATC</td><td>Không có</td></tr>
+<tr><td>Sau giờ</td><td>Thỏa thuận đến 15:00</td><td>14:45 – 15:00, lệnh PLO</td><td>Không có</td></tr>
+<tr><td>Lệnh trong phiên liên tục</td><td>LO, MTL</td><td>LO, MTL, MOK, MAK</td><td>LO</td></tr>
+<tr><td>Biên độ thường ngày</td><td>±7 %</td><td>±10 %</td><td>±15 %</td></tr>
+<tr><td>Ngày giao dịch đầu tiên</td><td>±20 %</td><td>±30 %</td><td>±40 %</td></tr>
+<tr><td>Giá tham chiếu</td><td>Giá đóng cửa phiên trước</td><td>Giá đóng cửa phiên trước</td><td>Bình quân gia quyền giá khớp liên tục lô chẵn của ngày giao dịch trước</td></tr>
+<tr><td>Bước giá khớp lệnh</td><td>Dưới 10.000: 10 đồng<br>10.000 – 49.950: 50 đồng<br>Từ 50.000: 100 đồng</td><td>100 đồng</td><td>100 đồng</td></tr>
+<tr><td>Lô chẵn · lô lẻ</td><td>100, tối đa 500.000 mỗi lệnh · 1 đến 99</td><td>100 · 1 đến 99</td><td>100 · 1 đến 99</td></tr></table>
+<span class="src">Nguồn, truy cập 22/12/2026: HOSE – Tài liệu quy định giao dịch của HOSE, tháng 04/2025, đọc trực tiếp; cỡ lô và biên độ được bản tin tháng 12/2026 xác nhận lại. HNX – Phụ lục III Quy chế kèm Quyết định 17/QĐ-HĐTV năm 2022, đối chiếu tài liệu của một công ty chứng khoán tháng 12/2025. UPCoM – Quyết định 23/QĐ-HĐTV ngày 18/04/2025, đọc trên luatvietnam.vn.</span>
+<div class="box warn"><b class="t">Phần chưa đối chiếu được</b><p>Quy chế hiện hành là Quyết định 22/QĐ-HĐTV ngày 16/03/2026 (niêm yết) và 23/QĐ-HĐTV ngày 18/03/2026 (UPCoM). Phần loại lệnh, ưu tiên, sửa hủy của Quyết định 22 đã đọc qua luatvietnam.vn và khớp với tài liệu của HOSE. Phụ lục III của Quyết định 22 và toàn văn Quyết định 23 năm 2026: <span class="uv">CHƯA XÁC MINH</span>. Một tài liệu công ty chứng khoán ghi phiên liên tục của HNX và UPCoM từ 09:15, khác quy chế đã đọc là 09:00.</p></div>
+<figure><svg viewBox="0 0 640 128" width="97%"><g font-size="10" text-anchor="middle">
+<g font-weight="700" text-anchor="start"><text x="2" y="34">HOSE</text><text x="2" y="66">HNX</text><text x="2" y="98">UPCoM</text></g>
+<g><rect x="60" y="20" width="24" height="22" fill="#e3a54a"/><rect x="84" y="20" width="211" height="22" fill="#7fa7c9"/><rect x="436" y="20" width="140" height="22" fill="#7fa7c9"/><rect x="576" y="20" width="24" height="22" fill="#e3a54a"/>
+<rect x="60" y="52" width="235" height="22" fill="#7fa7c9"/><rect x="436" y="52" width="140" height="22" fill="#7fa7c9"/><rect x="576" y="52" width="24" height="22" fill="#e3a54a"/><rect x="600" y="52" width="24" height="22" fill="#0f3f63"/>
+<rect x="60" y="84" width="235" height="22" fill="#7fa7c9"/><rect x="436" y="84" width="188" height="22" fill="#7fa7c9"/></g>
+<text x="190" y="35">Liên tục I</text><text x="506" y="35">Liên tục II</text><text x="365" y="66" fill="#506a64">Nghỉ trưa</text>
+<text x="60" y="122">09:00</text><text x="295" y="122">11:30</text><text x="436" y="122">13:00</text><text x="572" y="122">14:30</text><text x="620" y="122">15:00</text>
+<g text-anchor="start"><rect x="84" y="3" width="10" height="10" fill="#e3a54a"/><text x="98" y="12">Định kỳ</text><rect x="160" y="3" width="10" height="10" fill="#7fa7c9"/><text x="174" y="12">Liên tục</text><rect x="240" y="3" width="10" height="10" fill="#0f3f63"/><text x="254" y="12">Sau giờ (PLO)</text></g></g></svg><figcaption>Hình 1.2. Cấu trúc phiên khớp lệnh. Mỗi khối vàng là một lần khớp tại một mức giá duy nhất.</figcaption></figure>
+<h3>1.3. Giá trần, giá sàn</h3>
+<e>P_{"trần"} = ⌊P_{"tc"} * (1 + b)⌋_{"bước giá"};; P_{"sàn"} = ⌈P_{"tc"} * (1 - b)⌉_{"bước giá"}</e>
+<p class="vars"><i>P</i><sub>tc</sub>: giá tham chiếu (đồng); <i>b</i>: biên độ; ⌊ ⌋: làm tròn xuống bội số bước giá; ⌈ ⌉: làm tròn lên bội số bước giá.</p>
+<p>Cả hai giá được làm tròn <b>vào phía trong</b> biên độ. Bước giá lấy theo mức giá vừa tính, không lấy theo giá tham chiếu.</p>
+<table class="small"><tr><th>Sàn, giá tham chiếu</th><th class="n">Trần thô</th><th class="n">Giá trần</th><th class="n">Sàn thô</th><th class="n">Giá sàn</th><th>Lưu ý</th></tr>
+<tr><td>HOSE, 26.350</td><td class="n">28.194,5</td><td class="n">28.150</td><td class="n">24.505,5</td><td class="n">24.550</td><td>Cùng bước 50</td></tr>
+<tr><td>HOSE, 48.000</td><td class="n">51.360</td><td class="n">51.300</td><td class="n">44.640</td><td class="n">44.650</td><td>Trần dùng bước 100, sàn dùng bước 50</td></tr>
+<tr><td>HOSE, 9.700</td><td class="n">10.379</td><td class="n">10.350</td><td class="n">9.021</td><td class="n">9.030</td><td>Trần dùng bước 50, sàn dùng bước 10</td></tr>
+<tr><td>HNX, 18.700</td><td class="n">20.570</td><td class="n">20.500</td><td class="n">16.830</td><td class="n">16.900</td><td>Bước 100</td></tr>
+<tr><td>UPCoM, 12.400</td><td class="n">14.260</td><td class="n">14.200</td><td class="n">10.540</td><td class="n">10.600</td><td>Bước 100</td></tr></table>
+<h3>1.4. Kiểm tra tính hợp lệ của lệnh</h3>
+<figure data-flow="Biên độ|sàn ≤ giá ≤ trần > Bước giá|theo vùng của giá đặt > Lô|bội số 100 trên sổ lô chẵn > Phiên|loại lệnh được nhận lúc đó > Tài khoản|đủ tiền hoặc đủ chứng khoán"><figcaption>Hình 1.3. Trượt một ô là lệnh bị từ chối. Trong bài trắc nghiệm, kiểm lô trước vì nhanh nhất.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 1.1. HOSE, giá tham chiếu 48.000 đồng, trần 51.300, sàn 44.650</b>
+<table class="small"><tr><th>Lệnh LO</th><th>Kết quả</th><th>Lý do</th></tr>
+<tr><td>Mua 2.350 cổ phiếu giá 47.000</td><td>Sai trên sổ lô chẵn</td><td>Tách 2.300 lô chẵn và 50 lô lẻ</td></tr>
+<tr><td>Bán 600 cổ phiếu giá 50.050</td><td>Từ chối</td><td>Từ 50.000 trở lên, bước giá là 100</td></tr>
+<tr><td>Mua 900 cổ phiếu giá 51.400</td><td>Từ chối</td><td>Vượt trần</td></tr>
+<tr><td>Bán 400 cổ phiếu giá 44.650</td><td>Hợp lệ</td><td>Đúng giá sàn, đúng bước 50</td></tr></table></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><p>Đề thường cho bảng quy tắc riêng. Dùng bảng của đề, kể cả khi khác quy định hiện hành. Chỉ dùng số trong mục 1.2 khi đề hỏi quy định tại Việt Nam và nêu thời điểm.</p></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Loại lệnh</h2>
+<h3>2.1. Hai tiêu chí để chọn lệnh</h3>
+<table class="small"><tr><th style="width:27%">Lệnh</th><th>Bảo đảm giá</th><th>Bảo đảm khớp</th><th>Lúc khớp và phần còn lại</th></tr>
+<tr><td>Lệnh giới hạn (LO – LIMIT ORDER)</td><td>Có: Giá đặt hoặc tốt hơn</td><td>Không</td><td>Mọi phiên. Phần dư nằm chờ trên sổ đến hết ngày</td></tr>
+<tr><td>Lệnh thị trường (MARKET ORDER)</td><td>Không</td><td>Khớp với khối lượng đối ứng đang có</td><td>Chỉ phiên liên tục. Phần dư tùy loại, xem mục 2.2</td></tr>
+<tr><td>Lệnh mở cửa (ATO – AT THE OPENING)</td><td>Không</td><td>Cao, không tuyệt đối</td><td>Phiên mở cửa. Phần dư bị hủy</td></tr>
+<tr><td>Lệnh đóng cửa (ATC – AT THE CLOSE)</td><td>Không</td><td>Cao, không tuyệt đối</td><td>Phiên đóng cửa. Phần dư bị hủy</td></tr>
+<tr><td>Lệnh sau giờ (PLO)</td><td>Khớp tại giá đóng cửa</td><td>Khi có đối ứng</td><td>Sau giờ tại HNX</td></tr></table>
+<h3>2.2. Ba biến thể lệnh thị trường</h3>
+<p>Sổ bán đang có: 2.000 cổ phiếu giá 41.200; 3.500 giá 41.250; 4.000 giá 41.300; 10.000 giá 41.400. Tổng 19.500 cổ phiếu. Nhà đầu tư nhập lệnh mua 25.000 cổ phiếu.</p>
+<table class="small"><tr><th style="width:36%">Lệnh</th><th class="n">Khớp ngay</th><th>Phần còn lại</th></tr>
+<tr><td>MTL (MARKET TO LIMIT)</td><td class="n">19.500</td><td>5.500 chuyển thành LO mua giá 41.450, cao hơn giá khớp cuối một bước giá</td></tr>
+<tr><td>MAK (FILL AND KILL)</td><td class="n">19.500</td><td>Hủy 5.500</td></tr>
+<tr><td>MOK (FILL OR KILL)</td><td class="n">0</td><td>Hủy toàn bộ, vì không khớp đủ 25.000</td></tr>
+<tr><td>LO giá 41.300, để so sánh</td><td class="n">9.500</td><td>15.500 nằm chờ bên mua tại 41.300</td></tr></table>
+<p>HOSE hiện dùng ký hiệu MTL cho lệnh thị trường. Đề cũ ghi MP. Giá LO chuyển từ MTL không vượt trần hoặc thấp hơn sàn.</p>
+<h3>2.3. Lệnh dừng và lệnh dừng giới hạn</h3>
+<p>Lệnh dừng (STOP ORDER) chờ giá chạm mức kích hoạt rồi trở thành lệnh thị trường. Lệnh dừng giới hạn (STOP-LIMIT ORDER) trở thành lệnh LO. Hai lệnh này không có trong danh mục loại lệnh của HOSE và HNX đã đọc. Khi công ty chứng khoán cung cấp, hệ thống của công ty giữ điều kiện và chỉ gửi lệnh lên sàn khi điều kiện đạt.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Giá nhảy qua mức kích hoạt</b><p>Cổ phiếu đóng cửa 30.000 đồng. Lệnh A: Bán dừng, kích hoạt 28.500. Lệnh B: Bán dừng giới hạn, kích hoạt 28.500, giới hạn 28.300. Hôm sau giá mở cửa 28.000 và dao động 27.950 – 28.150.</p>
+<ul><li>Giá 28.000 thấp hơn 28.500, cả hai được kích hoạt.</li><li>A khớp quanh 28.000, thấp hơn mức kích hoạt 500 đồng.</li><li>B thành lệnh bán không thấp hơn 28.300, thị trường không trả tới mức đó nên không khớp.</li></ul>
+<p>Trường hợp giá mở cửa ở mức sàn 27.900 và không có bên mua, lệnh A cũng không khớp. Lệnh thị trường không tạo ra thanh khoản.</p></div>
+<h3>2.4. Lệnh tảng băng (ICEBERG ORDER)</h3>
+<p>Chỉ một phần khối lượng hiện trên sổ. Quy tắc thường gặp trong đề: Phần hiện khớp hết thì phần ẩn bổ sung một đợt mới, với dấu thời gian mới, xếp cuối hàng ở mức giá đó.</p>
+<div class="ex"><b class="t">Ví dụ 2.2. Thứ tự khớp khi có phần ẩn</b><p>Bên bán tại một mức giá: Lệnh I tảng băng hiện 5.000, ẩn 12.000, lúc 09:20. S2: 6.000, lúc 09:22. S3: 4.000, lúc 09:25. Lệnh mua 20.000 cổ phiếu vào.</p>
+<table class="small"><tr><th>Thứ tự khớp</th><th class="c">I, đợt 1</th><th class="c">S2</th><th class="c">S3</th><th class="c">I, đợt 2</th><th class="n">Tổng</th></tr><tr><td>Khối lượng</td><td class="c">5.000</td><td class="c">6.000</td><td class="c">4.000</td><td class="c">5.000</td><td class="n">20.000</td></tr></table>
+<p>I bán 10.000, còn 17.000 − 10.000 = 7.000 cổ phiếu. Kiểm: Khối lượng mua bằng tổng các đợt khớp.</p></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Khớp lệnh định kỳ</h2>
+<h3>3.1. Thuật toán chọn giá (CALL AUCTION)</h3>
+<e>D(p) = Σ_{p_i ≥ p} q_i^{"mua"};; S(p) = Σ_{p_j ≤ p} q_j^{"bán"};; V(p) = min(D(p), S(p)) → "lớn nhất"</e>
+<p class="vars"><i>D</i>(<i>p</i>), <i>S</i>(<i>p</i>): khối lượng mua, bán lũy kế tại giá <i>p</i>; <i>V</i>(<i>p</i>): khối lượng khớp được; <i>q</i>: khối lượng từng lệnh.</p>
+<ol><li>Đưa lệnh ATO hoặc ATC vào bảng theo giá hệ thống gán (mục 3.2).</li><li>Cộng dồn bên mua từ giá cao xuống, bên bán từ giá thấp lên.</li><li>Chọn giá có <i>V</i>(<i>p</i>) lớn nhất. Lệnh mua giá cao hơn và lệnh bán giá thấp hơn giá này phải được khớp hết.</li><li>Nhiều mức giá cùng đạt: Ưu tiên mức mà lệnh của một bên tại đó khớp hết, bên kia khớp hết hoặc một phần. Còn nhiều mức thì lấy giá trùng hoặc gần giá khớp gần nhất.</li></ol>
+<span class="src">Nguồn bước 3 và 4: Điều 22 Quy chế kèm Quyết định 22/QĐ-HĐTV ngày 16/03/2026, đọc qua luatvietnam.vn; tài liệu HOSE tháng 04/2025. Truy cập 22/12/2026.</span>
+<div class="ex"><b class="t">Ví dụ 3.1. Phiên mở cửa, giá tham chiếu 30.000 đồng. Khối lượng: nghìn cổ phiếu</b>
+<p>Mua: ATO 4; giá 30.300: 3; giá 30.100: 5; giá 30.000: 6; giá 29.900: 4. Bán: ATO 2; giá 29.800: 3; giá 29.950: 4; giá 30.100: 6, gồm S3 bán 4 lúc 09:03 và S4 bán 2 lúc 09:07; giá 30.200: 5.</p>
+<table class="small"><tr><th>Giá</th><th class="n">29.900</th><th class="n">29.950</th><th class="n">30.000</th><th class="n">30.050</th><th class="n">30.100</th><th class="n">30.200</th><th class="n">30.300</th></tr>
+<tr><td>Mua lũy kế</td><td class="n">22</td><td class="n">18</td><td class="n">18</td><td class="n">12</td><td class="n">12</td><td class="n">7</td><td class="n">7</td></tr>
+<tr><td>Bán lũy kế</td><td class="n">5</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">15</td><td class="n">20</td><td class="n">20</td></tr>
+<tr><td>Khớp được</td><td class="n">5</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n"><b>12</b></td><td class="n">7</td><td class="n">7</td></tr></table>
+<p>Giá mở cửa 30.100, khớp 12.000 cổ phiếu. Phân bổ bên bán: ATO 2, giá 29.800: 3, giá 29.950: 4, đã đủ 9. Còn 3 cho mức 30.100. S3 vào trước nên bán 3.000 trong 4.000 cổ phiếu, S4 không khớp.</p></div>
+<figure data-bars="29.900=5;29.950=9;30.000=9;30.050=9;30.100=12;30.200=7;30.300=7" data-unit="nghìn cổ phiếu"><figcaption>Hình 3.1. Khối lượng khớp được tại từng mức giá trong ví dụ 3.1.</figcaption></figure>
+<h3>3.2. Lệnh ATO, ATC trong quy định hiện hành</h3>
+<p>Nhiều đề ghi quy tắc riêng, cho lệnh ATO ưu tiên tuyệt đối trước lệnh giới hạn. Khi đó làm theo đề. Quy định đang áp dụng khác: Hệ thống <b>gán giá</b> cho lệnh ATO, sau đó xếp theo ưu tiên giá và thời gian.</p>
+<table class="small"><tr><th style="width:17%">Lệnh</th><th>Giá hệ thống gán khi trên sổ có lệnh LO</th><th>Trong ví dụ 3.1</th></tr>
+<tr><td>ATO mua</td><td>Cao nhất trong ba giá: Giá mua cao nhất cộng một bước giá, tối đa giá trần; giá bán cao nhất; giá tham chiếu</td><td>max(30.350; 30.200; 30.000) = 30.350</td></tr>
+<tr><td>ATO bán</td><td>Thấp nhất trong ba giá: Giá bán thấp nhất trừ một bước giá, tối thiểu giá sàn; giá mua thấp nhất; giá tham chiếu</td><td>min(29.750; 29.900; 30.000) = 29.750</td></tr></table>
+<ul><li>Lệnh ATO không đứng trước lệnh LO mua giá trần hoặc LO bán giá sàn đã nhập trước đó.</li><li>Lệnh ATC dùng giá khớp gần nhất thay cho giá tham chiếu, trừ khi trong ngày chưa có giá khớp.</li><li>Trong phiên mở cửa và phiên đóng cửa không được sửa, hủy lệnh, kể cả LO chuyển từ phiên liên tục sang.</li></ul>
+<span class="src">Nguồn: Điều 19, Điều 23 Quy chế kèm Quyết định 22/QĐ-HĐTV ngày 16/03/2026, đọc qua luatvietnam.vn; tài liệu HOSE tháng 04/2025, đọc trực tiếp. Truy cập 22/12/2026.</span>
+<h3>3.3. Khi nhiều mức giá cùng đạt</h3>
+<p>Giá khớp gần nhất 20.000. Chỉ có lệnh mua 2.000 cổ phiếu giá 20.100 và lệnh bán 2.000 cổ phiếu giá 19.850. Mọi mức từ 19.850 đến 20.100 đều khớp 2.000. Giá được chọn là 20.000, vì trùng giá gần nhất. Lấy trung bình hai giá đặt là sai quy tắc.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Khớp lệnh liên tục và sổ lệnh</h2>
+<h3>4.1. Giá khớp và thứ tự ưu tiên</h3>
+<ul><li>Ưu tiên giá trước: Mua giá cao, bán giá thấp. Cùng giá thì lệnh vào trước.</li><li>Giá khớp là giá của lệnh <b>đang chờ</b> trên sổ. Lệnh vào sau hưởng giá tốt hơn giới hạn của mình.</li><li>Giới hạn giá là ràng buộc cứng. LO không quét qua giới hạn để khớp cho đủ.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.1. Dùng sổ bán ở mục 2.2, mua LO 7.000 cổ phiếu giá 41.300</b>
+<e>"Giá bình quân" = {2.000 * 41.200 + 3.500 * 41.250 + 1.500 * 41.300 // 7.000};; = {288.725.000 // 7.000} = 41.246 "đồng"</e>
+<p>Mức 41.300 còn 2.500 cổ phiếu. Nếu lệnh là 12.000 cổ phiếu, chỉ 9.500 khớp và 2.500 nằm chờ thành giá mua tốt nhất 41.300.</p></div>
+<h3>4.2. Sửa lệnh</h3>
+<table class="small"><tr><th style="width:38%">Thao tác trong phiên liên tục</th><th>Vị trí trong hàng</th></tr><tr><td>Giảm khối lượng</td><td>Giữ nguyên</td></tr><tr><td>Tăng khối lượng</td><td>Tính lại từ lúc sửa, áp cho toàn bộ lệnh</td></tr><tr><td>Đổi giá</td><td>Tính lại từ lúc sửa, ở mức giá mới</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.2. Hai lệnh cùng bị sửa</b><p>Bên mua tại 35.000: M1 2.000 lúc 09:20; M2 3.000 lúc 09:22; M3 1.000 lúc 09:25. Lúc 09:30, M1 giảm còn 1.500, M2 tăng lên 4.000. Sau đó có lệnh bán 5.000 cổ phiếu giá 34.900.</p><p>Hàng mới: M1, M3, M2. Khớp M1 1.500, M3 1.000, M2 2.500, tất cả tại 35.000. M2 còn 1.500.</p></div>
+<h3>4.3. Dữ liệu thị trường và tác động giá</h3>
+<table class="small"><tr><th style="width:24%">Loại dữ liệu</th><th>Nội dung</th><th>Dùng để</th></tr><tr><td>Mức 1 (LEVEL 1)</td><td>Giá khớp gần nhất, giá mua và bán tốt nhất kèm khối lượng</td><td>Biết chênh lệch mua bán, ước giá cho lệnh nhỏ</td></tr><tr><td>Mức 2 (LEVEL 2 – MARKET DEPTH)</td><td>Khối lượng ở nhiều mức giá</td><td>Ước giá bình quân và trượt giá của lệnh lớn</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.3. Tác động của lệnh thị trường mua 12.000 cổ phiếu</b>
+<p>Quét 2.000, 3.500, 4.000 rồi 2.500 cổ phiếu ở 41.400. Giá bình quân 495.475.000 / 12.000 = 41.290 đồng. Trượt giá so với giá bán tốt nhất: 90 / 41.200 = 0,22 %, bằng 22 điểm cơ bản.</p><p>Dữ liệu Mức 1 chỉ cho thấy 2.000 cổ phiếu ở 41.200, không đủ để tính con số này.</p></div>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Giao dịch ký quỹ</h2>
+<h3>5.1. Tỷ lệ và giá bị gọi ký quỹ (MARGIN CALL)</h3>
+<e>R = {n * P - L // n * P};; P_{"gọi"} = {L // n * (1 - m)}</e>
+<p class="vars"><i>n</i>: số cổ phiếu; <i>P</i>: giá (đồng); <i>L</i>: dư nợ; <i>R</i>: tỷ lệ ký quỹ; <i>m</i>: tỷ lệ duy trì; <i>V</i> = <i>n</i> × <i>P</i>: giá trị thị trường.</p>
+<div class="box law"><b class="t">Mức tối thiểu tại Việt Nam</b><ul><li>Tỷ lệ ban đầu không thấp hơn 50 %, tỷ lệ duy trì không thấp hơn 30 %. Công ty chứng khoán được đặt mức chặt hơn.</li><li>Thời hạn bổ sung không quá 3 ngày làm việc. Quá hạn, công ty được bán chứng khoán thế chấp sau khi thông báo.</li><li>Tổng dư nợ cho vay ký quỹ không quá 200 % vốn chủ sở hữu của công ty; một khách hàng không quá 3 %; một mã chứng khoán không quá 10 %.</li><li>Chứng khoán niêm yết dưới 6 tháng không được giao dịch ký quỹ.</li></ul><span class="src">Nguồn: Quyết định 87/QĐ-UBCK ngày 25/01/2017, Điều 3, 5, 7, 8, 9, đọc trực tiếp; truy cập 22/12/2026. Tra cứu không thấy văn bản thay thế, nhưng chưa có xác nhận hiệu lực từ cơ quan ban hành.</span></div>
+<h3>5.2. Ba cách đưa tỷ lệ về mức yêu cầu</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Mua 20.000 cổ phiếu giá 40.000, vốn tự có 400, vay 400 triệu đồng, mức gọi 35 %</b>
+<e>P_{"gọi"} = {400.000.000 // 20.000 * 0,65} = 30.769 "đồng"</e>
+<p>Giá xuống 28.000: Giá trị 560, vốn 160, tỷ lệ 160 / 560 = 28,6 %.</p>
+<table class="small"><tr><th style="width:27%">Cách xử lý</th><th>Phương trình</th><th class="n">Kết quả</th></tr>
+<tr><td>Nộp tiền để giảm nợ</td><td><i>X</i> = <i>L</i> − (1 − <i>m</i>) × <i>V</i> = 400 − 0,65 × 560</td><td class="n">36 triệu đồng</td></tr>
+<tr><td>Nộp thêm chứng khoán</td><td><i>X</i> / (1 − <i>m</i>) = 36 / 0,65</td><td class="n">55,4 triệu đồng</td></tr>
+<tr><td>Bán để trả nợ</td><td><i>X</i> / <i>m</i> = 36 / 0,35</td><td class="n">102,9 triệu đồng, 3.700 cổ phiếu</td></tr></table>
+<p>Bán 3.700 cổ phiếu: Vốn vẫn 160, giá trị còn 456,4, tỷ lệ 35,06 %. Số tiền phải bán luôn lớn hơn số tiền phải nộp, vì bán làm giảm cả giá trị và nợ.</p></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><p>Lấy giá mua nhân (1 − 35 %) cho 26.000 là sai. Tỷ lệ ký quỹ tính trên giá trị thị trường hiện tại, nợ thì không đổi khi giá giảm. Vay 50 % và mức duy trì 30 % cho giá gọi bằng 0,5 / 0,7 = 71,4 % giá mua, dùng để kiểm nhanh. Tỷ lệ này sai khi mức vay ban đầu khác 50 %.</p></div>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Bù trừ, thanh toán và DvP</h2>
+<h3>6.1. Dòng tiền và chứng khoán sau khi khớp</h3>
+<figure data-flow="Khớp lệnh, T|sở giao dịch > Bù trừ|VSDC tính số ròng theo thành viên > Thành viên nộp|tiền tại ngân hàng thanh toán, chứng khoán tại VSDC > T + 2|chuyển đồng thời hai vế > Phân bổ|về tài khoản khách hàng"><figcaption>Hình 6.1. Cổ phiếu, chứng chỉ quỹ và chứng quyền: Bù trừ đa phương, T + 2. VSDC chỉ chuyển chứng khoán khi tiền đã được thanh toán.</figcaption></figure>
+<span class="src">Nguồn: vsdc.vn, trang Clearing and Settlement, dẫn Quyết định 39/QĐ-HĐTV ngày 29/04/2025; truy cập 22/12/2026. Trái phiếu doanh nghiệp niêm yết: T + 1.</span>
+<p>Đếm T + 2 theo ngày làm việc. Khớp thứ Hai 28/12/2026 thì thanh toán thứ Tư 30/12/2026. Một thành viên có tổng mua 30 tỷ đồng, tổng bán 24 tỷ đồng cùng ngày và cùng nhóm tài khoản chỉ nộp ròng 6 tỷ đồng.</p>
+<h3>6.2. DvP xử lý rủi ro nào</h3>
+<p>Giao chứng khoán đồng thời với thanh toán (DVP – DELIVERY VERSUS PAYMENT): Vế này chỉ hoàn tất khi vế kia hoàn tất.</p>
+<table class="small"><tr><th style="width:27%">Rủi ro</th><th>Tình huống: Bán 100.000 cổ phiếu giá 25.000</th><th class="n">Mức lỗ</th><th>Công cụ</th></tr>
+<tr><td>Rủi ro gốc (PRINCIPAL RISK)</td><td>Đã giao cổ phiếu, bên mua không trả tiền</td><td class="n">Đến 2.500 triệu đồng</td><td>DvP loại bỏ</td></tr>
+<tr><td>Rủi ro chi phí thay thế (REPLACEMENT-COST RISK)</td><td>Bên mua vỡ nợ trước T + 2, phải bán lại ở 23.500</td><td class="n">150 triệu đồng</td><td>Đối tác bù trừ trung tâm, ký quỹ, rút ngắn chu kỳ</td></tr>
+<tr><td>Rủi ro thanh khoản</td><td>Tiền về chậm một ngày</td><td class="n">Chi phí vốn</td><td>Quỹ hỗ trợ, hạn mức tín dụng</td></tr></table>
+<p>DvP không bảo đảm giao dịch chắc chắn hoàn tất, không thay thế bù trừ và dùng được với cả thanh toán từng lần lẫn thanh toán ròng.</p>
+<h3>6.3. Đối tác bù trừ trung tâm (CCP – CENTRAL COUNTERPARTY)</h3>
+<p>CCP trở thành người mua của mọi người bán và người bán của mọi người mua, thu ký quỹ và gánh rủi ro đối tác. Với thị trường cơ sở tại Việt Nam, mục tiêu vận hành là quý I/2027. Đến ngày cập nhật, không dùng CCP để mô tả thanh toán cổ phiếu tại Việt Nam.</p>
+<span class="src">Nguồn: theleader.vn, 12/07/2026; hạn muộn nhất theo Bộ Tài chính là tháng 12/2027. Chỉ đọc bản tin; truy cập 22/12/2026.</span>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Giao dịch thuật toán và tư vấn tự động</h2>
+<h3>7.1. Lớp kiểm soát theo thời điểm</h3>
+<table class="small"><tr><th style="width:21%">Thời điểm</th><th>Kiểm soát</th><th>Tác dụng với lỗi đang xảy ra</th></tr>
+<tr><td>Trước triển khai</td><td>Kiểm thử, duyệt thay đổi, triển khai đồng nhất trên mọi máy chủ</td><td>Ngăn lỗi xuất hiện</td></tr>
+<tr><td>Trước giao dịch (PRE-TRADE)</td><td>Biên giá, khối lượng và giá trị tối đa, sức mua, tần suất lệnh</td><td><b>Chặn ngay từng lệnh sai</b></td></tr>
+<tr><td>Trong giao dịch</td><td>Giám sát vị thế, nút dừng khẩn cấp (KILL SWITCH)</td><td>Dừng sau khi phát hiện</td></tr>
+<tr><td>Sau giao dịch</td><td>Đối chiếu cuối ngày với tổ chức bù trừ</td><td>Chỉ cho biết đã lỗ bao nhiêu</td></tr></table>
+<p>Sự cố Knight Capital ngày 01/08/2012 là ca kinh điển: Mã cũ bị kích hoạt lại trên một máy chủ, hàng triệu lệnh sai ra thị trường trong chưa đầy một giờ. SEC phạt công ty 12 triệu USD vì vi phạm Quy tắc 15c3-5 về kiểm soát trước giao dịch. Đối chiếu cuối ngày không giảm được khoản lỗ này. Đặt máy chủ gần sàn (CO-LOCATION) chỉ làm lệnh sai đi nhanh hơn.</p>
+<h3>7.2. Chạy bộ lọc theo thứ tự lệnh</h3>
+<div class="ex"><b class="t">Ví dụ 7.1. Bảy lệnh qua bốn quy tắc</b><p>Giá khớp gần nhất 62.000. Quy tắc: (1) Giá trong ±3 %, tức 60.140 – 63.860; (2) tối đa 40.000 cổ phiếu; (3) tối đa 2,4 tỷ đồng mỗi lệnh; (4) lệnh mua cần đủ sức mua, ban đầu 4,0 tỷ đồng. Lệnh bán không dùng sức mua.</p>
+<table class="small"><tr><th>Lệnh</th><th class="n">Khối lượng</th><th class="n">Giá</th><th class="n">Giá trị (tỷ)</th><th>Kết quả</th><th class="n">Sức mua còn</th></tr>
+<tr><td>1. Mua</td><td class="n">30.000</td><td class="n">62.500</td><td class="n">1,875</td><td>Nhận</td><td class="n">2,125</td></tr>
+<tr><td>2. Mua</td><td class="n">40.000</td><td class="n">60.500</td><td class="n">2,420</td><td>Từ chối, quy tắc 3</td><td class="n">2,125</td></tr>
+<tr><td>3. Bán</td><td class="n">45.000</td><td class="n">61.000</td><td class="n">2,745</td><td>Từ chối, quy tắc 2</td><td class="n">2,125</td></tr>
+<tr><td>4. Mua</td><td class="n">35.000</td><td class="n">61.000</td><td class="n">2,135</td><td>Từ chối, quy tắc 4</td><td class="n">2,125</td></tr>
+<tr><td>5. Mua</td><td class="n">20.000</td><td class="n">64.000</td><td class="n">1,280</td><td>Từ chối, quy tắc 1</td><td class="n">2,125</td></tr>
+<tr><td>6. Bán</td><td class="n">38.000</td><td class="n">63.000</td><td class="n">2,394</td><td>Nhận</td><td class="n">2,125</td></tr>
+<tr><td>7. Mua</td><td class="n">34.000</td><td class="n">62.500</td><td class="n">2,125</td><td>Nhận, vừa đủ</td><td class="n">0</td></tr></table>
+<p>Lệnh bị từ chối không trừ sức mua. Lệnh bán vẫn chịu quy tắc 1, 2 và 3.</p></div>
+<h3>7.3. Đánh giá thực hiện lệnh (EXECUTION QUALITY)</h3>
+<e>"VWAP" = {Σ P_i * Q_i // Σ Q_i};; "Kết quả lệnh mua" = {"VWAP"_{"thị trường"} - "Giá bình quân" // "VWAP"_{"thị trường"}} * 10.000 "điểm cơ bản"</e>
+<p>VWAP (VOLUME-WEIGHTED AVERAGE PRICE) là giá bình quân gia quyền theo khối lượng. Lệnh mua tốt khi thấp hơn VWAP. Lệnh bán đảo dấu: Tốt khi cao hơn VWAP.</p>
+<div class="ex"><b class="t">Ví dụ 7.2. Thắng VWAP nhưng vẫn tốn chi phí</b><p>Mua 5.000 giá 18.250, 15.000 giá 18.300, 10.000 giá 18.400. VWAP thị trường 18.360. Giá lúc nhận lệnh 18.200.</p>
+<ul><li>Giá bình quân 549,75 triệu / 30.000 = 18.325, tốt hơn VWAP 35 đồng, bằng 19 điểm cơ bản. Trung bình cộng 18.317 bỏ qua khối lượng nên sai.</li><li>So với giá lúc nhận lệnh: Đắt hơn 125 đồng, bằng 69 điểm cơ bản (IMPLEMENTATION SHORTFALL). Thắng VWAP không đồng nghĩa với chi phí thấp, vì chính lệnh lớn đẩy VWAP lên.</li></ul></div>
+<h3>7.4. Tư vấn đầu tư tự động (ROBO-ADVISER)</h3>
+<p>Một thuật toán và một bảng hỏi dùng cho mọi khách hàng. Rủi ro đặc trưng là <b>lỗi nhân rộng</b>: Một câu hỏi chấm điểm sai đưa hàng nghìn khách hàng vào danh mục không phù hợp. Rủi ro thị trường không đặc trưng, vì danh mục do người tư vấn cũng chịu. Kiểm soát gồm: Thẩm định thuật toán độc lập, xử lý câu trả lời mâu thuẫn, lấy mẫu đầu ra và nghĩa vụ đánh giá mức phù hợp như tư vấn trực tiếp.</p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Quỹ Sao Mai mua 40.000 cổ phiếu</h2>
+<p class="lead">Quỹ Sao Mai, mã SMX và mọi lệnh là giả định. SMX niêm yết tại HOSE, giá tham chiếu 52.000 đồng. Ngày giao dịch: Thứ Hai 28/12/2026. Bỏ qua phí và thuế.</p>
+<h3>C.1. Biên độ và bộ lọc rủi ro</h3>
+<ul><li>Trần 52.000 × 1,07 = 55.640, làm tròn 55.600. Sàn 48.360, dùng bước 50, làm tròn 48.400.</li><li>Bộ lọc của công ty chứng khoán: Tối đa 20.000 cổ phiếu và 1,1 tỷ đồng mỗi lệnh. Lệnh 40.000 cổ phiếu phải chia nhỏ.</li></ul>
+<h3>C.2. Phiên mở cửa</h3>
+<p>Mua: ATO 5.000; Sao Mai LO 10.000 giá 52.300; LO khác 8.000 giá 52.100. Bán: ATO 3.000; 12.000 giá 52.000; 9.000 giá 52.200; 6.000 giá 52.400. Giá gán cho ATO mua là 52.400, cho ATO bán là 51.900.</p>
+<table class="small"><tr><th>Giá</th><th class="n">52.000</th><th class="n">52.100</th><th class="n">52.200</th><th class="n">52.300</th><th class="n">52.400</th></tr>
+<tr><td>Mua lũy kế (nghìn)</td><td class="n">23</td><td class="n">23</td><td class="n">15</td><td class="n">15</td><td class="n">5</td></tr>
+<tr><td>Bán lũy kế (nghìn)</td><td class="n">15</td><td class="n">15</td><td class="n">24</td><td class="n">24</td><td class="n">30</td></tr>
+<tr><td>Khớp được (nghìn)</td><td class="n">15</td><td class="n">15</td><td class="n">15</td><td class="n">15</td><td class="n">5</td></tr>
+<tr><td>Lệnh có giá tốt hơn khớp hết</td><td class="n">Không</td><td class="n">Có</td><td class="n">Có</td><td class="n">Không</td><td class="n">Không</td></tr></table>
+<p>Ở 52.000, lệnh mua giá 52.100 không khớp. Ở 52.300, lệnh bán giá 52.200 không khớp. Hai mức còn lại là 52.100 và 52.200 cùng đạt mọi điều kiện, nên chọn giá gần giá tham chiếu hơn: <b>Giá mở cửa 52.100</b>. Sao Mai mua đủ 10.000 cổ phiếu, trả 52.100 thay vì 52.300.</p>
+<h3>C.3. Phiên liên tục</h3>
+<p>Sổ bán: 9.000 giá 52.200; 5.000 giá 52.300; 6.000 giá 52.400; 20.000 giá 52.500. Sao Mai nhập LO 20.000 giá 52.400, giá trị 1,048 tỷ đồng, qua bộ lọc. Lệnh khớp hết ba mức đầu. Buổi chiều, quỹ mua thêm 10.000 giá 52.600, cũng là giá đóng cửa.</p>
+<table class="small"><tr><th>Đợt</th><th class="n">Khối lượng</th><th class="n">Giá</th><th class="n">Giá trị (triệu đồng)</th></tr>
+<tr><td>Mở cửa</td><td class="n">10.000</td><td class="n">52.100</td><td class="n">521,0</td></tr>
+<tr><td>Liên tục, ba mức giá</td><td class="n">20.000</td><td class="n">52.285</td><td class="n">1.045,7</td></tr>
+<tr><td>Buổi chiều</td><td class="n">10.000</td><td class="n">52.600</td><td class="n">526,0</td></tr>
+<tr><th>Tổng</th><th class="n">40.000</th><th class="n">52.317,5</th><th class="n">2.092,7</th></tr></table>
+<p>VWAP thị trường 52.380: Quỹ tốt hơn 62,5 đồng, bằng 11,9 điểm cơ bản. So với giá 52.000 lúc ra quyết định, quỹ trả thêm 61,1 điểm cơ bản. Báo cáo cần nêu cả hai số.</p>
+<h3>C.4. Ký quỹ và tình huống bất lợi</h3>
+<p>Vốn tự có 1.100, vay 992,7 triệu đồng. Tỷ lệ ban đầu 1.100 / 2.092,7 = 52,6 %, đạt mức tối thiểu 50 %. Công ty gọi ký quỹ khi dưới 35 %.</p>
+<e>P_{"gọi"} = {992.700.000 // 40.000 * 0,65} = 38.181 "đồng"</e>
+<figure data-bars="Đóng cửa ngày mua=52,60;Sàn phiên 1=48,95;Sàn phiên 2=45,55;Sàn phiên 3=42,40;Sàn phiên 4=39,45;Sàn phiên 5=36,70" data-ref="38,181: " data-unit="nghìn đồng"><figcaption>Hình C.1. Đường nét đứt là giá gọi ký quỹ 38,18 nghìn đồng. Năm phiên giảm sàn liên tiếp, mỗi phiên làm tròn lên theo bước giá. Lệnh gọi phát sinh ở phiên 5.</figcaption></figure>
+<ul><li>Phiên 5: Giá trị 1.468,0, vốn 475,3, tỷ lệ 32,4 %. Nộp tiền: 992,7 − 0,65 × 1.468,0 = 38,5 triệu đồng.</li><li>Bán: 38,5 / 0,35 = 110,0 triệu đồng, tức 3.000 cổ phiếu giá 36.700. Sau bán, tỷ lệ 35,0 %.</li><li>Giá sàn thường thiếu bên mua. Kế hoạch dựa hoàn toàn vào việc bán có thể không thực hiện được trong thời hạn bổ sung.</li></ul>
+<h3>C.5. Thanh toán</h3>
+<p>Ngày thanh toán là thứ Tư 30/12/2026. Cùng ngày 28/12, khách hàng khác của công ty chứng khoán, cùng nhóm tài khoản nhà đầu tư trong nước, bán 465 triệu đồng cổ phiếu. Nghĩa vụ ròng của công ty: 2.092,7 − 465,0 = 1.627,7 triệu đồng. Nếu công ty không nộp tiền, DvP giữ cổ phiếu ở bên bán. Bên bán không mất 2.092,7 triệu đồng gốc nhưng vẫn chịu biến động giá.</p>
+<div class="box"><b class="t">Kết luận cho Ban đầu tư</b><ol><li>Chia lệnh đáp ứng bộ lọc và cho giá tốt hơn VWAP, nhưng chi phí so với giá quyết định là 61,1 điểm cơ bản.</li><li>Khoảng cách từ giá đóng cửa đến giá gọi ký quỹ là 27,4 %, tương đương gần năm phiên sàn.</li><li>Giữ sẵn tối thiểu 38,5 triệu đồng tiền mặt cho kịch bản năm phiên sàn, không trông vào việc bán giải chấp.</li></ol></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Quy tắc hoặc công thức</th></tr>
+<tr><td>Biên độ thường ngày</td><td>HOSE ±7 %; HNX ±10 %; UPCoM ±15 %. Cổ phiếu HNX áp ±7 % từ 28/12/2026 tại HOSE</td></tr>
+<tr><td>Bước giá HOSE</td><td>10 đồng dưới 10.000; 50 đồng đến 49.950; 100 đồng từ 50.000</td></tr>
+<tr><td>Trần, sàn</td><td>Trần làm tròn xuống, sàn làm tròn lên, theo bước giá của chính mức đó</td></tr>
+<tr><td>Khớp định kỳ</td><td>Giá làm min(mua lũy kế; bán lũy kế) lớn nhất, sau đó gần giá khớp gần nhất</td></tr>
+<tr><td>Khớp liên tục</td><td>Giá của lệnh chờ. Ưu tiên giá, rồi thời gian</td></tr>
+<tr><td>Phần dư của lệnh thị trường</td><td>MTL thành LO; MAK hủy phần dư; MOK khớp đủ hoặc hủy hết</td></tr>
+<tr><td>Sửa lệnh</td><td>Giảm khối lượng giữ chỗ; tăng khối lượng hoặc đổi giá mất chỗ</td></tr>
+<tr><td>Giá gọi ký quỹ</td><td><i>L</i> / [<i>n</i> × (1 − <i>m</i>)]</td></tr>
+<tr><td>Bổ sung ký quỹ</td><td>Tiền <i>X</i> = <i>L</i> − (1 − <i>m</i>) × <i>V</i>; bán <i>X</i> / <i>m</i>; nộp chứng khoán <i>X</i> / (1 − <i>m</i>)</td></tr>
+<tr><td>Ngưỡng pháp lý ký quỹ</td><td>Ban đầu ≥ 50 %, duy trì ≥ 30 %, bổ sung ≤ 3 ngày làm việc (Quyết định 87/QĐ-UBCK)</td></tr>
+<tr><td>Thanh toán cổ phiếu</td><td>T + 2, bù trừ đa phương, DvP</td></tr>
+<tr><td>DvP</td><td>Loại rủi ro gốc, không loại rủi ro chi phí thay thế</td></tr>
+<tr><td>VWAP</td><td>Tổng giá trị khớp chia tổng khối lượng. Mua thấp hơn là tốt, bán cao hơn là tốt</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 16 phút.</p>
+<ol class="quiz">
+<li>Cổ phiếu trên HOSE có giá tham chiếu 36.700 đồng, biên độ ±7 %, bước giá 50 đồng. Giá trần và giá sàn: A. 39.300 và 34.100 · B. 39.269 và 34.131 · C. 39.250 và 34.150 · D. 39.250 và 34.100.</li>
+<li>Cổ phiếu UPCoM có giá tham chiếu 15.000 đồng, biên độ ±15 %, bước giá 100 đồng, lô 100. Lệnh hợp lệ trên sổ lô chẵn: A. Mua 300 giá 14.900 · B. Bán 200 giá 16.050 · C. Mua 100 giá 17.300 · D. Bán 250 giá 15.000.</li>
+<li>Opening auction. Buy: ATO 1,000; 2,000 at 22,100; 3,000 at 22,000. Sell: 2,500 at 21,900; 1,000 at 22,000; 4,000 at 22,100. The opening price and volume are: A. 22,100; 3,000 · B. 22,000; 3,500 · C. 21,900; 2,500 · D. 22,000; 6,000.</li>
+<li>A fill-and-kill (MAK) order to buy 8,000 shares meets total sell volume of 5,000. What happens? A. Nothing executes · B. 5,000 execute and 3,000 rest as a limit order · C. The order waits for more sellers · D. 5,000 execute and 3,000 are cancelled.</li>
+<li>Hai lệnh mua cùng giá: K1 4.000 lúc 10:00, K2 2.000 lúc 10:01. Lúc 10:05, K1 giảm còn 3.000. Lệnh bán 4.000 vào. K2 khớp: A. 2.000 · B. 0 · C. 1.000 · D. 1.500.</li>
+<li>A sell stop-limit order is triggered at 60,000 with a limit of 59,500. The stock opens at 58,000 and stays below 58,500. The order: A. Sells near 58,000 · B. Is triggered but unfilled · C. Is never triggered · D. Sells at 59,500.</li>
+<li>Tài khoản có 5.000 cổ phiếu, nợ 90 triệu đồng. Gọi ký quỹ khi tỷ lệ dưới 40 %. Giá bị gọi: A. 30.000 · B. 18.000 · C. 45.000 · D. 25.200.</li>
+<li>Which loss does DvP itself prevent? A. A fall in price before settlement · B. The cost of re-trading after a default · C. Interest lost on late cash · D. Delivering securities without receiving payment.</li>
+<li>Khớp cổ phiếu ngày thứ Tư 30/12/2026, chu kỳ T + 2. Thứ Sáu 01/01/2027 là ngày lễ. Thanh toán: A. Thứ Năm 31/12 · B. Thứ Sáu 01/01 · C. Thứ Hai 04/01 · D. Thứ Ba 05/01.</li>
+<li>A faulty algorithm sends orders ten times the intended size. Which control stops each order before it reaches the exchange? A. End-of-day reconciliation · B. A maximum order size check · C. Co-location · D. Annual back-testing.</li>
+<li>Quỹ bán với giá bình quân 40.100 đồng. VWAP thị trường 40.000 đồng. Kết quả: A. Kém VWAP 25 điểm cơ bản · B. Tốt hơn 10 điểm cơ bản · C. Kém VWAP 10 điểm cơ bản · D. Tốt hơn 25 điểm cơ bản.</li>
+<li>Sell queue at one price: iceberg showing 2,000 with 4,000 hidden (first in time), then S2 with 3,000. A refreshed peak goes to the back. A buy order for 6,000 arrives. The iceberg has left: A. 3,000 · B. 1,000 · C. 4,000 · D. 0.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>C</td><td>39.269 làm tròn xuống, 34.131 làm tròn lên</td></tr>
+<tr><td>2</td><td>A</td><td>B sai bước giá, C vượt trần 17.200, D sai lô</td></tr>
+<tr><td>3</td><td>B</td><td>Ở 22.000: Mua 6.000, bán 3.500. Hai mức kia khớp 3.000 và 2.500</td></tr>
+<tr><td>4</td><td>D</td><td>MAK khớp phần có thể, hủy phần còn lại</td></tr>
+<tr><td>5</td><td>C</td><td>Giảm khối lượng không mất chỗ: K1 3.000, K2 1.000</td></tr>
+<tr><td>6</td><td>B</td><td>58.000 thấp hơn 60.000 nên kích hoạt, nhưng thấp hơn giới hạn 59.500</td></tr>
+<tr><td>7</td><td>A</td><td>90 triệu / (5.000 × 0,60)</td></tr>
+<tr><td>8</td><td>D</td><td>Đây là rủi ro gốc. B là rủi ro chi phí thay thế</td></tr>
+<tr><td>9</td><td>C</td><td>T + 1 là 31/12, bỏ ngày lễ và cuối tuần</td></tr>
+<tr><td>10</td><td>B</td><td>Kiểm soát tự động trước giao dịch</td></tr>
+<tr><td>11</td><td>D</td><td>100 / 40.000 = 0,25 %. Bán cao hơn VWAP là tốt</td></tr>
+<tr><td>12</td><td>A</td><td>Khớp 2.000, S2 3.000, đợt mới 1.000. Còn 6.000 − 3.000</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Lệnh chứng khoán|khớp · thanh toán;Quy định|HOSE 7 %, HNX 10 %, UPCoM 15 %|HNX về HOSE ngày 28/12/2026;Lệnh hợp lệ|biên độ, bước giá, lô|trần tròn xuống, sàn tròn lên;Loại lệnh|LO giữ giá, ATC theo giá đóng cửa|MTL, MAK, MOK khác ở phần dư;Khớp định kỳ|một giá, khối lượng lớn nhất|ATO được hệ thống gán giá;Khớp liên tục|giá của lệnh chờ|tăng khối lượng thì mất chỗ;Ký quỹ|giá gọi = L / [n(1 − m)]|50 % ban đầu, 30 % duy trì;Thanh toán|T + 2, bù trừ đa phương|DvP loại rủi ro gốc;Thuật toán|bộ lọc chạy theo thứ tự lệnh|so VWAP và giá lúc quyết định"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

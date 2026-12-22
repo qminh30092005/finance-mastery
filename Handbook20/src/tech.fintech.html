@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Công nghệ tài chính và thanh toán số</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>@page{margin:16mm 17mm 15mm 19mm}body{font-size:10.5pt;line-height:1.26}p{margin:3pt 0}td,th{padding:1.5pt 5pt}p,li{widows:2;orphans:2}table{font-size:9.6pt;line-height:1.22;margin:3pt 0 4pt}table.sp{break-inside:auto!important}figure[data-bars] svg text{font-size:12px}figure[data-mind] svg{width:88%}.ex,.box{padding:4pt 9pt;margin:5pt 0}.eq{margin:4pt 0;padding:2pt 8pt}math[display=block]{margin:5pt auto}figure.fig{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}figure[data-bars] svg{width:62%}.src{display:block;margin:3pt 0 5pt;text-transform:none;letter-spacing:0;font-size:9pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>Công nghệ tài chính<br>và thanh toán số</h1>
+<div class="en">FINTECH &amp; DIGITAL PAYMENTS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách xét từng mô hình fintech bằng bốn câu hỏi: Ai bỏ vốn, ai giữ tiền, ai nắm dữ liệu và ai chịu trách nhiệm khi có sự cố. Công nghệ chỉ được mô tả tới mức cần để trả lời bốn câu hỏi đó.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Cho vay ngang hàng · Dữ liệu thay thế · Ngân hàng mở và API · eKYC, RegTech, BaaS · Token thẻ, 3-D Secure, chuyển tiền tức thời · Sổ cái phân tán và oracle · Tài sản token hóa, tiền số.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Quy định pháp luật có nguồn tại chỗ trích. Doanh nghiệp, tỷ lệ và số liệu trong ví dụ, Master Case và phần luyện đề do handbook tự đặt.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Chỉ ra bên chịu tổn thất trong cho vay ngang hàng, thẻ, chuyển tiền tức thời và tiền số.</li>
+<li>Phân biệt API có ủy quyền với việc giao mật khẩu, thay đổi tương thích với thay đổi phá vỡ.</li>
+<li>Ghép đúng biện pháp eKYC với từng kiểu giả mạo.</li>
+<li>Tách ba nghĩa của từ "token" và hai nghĩa của "cuối cùng": Kỹ thuật và pháp lý.</li>
+<li>Tính nhu cầu tiền khi bù trừ ròng và khi thanh toán nguyên tử.</li>
+<li>Tính tỷ lệ vỡ nợ của phần khách hàng mới được duyệt thêm.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Cho vay ngang hàng và dữ liệu tín dụng thay thế</a></li>
+<li class="c"><a href="#c2">Chương 2. Ngân hàng mở và API</a></li>
+<li class="c"><a href="#c3">Chương 3. Định danh điện tử và trách nhiệm tuân thủ</a></li>
+<li class="c"><a href="#c4">Chương 4. Thanh toán số</a></li>
+<li class="c"><a href="#c5">Chương 5. Sổ cái phân tán và hợp đồng thông minh</a></li>
+<li class="c"><a href="#c6">Chương 6. Tài sản token hóa và các hình thức tiền số</a></li>
+<li class="c"><a href="#cc">Master Case. Chứng khoán Bến Thủy mở kênh số</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Tín hiệu tiếng Anh trong đề</h4>
+<table class="small"><tr><th style="width:43%">Cụm từ</th><th>Ý nghĩa cần dùng</th><th style="width:11%">Mục</th></tr>
+<tr><td>"does not lend from its own balance sheet"</td><td>Nền tảng chỉ kết nối, nhà đầu tư chịu lỗ</td><td>1.1</td></tr>
+<tr><td>"scoped, revocable token"</td><td>Ngân hàng mở qua API, không giao mật khẩu</td><td>2.1</td></tr>
+<tr><td>"printed photos", "replaying videos"</td><td>Tấn công trình diện, cần phát hiện người sống</td><td>3.1</td></tr>
+<tr><td>"surrogate for the card number"</td><td>Token thanh toán, không phải mã hóa</td><td>4.1</td></tr>
+<tr><td>"she authorised herself"</td><td>Lừa đảo khách tự chuyển, lệnh đã cuối cùng</td><td>4.3</td></tr>
+<tr><td>"processed every transaction exactly as coded"</td><td>Lỗi ở dữ liệu đầu vào (oracle), không ở blockchain</td><td>5.3</td></tr>
+<tr><td>"pre-funded", "no netting"</td><td>Cộng gộp mọi nghĩa vụ, không lấy số ròng</td><td>6.2</td></tr>
+<tr><td>"whose liability"</td><td>Tìm bên phát hành, bỏ qua bên giám sát, bên phân phối</td><td>6.3</td></tr></table>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Cho vay ngang hàng và dữ liệu tín dụng thay thế</h2>
+<h3>1.1. Ai chịu tổn thất trong cho vay ngang hàng (P2P LENDING)</h3>
+<figure data-flow="Người vay|nộp hồ sơ, trả gốc và lãi > Nền tảng|chấm điểm, niêm yết khoản vay, thu phí > Nhà đầu tư|bỏ vốn, nhận lãi, chịu vỡ nợ"><figcaption>Hình 1.1. Mũi tên là luồng thông tin về khoản vay. Vốn đi từ nhà đầu tư đến người vay qua tài khoản thanh toán hoặc ví điện tử.</figcaption></figure>
+<p>Quy tắc: <b>Bên bỏ vốn chịu rủi ro tín dụng</b>, trừ khi có bên khác bảo lãnh bằng hợp đồng. Nền tảng thẩm định người vay nhưng thẩm định không phải bảo lãnh. Khoản đầu tư qua P2P không phải tiền gửi nên không có bảo hiểm tiền gửi.</p>
+<table class="small"><tr><th style="width:26%">Mô hình</th><th>Bên bỏ vốn</th><th>Bên chịu vỡ nợ</th><th>Thu nhập của nền tảng</th></tr>
+<tr><td>Sàn P2P thuần túy (MARKETPLACE)</td><td>Nhà đầu tư</td><td>Nhà đầu tư</td><td>Phí</td></tr>
+<tr><td>Cho vay từ bảng cân đối (BALANCE-SHEET LENDING)</td><td>Tổ chức cho vay</td><td>Tổ chức cho vay</td><td>Chênh lệch lãi suất</td></tr>
+<tr><td>Gọi vốn cộng đồng (CROWDFUNDING) bằng cổ phần</td><td>Nhà đầu tư</td><td>Nhà đầu tư, theo rủi ro vốn chủ sở hữu</td><td>Phí</td></tr></table>
+<e>"Lợi suất ròng" = (1 - "PD") * (1 + r) + "PD" * (1 - "LGD") - 1 - f</e>
+<p class="vars"><i>r</i>: lãi suất hợp đồng một năm; PD: xác suất vỡ nợ; LGD: tỷ lệ mất gốc khi vỡ nợ; <i>f</i>: phí nền tảng trên gốc. Giả định khoản vỡ nợ không trả lãi.</p>
+<div class="ex"><b class="t">Ví dụ 1.1. Lãi suất 16 %, PD 6 %, LGD 70 %, phí 1,5 %</b>
+<p>Lợi suất ròng = 0,94 × 1,16 + 0,06 × 0,30 − 1 − 0,015 = <b>9,34 %</b>. Lãi suất niêm yết 16 % không phải lợi suất kỳ vọng.</p>
+<p>Hòa vốn khi PD = (0,16 − 0,015) / (1,16 − 0,30) = 16,9 %. Chia vốn cho 50 khoản vay không làm đổi 9,34 %, chỉ giảm khả năng mất phần lớn vốn vì một người vay.</p></div>
+<div class="box law"><b class="t">Quy định tại Việt Nam: Chỉ được làm trong cơ chế thử nghiệm (REGULATORY SANDBOX)</b>
+<ul><li>Ba giải pháp được thử nghiệm: Chấm điểm tín dụng, chia sẻ dữ liệu qua Open API, cho vay ngang hàng (Điều 1). Ngân hàng không được đăng ký vận hành giải pháp P2P (Điều 2) nhưng được làm bên cho vay (Điều 3).</li>
+<li>Thử nghiệm tối đa 02 năm từ ngày cấp Giấy chứng nhận, gia hạn không quá 02 lần, mỗi lần không quá 01 năm; chỉ trong lãnh thổ Việt Nam (Điều 6, 20).</li>
+<li>Công ty P2P không được tự cung cấp biện pháp bảo đảm cho khoản vay, không được là khách hàng trên nền tảng của mình, không phục vụ công ty cầm đồ (Điều 6). Công ty không có vốn đầu tư nước ngoài (Điều 11).</li>
+<li>Khoản vay bằng đồng Việt Nam, thời hạn không quá 02 năm. Tiền đi qua tài khoản thanh toán hoặc ví điện tử của khách hàng (Điều 3, 11).</li>
+<li>Khách hàng tự chịu rủi ro, tổn thất phát sinh trong thử nghiệm (Điều 23). Được tham gia thử nghiệm không có nghĩa là đã đủ điều kiện kinh doanh (Điều 5).</li>
+<li>Dư nợ tối đa của một người vay: 100 triệu đồng tại một nền tảng, 400 triệu đồng tại toàn bộ các nền tảng.</li></ul>
+<span class="src">Nguồn: Nghị định 94/2025/NĐ-CP, sửa đổi bởi Nghị định 382/2026/NĐ-CP có hiệu lực 06/10/2026; đọc các điều đã dẫn trong Văn bản hợp nhất 119/VBHN-NHNN trên datafiles.chinhphu.vn. Mức dư nợ: Quyết định 2866/QĐ-NHNN ngày 22/7/2025, chỉ đọc bản tóm tắt. Truy cập 22/12/2026.</span></div>
+<div class="ex"><b class="t">Ví dụ 1.2. Kiểm hai trần dư nợ</b><p>Người vay nợ 70 triệu đồng tại nền tảng A và 330 triệu đồng tại mọi nền tảng, xin vay thêm 50 triệu tại A. Trần tại A còn 100 − 70 = 30. Trần chung còn 400 − 330 = 70. Vay thêm tối đa min(30; 70) = <b>30 triệu đồng</b>.</p></div>
+<h3>1.2. Chấm điểm bằng dữ liệu thay thế (ALTERNATIVE DATA)</h3>
+<p>Dữ liệu viễn thông, ví điện tử, hóa đơn hoặc thương mại điện tử giúp chấm điểm khách hàng chưa có lịch sử tín dụng. Lợi ích là mở rộng tiếp cận vốn. Ba rủi ro phải kiểm tra trước khi dùng:</p>
+<table class="small"><tr><th style="width:27%">Rủi ro</th><th>Biểu hiện</th><th>Kiểm soát</th></tr>
+<tr><td>Biến đại diện (PROXY VARIABLE)</td><td>Dòng máy điện thoại đại diện cho thu nhập, vùng miền hoặc giới tính</td><td>Đo tỷ lệ duyệt và tỷ lệ lỗi theo nhóm, bỏ biến gây lệch</td></tr>
+<tr><td>Khó giải thích</td><td>Khách bị từ chối vì mẫu nạp tiền, nhân viên không nêu được lý do</td><td>Lý do từ chối cho từng hồ sơ, kênh xem xét lại</td></tr>
+<tr><td>Quyền riêng tư</td><td>Dùng dữ liệu ứng dụng ngoài mục đích đã xin phép</td><td>Sự đồng ý theo mục đích, thu thập tối thiểu</td></tr></table>
+<p>Tỷ lệ nợ xấu chung ổn định chưa chứng minh nhóm khách mới an toàn. Phải tách phần tăng thêm:</p>
+<e>"PD"_{"tăng thêm"} = {N_1 * d_1 - N_0 * d_0 // N_1 - N_0}</e>
+<p class="vars"><i>N</i><sub>0</sub>, <i>N</i><sub>1</sub>: số hồ sơ duyệt trước và sau; <i>d</i><sub>0</sub>, <i>d</i><sub>1</sub>: tỷ lệ vỡ nợ tương ứng. Công thức đúng khi mọi khách cũ vẫn được duyệt.</p>
+<div class="ex"><b class="t">Ví dụ 1.3. Duyệt tăng từ 3.000 lên 4.200 hồ sơ, vỡ nợ tăng từ 4,0 % lên 4,5 %</b><p>Số ca vỡ nợ tăng từ 120 lên 189. PD tăng thêm = 69 / 1.200 = <b>5,75 %</b>. So mức này với biên lãi của sản phẩm, không so 4,5 %.</p></div>
+<span class="src">Pháp luật: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực 01/01/2026, Điều 27: Không dùng thông tin tín dụng để chấm điểm, xếp hạng tín dụng khi chưa có sự đồng ý của chủ thể dữ liệu. Đọc qua hethongphapluat.com, truy cập 22/12/2026. Thước đo công bằng nằm ở sách "Trí tuệ nhân tạo trong tài chính".</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Ngân hàng mở và API</h2>
+<h3>2.1. Cơ chế ủy quyền</h3>
+<p>Ngân hàng mở (OPEN BANKING) là việc ngân hàng chia sẻ dữ liệu hoặc chức năng cho bên thứ ba <b>theo sự đồng ý của khách hàng</b>. Giao diện lập trình ứng dụng (API – APPLICATION PROGRAMMING INTERFACE) là cổng chuẩn để hai phần mềm trao đổi dữ liệu.</p>
+<figure data-flow="1. Yêu cầu|ứng dụng nêu dữ liệu và mục đích > 2. Xác thực|khách đăng nhập tại ngân hàng > 3. Đồng ý|chọn tài khoản, phạm vi, thời hạn > 4. Cấp token|ngân hàng cấp cho ứng dụng > 5. Gọi API|ngân hàng kiểm token mỗi lần"><figcaption>Hình 2.1. Mật khẩu chỉ đi giữa khách hàng và ngân hàng. Ứng dụng chỉ giữ token truy cập (ACCESS TOKEN).</figcaption></figure>
+<table class="small"><tr><th style="width:25%">Tiêu chí</th><th>API có ủy quyền</th><th>Cào màn hình (SCREEN SCRAPING)</th></tr>
+<tr><td>Khách hàng đồng ý</td><td>Có</td><td>Có, nên không dùng tiêu chí này để phân biệt</td></tr>
+<tr><td>Mật khẩu</td><td>Không rời ngân hàng</td><td>Giao cho bên thứ ba</td></tr>
+<tr><td>Phạm vi</td><td>Giới hạn, ví dụ chỉ đọc lịch sử giao dịch</td><td>Toàn quyền như chính khách hàng</td></tr>
+<tr><td>Thu hồi</td><td>Hủy một token, không ảnh hưởng ứng dụng khác</td><td>Phải đổi mật khẩu</td></tr>
+<tr><td>Khi giao diện web đổi</td><td>Không ảnh hưởng</td><td>Hỏng</td></tr></table>
+<div class="box law"><b class="t">Thông tư 64/2024/TT-NHNN, hiệu lực 01/3/2025</b>
+<ul><li>Danh mục API cơ bản gồm ba nhóm: Tỷ giá và lãi suất; thông tin khách hàng, trong đó có API lấy, làm mới và thu hồi token; khởi tạo thanh toán, nạp và rút ví điện tử (Điều 6). Nhóm thứ ba chỉ mở cho ngân hàng và tổ chức trung gian thanh toán (Điều 5).</li>
+<li>"Khách hàng" trong Thông tư là cá nhân (Điều 3). Bên thứ ba phải có hợp đồng với ngân hàng (Điều 3, 8).</li>
+<li>Thời gian bên thứ ba truy vấn thông tin không quá 180 ngày sau khi khách đồng ý, trừ khi khách và ngân hàng thỏa thuận khác. Ngân hàng phải có công cụ để khách tra cứu và rút lại sự đồng ý (Điều 11).</li>
+<li>Ngân hàng chịu trách nhiệm lựa chọn, đánh giá, giám sát bên thứ ba (Điều 11). Kết nối có trước Thông tư phải tuân thủ đầy đủ trước 01/3/2027 (Điều 15).</li></ul>
+<span class="src">Nguồn: Bản dịch tiếng Anh toàn văn phần điều khoản của LuatVietnam, chưa đọc hai phụ lục kỹ thuật; truy cập 22/12/2026. Thông tư áp dụng cho ngân hàng, không áp dụng cho API của công ty chứng khoán.</span></div>
+<h3>2.2. API là hợp đồng: Quản lý phiên bản (VERSIONING)</h3>
+<table class="small"><tr><th style="width:33%">Thay đổi</th><th style="width:19%">Loại</th><th>Cách đưa vào</th></tr>
+<tr><td>Thêm trường mới không bắt buộc</td><td>Tương thích</td><td>Cập nhật tài liệu, giữ phiên bản lớn</td></tr>
+<tr><td>Đổi tên hoặc xóa trường</td><td>Phá vỡ (BREAKING)</td><td rowspan="3">Ra phiên bản mới, chạy song song bản cũ, công bố hạn ngừng hỗ trợ (DEPRECATION), cho đối tác thử ở môi trường kiểm thử (SANDBOX)</td></tr>
+<tr><td>Đổi đơn vị, đổi kiểu dữ liệu</td><td>Phá vỡ</td></tr>
+<tr><td>Thêm trường bắt buộc vào yêu cầu</td><td>Phá vỡ</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 2.1. Đổi đơn vị nhưng giữ tên trường</b><p>API trả <code>"price": 25.4</code>, đơn vị nghìn đồng. Ứng dụng đối tác nhân 1.000 rồi nhân 500 cổ phiếu, hiện 12,7 triệu đồng. Công ty đổi sang đồng: <code>"price": 25400</code>. Ứng dụng vẫn nhân 1.000 và hiện 12,7 <b>tỷ</b> đồng. Không có lỗi kỹ thuật nào báo hiệu, vì trường vẫn tồn tại và vẫn là số.</p></div>
+<p><b>Bẫy:</b> Giữ tên trường không phải là giữ nguyên hợp đồng. Từ "sandbox" có hai nghĩa: Môi trường kiểm thử kỹ thuật ở mục này và cơ chế thử nghiệm pháp lý ở mục 1.1.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Định danh điện tử và trách nhiệm tuân thủ</h2>
+<h3>3.1. Định danh khách hàng điện tử (eKYC – ELECTRONIC KNOW YOUR CUSTOMER)</h3>
+<p>eKYC phải trả lời ba câu độc lập: Giấy tờ có thật không, khuôn mặt có đúng là chủ giấy tờ không, người trước máy quay có đang hiện diện không. Mỗi kiểu giả mạo đánh vào một câu.</p>
+<table class="small"><tr><th style="width:34%">Kiểu giả mạo</th><th>Lớp kiểm soát chặn trực tiếp</th><th>Lớp không đủ</th></tr>
+<tr><td>Giơ ảnh in, phát lại video nạn nhân</td><td>Phát hiện người sống (LIVENESS DETECTION)</td><td>So khuôn mặt với ảnh thẻ: Ảnh nạn nhân vẫn khớp</td></tr>
+<tr><td>Thẻ căn cước giả, thay ảnh</td><td>Đọc chip qua NFC và kiểm chữ ký số của cơ quan cấp</td><td>Tăng độ phân giải ảnh chụp thẻ</td></tr>
+<tr><td>Thẻ thật của người khác, mặt của kẻ gian</td><td>So khuôn mặt với ảnh lưu trong chip</td><td>Phát hiện người sống: Kẻ gian là người sống</td></tr>
+<tr><td>Chủ thẻ thật mở hộ, cho thuê tài khoản</td><td>Giám sát giao dịch sau khi mở</td><td>Mọi lớp eKYC: Hồ sơ hoàn toàn thật</td></tr></table>
+<p>Các ca bị gắn cờ chuyển người duyệt. Nhập số căn cước hai lần chỉ bắt lỗi gõ. Email chào mừng đến sau khi tài khoản đã mở và có thể gửi tới địa chỉ của kẻ gian.</p>
+<div class="box law"><b class="t">Quy định về đối chiếu sinh trắc học</b>
+<ul><li><b>Ví điện tử:</b> Khi mở bằng phương tiện điện tử, phải khớp sinh trắc học với dữ liệu trong chip thẻ căn cước đã được xác thực do cơ quan Công an cấp, hoặc qua tài khoản định danh điện tử, hoặc với dữ liệu đã thu thập và kiểm tra khớp với hai nguồn đó (Điều 22 Thông tư 40/2024/TT-NHNN).</li>
+<li><b>Tài khoản thanh toán:</b> Nguyên tắc tương tự theo Điều 16 Thông tư 17/2024/TT-NHNN. Từ 31/8/2025, việc mở bằng phương tiện điện tử chỉ loại trừ tài khoản chung và khách hàng cá nhân thuộc điểm b, c khoản 1 Điều 11.</li>
+<li><b>Tài khoản chứng khoán:</b> Quy định riêng về eKYC <span class="uv">CHƯA XÁC MINH</span>.</li></ul>
+<span class="src">Nguồn: Thông tư 40/2024/TT-NHNN, đọc Điều 22 và 26 trong văn bản hợp nhất trên datafiles.chinhphu.vn, gồm sửa đổi bởi Thông tư 41/2025 và 22/2026. Thông tư 17/2024 và 25/2025/TT-NHNN: Đọc phần trích trên luatvietnam.vn. Truy cập 22/12/2026.</span></div>
+<h3>3.2. RegTech và SupTech</h3>
+<p>Phân loại theo <b>người sử dụng</b>, không theo công nghệ. RegTech (REGULATORY TECHNOLOGY) giúp tổ chức được quản lý tuân thủ. SupTech (SUPERVISORY TECHNOLOGY) giúp cơ quan quản lý giám sát.</p>
+<table class="small"><tr><th>Ứng dụng</th><th style="width:30%">Người dùng</th><th style="width:14%">Loại</th></tr>
+<tr><td>Học máy phát hiện giao dịch đáng ngờ để lập báo cáo chống rửa tiền</td><td>Ngân hàng</td><td>RegTech</td></tr>
+<tr><td>Học máy phát hiện giao dịch nội gián trên dữ liệu toàn thị trường</td><td>Cơ quan quản lý chứng khoán</td><td>SupTech</td></tr>
+<tr><td>Chặn lệnh vượt giới hạn đầu tư của quỹ</td><td>Công ty quản lý quỹ</td><td>RegTech</td></tr>
+<tr><td>Phân tích văn bản báo cáo của các ngân hàng để chấm mức rủi ro</td><td>Ngân hàng trung ương</td><td>SupTech</td></tr></table>
+<span class="src">Nguồn: Hội đồng Ổn định Tài chính (FSB), báo cáo về SupTech và RegTech ngày 09/10/2020, đọc trang giới thiệu; truy cập 22/12/2026.</span>
+<h3>3.3. Ngân hàng như một dịch vụ (BAAS – BANKING-AS-A-SERVICE)</h3>
+<p>Tài chính nhúng (EMBEDDED FINANCE) là sản phẩm tài chính bán trong ứng dụng phi tài chính. BaaS là mô hình ngân hàng có giấy phép cung cấp tài khoản, thẻ hoặc khoản vay qua API cho ứng dụng đó.</p>
+<table class="small"><tr><th style="width:32%">Câu hỏi</th><th>Ngân hàng có giấy phép</th><th>Ứng dụng đối tác</th></tr>
+<tr><td>Tiền gửi nằm trên bảng cân đối của</td><td><b>Có</b></td><td>Không, không được dùng làm vốn</td></tr>
+<tr><td>Trách nhiệm KYC, chống rửa tiền trước cơ quan quản lý</td><td><b>Có</b>, kể cả khi thuê ngoài thao tác</td><td>Theo hợp đồng với ngân hàng</td></tr>
+<tr><td>Giao diện, thương hiệu, thu hút khách</td><td>Giám sát nội dung</td><td><b>Có</b></td></tr></table>
+<p>Thuê ngoài chuyển được công việc, không chuyển được trách nhiệm. Đối tác phá sản khi sổ chi tiết khách hàng chỉ nằm ở đối tác là rủi ro lớn của BaaS: Ngân hàng giữ đủ tiền tổng nhưng không biết từng khách có bao nhiêu. Kiểm soát là đối chiếu sổ chi tiết hằng ngày tại ngân hàng.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Thanh toán số</h2>
+<h3>4.1. Token hóa thanh toán (PAYMENT TOKENISATION)</h3>
+<p>Khi thêm thẻ vào ví di động, số thẻ (PAN – PRIMARY ACCOUNT NUMBER) được thay bằng một token: Giá trị thay thế, chỉ dùng được trong phạm vi đã định như một thiết bị, một đơn vị chấp nhận thẻ hoặc một kênh. Bảng nối token với PAN nằm ở kho của nhà cung cấp dịch vụ token.</p>
+<table class="small sp"><tr><th style="width:21%">Kỹ thuật</th><th>Bản chất</th><th>Khi dữ liệu bị trộm ở đơn vị bán hàng</th></tr>
+<tr><td>Token hóa</td><td>Thay PAN bằng giá trị khác, không có khóa để giải từ token ra PAN</td><td>Token dùng ở nơi khác bị từ chối vì sai phạm vi</td></tr>
+<tr><td>Mã hóa (ENCRYPTION)</td><td>Biến đổi PAN bằng khóa, có khóa thì giải được</td><td>Mất cả khóa là mất PAN</td></tr>
+<tr><td>TLS</td><td>Mã hóa đường truyền giữa trình duyệt và máy chủ</td><td>Không bảo vệ dữ liệu đã lưu</td></tr></table>
+<span class="src">Nguồn: EMVCo, trang Payment Tokenisation; truy cập 22/12/2026.</span>
+<p><b>Bẫy:</b> Token không nhất thiết dùng một lần. Token được lưu để thanh toán nhiều lần, còn mật mã động đi kèm mới thay đổi theo giao dịch.</p>
+<h3>4.2. EMV 3-D Secure</h3>
+<p>3-D Secure là giao thức xác thực chủ thẻ khi thanh toán trực tuyến, tức giao dịch thẻ không hiện diện (CARD-NOT-PRESENT). Ngân hàng phát hành (ISSUER) chấm rủi ro <b>mọi</b> giao dịch gửi qua giao thức.</p>
+<figure><svg viewBox="0 0 640 130" width="97%"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g fill="#e7eff6" stroke="#1e5a86"><rect x="5" y="42" width="128" height="46" rx="6"/><rect x="170" y="42" width="128" height="46" rx="6"/><rect x="345" y="6" width="150" height="50" rx="6"/><rect x="345" y="74" width="150" height="50" rx="6"/><rect x="532" y="42" width="103" height="46" rx="6"/></g><g stroke="#555" stroke-width="1.4" marker-end="url(#ar)"><line x1="133" y1="65" x2="168" y2="65"/><line x1="298" y1="58" x2="343" y2="34"/><line x1="298" y1="72" x2="343" y2="98"/><line x1="495" y1="34" x2="530" y2="56"/><line x1="495" y1="98" x2="530" y2="76"/></g><g font-size="11" text-anchor="middle" fill="#17302b"><g font-weight="700" fill="#0f3f63"><text x="69" y="61">Đơn vị bán hàng</text><text x="234" y="61">Ngân hàng phát hành</text><text x="420" y="24">FRICTIONLESS</text><text x="420" y="92">CHALLENGE</text><text x="583" y="61">Đã xác thực</text></g><text x="69" y="77">gửi dữ liệu giao dịch</text><text x="234" y="77">chấm rủi ro</text><text x="420" y="41">rủi ro thấp, không hỏi thêm</text><text x="420" y="109">OTP hoặc duyệt trên app</text><text x="583" y="77">rồi cấp phép</text></g></svg><figcaption>Hình 4.1. Cả hai nhánh đều là xác thực. Nhánh FRICTIONLESS không bỏ qua xác thực.</figcaption></figure>
+<p><b>Chuyển dịch trách nhiệm (LIABILITY SHIFT):</b> Với giao dịch đã xác thực, tổn thất gian lận thường chuyển từ bên bán sang ngân hàng phát hành, theo quy tắc của từng tổ chức thẻ. 3-D Secure không mã hóa số thẻ thay TLS và không làm mất quyền khiếu nại, ví dụ khi hàng không được giao.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. 40.000 giao dịch mỗi tháng, bình quân 3 triệu đồng</b>
+<table class="small"><tr><th>Trường hợp</th><th class="n">Số giao dịch</th><th class="n">Tỷ lệ gian lận</th><th class="n">Tổn thất (triệu đồng)</th><th>Bên thường chịu</th></tr>
+<tr><td>Chưa có 3-D Secure</td><td class="n">40.000</td><td class="n">0,20 %</td><td class="n">240</td><td>Bên bán</td></tr>
+<tr><td>Có, đã xác thực</td><td class="n">34.000</td><td class="n">0,05 %</td><td class="n">51</td><td>Ngân hàng phát hành</td></tr>
+<tr><td>Có, chưa xác thực được</td><td class="n">6.000</td><td class="n">0,20 %</td><td class="n">36</td><td>Bên bán</td></tr></table>
+<p>Tổn thất của bên bán giảm từ 240 xuống 36, không về 0. Nếu 10 % của 34.000 giao dịch bị hỏi thêm và 5 % trong số đó bỏ dở, bên bán mất 170 đơn hàng. Chi phí này phải trừ vào lợi ích.</p></div>
+<h3>4.3. Chuyển tiền tức thời và lừa đảo khách tự chuyển</h3>
+<p>Tính cuối cùng của thanh toán (SETTLEMENT FINALITY): Từ một thời điểm xác định, khoản chuyển không thể bị hủy ngang. Với chuyển tiền tức thời 24/7, thời điểm đó đến sau vài giây. Lừa đảo khách tự chuyển (APP FRAUD – AUTHORISED PUSH PAYMENT FRAUD) vượt qua OTP và sinh trắc học, vì chính chủ tài khoản phê duyệt.</p>
+<table class="small"><tr><th style="width:22%">Thời điểm</th><th>Kiểm soát có tác dụng</th><th>Kiểm soát không giải quyết được</th></tr>
+<tr><td>Trước khi chuyển</td><td>Hiện tên người nhận, cảnh báo tài khoản nghi ngờ, tạm giữ giao dịch bất thường</td><td>Mật khẩu mạnh hơn, thêm một OTP</td></tr>
+<tr><td>Sau khi chuyển</td><td>Báo ngay để ngân hàng nhận phong tỏa số tiền còn lại</td><td>Yêu cầu ngân hàng gửi "đảo lệnh", chờ bù trừ cuối ngày</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.2. Giá trị của từng phút</b><p>Khách bị lừa chuyển 240 triệu đồng. Kẻ gian rút 90 triệu ở phút thứ 5 và 110 triệu ở phút thứ 12. Phong tỏa ở phút 20 giữ được 40 triệu đồng, bằng 16,7 %. Phong tỏa ở phút 10 giữ được 150 triệu đồng, bằng 62,5 %.</p></div>
+<h3>4.4. Ví điện tử (E-WALLET)</h3>
+<p>Số dư ví là nghĩa vụ của tổ chức cung ứng ví, không phải tiền gửi ngân hàng. Quy định Việt Nam không cho nạp, rút tiền mặt tại tổ chức cung ứng ví, không cho trả lãi trên số dư và không cho cấp tín dụng để sử dụng ví. Hạn mức giao dịch qua các ví cá nhân của một khách tại một tổ chức là 100 triệu đồng mỗi tháng; một số khoản như điện, nước, học phí, viện phí, bảo hiểm và trả nợ có hạn mức bổ sung đến 300 triệu đồng mỗi tháng. Hạn mức không áp dụng cho ví của cá nhân là đơn vị chấp nhận thanh toán.</p>
+<span class="src">Nguồn: Thông tư 40/2024/TT-NHNN, văn bản hợp nhất năm 2026, Điều 26 và các khoản về sử dụng ví; datafiles.chinhphu.vn, truy cập 22/12/2026.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Sổ cái phân tán và hợp đồng thông minh</h2>
+<h3>5.1. Hai loại sổ cái</h3>
+<p>Công nghệ sổ cái phân tán (DLT – DISTRIBUTED LEDGER TECHNOLOGY): Nhiều bên cùng giữ và cập nhật một sổ theo cơ chế đồng thuận (CONSENSUS). Blockchain là một dạng DLT, gom giao dịch thành khối nối nhau bằng hàm băm.</p>
+<table class="small"><tr><th style="width:24%">Tiêu chí</th><th>Không cấp phép (PERMISSIONLESS)</th><th>Cấp phép (PERMISSIONED)</th></tr>
+<tr><td>Ai được tham gia</td><td>Bất kỳ ai</td><td>Tổ chức được chấp thuận</td></tr>
+<tr><td>Ai xác nhận giao dịch</td><td>Người đào hoặc người đặt cọc, theo giao thức</td><td>Các nút được chỉ định theo quy chế quản trị</td></tr>
+<tr><td>Đồng thuận thường gặp</td><td>PoW (PROOF-OF-WORK), PoS (PROOF-OF-STAKE)</td><td>BFT (BYZANTINE FAULT TOLERANCE)</td></tr>
+<tr><td>Dùng cho</td><td>Tài sản mã hóa công khai</td><td>Lưu ký, trái phiếu, thanh toán giữa ngân hàng</td></tr></table>
+<p>Ba điều sổ cái <b>không</b> làm được: Biến dữ liệu nhập sai thành đúng; tự xác định thời điểm cuối cùng về pháp lý; xóa rủi ro tín dụng của tổ chức phát hành. Phương án chứa một trong ba điều này là sai.</p>
+<h3>5.2. Tính cuối cùng: Xác suất hay xác định</h3>
+<p>Với PoW, khối mới có thể bị một chuỗi dài hơn thay thế. Xác suất đảo ngược giảm khi có thêm khối xác nhận nhưng không bằng 0: Tính cuối cùng <b>xác suất</b>. Với BFT, khối đã được đủ số nút chốt thì không bị đảo, trong giới hạn số nút lỗi cho phép: Tính cuối cùng <b>xác định</b>.</p>
+<figure data-bars="1 khối=20,46;2 khối=5,10;3 khối=1,32;4 khối=0,35;5 khối=0,09;6 khối=0,02" data-unit="%"><figcaption>Hình 5.1. Xác suất kẻ tấn công có 10 % năng lực tính toán đảo được giao dịch, theo số khối xác nhận. Tính theo công thức trong tài liệu Bitcoin của Nakamoto (2008).</figcaption></figure>
+<p>Khi kẻ tấn công có 25 % năng lực tính toán, sau 6 khối xác suất vẫn là 5,0 %. Số khối cần chờ phụ thuộc giả định về kẻ tấn công, không phụ thuộc kích thước khối.</p>
+<e>n ≥ 3f + 1</e>
+<p class="vars"><i>n</i>: số nút xác nhận; <i>f</i>: số nút lỗi hoặc gian lận tối đa mà BFT chịu được. Có 10 nút thì <i>f</i> = 3 và cần 7 nút đồng ý để chốt khối.</p>
+<p>Tính bất biến nói về việc khó sửa dữ liệu. Tính cuối cùng nói về thời điểm nghĩa vụ chấm dứt. Hạ tầng thanh toán chứng khoán cần thời điểm này được ghi trong quy chế và được pháp luật công nhận, kể cả khi dùng BFT.</p>
+<h3>5.3. Hợp đồng thông minh (SMART CONTRACT) và bài toán oracle</h3>
+<p>Hợp đồng thông minh là mã chạy trên sổ cái, tự thực hiện khi điều kiện đạt. Mã không tự biết giá thị trường. <b>Oracle</b> là nguồn đưa dữ liệu ngoài chuỗi vào hợp đồng. Mã đúng, dữ liệu sai thì kết quả vẫn sai: Niềm tin chuyển từ bên trung gian sang oracle.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Thanh lý oan do nguồn giá</b><p>Tài sản bảo đảm 1.000 đơn vị, khoản vay 30.000 USD, thanh lý khi khoản vay vượt 80 % giá trị tài sản. Năm sàn báo giá 41,2; 41,0; 41,3; 25,0; 41,1 USD. Sàn báo 25,0 ít giao dịch và đang bị thao túng.</p>
+<table class="small"><tr><th>Cách lấy giá</th><th class="n">Giá</th><th class="n">Khoản vay / Tài sản</th><th>Kết quả</th></tr>
+<tr><td>Một oracle đọc sàn bị thao túng</td><td class="n">25,00</td><td class="n">120,0 %</td><td>Thanh lý sai</td></tr>
+<tr><td>Trung bình cộng năm sàn</td><td class="n">37,92</td><td class="n">79,1 %</td><td>Suýt thanh lý, vẫn bị một sàn kéo lệch</td></tr>
+<tr><td>Trung vị năm sàn</td><td class="n">41,10</td><td class="n">73,0 %</td><td>Không thanh lý</td></tr></table>
+<p>Biện pháp khác: Giá bình quân theo thời gian, dừng khi giá lệch quá ngưỡng giữa các nguồn, giới hạn tài sản kém thanh khoản.</p></div>
+<p>Nhiều oracle làm tăng chi phí thao túng nhưng không xóa bài toán. Phi tập trung hoàn toàn làm hệ thống phức tạp và kém hiệu quả; dùng oracle tập trung lại đưa một bên phải tin cậy vào hệ thống.</p>
+<span class="src">Nguồn: BIS Bulletin số 76, The oracle problem and the future of DeFi, 07/9/2023, đọc trang tóm tắt; truy cập 22/12/2026.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Tài sản token hóa và các hình thức tiền số</h2>
+<h3>6.1. Ba nghĩa của "token"</h3>
+<table class="small"><tr><th style="width:25%">Thuật ngữ</th><th>Token đại diện cho</th><th>Mục đích</th><th style="width:9%">Mục</th></tr>
+<tr><td>Token truy cập</td><td>Quyền gọi API trong phạm vi được duyệt</td><td>Ủy quyền không giao mật khẩu</td><td>2.1</td></tr>
+<tr><td>Token thanh toán</td><td>Số thẻ</td><td>Bảo mật dữ liệu thẻ</td><td>4.1</td></tr>
+<tr><td>Token hóa tài sản (ASSET TOKENISATION)</td><td>Quyền đối với trái phiếu, quỹ, tiền gửi</td><td>Ghi nhận và chuyển giao trên nền tảng lập trình được</td><td>6.1</td></tr></table>
+<p>Trái phiếu token hóa vẫn là trái phiếu. Thay đổi ở khâu ghi sổ và thanh toán, không ở khả năng trả nợ.</p>
+<table class="small"><tr><th>Token hóa có thể mang lại</th><th>Token hóa không thay đổi</th></tr>
+<tr><td>Giao trái phiếu và trả tiền trong cùng một giao dịch (DVP – DELIVERY VERSUS PAYMENT), khi <b>tiền cũng ở trên nền tảng</b></td><td>Rủi ro tín dụng của tổ chức phát hành</td></tr>
+<tr><td>Trả lãi, kiểm tra điều kiện sở hữu bằng mã</td><td>Nhu cầu có khung pháp lý về quyền sở hữu và lưu ký</td></tr>
+<tr><td>Chia nhỏ mệnh giá, giảm đối chiếu giữa các sổ</td><td>Thanh khoản: Không có người mua thì token cũng không bán được</td></tr></table>
+<h3>6.2. Thanh toán nguyên tử và nhu cầu tiền</h3>
+<p>Thanh toán nguyên tử (ATOMIC SETTLEMENT): Hai vế cùng hoàn tất hoặc cùng không. Cách này loại rủi ro gốc và rủi ro đối tác trong thời gian chờ, nhưng mỗi nghĩa vụ cần đủ tiền ngay lúc thực hiện. Bù trừ đa phương (MULTILATERAL NETTING) chỉ cần tiền cho vị thế ròng âm.</p>
+<e>"Tiền khi bù trừ" = Σ max(0; "Phải trả"_i - "Phải thu"_i);; "Tiền khi thanh toán gộp" = Σ "Phải trả"_i</e>
+<p class="vars"><i>i</i>: từng thành viên. Dòng thứ hai đúng khi tiền nhận trong ngày không được dùng lại.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Năm nghĩa vụ, đơn vị tỷ đồng: A trả B 120; B trả C 70; C trả A 60; C trả D 50; D trả A 40</b>
+<table class="small"><tr><th>Thành viên</th><th class="n">Phải thu</th><th class="n">Phải trả</th><th class="n">Ròng</th><th class="n">Tiền khi bù trừ</th><th class="n">Tiền khi thanh toán gộp</th></tr>
+<tr><td>A</td><td class="n">100</td><td class="n">120</td><td class="n">−20</td><td class="n">20</td><td class="n">120</td></tr>
+<tr><td>B</td><td class="n">120</td><td class="n">70</td><td class="n">+50</td><td class="n">0</td><td class="n">70</td></tr>
+<tr><td>C</td><td class="n">70</td><td class="n">110</td><td class="n">−40</td><td class="n">40</td><td class="n">110</td></tr>
+<tr><td>D</td><td class="n">50</td><td class="n">40</td><td class="n">+10</td><td class="n">0</td><td class="n">40</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">340</td><td class="n">340</td><td class="n">0</td><td class="n"><b>60</b></td><td class="n"><b>340</b></td></tr></table>
+<p>Kiểm: Tổng vị thế ròng bằng 0. Phần tiền phải để sẵn thêm là 280 tỷ đồng. Với chi phí vốn 5 % một năm, mỗi ngày tốn 280 × 5 % / 365 = 38,4 triệu đồng.</p>
+<p>Nếu tiền nhận được dùng lại ngay, nhu cầu nằm giữa hai mức và phụ thuộc thứ tự: Từ 120 đến 270 tỷ đồng khi xét đủ 120 thứ tự của năm lệnh. Đọc kỹ giả định của đề về việc dùng lại tiền.</p></div>
+<p><b>Bẫy:</b> Lấy 20 của riêng A hoặc lấy 120 là tổng chi của A thay cho tổng các vị thế ròng âm. Kết luận "công nghệ mới cần ít tiền hơn" sai trong trường hợp này.</p>
+<h3>6.3. Mỗi loại tiền là nghĩa vụ nợ của ai</h3>
+<table class="small"><tr><th style="width:29%">Hình thức</th><th>Bên có nghĩa vụ</th><th>Rủi ro chính của người giữ</th></tr>
+<tr><td>Tiền mặt, tiền số bán lẻ của ngân hàng trung ương (RETAIL CBDC)</td><td>Ngân hàng trung ương</td><td>Không có rủi ro tín dụng bằng nội tệ</td></tr>
+<tr><td>Tiền gửi, tiền gửi token hóa (TOKENISED DEPOSIT)</td><td>Ngân hàng thương mại</td><td>Ngân hàng vỡ nợ, phần vượt bảo hiểm tiền gửi</td></tr>
+<tr><td>Stablecoin bảo đảm bằng tiền pháp định</td><td>Tổ chức phát hành tư nhân</td><td>Tài sản dự trữ mất giá, bị rút ồ ạt</td></tr>
+<tr><td>Số dư ví điện tử</td><td>Tổ chức cung ứng ví</td><td>Tổ chức cung ứng mất khả năng thanh toán</td></tr>
+<tr><td>Bitcoin</td><td>Không có ai</td><td>Giá biến động, không có quyền đòi</td></tr></table>
+<p>Ngân hàng thương mại phân phối CBDC không trở thành bên nợ. Ngân hàng trung ương giám sát ngân hàng thương mại không bảo lãnh tiền gửi. Dự trữ bằng USD không biến stablecoin thành nghĩa vụ của Cục Dự trữ Liên bang Mỹ.</p>
+<div class="ex"><b class="t">Ví dụ 6.2. Stablecoin mất neo</b><p>Tổ chức phát hành có 1.000 triệu token, mỗi token hứa đổi 1 USD. Dự trữ gồm 700 triệu USD tín phiếu và 300 triệu USD tiền gửi tại một ngân hàng vừa phá sản, thu hồi 50 %. Tài sản còn 700 + 150 = 850 triệu USD, bằng <b>0,85 USD mỗi token</b>. Người rút trước được 1 USD, nên người giữ có động cơ rút ngay.</p></div>
+<h3>6.4. Khung pháp lý về tài sản số tại Việt Nam</h3>
+<div class="box law"><ul><li><b>Phân loại:</b> Tài sản số gồm tài sản ảo, tài sản mã hóa và tài sản số khác. Tài sản ảo và tài sản mã hóa không bao gồm chứng khoán, dạng số của tiền pháp định và tài sản tài chính khác (Điều 46, 47 Luật Công nghiệp công nghệ số 71/2025/QH15, hiệu lực 01/01/2026). Vì vậy, trái phiếu token hóa không đương nhiên thuộc khung tài sản mã hóa.</li>
+<li><b>Thí điểm 5 năm từ 09/9/2025</b> theo Nghị quyết 05/2025/NQ-CP: Chào bán, giao dịch và thanh toán bằng đồng Việt Nam (Điều 4); tài sản mã hóa phát hành phải dựa trên tài sản thực, không phải chứng khoán hoặc tiền pháp định (Điều 5); chỉ chào bán cho nhà đầu tư nước ngoài (Điều 6).</li>
+<li><b>Tổ chức thị trường giao dịch:</b> Vốn điều lệ đã góp từ 10.000 tỷ đồng, phần vốn nước ngoài không quá 49 % (Điều 8). Sau 6 tháng từ khi tổ chức đầu tiên được cấp phép, nhà đầu tư trong nước giao dịch ngoài tổ chức được cấp phép có thể bị xử phạt hoặc truy cứu trách nhiệm hình sự (Điều 7).</li>
+<li><b>Công bố thông tin:</b> Thông tư 165/2026/TT-BTC, hiệu lực 18/12/2026. Đến giữa tháng 12/2026 chưa tìm thấy thông báo cấp giấy phép đầu tiên.</li></ul>
+<span class="src">Nguồn: Luật 71/2025/QH15 và Nghị quyết 05/2025/NQ-CP đọc qua ketoananpha.vn; Thông tư 165/2026 chỉ đọc bản tin cafef.vn ngày 04/11/2026; tình trạng cấp phép theo kết quả tìm kiếm báo chí. Truy cập 22/12/2026.</span></div>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Chứng khoán Bến Thủy mở kênh số</h2>
+<p class="lead">Chứng khoán Bến Thủy (BT) là công ty giả định. Trong năm 2027, BT mở tài khoản trực tuyến, nối dữ liệu với ngân hàng, nhận tiền nạp trực tuyến và thử nghiệm trái phiếu token hóa cùng ba thành viên V, X, Y.</p>
+<figure data-flow="Mở tài khoản|eKYC và người duyệt > Nối ngân hàng|API theo sự đồng ý > Nạp tiền|chuyển khoản hoặc thẻ > Giao dịch|trái phiếu trên sổ cái cấp phép > Thanh toán|DvP, bù trừ hay nguyên tử"><figcaption>Hình C.1. Hành trình khách hàng và năm điểm phải ra quyết định.</figcaption></figure>
+<h3>C.1. Mở tài khoản</h3>
+<p>Một quý có 25.000 hồ sơ, trong đó 1 % là giả mạo, tức 250 hồ sơ. Phát hiện người sống bắt 90 % số hồ sơ giả. So khuôn mặt với chip bắt 80 % số còn lọt. Hai lớp gắn cờ nhầm tổng cộng 2 % hồ sơ thật.</p>
+<table class="small"><tr><th>Bước</th><th class="n">Bắt được</th><th class="n">Còn lọt</th></tr>
+<tr><td>Phát hiện người sống</td><td class="n">225</td><td class="n">25</td></tr>
+<tr><td>Đối chiếu chip</td><td class="n">20</td><td class="n">5</td></tr></table>
+<ul><li>Hồ sơ thật bị gắn cờ: 24.750 × 2 % = 495. Người duyệt xem 225 + 20 + 495 = 740 hồ sơ. Mỗi hồ sơ 5 phút, tổng 61,7 giờ.</li>
+<li>Tỷ lệ cờ đúng 245 / 740 = 33,1 %. Bỏ lớp chip để giảm việc sẽ để lọt 25 hồ sơ giả thay vì 5.</li>
+<li>Năm hồ sơ còn lọt được xử lý bằng giám sát giao dịch và hạn mức thấp trong thời gian đầu.</li></ul>
+<h3>C.2. Kết nối dữ liệu</h3>
+<p>Khách đồng ý ngày 10/01/2027 cho BT xem lịch sử giao dịch tại ngân hàng. BT là bên thứ ba, nhận token chỉ đọc. Theo mức 180 ngày, quyền truy vấn dừng muộn nhất ngày 09/7/2027 nếu không có thỏa thuận khác. BT không nhận mật khẩu và không tự khởi tạo thanh toán, vì nhóm API đó chỉ mở cho ngân hàng và trung gian thanh toán.</p>
+<p>BT cũng cung cấp API danh mục cho ứng dụng đối tác. Muốn đổi đơn vị giá, BT ra phiên bản 2, chạy song song phiên bản 1 và cho đối tác thử trước.</p>
+<h3>C.3. Kênh nạp tiền</h3>
+<p>Mỗi tháng có 8.000 lượt nạp, bình quân 5 triệu đồng, tổng 40 tỷ đồng.</p>
+<table class="small"><tr><th style="width:30%">Kênh</th><th class="n">Phí của BT (triệu đồng)</th><th>Rủi ro gian lận</th><th>Khiếu nại đòi lại tiền</th></tr>
+<tr><td>Chuyển khoản tức thời, 2.000 đồng mỗi lượt</td><td class="n">16</td><td>Khách bị lừa tự chuyển</td><td>Không đảo được sau khi hoàn tất</td></tr>
+<tr><td>Thẻ có 3-D Secure, phí 1,1 %</td><td class="n">440</td><td>Phần đã xác thực thường do ngân hàng phát hành chịu</td><td>Còn quyền khiếu nại theo quy tắc thẻ</td></tr></table>
+<p>BT chọn chuyển khoản làm kênh chính, vì tiết kiệm 424 triệu đồng mỗi tháng và tiền về là cuối cùng. BT chỉ cho nạp từ tài khoản ngân hàng cùng tên với tài khoản chứng khoán.</p>
+<h3>C.4. Thử nghiệm trái phiếu token hóa</h3>
+<p>Nghĩa vụ tiền cuối ngày, tỷ đồng: BT trả V 90; V trả X 140; X trả Y 100; Y trả BT 60; X trả BT 50.</p>
+<figure data-bars="BT=0/90;V=50/140;X=10/150;Y=0/60" data-legend="Bù trừ đa phương/Nguyên tử, thanh toán gộp" data-unit="tỷ đồng"><figcaption>Hình C.2. Tiền phải chuẩn bị. Tổng bù trừ 60, tổng thanh toán gộp 440 tỷ đồng, khi tiền nhận trong ngày không được dùng lại.</figcaption></figure>
+<ul><li>Vị thế ròng: BT +20, V −50, X −10, Y +40. Tổng bằng 0.</li>
+<li>BT là bên nhận ròng nhưng vẫn phải để sẵn 90 tỷ đồng nếu thanh toán gộp. Với chi phí vốn 6 % một năm, mỗi ngày tốn 14,8 triệu đồng.</li>
+<li>Sổ cái dùng BFT với 4 nút chịu được 1 nút lỗi (4 = 3 × 1 + 1). Quy chế của nhóm phải ghi thời điểm cuối cùng về pháp lý.</li>
+<li>Vế tiền dùng tiền gửi token hóa tại ngân hàng thanh toán. Khi đó BT chịu rủi ro của ngân hàng này, không phải rủi ro của Ngân hàng Nhà nước.</li></ul>
+<h3>C.5. Kịch bản bất lợi</h3>
+<ul><li><b>V không có 140 tỷ đồng:</b> Với giao dịch nguyên tử, lệnh V – X không thực hiện, X không mất gốc. Nếu X trông vào khoản này để trả Y và BT, rủi ro thanh khoản lan sang bên khác.</li>
+<li><b>Tổ chức phát hành trái phiếu vỡ nợ:</b> Sổ cái ghi đúng chủ sở hữu, còn khoản lỗ vẫn nguyên.</li>
+<li><b>Nguồn giá tài sản bảo đảm lấy từ một sàn:</b> Phải chuyển sang trung vị nhiều nguồn trước khi cho mã tự thanh lý.</li></ul>
+<div class="box"><b class="t">Quyết định của Ban điều hành</b><ol><li>Triển khai eKYC đủ hai lớp, bố trí 62 giờ duyệt mỗi quý.</li><li>Dùng API có ủy quyền; không nhận mật khẩu ngân hàng của khách trong mọi trường hợp.</li><li>Chuyển khoản là kênh nạp chính, có cảnh báo lừa đảo và đầu mối phong tỏa 24/7 với ngân hàng.</li><li>Thử nghiệm trái phiếu token hóa bằng bù trừ theo phiên, mỗi phiên thanh toán ròng theo DvP. Chỉ dùng thanh toán gộp cho giao dịch lớn cần hoàn tất ngay.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:29%">Nội dung</th><th>Quy tắc hoặc công thức</th></tr>
+<tr><td>P2P</td><td>Bên bỏ vốn chịu lỗ. Lợi suất ròng = (1 − PD)(1 + <i>r</i>) + PD × (1 − LGD) − 1 − <i>f</i></td></tr>
+<tr><td>Trần dư nợ P2P</td><td>100 triệu đồng mỗi nền tảng, 400 triệu đồng toàn bộ. Còn vay được: Lấy mức nhỏ hơn</td></tr>
+<tr><td>Dữ liệu thay thế</td><td>PD tăng thêm = Số ca vỡ nợ tăng / Số hồ sơ duyệt tăng. Kiểm biến đại diện</td></tr>
+<tr><td>Ngân hàng mở</td><td>Đồng ý tại ngân hàng, token có phạm vi, thu hồi được. Không giao mật khẩu</td></tr>
+<tr><td>Đổi API</td><td>Đổi tên, đơn vị, xóa trường: Phiên bản mới và hạn ngừng bản cũ</td></tr>
+<tr><td>eKYC</td><td>Ảnh, video: Người sống. Thẻ giả: Chip. Thẻ người khác: So mặt với chip</td></tr>
+<tr><td>RegTech, SupTech</td><td>Tổ chức được quản lý dùng, cơ quan quản lý dùng</td></tr>
+<tr><td>BaaS</td><td>Ngân hàng có giấy phép giữ tiền gửi và trách nhiệm KYC</td></tr>
+<tr><td>Token thẻ · 3-D Secure</td><td>Giá trị thay thế có phạm vi · Phát hành chấm rủi ro mọi giao dịch, trách nhiệm thường chuyển sang phát hành</td></tr>
+<tr><td>Chuyển tiền tức thời</td><td>Cuối cùng ngay. Thu hồi phụ thuộc phong tỏa kịp thời</td></tr>
+<tr><td>PoW · BFT</td><td>Cuối cùng theo xác suất · Xác định khi chốt khối, <i>n</i> ≥ 3<i>f</i> + 1</td></tr>
+<tr><td>Oracle</td><td>Mã đúng, dữ liệu sai. Dùng trung vị nhiều nguồn</td></tr>
+<tr><td>Bù trừ · Thanh toán gộp</td><td>Tổng vị thế ròng âm · Tổng mọi nghĩa vụ</td></tr>
+<tr><td>Nghĩa vụ nợ</td><td>CBDC: Ngân hàng trung ương. Tiền gửi: Ngân hàng thương mại. Stablecoin: Bên phát hành</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 15 phút.</p>
+<ol class="quiz">
+<li>40 nhà đầu tư góp đều một khoản vay 200 triệu đồng trên sàn P2P thuần túy, không có bảo lãnh. Người vay vỡ nợ, chưa trả gốc, thu hồi 30 %. Mỗi nhà đầu tư mất: A. 3,5 triệu đồng · B. 5,0 triệu đồng · C. 0, vì nền tảng đã thẩm định · D. 1,5 triệu đồng.</li>
+<li>A lender approves 5,000 loans with a 3.0% default rate. Adding phone data raises approvals to 6,000 and the default rate to 3.5%; all earlier customers are still approved. The default rate of the added loans is: A. 3.5% · B. 0.5% · C. 6.0% · D. 3.0%.</li>
+<li>Which feature separates API-based open banking from screen scraping? A. The customer agrees to share data · B. The app shows bank transactions · C. The data are updated daily · D. The app never holds the customer's bank password.</li>
+<li>Which API change can normally be released without a new major version? A. Renaming a response field · B. Adding an optional response field · C. Changing the unit from USD to cents · D. Deleting a field few partners use.</li>
+<li>Which is SupTech? A. A central bank screens lenders' filings with machine learning · B. A bank automates its capital report · C. A broker screens new clients against sanctions lists · D. A fund blocks orders that breach its limits.</li>
+<li>Kẻ gian dùng thẻ căn cước thật nhặt được và quay trực tiếp khuôn mặt của mình. Biện pháp phát hiện trực tiếp nhất: A. Phát hiện người sống · B. So khuôn mặt với ảnh trong chip · C. Kiểm chữ ký số của chip · D. Nhập số căn cước hai lần.</li>
+<li>A token stored by merchant M is stolen and used at merchant N. The payment is declined mainly because: A. The token has been encrypted twice · B. A blockchain reverses it · C. The token is restricted to M's domain · D. Every token expires after one use.</li>
+<li>A 3-D Secure payment completes with no one-time code. This means: A. The merchant skipped authentication · B. The cardholder cannot dispute it · C. TLS was not used · D. The issuer judged the risk low and authenticated it.</li>
+<li>Mạng BFT có 13 nút. Số nút lỗi tối đa chịu được: A. 6 · B. 4 · C. 3 · D. 12.</li>
+<li>Năm nguồn giá: 52; 51; 50; 20; 53. Hợp đồng thanh lý khi giá dưới 45 và dùng trung vị. Kết quả: A. Giá 51, không thanh lý · B. Giá 50, không thanh lý · C. Giá 45,2, không thanh lý · D. Giá 20, thanh lý.</li>
+<li>P trả Q 80, Q trả R 110, R trả P 50 (tỷ đồng). Tiền cần khi bù trừ đa phương và khi thanh toán gộp, không dùng lại tiền nhận: A. 30 và 240 · B. 60 và 110 · C. 60 và 240 · D. 240 và 60.</li>
+<li>A stablecoin issuer has 500 million tokens and USD 500 million of reserves. One fifth of the reserves loses 40% of its value. Backing per token, and the party that owes holders: A. USD 0.60; the central bank · B. USD 0.92; the central bank · C. USD 0.60; the issuer · D. USD 0.92; the issuer.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:6%">Câu</th><th style="width:9%">Đáp án</th><th>Lý do</th><th style="width:6%">Câu</th><th style="width:9%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>A</td><td>Mỗi người góp 5 triệu, mất 70 %. Thẩm định không phải bảo lãnh</td><td>7</td><td>C</td><td>Token chỉ dùng được trong phạm vi đã định</td></tr>
+<tr><td>2</td><td>C</td><td>(210 − 150) / 1.000</td><td>8</td><td>D</td><td>Nhánh FRICTIONLESS vẫn là xác thực</td></tr>
+<tr><td>3</td><td>D</td><td>Sự đồng ý có ở cả hai cách</td><td>9</td><td>B</td><td>(13 − 1) / 3 = 4</td></tr>
+<tr><td>4</td><td>B</td><td>Ba thay đổi còn lại phá vỡ ứng dụng</td><td>10</td><td>A</td><td>Xếp 20; 50; 51; 52; 53. Giá trị giữa là 51</td></tr>
+<tr><td>5</td><td>A</td><td>Người dùng là cơ quan quản lý</td><td>11</td><td>C</td><td>Ròng −30, −30, +60; gộp 240</td></tr>
+<tr><td>6</td><td>B</td><td>Kẻ gian là người sống, thẻ và chip là thật, chỉ khuôn mặt không khớp</td><td>12</td><td>D</td><td>400 + 100 × 0,6 = 460; chia 500</td></tr></table></div>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Fintech|vốn, tiền, dữ liệu|và trách nhiệm;P2P|nhà đầu tư chịu lỗ|chỉ trong cơ chế thử nghiệm;Dữ liệu thay thế|biến đại diện, quyền riêng tư|xem PD của phần tăng thêm;Ngân hàng mở|đồng ý, phạm vi, thu hồi|đổi API thì ra phiên bản;eKYC và tuân thủ|người sống và chip|ngân hàng giữ trách nhiệm;Thanh toán|token thay số thẻ|chuyển tức thời là cuối cùng;Sổ cái|PoW xác suất, BFT xác định|oracle là điểm yếu;Token hóa tài sản|DvP nhanh, rủi ro tín dụng còn|nguyên tử cần nhiều tiền hơn;Tiền số|hỏi bên phát hành là ai|stablecoin phụ thuộc dự trữ"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode()){if(n.parentNode.nodeName!=='SCRIPT')n.nodeValue=n.nodeValue.replace(/(\d) %/g,'$1\u00a0%')}})();</script><script src="hb.js"></script><script>document.querySelectorAll('math mo').forEach(function(m){var t=m.textContent;if(/^[()]$/.test(t)&&!m.parentNode.querySelector('mfrac')){m.setAttribute('stretchy','false');m.setAttribute('lspace','0');m.setAttribute('rspace','0')}})</script></body></html>

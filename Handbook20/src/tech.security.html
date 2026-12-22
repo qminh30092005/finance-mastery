@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>An toàn thông tin trong tài chính</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.36}table{font-size:10pt;line-height:1.28;margin:4pt 0 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}figure[data-bars] svg{width:74%}.src{display:block;margin:3pt 0 5pt;text-transform:none;letter-spacing:0;font-size:9pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>An toàn thông tin<br>trong tài chính</h1>
+<div class="en">INFORMATION SECURITY IN FINANCE</div>
+<p style="margin-top:18pt;max-width:122mm">Sách đi từ mối đe dọa đến kiểm soát đúng với mối đe dọa đó: Lừa đảo, chiếm tài khoản, mật mã, phân quyền, sao lưu, ứng phó sự cố, rủi ro nhà cung cấp và định lượng tổn thất. Người học không cần nền tảng công nghệ thông tin.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Tam giác CIA và mã độc · Lừa đảo và xác thực đa yếu tố · Mật mã và quản lý khóa · Phân quyền và lỗi ứng dụng · Sao lưu và ứng phó sự cố · Nội bộ và bên thứ ba · Định lượng rủi ro, vá lỗ hổng.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Công ty, sự cố và số liệu trong ví dụ do handbook tự đặt.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Chỉ ra yếu tố CIA bị vi phạm theo hậu quả, không theo cách tấn công.</li>
+<li>Xử lý đúng bước đầu tiên khi gặp yêu cầu chuyển tiền hoặc đổi thông tin đáng ngờ.</li>
+<li>Chọn đúng khóa trong mã hóa và chữ ký số.</li>
+<li>Phân biệt lỗi xác thực với lỗi phân quyền.</li>
+<li>Xếp đúng thứ tự ứng phó sự cố và ransomware.</li>
+<li>Tính ALE, lợi ích ròng của biện pháp và xếp thứ tự vá lỗ hổng.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Tam giác CIA và mã độc</a></li>
+<li class="c"><a href="#c2">Chương 2. Lừa đảo và xác thực</a></li>
+<li class="c"><a href="#c3">Chương 3. Mật mã và quản lý khóa</a></li>
+<li class="c"><a href="#c4">Chương 4. Phân quyền và lỗi ứng dụng</a></li>
+<li class="c"><a href="#c5">Chương 5. Sao lưu và ứng phó sự cố</a></li>
+<li class="c"><a href="#c6">Chương 6. Định lượng rủi ro, vá lỗ hổng, bên thứ ba</a></li>
+<li class="c"><a href="#cc">Master Case. Sự cố tại Chứng khoán An Phong</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Tín hiệu trong đề</h4>
+<table class="small"><tr><th style="width:42%">Cụm từ</th><th>Hướng xử lý</th><th style="width:11%">Mục</th></tr>
+<tr><td>"most appropriate first response"</td><td>Xác minh qua kênh độc lập hoặc ngăn chặn thiệt hại, chưa phải khắc phục</td><td>2.1, 5.2</td></tr>
+<tr><td>"most directly"</td><td>Biện pháp cắt đúng mắt xích đề mô tả, bỏ biện pháp tốt chung chung</td><td>2.3</td></tr>
+<tr><td>"without anyone clicking"</td><td>Sâu máy tính, tự lan</td><td>1.2</td></tr>
+<tr><td>"only the bank can read", "prove it came from"</td><td>Hai yêu cầu, hai cặp khóa khác nhau</td><td>3.2</td></tr>
+<tr><td>"logged in, then changed the URL"</td><td>Lỗi phân quyền</td><td>4.1</td></tr>
+<tr><td>"exploited in the wild", "internet-facing"</td><td>Vá trước, dù điểm CVSS thấp hơn</td><td>6.2</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Tam giác CIA và mã độc</h2>
+<h3>1.1. Ba thuộc tính cần bảo vệ</h3>
+<table class="small"><tr><th style="width:26%">Thuộc tính</th><th>Dấu hiệu nhận diện</th><th>Ví dụ tài chính</th><th>Kiểm soát chính</th></tr>
+<tr><td>Bảo mật (CONFIDENTIALITY)</td><td>Người không có quyền đã xem dữ liệu</td><td>Sao kê khách hàng bị sao chép</td><td>Phân quyền, mã hóa</td></tr>
+<tr><td>Toàn vẹn (INTEGRITY)</td><td>Dữ liệu bị sửa trái phép</td><td>Số tài khoản nhận trong tệp chi lương bị thay</td><td>Quyền ghi, chữ ký số, người lập và người duyệt tách biệt</td></tr>
+<tr><td>Sẵn sàng (AVAILABILITY)</td><td>Người có quyền không dùng được khi cần</td><td>Ứng dụng đặt lệnh ngừng 40 phút do bị làm ngập truy cập (DDOS)</td><td>Dự phòng, lọc lưu lượng, sao lưu</td></tr></table>
+<p>Xét <b>hậu quả</b>, không xét cách vào hệ thống. Truy cập trái phép rồi sửa tệp thanh toán vi phạm toàn vẹn là chính. Ransomware mã hóa máy chủ vi phạm sẵn sàng; nếu dữ liệu còn bị lấy ra ngoài thì thêm bảo mật.</p>
+<h3>1.2. Phân loại mã độc theo cách lây</h3>
+<table class="small"><tr><th style="width:23%">Loại</th><th class="c">Tự nhân bản</th><th class="c">Cần người dùng thao tác</th><th>Dấu hiệu trong đề</th></tr>
+<tr><td>Virus</td><td class="c">Có</td><td class="c">Có</td><td>Bám vào tệp, lây khi mở tệp</td></tr>
+<tr><td>Sâu (WORM)</td><td class="c">Có</td><td class="c">Không</td><td>Tự lan qua lỗ hổng dịch vụ mạng</td></tr>
+<tr><td>Trojan</td><td class="c">Không</td><td class="c">Có</td><td>Giả phần mềm hữu ích, mở cửa điều khiển từ xa</td></tr></table>
+<p>Ransomware, phần mềm gián điệp, công cụ điều khiển từ xa (RAT) là tên gọi theo <b>hành vi</b>. Lừa đảo (PHISHING) là <b>kênh phát tán</b>. Một sự cố có thể mang cả ba nhãn: Trojan, có hành vi RAT, phát tán bằng phishing.</p>
+<figure><svg viewBox="0 0 640 116" width="92%"><defs><marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g font-size="10.5" text-anchor="middle"><g fill="#fff6e8" stroke="#b98a35"><rect x="6" y="40" width="150" height="36" rx="6"/><rect x="246" y="10" width="170" height="36" rx="6"/></g><g fill="#e7eff6" stroke="#1e5a86"><rect x="506" y="4" width="126" height="28" rx="6"/><rect x="506" y="42" width="126" height="28" rx="6"/><rect x="506" y="84" width="126" height="28" rx="6"/></g>
+<text x="81" y="62">Tự lan sang máy khác</text><text x="331" y="32">Cần người dùng mở tệp</text><g font-weight="700" fill="#0f3f63"><text x="569" y="22">Sâu</text><text x="569" y="60">Virus</text><text x="569" y="102">Trojan</text></g>
+<g stroke="#555" stroke-width="1.4" fill="none"><path d="M156 52 L244 30" marker-end="url(#s1)"/><path d="M156 66 L504 98" marker-end="url(#s1)"/><path d="M416 24 L504 18" marker-end="url(#s1)"/><path d="M416 34 L504 54" marker-end="url(#s1)"/></g><text x="196" y="32">Có</text><text x="330" y="72">Không</text><text x="458" y="15">Không</text><text x="462" y="58">Có</text></g></svg><figcaption>Hình 1.1. Hai dấu hiệu đủ để phân biệt virus, sâu và trojan.</figcaption></figure>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Lừa đảo và xác thực</h2>
+<h3>2.1. Kỹ thuật xã hội (SOCIAL ENGINEERING)</h3>
+<p>Kẻ tấn công nhắm vào quy trình và tâm lý. Hai kịch bản hay gặp trong tài chính: Giả lãnh đạo hoặc nhà cung cấp để yêu cầu chuyển tiền (BEC – BUSINESS EMAIL COMPROMISE); giả khách hàng gọi điện (VISHING) xin đổi số điện thoại và tài khoản rút tiền.</p>
+<table class="small"><tr><th style="width:41%">Dấu hiệu</th><th>Mục đích của kẻ tấn công</th></tr>
+<tr><td>Khẩn cấp, trong hôm nay</td><td>Bỏ qua bước duyệt</td></tr><tr><td>Bí mật, không gọi được</td><td>Cắt kênh xác minh</td></tr><tr><td>Tài khoản nhận mới</td><td>Đưa tiền ra khỏi đối tác quen</td></tr><tr><td>Đổi số nhận OTP cùng tài khoản rút tiền</td><td>Chiếm trọn tài khoản</td></tr></table>
+<div class="box"><b class="t">Quy tắc phản ứng đầu tiên</b><p>Dừng giao dịch, xác minh qua <b>kênh độc lập đã lưu từ trước</b> (OUT-OF-BAND VERIFICATION): Số trong danh bạ nội bộ hoặc hồ sơ khách hàng. Trả lời chính thư đó, gọi số ghi trong thư, kiểm tra tên hiển thị hay nhận ảnh giấy tờ qua thư đều dùng thông tin do kẻ tấn công kiểm soát. Quy trình áp cho mọi chức danh.</p></div>
+<h3>2.2. Xác thực đa yếu tố (MFA – MULTI-FACTOR AUTHENTICATION)</h3>
+<table class="small"><tr><th style="width:23%">Nhóm yếu tố</th><th>Ví dụ</th><th>Không tính là nhóm thứ hai</th></tr>
+<tr><td>Điều đã biết</td><td>Mật khẩu, PIN, câu trả lời bí mật</td><td>Mật khẩu cộng PIN vẫn là một nhóm</td></tr>
+<tr><td>Vật đang có</td><td>Điện thoại đã đăng ký, khóa bảo mật, thẻ</td><td>Hai mã từ cùng một điện thoại</td></tr>
+<tr><td>Đặc điểm cơ thể</td><td>Vân tay, khuôn mặt</td><td>Vân tay cộng khuôn mặt vẫn là một nhóm</td></tr></table>
+<p>Đếm số <b>nhóm</b>, không đếm số bước. Chuẩn hiện hành của NIST không yêu cầu đổi mật khẩu định kỳ, chỉ buộc đổi khi có dấu hiệu lộ, và xếp mã gửi qua mạng điện thoại vào loại bị hạn chế.</p>
+<span class="src">Nguồn: NIST SP 800-63B-4, bản trên trang NIST ghi ngày 26/08/2025; truy cập 22/12/2026.</span>
+<h3>2.3. Hai cách vượt qua MFA</h3>
+<table class="small"><tr><th style="width:24%">Tấn công</th><th>Cơ chế</th><th>Kiểm soát trực tiếp</th><th>Kiểm soát sai trọng tâm</th></tr>
+<tr><td>Dồn dập thông báo (MFA FATIGUE)</td><td>Đã có mật khẩu, gửi liên tục yêu cầu duyệt đến khi nạn nhân bấm đồng ý</td><td>Nhập số đối chiếu, giới hạn số lần, khóa FIDO2, báo cáo yêu cầu lạ</td><td>Đổi mật khẩu 30 ngày, tắt MFA ban đêm</td></tr>
+<tr><td>Trung gian (AITM – ADVERSARY IN THE MIDDLE)</td><td>Trang giả chuyển tiếp mật khẩu và OTP theo thời gian thực, lấy cookie phiên</td><td>FIDO2 hoặc passkey, gắn với tên miền thật</td><td>Rút ngắn hạn OTP, chuyển sang SMS, mật khẩu dài hơn</td></tr></table>
+<figure><svg viewBox="0 0 640 176" width="97%"><defs><marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g font-size="10.5" text-anchor="middle">
+<text x="8" y="16" text-anchor="start" font-weight="700" fill="#0f3f63">Mã OTP</text><text x="8" y="104" text-anchor="start" font-weight="700" fill="#0f3f63">Khóa FIDO2</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="8" y="26" width="120" height="44" rx="6"/><rect x="480" y="26" width="150" height="44" rx="6"/><rect x="8" y="114" width="120" height="44" rx="6"/><rect x="480" y="114" width="150" height="44" rx="6"/></g>
+<g fill="#fff6e8" stroke="#b98a35"><rect x="232" y="26" width="140" height="44" rx="6"/><rect x="232" y="114" width="140" height="44" rx="6"/></g>
+<text x="68" y="52">Nhân viên</text><text x="302" y="45">Trang giả</text><text x="302" y="60" font-size="9.5">congty-login.example</text><text x="555" y="45">Trang thật</text><text x="555" y="60" font-size="9.5">login.congty.example</text>
+<text x="68" y="140">Nhân viên</text><text x="302" y="133">Trang giả</text><text x="302" y="148" font-size="9.5">congty-login.example</text><text x="555" y="133">Trang thật</text><text x="555" y="148" font-size="9.5">login.congty.example</text>
+<g stroke="#555" stroke-width="1.4"><line x1="128" y1="48" x2="230" y2="48" marker-end="url(#s2)"/><line x1="372" y1="48" x2="478" y2="48" marker-end="url(#s2)"/><line x1="128" y1="136" x2="230" y2="136" marker-end="url(#s2)"/><line x1="372" y1="136" x2="478" y2="136" stroke-dasharray="4 3"/></g>
+<text x="179" y="41" font-size="9.5">Mã 482 913</text><text x="425" y="41" font-size="9.5">Mã 482 913</text><text x="425" y="63" font-size="9.5" fill="#b03a2e">Được chấp nhận</text>
+<text x="179" y="129" font-size="9.5">Không có khóa</text><text x="179" y="151" font-size="9.5">cho tên miền này</text><text x="425" y="129" font-size="9.5" fill="#3f5a1c">Không có gì</text><text x="425" y="151" font-size="9.5" fill="#3f5a1c">để chuyển tiếp</text></g></svg><figcaption>Hình 2.1. OTP không biết đang được nhập ở đâu. Khóa FIDO2 chỉ ký cho đúng tên miền đã đăng ký.</figcaption></figure>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Mật mã và quản lý khóa</h2>
+<h3>3.1. Băm và mã hóa</h3>
+<table class="small"><tr><th style="width:23%">Tiêu chí</th><th>Băm (HASHING)</th><th>Mã hóa (ENCRYPTION)</th></tr>
+<tr><td>Chiều</td><td>Một chiều, không có khóa để giải</td><td>Hai chiều, có khóa thì đọc lại được</td></tr>
+<tr><td>Dùng cho</td><td>Mật khẩu, kiểm tra tệp có bị sửa không</td><td>Số tài khoản, hồ sơ, tệp gửi đi</td></tr>
+<tr><td>Kiểm chứng</td><td>Băm lại đầu vào rồi so sánh</td><td>Giải mã</td></tr></table>
+<p>Mật khẩu được lưu bằng hàm băm <b>chậm</b> (Argon2id, scrypt, bcrypt) kèm chuỗi ngẫu nhiên riêng cho từng người (SALT). Hàm chậm làm việc thử hàng tỷ mật khẩu trở nên tốn kém. Salt làm hai người cùng mật khẩu có hai giá trị khác nhau, nên bảng tra sẵn vô dụng. SHA-256 một lần quá nhanh. AES-256 với khóa trên cùng máy chủ sẽ mất cả khóa lẫn dữ liệu.</p>
+<h3>3.2. Chọn khóa trong mã hóa bất đối xứng</h3>
+<table class="small"><tr><th style="width:39%">Yêu cầu</th><th>Bên gửi dùng</th><th>Bên nhận dùng</th></tr>
+<tr><td>Chỉ bên nhận đọc được</td><td>Khóa công khai của <b>bên nhận</b></td><td>Khóa bí mật của bên nhận</td></tr>
+<tr><td>Chứng minh nguồn gốc và không bị sửa</td><td>Khóa bí mật của <b>bên gửi</b></td><td>Khóa công khai của bên gửi</td></tr></table>
+<p>Quy tắc nhớ: Muốn giới hạn người làm được một việc, giao việc đó cho khóa bí mật của người ấy. Mã hóa bất đối xứng chậm, nên tệp được mã hóa bằng khóa đối xứng AES ngẫu nhiên, còn khóa AES được mã hóa bằng khóa công khai của bên nhận (HYBRID ENCRYPTION).</p>
+<figure data-flow="Băm tệp|ra giá trị băm > Ký|khóa bí mật của quỹ > Mã hóa tệp|khóa AES ngẫu nhiên > Bọc khóa AES|khóa công khai của ngân hàng lưu ký > Gửi|tệp mã, khóa bọc, chữ ký"><figcaption>Hình 3.1. Quỹ gửi tệp phân bổ lệnh cho ngân hàng lưu ký. Ngân hàng mở khóa AES, giải mã tệp, băm lại rồi xác minh chữ ký.</figcaption></figure>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Gửi kèm giá trị băm không chứng minh người gửi. Ai sửa tệp cũng tính lại được giá trị băm.</li><li>Chữ ký số cho nguồn gốc, toàn vẹn, chống chối bỏ. Chữ ký số <b>không</b> cho bảo mật.</li><li>Gửi khóa AES bằng thư riêng làm mất ý nghĩa của mã hóa.</li></ul></div>
+<h3>3.3. Mã hóa khi lưu và khi truyền</h3>
+<table class="small"><tr><th style="width:38%">Sự cố</th><th class="c">Mã hóa khi lưu (AT REST)</th><th class="c">Mã hóa khi truyền (IN TRANSIT)</th></tr>
+<tr><td>Mất ổ đĩa, băng sao lưu</td><td class="c">Bảo vệ</td><td class="c">Không liên quan</td></tr>
+<tr><td>Nghe lén trên Wi-Fi công cộng</td><td class="c">Không liên quan</td><td class="c">Bảo vệ</td></tr>
+<tr><td>Tấn công qua ứng dụng đã được cấp quyền</td><td class="c">Không bảo vệ</td><td class="c">Không bảo vệ</td></tr></table>
+<p>Khi truy vấn đi qua kết nối hợp lệ của ứng dụng, cơ sở dữ liệu tự giải mã và trả dữ liệu rõ. Đây là lý do chèn SQL vẫn lấy được dữ liệu đã mã hóa.</p>
+<h3>3.4. Mã hóa phong bì (ENVELOPE ENCRYPTION)</h3>
+<figure><svg viewBox="0 0 640 96" width="94%"><defs><marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g font-size="10.5" text-anchor="middle"><rect x="6" y="18" width="160" height="58" rx="6" fill="#fff6e8" stroke="#b98a35"/><rect x="240" y="18" width="160" height="58" rx="6" fill="#e7eff6" stroke="#1e5a86"/><rect x="474" y="18" width="160" height="58" rx="6" fill="#e7eff6" stroke="#1e5a86"/>
+<g font-weight="700" fill="#0f3f63"><text x="86" y="38">Khóa bọc khóa (KEK)</text><text x="320" y="38">Khóa dữ liệu (DEK)</text><text x="554" y="38">Dữ liệu từng bảng</text></g><g font-size="9.5"><text x="86" y="54">Trong dịch vụ quản lý khóa,</text><text x="86" y="67">do nhóm an ninh quản trị</text><text x="320" y="54">Chỉ lưu ở dạng đã bọc,</text><text x="320" y="67">cạnh dữ liệu và bản sao lưu</text><text x="554" y="54">Đã mã hóa bằng DEK,</text><text x="554" y="67">do quản trị dữ liệu vận hành</text></g>
+<g stroke="#555" stroke-width="1.4"><line x1="166" y1="47" x2="238" y2="47" marker-end="url(#s3)"/><line x1="400" y1="47" x2="472" y2="47" marker-end="url(#s3)"/></g><text x="202" y="40">Bọc</text><text x="436" y="40">Mã hóa</text></g></svg><figcaption>Hình 3.2. Hai tầng khóa và hai nhóm quản trị tách biệt.</figcaption></figure>
+<table class="small"><tr><th style="width:36%">Thao tác</th><th>Hệ quả</th></tr>
+<tr><td>Xoay vòng KEK (ROTATION)</td><td>Chỉ bọc lại các DEK. Không phải mã hóa lại dữ liệu</td></tr>
+<tr><td>Hủy mọi phiên bản KEK, không còn bản sao</td><td>Dữ liệu và bản sao lưu dùng DEK do KEK này bọc mất vĩnh viễn</td></tr>
+<tr><td>Lưu DEK chưa bọc cạnh dữ liệu</td><td>Mã hóa mất tác dụng khi cơ sở dữ liệu bị lấy</td></tr>
+<tr><td>Quản trị dữ liệu quản trị luôn KEK</td><td>Vi phạm phân tách nhiệm vụ, một người mở được toàn bộ</td></tr></table>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Phân quyền và lỗi ứng dụng</h2>
+<h3>4.1. Xác thực và phân quyền</h3>
+<table class="small"><tr><th style="width:31%">Khái niệm</th><th>Nội dung kiểm tra</th><th>Lỗi điển hình</th></tr>
+<tr><td>Xác thực (AUTHENTICATION)</td><td>Người này là ai</td><td>Đăng nhập bằng mật khẩu bị lộ</td></tr>
+<tr><td>Phân quyền (AUTHORISATION)</td><td>Người này được xem gì, làm gì</td><td>Đổi số tài khoản trên địa chỉ trang thì thấy sao kê của khách khác (IDOR)</td></tr></table>
+<p>Khách đã đăng nhập đúng bằng MFA mà vẫn xem được dữ liệu người khác: Lỗi nằm ở phân quyền. Cách sửa là máy chủ kiểm quyền sở hữu tài khoản ở <b>mỗi yêu cầu</b>. Mã định danh ngẫu nhiên chỉ làm khó đoán. Thêm khóa bảo mật hay tăng cường TLS không chạm tới lỗi. Lỗi kiểm soát truy cập đứng đầu danh mục OWASP Top 10 bản 2025.</p>
+<span class="src">Nguồn: OWASP Top 10:2025, mục A01; truy cập 22/12/2026.</span>
+<h3>4.2. Chèn SQL (SQL INJECTION)</h3>
+<p>Trang tra cứu ghép chuỗi: <code>SELECT * FROM kh WHERE ma = '</code> + đầu vào + <code>'</code>. Người dùng nhập <code>' OR '1'='1</code>. Câu lệnh thành:</p>
+<p style="text-align:center"><code>SELECT * FROM kh WHERE ma = '' OR '1'='1'</code></p>
+<table class="small"><tr><th>ma</th><th>ten</th><th class="c">ma = ''</th><th class="c">'1'='1'</th><th class="c">Trả về</th></tr><tr><td>K01</td><td>Lan</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">Có</td></tr><tr><td>K02</td><td>Minh</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">Có</td></tr><tr><td>K03</td><td>Hải</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">Có</td></tr></table>
+<p>Sửa gốc bằng truy vấn tham số hóa (PARAMETERISED QUERY): <code>SELECT * FROM kh WHERE ma = ?</code>. Cơ sở dữ liệu nhận cấu trúc câu lệnh trước, đầu vào chỉ là giá trị, nên truy vấn trên tìm mã đúng bằng chuỗi lạ và trả về 0 dòng. Lọc dấu nháy dễ bị vượt qua. Ẩn thông báo lỗi chỉ che triệu chứng.</p>
+<h3>4.3. Đặc quyền tối thiểu (LEAST PRIVILEGE)</h3>
+<table class="small"><tr><th style="width:36%">Tình huống</th><th>Cách áp dụng</th></tr>
+<tr><td>Quản trị viên có toàn quyền thường trực</td><td>Cấp quyền theo phiếu đã duyệt, có thời hạn (JUST-IN-TIME), ghi lại phiên và rà soát</td></tr>
+<tr><td>Bỏ hết quyền quản trị</td><td>Sai: Hệ thống không vận hành được, người khác phải dùng đường vòng</td></tr>
+<tr><td>Ký cam kết bảo mật hằng năm</td><td>Không giảm quyền, không giảm thiệt hại khi tài khoản bị chiếm</td></tr></table>
+<h3>4.4. Khóa truy cập bị lộ</h3>
+<p>Khóa API đưa nhầm lên kho mã công khai được coi là đã mất. Thứ tự: <b>Thu hồi và cấp khóa mới ngay</b>, xem nhật ký sử dụng, rồi dọn lịch sử mã. Xóa bản ghi hoặc chuyển kho sang riêng tư không vô hiệu hóa bản đã bị sao chép.</p>
+<h3>4.5. Không tin mặc định (ZERO TRUST)</h3>
+<table class="small"><tr><th style="width:24%">Khái niệm</th><th>Chức năng</th></tr><tr><td>Tường lửa</td><td>Lọc lưu lượng theo quy tắc ở ranh giới mạng</td></tr><tr><td>VPN</td><td>Kênh mã hóa đưa thiết bị từ xa vào mạng nội bộ</td></tr><tr><td>Vùng đệm (DMZ)</td><td>Tách máy chủ công khai khỏi mạng nội bộ</td></tr><tr><td>Zero trust</td><td>Kiểm danh tính, tình trạng thiết bị và quyền ở mọi yêu cầu, kể cả từ trong văn phòng</td></tr></table>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Sao lưu và ứng phó sự cố</h2>
+<h3>5.1. Quy tắc 3-2-1 và bản sao tách biệt</h3>
+<p>Ba bản dữ liệu tính cả bản gốc, hai loại phương tiện, một bản ngoài địa điểm.</p>
+<table class="small"><tr><th style="width:47%">Phương án</th><th class="c">3 bản</th><th class="c">2 loại</th><th class="c">1 ngoài</th><th>Kết quả</th></tr>
+<tr><td>Bản gốc, ổ thứ hai cùng máy, ổ thứ ba cùng phòng</td><td class="c">Có</td><td class="c">Không</td><td class="c">Không</td><td>Trượt</td></tr>
+<tr><td>Bản gốc, một bản trên đám mây</td><td class="c">Không</td><td class="c">Có</td><td class="c">Có</td><td>Trượt</td></tr>
+<tr><td>Bản gốc, băng từ tại trụ sở, bản đám mây ở vùng khác</td><td class="c">Có</td><td class="c">Có</td><td class="c">Có</td><td>Đạt</td></tr></table>
+<p>Quy tắc 3-2-1 chưa đủ trước ransomware. Nếu tài khoản quản trị miền ghi được lên mọi bản sao thì kẻ tấn công xóa hết. Cần ít nhất một bản <b>ngoại tuyến hoặc bất biến</b> (IMMUTABLE), tài khoản quản trị sao lưu riêng và diễn tập khôi phục.</p>
+<e>"Mất dữ liệu" = t_{"sự cố"} - t_{"bản sạch cuối"} ≤ "RPO";; "Thời gian ngừng" = "Dựng lại máy" + {"Dung lượng" // "Tốc độ khôi phục"} ≤ "RTO"</e>
+<p class="vars">RPO (RECOVERY POINT OBJECTIVE): mức mất dữ liệu tối đa chấp nhận, tính bằng giờ; RTO (RECOVERY TIME OBJECTIVE): thời gian ngừng tối đa chấp nhận.</p>
+<h3>5.2. Trình tự ứng phó</h3>
+<figure data-flow="Phát hiện, phân tích|xác nhận sự cố > Ngăn chặn|cô lập máy, giữ chứng cứ > Diệt trừ|gỡ điểm bám, đổi thông tin đăng nhập > Khôi phục|từ bản sạch, giám sát > Rút kinh nghiệm|sửa quy trình"><figcaption>Hình 5.1. Thứ tự dùng trong hầu hết đề thi. Khâu chuẩn bị diễn ra trước sự cố.</figcaption></figure>
+<table class="small"><tr><th style="width:36%">Hành động sai</th><th>Hậu quả</th></tr>
+<tr><td>Cài lại máy ngay</td><td>Mất chứng cứ, không biết dữ liệu nào đã ra ngoài</td></tr>
+<tr><td>Khôi phục trước khi diệt trừ</td><td>Tài khoản bị chiếm và tác vụ hẹn giờ còn đó, hệ thống bị mã hóa lại</td></tr>
+<tr><td>Theo dõi thêm vài tuần</td><td>Dữ liệu tiếp tục rò rỉ</td></tr>
+<tr><td>Công bố trước khi xác định phạm vi</td><td>Thông tin sai, ảnh hưởng điều tra</td></tr>
+<tr><td>Trả tiền chuộc</td><td>Không bảo đảm có khóa giải, không loại được kẻ tấn công</td></tr></table>
+<p>Ấn bản SP 800-61 Rev. 3 tháng 04/2025 thay Rev. 2 và gắn ứng phó sự cố với sáu chức năng của khung CSF 2.0: Quản trị, Nhận diện, Bảo vệ, Phát hiện, Ứng phó, Khôi phục. Đề thi vẫn dùng trình tự ở hình 5.1.</p>
+<span class="src">Nguồn: NIST SP 800-61 Rev. 3, đọc trang tóm tắt; truy cập 22/12/2026.</span>
+<div class="box law"><b class="t">Nghĩa vụ khi lộ dữ liệu cá nhân tại Việt Nam</b><ul><li>Vi phạm thuộc diện phải thông báo: Báo cơ quan chuyên trách chậm nhất 72 giờ kể từ khi phát hiện (Điều 23).</li><li>Tổ chức tài chính, ngân hàng: Thông báo cho chủ thể dữ liệu khi lộ, mất thông tin tài khoản ngân hàng, tài chính, tín dụng (Điều 27).</li></ul><span class="src">Nguồn: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực 01/01/2026, đọc qua hethongphapluat.com; truy cập 22/12/2026. Chưa đối chiếu bản Công báo.</span></div>
+<h3>5.3. Mối đe dọa nội bộ (INSIDER THREAT)</h3>
+<p>Nhân viên sắp nghỉ tải 8.000 hồ sơ và có cảnh báo tải lên kho cá nhân. Thứ tự: Giữ chứng cứ, hạn chế quyền truy cập, phối hợp nhân sự và pháp chế theo kế hoạch đã có. Đối chất riêng làm mất chứng cứ. Chờ ngày làm cuối kéo dài rò rỉ. Gửi thư toàn công ty nêu nghi vấn gây rủi ro pháp lý.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Định lượng rủi ro, vá lỗ hổng, bên thứ ba</h2>
+<h3>6.1. Tổn thất kỳ vọng năm (ALE – ANNUALIZED LOSS EXPECTANCY)</h3>
+<e>"SLE" = AV * EF;; "ALE" = "SLE" * ARO;; "Lợi ích ròng" = "ALE"_{"trước"} - "ALE"_{"sau"} - "Chi phí năm"</e>
+<p class="vars"><i>AV</i>: giá trị tài sản; <i>EF</i>: tỷ lệ tổn thất mỗi sự cố; <i>ARO</i>: số sự cố kỳ vọng mỗi năm; SLE: tổn thất một sự cố.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Hệ thống trị giá 30 tỷ đồng</b><p>Trước: EF 20 %, ARO 0,5. Sau khi đầu tư 1,0 tỷ đồng mỗi năm: EF 5 %, ARO 0,2.</p>
+<e>"ALE"_{"trước"} = 30 * 20% * 0,5 = 3,0;; "ALE"_{"sau"} = 30 * 5% * 0,2 = 0,3;; "Lợi ích ròng" = 3,0 - 0,3 - 1,0 = 1,7 "tỷ đồng mỗi năm"</e></div>
+<p>Ba lỗi hay gặp: Chỉ đổi một trong hai thông số; quên trừ chi phí; dùng SLE thay ALE. Lợi ích của hai biện pháp không cộng thẳng, vì EF và ARO <b>nhân</b> với nhau.</p>
+<h3>6.2. Thứ tự vá lỗ hổng</h3>
+<p>Điểm CVSS đo mức nghiêm trọng về kỹ thuật, không đo khả năng bị tấn công tại công ty. Xét theo thứ tự: Đang bị khai thác thực tế (danh mục KEV của CISA), kẻ tấn công có đường vào, tầm quan trọng của tài sản, sau cùng là điểm CVSS.</p>
+<table class="small"><tr><th>Lỗ hổng</th><th class="n">CVSS</th><th class="c">Đang bị khai thác</th><th class="c">Tiếp xúc internet</th><th>Tài sản</th><th class="c">Thứ tự</th></tr>
+<tr><td>W1</td><td class="n">9,6</td><td class="c">Không</td><td class="c">Không</td><td>Máy in nội bộ</td><td class="c">4</td></tr>
+<tr><td>W2</td><td class="n">7,9</td><td class="c">Có</td><td class="c">Có</td><td>Cổng thư điện tử</td><td class="c"><b>1</b></td></tr>
+<tr><td>W3</td><td class="n">8,8</td><td class="c">Có</td><td class="c">Không</td><td>Máy chủ kế toán, mạng nội bộ</td><td class="c">2</td></tr>
+<tr><td>W4</td><td class="n">7,2</td><td class="c">Không</td><td class="c">Có</td><td>Trang thông tin</td><td class="c">3</td></tr></table>
+<h3>6.3. Báo cáo SOC 2 của nhà cung cấp</h3>
+<table class="small"><tr><th style="width:29%">Thuật ngữ</th><th>Ý nghĩa</th><th>Việc phải làm</th></tr>
+<tr><td>Loại I (TYPE I)</td><td>Thiết kế kiểm soát tại <b>một thời điểm</b></td><td>Yêu cầu Loại II</td></tr>
+<tr><td>Loại II (TYPE II)</td><td>Kiểm soát vận hành hiệu quả trong <b>một khoảng thời gian</b></td><td>Xem kỳ báo cáo và ngoại lệ</td></tr>
+<tr><td>Tách phạm vi (CARVE-OUT)</td><td>Kiểm soát của bên thứ tư không được kiểm trong báo cáo này</td><td>Lấy báo cáo riêng của bên thứ tư</td></tr>
+<tr><td>Kiểm soát của bên sử dụng (CUEC)</td><td>Việc khách hàng phải tự làm để kiểm soát chung có hiệu lực</td><td>Phân công và kiểm tra nội bộ ngay</td></tr></table>
+</section>
+
+<section id="cc">
+<h2>Master Case. Sự cố tại Chứng khoán An Phong</h2>
+<p class="lead">Công ty An Phong và mọi số liệu là giả định. Đơn vị tiền: Tỷ đồng.</p>
+<h3>C.1. Diễn biến</h3>
+<table class="small"><tr><th style="width:18%">Thời điểm</th><th>Sự kiện</th><th style="width:34%">Phân loại</th></tr>
+<tr><td>Thứ Ba 14:20</td><td>Nhân viên nhập mật khẩu và OTP vào trang giả. Kẻ tấn công vào VPN bằng cookie phiên</td><td>AiTM, OTP không chống chuyển tiếp</td></tr>
+<tr><td>Thứ Ba 16:05</td><td>Tìm thấy mật khẩu tài khoản dịch vụ có quyền quản trị miền trong tệp cấu hình</td><td>Vi phạm đặc quyền tối thiểu</td></tr>
+<tr><td>Thứ Tư 01:00</td><td>Tạo tác vụ hẹn giờ trên 6 máy chủ</td><td>Điểm bám (PERSISTENCE)</td></tr>
+<tr><td>Thứ Năm 22:00</td><td>Sao chép 12.000 hồ sơ khách hàng ra ngoài</td><td>Vi phạm bảo mật</td></tr>
+<tr><td>Thứ Sáu 10:30</td><td>Mã hóa máy chủ tệp và bản sao lưu trên ổ mạng</td><td>Vi phạm sẵn sàng</td></tr></table>
+<p>Sao lưu chạy 23:00 mỗi ngày. Ngoài ổ mạng đã bị mã hóa, công ty có bản bất biến trên đám mây, không bị ảnh hưởng.</p>
+<h3>C.2. Chọn bản sao và tính thời gian</h3>
+<figure data-flow="Thứ Hai 23:00|bản cuối trước xâm nhập > Thứ Ba 14:20|xâm nhập > Thứ Năm 23:00|bản cuối trước mã hóa, có điểm bám > Thứ Sáu 10:30|mã hóa"><figcaption>Hình C.1. Bản mới nhất chưa chắc là bản sạch.</figcaption></figure>
+<ul><li>Khôi phục nguyên trạng từ thứ Hai 23:00: Sạch, nhưng mất 83,5 giờ dữ liệu.</li><li>Khôi phục nguyên trạng từ thứ Năm 23:00: Mất 11,5 giờ, nhưng mang theo tác vụ hẹn giờ.</li><li>Chọn: Dựng máy chủ từ bộ cài sạch, chỉ nạp <b>dữ liệu</b> của bản thứ Năm sau khi đối chiếu với sổ lệnh và sao kê ngân hàng. Mất 11,5 giờ, nhập lại từ xác nhận giao dịch.</li></ul>
+<e>"Thời gian ngừng" = 3 + {3.200 "GB" // 400 "GB/giờ"} = 3 + 8 = 11 "giờ"</e>
+<p>Mục tiêu RTO 12 giờ đạt, tính từ lúc diệt trừ xong. Mục tiêu RPO 4 giờ không đạt: Cần sao lưu ít nhất mỗi 4 giờ.</p>
+<h3>C.3. Trình tự xử lý</h3>
+<ol><li>Cô lập 6 máy chủ và VPN, giữ ảnh bộ nhớ và nhật ký.</li><li>Vô hiệu hóa tài khoản dịch vụ, hủy mọi phiên đăng nhập, xóa tác vụ hẹn giờ, đổi thông tin đăng nhập quản trị.</li><li>Khôi phục theo mục C.2, giám sát trong 14 ngày.</li><li>Công ty phát hiện việc lộ 12.000 hồ sơ lúc 15:00 thứ Sáu. Hạn 72 giờ kết thúc <b>15:00 thứ Hai</b>, tính cả cuối tuần vì đơn vị là giờ.</li></ol>
+<h3>C.4. Chọn khoản đầu tư</h3>
+<p>Nền tảng giao dịch trị giá 60. Hiện tại EF 40 %, ARO 0,20. Khóa FIDO2 giảm ARO còn 0,08. Sao lưu bất biến mỗi 4 giờ kèm diễn tập giảm EF còn 15 %.</p>
+<table class="small"><tr><th>Phương án</th><th class="n">EF</th><th class="n">ARO</th><th class="n">ALE</th><th class="n">Giảm ALE</th><th class="n">Chi phí năm</th><th class="n">Lợi ích ròng</th></tr>
+<tr><td>Hiện tại</td><td class="n">40 %</td><td class="n">0,20</td><td class="n">4,80</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td>A. FIDO2</td><td class="n">40 %</td><td class="n">0,08</td><td class="n">1,92</td><td class="n">2,88</td><td class="n">0,90</td><td class="n">1,98</td></tr>
+<tr><td>B. Sao lưu</td><td class="n">15 %</td><td class="n">0,20</td><td class="n">1,80</td><td class="n">3,00</td><td class="n">0,70</td><td class="n">2,30</td></tr>
+<tr><td>A và B</td><td class="n">15 %</td><td class="n">0,08</td><td class="n">0,72</td><td class="n">4,08</td><td class="n">1,60</td><td class="n"><b>2,48</b></td></tr></table>
+<figure data-bars="Hiện tại=4,80;FIDO2=1,92;Sao lưu=1,80;Cả hai=0,72" data-unit="tỷ đồng mỗi năm"><figcaption>Hình C.2. ALE còn lại của từng phương án, chưa gồm chi phí.</figcaption></figure>
+<ul><li>Cộng 1,98 với 2,30 cho 4,28 là sai. Lợi ích thật khi làm cả hai là 2,48.</li><li>Đã có B, thêm A giảm ALE 1,08 với chi phí 0,90, còn lời 0,18. Nếu chi phí A lên 1,20 thì phần thêm lỗ 0,12 và chỉ nên làm B.</li><li>ALE chưa tính thiệt hại lộ dữ liệu. Sao lưu không ngăn lộ dữ liệu, FIDO2 giảm khả năng xâm nhập. Đây là lý do định tính để giữ A.</li></ul>
+<div class="box"><b class="t">Kết luận trình Ban Giám đốc</b><ol><li>Triển khai cả FIDO2 và sao lưu bất biến, lợi ích ròng 2,48 tỷ đồng mỗi năm.</li><li>Bỏ quyền quản trị miền của tài khoản dịch vụ, cấp quyền theo phiếu có thời hạn. Việc này không cần chờ ngân sách.</li><li>Rút khoảng cách sao lưu từ 24 giờ xuống 4 giờ để đạt RPO.</li></ol></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Quy tắc hoặc công thức</th></tr>
+<tr><td>CIA</td><td>Bị xem: C. Bị sửa: I. Không dùng được: A</td></tr>
+<tr><td>Mã độc</td><td>Tự lan không cần thao tác: Sâu. Giả phần mềm tốt, không tự lan: Trojan</td></tr>
+<tr><td>Yêu cầu chuyển tiền lạ</td><td>Xác minh qua số đã lưu, trước khi làm bất cứ thay đổi nào</td></tr>
+<tr><td>MFA</td><td>Hai nhóm khác nhau. Chống trang giả: FIDO2, passkey</td></tr>
+<tr><td>Mật khẩu</td><td>Hàm băm chậm và salt riêng</td></tr>
+<tr><td>Bảo mật tệp gửi</td><td>Khóa công khai của bên nhận</td></tr>
+<tr><td>Chữ ký số</td><td>Khóa bí mật của bên gửi</td></tr>
+<tr><td>Xoay KEK</td><td>Bọc lại DEK, không mã hóa lại dữ liệu</td></tr>
+<tr><td>Đăng nhập đúng, xem sai</td><td>Lỗi phân quyền, sửa ở máy chủ</td></tr>
+<tr><td>Chèn SQL</td><td>Truy vấn tham số hóa</td></tr>
+<tr><td>Sao lưu</td><td>3 bản, 2 phương tiện, 1 ngoài địa điểm, thêm 1 bản bất biến</td></tr>
+<tr><td>Ứng phó</td><td>Ngăn chặn, diệt trừ, khôi phục. Giữ chứng cứ từ đầu</td></tr>
+<tr><td>ALE</td><td><i>AV</i> × <i>EF</i> × <i>ARO</i>. Lợi ích ròng = Mức giảm ALE − Chi phí năm</td></tr>
+<tr><td>Vá lỗ hổng</td><td>Đang bị khai thác và tiếp xúc internet đứng trước điểm CVSS</td></tr>
+<tr><td>SOC 2</td><td>Loại I: Một thời điểm. Loại II: Một khoảng thời gian</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 14 phút.</p>
+<ol class="quiz">
+<li>An intruder raises the credit limit of one account in a bank's database. No data is copied and the system keeps running. Which element is primarily violated? A. Availability · B. Integrity · C. Confidentiality · D. Non-repudiation.</li>
+<li>Kế toán cài một phần mềm chuyển đổi tệp miễn phí. Phần mềm chạy đúng chức năng nhưng ghi lại phím gõ và không lan sang máy khác. Đây là: A. Sâu máy tính · B. Virus · C. Tấn công từ chối dịch vụ · D. Trojan.</li>
+<li>Which login is genuine multi-factor authentication? A. Password and fingerprint · B. Password and PIN · C. Fingerprint and face scan · D. Two security questions.</li>
+<li>Nhà cung cấp gửi thư báo đổi tài khoản nhận tiền, kèm số điện thoại mới để xác nhận. Việc nên làm trước tiên: A. Gọi số trong thư · B. Trả lời thư xin bản có dấu · C. Gọi số đã lưu trong hợp đồng · D. Chuyển thử một khoản nhỏ.</li>
+<li>Bên A gửi báo cáo cho bên B, chỉ cần chứng minh nguồn gốc và báo cáo không bị sửa. A ký bằng: A. Khóa công khai của B · B. Khóa bí mật của A · C. Khóa công khai của A · D. Khóa bí mật của B.</li>
+<li>Why does a unique salt matter when storing password hashes? A. It lets staff recover passwords · B. It makes hashing faster · C. It encrypts the database · D. It gives identical passwords different hashes.</li>
+<li>After a normal login, a customer changes loan number 7781 to 7782 in the address bar and sees another customer's contract. The best fix is: A. A server-side ownership check on each request · B. Longer passwords · C. A newer TLS version · D. Random loan numbers only.</li>
+<li>Tài sản 25 tỷ đồng, EF 40 %, ARO 0,3. Biện pháp giá 1,0 tỷ đồng mỗi năm giảm EF còn 10 %, ARO giữ nguyên. Lợi ích ròng mỗi năm: A. 2,25 tỷ · B. 6,50 tỷ · C. 1,25 tỷ · D. 0,75 tỷ.</li>
+<li>Rotating a key-encryption key in envelope encryption normally requires: A. Re-encrypting every table · B. Deleting old backups · C. Resetting user passwords · D. Re-wrapping the data keys.</li>
+<li>Máy của một môi giới đang gửi tệp khách hàng ra ngoài. Bước đầu tiên: A. Cài lại hệ điều hành · B. Ngắt máy khỏi mạng và giữ chứng cứ · C. Thông báo lên trang chủ · D. Chờ đủ dữ liệu theo dõi.</li>
+<li>Which vulnerability should be patched first? A. CVSS 7.8, on an internet-facing server, exploited in the wild · B. CVSS 9.9, on an isolated lab machine, not exploited · C. CVSS 8.5, on an internal server, not exploited · D. CVSS 9.0, on an isolated test server, exploited in the wild.</li>
+<li>Báo cáo SOC 2 Loại II của nhà cung cấp ghi trung tâm dữ liệu thuộc diện carve-out. Kết luận đúng: A. Trung tâm dữ liệu đã được kiểm trong báo cáo · B. Báo cáo không có giá trị · C. Cần báo cáo riêng của trung tâm dữ liệu · D. Nhà cung cấp sẽ bổ sung kiểm soát sau.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>B</td><td>Dữ liệu bị sửa trái phép</td></tr>
+<tr><td>2</td><td>D</td><td>Giả phần mềm hữu ích, không tự nhân bản</td></tr>
+<tr><td>3</td><td>A</td><td>Hai nhóm khác nhau. C là hai yếu tố cùng nhóm đặc điểm cơ thể</td></tr>
+<tr><td>4</td><td>C</td><td>Kênh độc lập, có từ trước yêu cầu</td></tr>
+<tr><td>5</td><td>B</td><td>Chỉ A có khóa này. Mọi người xác minh bằng khóa công khai của A</td></tr>
+<tr><td>6</td><td>D</td><td>Vô hiệu hóa bảng tra sẵn</td></tr>
+<tr><td>7</td><td>A</td><td>Lỗi phân quyền. D chỉ làm khó đoán</td></tr>
+<tr><td>8</td><td>C</td><td>3,00 − 0,75 − 1,00</td></tr>
+<tr><td>9</td><td>D</td><td>DEK không đổi, dữ liệu giữ nguyên</td></tr>
+<tr><td>10</td><td>B</td><td>Ngăn chặn trước, diệt trừ sau</td></tr>
+<tr><td>11</td><td>A</td><td>Bị khai thác và có đường vào từ internet</td></tr>
+<tr><td>12</td><td>C</td><td>Carve-out loại kiểm soát của bên thứ tư khỏi phạm vi</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="An toàn thông tin|mối đe dọa · kiểm soát đúng chỗ;CIA và mã độc|xét hậu quả, không xét cách vào|sâu, virus, trojan theo cách lây;Lừa đảo|khẩn cấp, bí mật, tài khoản mới|xác minh qua kênh đã lưu;Xác thực|đếm nhóm yếu tố|FIDO2 gắn với tên miền;Mật mã|khóa công khai bên nhận để mã hóa|khóa bí mật bên gửi để ký;Phân quyền|kiểm ở máy chủ, mỗi yêu cầu|quyền tối thiểu, có thời hạn;Phục hồi|3-2-1 và bản bất biến|diệt trừ trước khôi phục;Định lượng|ALE = AV × EF × ARO|vá theo khai thác và tiếp xúc;Bên thứ ba|SOC 2 Loại II, carve-out|CUEC là việc của bên sử dụng"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

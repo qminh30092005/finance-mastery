@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Excel cho phân tích tài chính</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.33;font-size:11.2pt}.ex{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ex b.t{break-after:avoid}.quiz code{overflow-wrap:anywhere}.ex.k{break-inside:avoid}table{font-size:10pt;line-height:1.28;margin:4pt 0 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:.92em}pre{background:#f4f6f8;border-left:3px solid #1e5a86;padding:4pt 8pt;margin:4pt 0;line-height:1.3;font-size:9.2pt;break-inside:avoid;white-space:pre-wrap}.g{display:grid;gap:10pt;align-items:start;break-inside:avoid}.g table{margin-top:2pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CÔNG NGHỆ TRONG TÀI CHÍNH</div>
+<h1>Excel cho phân tích tài chính</h1>
+<div class="en">EXCEL FOR FINANCIAL ANALYSIS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách đọc một công thức Excel và nói đúng kết quả mà không cần mở máy, sau đó chỉ ra công thức nào hỏng khi bảng thay đổi. Trọng tâm là tham chiếu, tra cứu, điều kiện, PivotTable và nhóm hàm tài chính. Master Case dựng bảng tính cho tám khoản vay và kiểm soát ba lỗi thường gặp.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Khóa tham chiếu · IF, IFS và mã lỗi · VLOOKUP, INDEX/MATCH, XLOOKUP · SUMIFS và ngày tháng · PivotTable · PMT, NPV, IRR · Bảng độ nhạy · Kiểm soát bảng tính.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi khoản vay, biểu lãi suất và công ty do handbook tự đặt. Công thức viết theo thiết lập tiếng Anh: dấu phẩy ngăn đối số, dấu chấm thập phân. Máy đặt vùng Việt Nam thường dùng dấu chấm phẩy ngăn đối số.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Viết đúng công thức sau khi sao chép sang ô khác.</li>
+<li>Đọc IF lồng nhau, IFS, IFERROR theo thứ tự máy thực hiện và gọi đúng mã lỗi.</li>
+<li>Chọn hàm tra cứu không hỏng khi chèn cột, xử lý biểu bậc và khóa ghép.</li>
+<li>Viết SUMIFS có khoảng ngày, đọc đúng giá trị PivotTable.</li>
+<li>Dùng PMT, NPV, IRR đúng kỳ, đúng dấu, đúng thời điểm và dựng bảng độ nhạy.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Tham chiếu ô</a></li>
+<li class="c"><a href="#c2">Chương 2. Điều kiện và mã lỗi</a></li>
+<li class="c"><a href="#c3">Chương 3. Tra cứu</a></li>
+<li class="c"><a href="#c4">Chương 4. Tổng có điều kiện, ngày và văn bản</a></li>
+<li class="c"><a href="#c5">Chương 5. PivotTable</a></li>
+<li class="c"><a href="#c6">Chương 6. Hàm tài chính và bảng độ nhạy</a></li>
+<li class="c"><a href="#cc">Master Case. Bảng tính tám khoản vay của Lam Sơn</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Chọn cách làm theo dấu hiệu</h4>
+<table class="small"><tr><th style="width:43%">Dấu hiệu trong đề</th><th>Việc làm đầu tiên</th><th style="width:10%">Mục</th></tr>
+<tr><td>"The formula is copied to cell …"</td><td>Đếm số hàng, số cột dịch chuyển, chỉ đổi phần không có $</td><td>1.1</td></tr>
+<tr><td>IF lồng nhau, IFS</td><td>Xét điều kiện từ trái sang, dừng ở điều kiện đúng đầu tiên</td><td>2.1</td></tr>
+<tr><td>"A column was inserted"</td><td>Tìm số cột gõ cứng trong VLOOKUP</td><td>3.1</td></tr>
+<tr><td>Biểu phí, biểu lãi theo bậc</td><td>Đọc match_mode, lấy ngưỡng nhỏ hơn liền kề</td><td>3.3</td></tr>
+<tr><td>"Count of …" thay vì "Sum of …"</td><td>Tìm ô trống hoặc văn bản trong cột số</td><td>5.1</td></tr>
+<tr><td>PMT, NPV</td><td>Kiểm kỳ lãi suất, dấu, thời điểm dòng tiền đầu</td><td>6.1 – 6.2</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Tham chiếu ô</h2>
+<h3>1.1. Tương đối, tuyệt đối, hỗn hợp</h3>
+<p>Dấu $ khóa thành phần đứng <b>ngay sau</b> nó. Khi sao chép, phần không khóa dịch đúng bằng khoảng cách giữa ô nguồn và ô đích.</p>
+<table class="small"><tr><th style="width:15%">Dạng</th><th style="width:25%">Khóa</th><th class="c">Chép từ C3 sang E6</th><th>Dùng khi</th></tr>
+<tr><td><code>B3</code></td><td>Không khóa</td><td class="c"><code>D6</code></td><td>Tính theo từng dòng</td></tr>
+<tr><td><code>$B3</code></td><td>Khóa cột (MIXED)</td><td class="c"><code>$B6</code></td><td>Cột số tiền, nhiều cột kết quả</td></tr>
+<tr><td><code>B$3</code></td><td>Khóa hàng (MIXED)</td><td class="c"><code>D$3</code></td><td>Hàng tiêu đề chứa tỷ giá, lãi suất</td></tr>
+<tr><td><code>$B$3</code></td><td>Khóa cả hai (ABSOLUTE)</td><td class="c"><code>$B$3</code></td><td>Một ô giả định dùng chung</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 1.1. Bảng lãi theo số tiền và lãi suất</b>
+<div class="g" style="grid-template-columns:1.25fr 1fr"><table class="small"><tr><th></th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">E</th></tr><tr><th>2</th><td class="n">Số tiền</td><td class="n">6 %</td><td class="n">7 %</td><td class="n">8 %</td></tr><tr><th>3</th><td class="n">200</td><td class="n"><b>12</b></td><td class="n">14</td><td class="n">16</td></tr><tr><th>4</th><td class="n">500</td><td class="n">30</td><td class="n">35</td><td class="n">40</td></tr><tr><th>5</th><td class="n">900</td><td class="n">54</td><td class="n">63</td><td class="n"><b>72</b></td></tr></table>
+<div><p>Ô C3: <code>=$B3*C$2</code></p><p>Chép tới E5: Dịch 2 cột, 2 hàng.</p><p><code>$B3</code> → <code>$B5</code>; <code>C$2</code> → <code>E$2</code>.</p><p>Ô E5: <code>=$B5*E$2</code> = 900 × 8 % = 72.</p></div></div>
+<p>Viết <code>=$B$3*C$2</code> thì dòng 4 và 5 lặp lại kết quả của dòng 3. Viết <code>=B3*C2</code> thì D3 lấy nhầm ô C3.</p></div>
+<h3>1.2. Sao chép, di chuyển, chèn, xóa</h3>
+<table class="small"><tr><th style="width:26%">Thao tác</th><th>Tác động lên công thức</th></tr>
+<tr><td>Sao chép công thức</td><td>Phần không có $ dịch chuyển</td></tr>
+<tr><td>Cắt và dán công thức</td><td>Tham chiếu giữ nguyên</td></tr>
+<tr><td>Chèn hàng, cột vào giữa vùng</td><td>Vùng tự giãn, ví dụ <code>A:C</code> thành <code>A:D</code>. Dấu $ không ngăn việc này. <b>Số gõ cứng</b> trong công thức không đổi</td></tr>
+<tr><td>Xóa cột đang được tham chiếu</td><td><code>#REF!</code></td></tr>
+<tr><td>Xóa nội dung ô</td><td>Tham chiếu còn, ô được coi là 0 trong phép tính số học</td></tr></table>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Điều kiện và mã lỗi</h2>
+<h3>2.1. IF lồng nhau và IFS</h3>
+<p>Máy dừng ở điều kiện TRUE đầu tiên. Các điều kiện sau không được xét, dù khớp hơn.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Xếp nhóm theo điểm tín dụng, B2 = 720</b>
+<table class="small"><tr><th style="width:66%">Công thức</th><th class="c" style="width:11%">Kết quả</th><th>Lý do</th></tr>
+<tr><td><code>=IF(B2&gt;=500,"C",IF(B2&gt;=600,"B",IF(B2&gt;=700,"A","D")))</code></td><td class="c">C</td><td>720 ≥ 500 đúng ngay</td></tr>
+<tr><td><code>=IF(B2&gt;=700,"A",IF(B2&gt;=600,"B",IF(B2&gt;=500,"C","D")))</code></td><td class="c">A</td><td>Ngưỡng cao đặt trước</td></tr>
+<tr><td><code>=IF(B2&lt;500,"D",IF(B2&lt;600,"C",IF(B2&lt;700,"B","A")))</code></td><td class="c">A</td><td>Dùng "&lt;" thì ngưỡng thấp đặt trước</td></tr></table>
+<p>Ở công thức đầu, nhóm B và A không bao giờ xuất hiện. Dấu hiệu: Cả cột chỉ có C và D.</p></div>
+<ul><li>IFS không có nhánh mặc định. Không điều kiện nào đúng thì trả <code>#N/A</code>. Thêm cặp cuối <code>TRUE,"Khác"</code> để có mặc định.</li>
+<li>Giá trị đúng bằng ngưỡng: <code>&gt;</code> loại, <code>&gt;=</code> nhận. Kiểm giá trị này trước khi đọc các giá trị khác.</li></ul>
+<div class="ex"><b class="t">Ví dụ 2.2. <code>=IFERROR(IFS(B2&gt;0.8,"Cao",B2&gt;0.5,"Vừa"),"Kiểm tra")</code></b><table class="small"><tr><th>Tỷ lệ sử dụng hạn mức B2</th><th class="n">0.92</th><th class="n">0.80</th><th class="n">0.50</th><th class="n">0.20</th></tr><tr><td>Kết quả</td><td class="n">Cao</td><td class="n">Vừa</td><td class="n">Kiểm tra</td><td class="n">Kiểm tra</td></tr></table><p>0,20 là hợp lệ và rủi ro thấp, nhưng bị ghi "Kiểm tra" như một lỗi. IFERROR đã che việc thiếu nhánh "Thấp".</p></div>
+<span class="src">IFS trả #N/A khi không có điều kiện TRUE, dùng TRUE làm nhánh cuối: support.microsoft.com, trang IFS function · truy cập 22/12/2026</span>
+<h3>2.2. Mã lỗi</h3>
+<table class="small"><tr><th style="width:15%">Mã lỗi</th><th style="width:36%">Nguyên nhân</th><th>Ví dụ</th></tr>
+<tr><td><code>#N/A</code></td><td>Tra cứu không thấy giá trị</td><td>Tìm "KH01", danh sách có "KH01 " với dấu cách cuối</td></tr>
+<tr><td><code>#REF!</code></td><td>Ô tham chiếu không còn, hoặc số cột vượt vùng</td><td>Xóa cột D đang dùng; <code>VLOOKUP</code> lấy cột 5 trong vùng 3 cột</td></tr>
+<tr><td><code>#DIV/0!</code></td><td>Mẫu số bằng 0 hoặc ô trống</td><td>Nợ / Vốn chủ khi ô vốn chủ trống</td></tr>
+<tr><td><code>#VALUE!</code></td><td>Sai kiểu dữ liệu</td><td><code>="abc"+1</code></td></tr>
+<tr><td><code>#NAME?</code></td><td>Tên hàm sai, thiếu dấu nháy</td><td><code>=SUMM(A1:A5)</code>, <code>=IF(A1&gt;0,Đạt,"")</code></td></tr>
+<tr><td><code>#NUM!</code></td><td>Số không hợp lệ hoặc phép lặp không hội tụ</td><td><code>IRR</code> khi mọi dòng tiền cùng dấu</td></tr>
+<tr><td><code>#SPILL!</code></td><td>Ô đích của kết quả mảng đang có dữ liệu</td><td><code>UNIQUE</code> gặp ô đã nhập</td></tr></table>
+<p>IFERROR bắt mọi lỗi, kể cả <code>#REF!</code> do bảng bị hỏng. Với tra cứu, IFNA chỉ bắt <code>#N/A</code> nên không che lỗi khác. Không dùng IFERROR trả 0 cho một ô tiền sẽ được cộng tiếp.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Tra cứu</h2>
+<h3>3.1. Ba cách tra cứu</h3>
+<table class="small"><tr><th style="width:21%"></th><th>VLOOKUP</th><th>INDEX/MATCH</th><th>XLOOKUP</th></tr>
+<tr><td>Cột kết quả</td><td>Số thứ tự gõ cứng</td><td>Vùng riêng</td><td>Vùng riêng</td></tr>
+<tr><td>Chèn cột vào giữa</td><td><b>Lấy nhầm cột</b>, không báo lỗi</td><td>Đúng</td><td>Đúng</td></tr>
+<tr><td>Lấy cột bên trái khóa</td><td>Không</td><td>Có</td><td>Có</td></tr>
+<tr><td>Mặc định khi bỏ đối số khớp</td><td>Khớp <b>gần đúng</b></td><td>Khớp <b>gần đúng</b> (MATCH kiểu 1)</td><td>Khớp chính xác</td></tr>
+<tr><td>Không tìm thấy</td><td><code>#N/A</code></td><td><code>#N/A</code></td><td>Đối số thứ tư tự đặt</td></tr></table>
+<figure><svg viewBox="0 0 640 142" width="92%"><defs><marker id="mx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c0392b"/></marker></defs><g font-size="10.5" text-anchor="middle">
+<text x="130" y="12" font-weight="700" fill="#0f3f63">Trước khi chèn</text><text x="450" y="12" font-weight="700" fill="#0f3f63">Sau khi chèn cột "Khu vực"</text>
+<g stroke="#1e5a86" fill="#e7eff6"><rect x="10" y="22" width="80" height="24"/><rect x="90" y="22" width="80" height="24"/><rect x="170" y="22" width="80" height="24"/><rect x="290" y="22" width="80" height="24"/><rect x="370" y="22" width="80" height="24" fill="#fff6e8"/><rect x="450" y="22" width="80" height="24"/><rect x="530" y="22" width="80" height="24"/></g>
+<g stroke="#c6d3dc" fill="#fff"><rect x="10" y="46" width="80" height="24"/><rect x="90" y="46" width="80" height="24"/><rect x="170" y="46" width="80" height="24" fill="#dcebd3"/><rect x="290" y="46" width="80" height="24"/><rect x="370" y="46" width="80" height="24"/><rect x="450" y="46" width="80" height="24" fill="#f6d5d0"/><rect x="530" y="46" width="80" height="24" fill="#dcebd3"/></g>
+<g font-weight="700"><text x="50" y="38">Mã KH</text><text x="130" y="38">Ngành</text><text x="210" y="38">Dư nợ</text><text x="330" y="38">Mã KH</text><text x="410" y="38">Khu vực</text><text x="490" y="38">Ngành</text><text x="570" y="38">Dư nợ</text></g>
+<text x="50" y="62">KH02</text><text x="130" y="62">Thép</text><text x="210" y="62">840</text><text x="330" y="62">KH02</text><text x="410" y="62">Bắc</text><text x="490" y="62">Thép</text><text x="570" y="62">840</text>
+<g fill="none" stroke="#c0392b" stroke-width="1.4"><path d="M210 98 V73" marker-end="url(#mx)"/><path d="M490 98 V73" marker-end="url(#mx)"/></g><path d="M570 98 V73" stroke="#3f5a1c" stroke-width="1.4"/>
+<text x="210" y="112">VLOOKUP cột 3: 840</text><text x="466" y="112" fill="#c0392b">VLOOKUP cột 3: Thép</text><text x="580" y="112" fill="#3f5a1c">XLOOKUP: 840</text><text x="320" y="134" font-size="10" fill="#506a64">Vùng A:C tự giãn thành A:D, số 3 vẫn là 3</text></g></svg><figcaption>Hình 3.1. <code>=VLOOKUP("KH02",A:C,3,FALSE)</code> trước và sau khi chèn cột.</figcaption></figure>
+<pre>=INDEX(D2:D50, MATCH("KH02", A2:A50, 0))
+=XLOOKUP("KH02", A2:A50, D2:D50, "Không có")</pre>
+<p>MATCH trả <b>vị trí trong vùng</b>, không phải số hàng của trang tính. Vùng của INDEX và MATCH phải bắt đầu cùng hàng. Hai công thức không chứa số cột nên không hỏng khi chèn cột.</p>
+<h3>3.2. Khớp gần đúng ngoài ý muốn</h3>
+<p><code>=VLOOKUP("KH02",A2:C50,3)</code> bỏ đối số thứ tư nên khớp gần đúng, đòi hỏi cột khóa sắp tăng dần. Danh sách chưa sắp có thể trả một số sai mà không báo lỗi. Với mã khách hàng, mã khoản vay: Luôn ghi FALSE hoặc 0.</p>
+<h3>3.3. Biểu bậc với XLOOKUP</h3>
+<table class="small"><tr><th class="c" style="width:16%">match_mode</th><th>Ý nghĩa</th><th>Dùng khi</th></tr>
+<tr><td class="c">0 (mặc định)</td><td>Khớp chính xác</td><td>Tra mã</td></tr>
+<tr><td class="c">−1</td><td>Chính xác, nếu không có thì lấy giá trị <b>nhỏ hơn</b> liền kề</td><td>Bảng ghi ngưỡng <b>từ</b></td></tr>
+<tr><td class="c">1</td><td>Chính xác, nếu không có thì lấy giá trị <b>lớn hơn</b> liền kề</td><td>Bảng ghi ngưỡng <b>đến</b></td></tr>
+<tr><td class="c">2</td><td>Ký tự đại diện *, ?, ~</td><td>Tìm theo một phần tên</td></tr></table>
+<span class="src">Ý nghĩa match_mode: support.microsoft.com, trang XLOOKUP function. Trang này ghi XLOOKUP không có trong Excel 2016 và 2019 · truy cập 22/12/2026</span>
+<div class="ex"><b class="t">Ví dụ 3.1. Phí theo giá trị giao dịch E2 = 750 triệu đồng</b>
+<figure><svg viewBox="0 0 640 74" width="88%"><g font-size="10.5" text-anchor="middle"><rect x="20" y="24" width="150" height="20" fill="#d9e6f0"/><rect x="170" y="24" width="190" height="20" fill="#b9cde0"/><rect x="360" y="24" width="250" height="20" fill="#7fa7c9"/><text x="95" y="38">0,30 %</text><text x="265" y="38">0,24 %</text><text x="485" y="38">0,18 %</text><text x="20" y="58">0</text><text x="170" y="58">200</text><text x="360" y="58">1.000</text><path d="M313 22 l-5 -9 h10z" fill="#c0392b"/><text x="313" y="10" fill="#c0392b">750</text></g></svg></figure>
+<pre>=E2*XLOOKUP(E2,$A$2:$A$4,$B$2:$B$4,"Thiếu",-1)</pre>
+<e>"Phí" = 750 * 0,24% = 1,80 "triệu đồng"</e>
+<p>Hiểu −1 thành "Bậc kế tiếp" sẽ lấy 0,18 % và ra 1,35. Công thức này áp một tỷ lệ cho toàn bộ giá trị. Biểu lũy tiến từng phần phải cộng từng bậc.</p></div>
+<h3>3.4. Tra theo hai điều kiện</h3>
+<p>Nối hai khóa bằng <code>&amp;</code> có thể làm hai cặp khác nhau thành một chuỗi giống nhau (KEY COLLISION).</p>
+<div class="ex"><b class="t">Ví dụ 3.2. Tìm khách 45, sản phẩm 678</b><table class="small"><tr><th>Hàng</th><th>Khách</th><th>Sản phẩm</th><th>Lãi suất</th><th>Chuỗi nối</th><th>Chuỗi nối có dấu ngăn</th></tr><tr><td>2</td><td>456</td><td>78</td><td>7,5 %</td><td><b>45678</b></td><td>456|78</td></tr><tr><td>3</td><td>45</td><td>678</td><td>9,0 %</td><td><b>45678</b></td><td>45|678</td></tr></table>
+<p>Không có dấu ngăn, hàm dừng ở hàng 2 và trả 7,5 %, là dòng của khách khác. Hai cách sửa:</p>
+<pre>=XLOOKUP(G1&amp;"|"&amp;G2, A2:A3&amp;"|"&amp;B2:B3, C2:C3)
+=XLOOKUP(1, (A2:A3=G1)*(B2:B3=G2), C2:C3)</pre></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Tổng có điều kiện, ngày và văn bản</h2>
+<h3>4.1. SUMIFS</h3>
+<ul><li>Thứ tự đối số: Vùng cộng <b>đứng đầu</b>, sau đó từng cặp vùng điều kiện, điều kiện. SUMIF có thứ tự ngược lại.</li><li>Mọi điều kiện phải cùng đúng (AND). Muốn "Hoặc" thì cộng hai SUMIFS không giao nhau.</li><li>Toán tử nằm trong dấu nháy và nối với ô hoặc hàm: <code>"&gt;="&amp;DATE(2026,11,1)</code>.</li><li><code>"TD*"</code> là bắt đầu bằng TD; <code>"*TD"</code> là kết thúc bằng TD; <code>"*TD*"</code> là có chứa TD; <code>"TD?"</code> là TD và đúng một ký tự.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.1. Giải ngân tín dụng tháng 11/2026 của chi nhánh HN</b>
+<table class="small"><tr><th>Hàng</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">9</th></tr>
+<tr><td>A: Ngày</td><td class="n">28/10</td><td class="n">02/11</td><td class="n">09/11</td><td class="n">15/11</td><td class="n">20/11</td><td class="n">30/11</td><td class="n">01/12</td><td class="n">18/11</td></tr>
+<tr><td>B: Chi nhánh</td><td class="n">HN</td><td class="n">HN</td><td class="n">HCM</td><td class="n">HN</td><td class="n">HN</td><td class="n">HN</td><td class="n">HN</td><td class="n">HN</td></tr>
+<tr><td>C: Mã</td><td class="n">TD-OTO</td><td class="n">TD-NHA</td><td class="n">TD-OTO</td><td class="n">TG-KKH</td><td class="n">TD-OTO</td><td class="n">TD-NHA</td><td class="n">TD-NHA</td><td class="n">VTD-01</td></tr>
+<tr><td>D: Triệu đồng</td><td class="n">300</td><td class="n"><b>900</b></td><td class="n">450</td><td class="n">200</td><td class="n"><b>350</b></td><td class="n"><b>700</b></td><td class="n">500</td><td class="n">120</td></tr></table>
+<pre>=SUMIFS(D2:D9, B2:B9,"HN", C2:C9,"TD*",
+        A2:A9,"&gt;="&amp;DATE(2026,11,1), A2:A9,"&lt;"&amp;DATE(2026,12,1))</pre>
+<e>900 + 350 + 700 = 1.950 "triệu đồng"</e>
+<p>Dùng <code>"*TD*"</code> thì cộng thêm VTD-01, ra 2.070. Quên cận trên của ngày thì cộng thêm ngày 01/12, ra 2.450.</p></div>
+<p>COUNTIFS chỉ có các cặp điều kiện. AVERAGEIFS trả <code>#DIV/0!</code> khi không dòng nào khớp, còn SUMIFS trả 0.</p>
+<h3>4.2. Ngày tháng</h3>
+<p>Ngày trong Excel là số thứ tự ngày, nên cộng trừ được. Ngày gõ dưới dạng văn bản không khớp điều kiện so sánh.</p>
+<table class="small"><tr><th style="width:39%">Công thức, A2 = 31/01/2026</th><th style="width:19%">Kết quả</th><th>Quy tắc</th></tr>
+<tr><td><code>=EOMONTH(A2,0)</code></td><td>31/01/2026</td><td>Ngày cuối của chính tháng đó</td></tr>
+<tr><td><code>=EOMONTH(A2,1)</code></td><td>28/02/2026</td><td>Ngày cuối tháng sau. Năm 2026 không nhuận</td></tr>
+<tr><td><code>=EOMONTH(A2,-1)+1</code></td><td>01/01/2026</td><td>Ngày đầu tháng</td></tr>
+<tr><td><code>=EDATE(A2,1)</code></td><td>28/02/2026</td><td>Cùng ngày tháng sau, lùi về cuối tháng nếu không có</td></tr>
+<tr><td><code>=EDATE(A2,2)</code></td><td>31/03/2026</td><td>Tính từ A2, không từ kết quả tháng 2</td></tr>
+<tr><td><code>=NETWORKDAYS(A2,DATE(2026,2,9))</code></td><td>6</td><td>Số ngày làm việc, tính cả hai đầu, chưa trừ ngày lễ</td></tr></table>
+<p><code>=TEXT(A2,"mm/yyyy")</code> cho chuỗi "01/2026". Kết quả là văn bản, không dùng để so sánh trước sau và SUM bỏ qua. Mã định dạng phụ thuộc thiết lập vùng của máy.</p>
+<h3>4.3. Làm sạch văn bản và số</h3>
+<table class="small"><tr><th style="width:33%">Hiện tượng</th><th>Cách kiểm và sửa</th></tr>
+<tr><td>Dấu cách thừa làm tra cứu ra <code>#N/A</code></td><td><code>TRIM</code>. So <code>LEN</code> của hai ô để phát hiện. Dấu cách không ngắt <code>CHAR(160)</code> cần <code>SUBSTITUTE</code></td></tr>
+<tr><td>Số lưu dạng văn bản</td><td><code>ISNUMBER</code> trả FALSE. Sửa bằng <code>VALUE</code> hoặc Text to Columns. Đổi định dạng ô sang Number không đổi dữ liệu đã nhập</td></tr>
+<tr><td>Cột có lẫn văn bản</td><td>So <code>COUNT</code> (chỉ đếm số) với <code>COUNTA</code> (đếm ô có dữ liệu)</td></tr></table>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. PivotTable</h2>
+<h3>5.1. Vì sao hiện Count thay cho Sum</h3>
+<p>Trường số kéo vào Values mặc định là Sum. Có ô trống hoặc văn bản như "n/a" thì Excel chuyển sang Count. Cách sửa: Làm sạch nguồn, làm mới (REFRESH), hoặc chọn Summarize Values By, Sum. Định dạng tiền tệ không ảnh hưởng, và làm mới khi chưa sửa nguồn cũng không đổi Count thành Sum.</p>
+<span class="src">support.microsoft.com, trang Sum values in a PivotTable, đọc qua tóm tắt kết quả tìm kiếm. Trang mrexcel.com ghi một số bản Microsoft 365 từ 2018 không còn chuyển sang Count vì ô trống; văn bản vẫn gây chuyển · truy cập 22/12/2026</span>
+<h3>5.2. Hiển thị giá trị theo tỷ lệ (SHOW VALUES AS)</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Dư nợ theo chi nhánh và sản phẩm (tỷ đồng)</b>
+<div class="g" style="grid-template-columns:1fr 1.25fr"><table class="small"><tr><th></th><th class="n">Ô tô</th><th class="n">Nhà</th><th class="n">Tổng</th></tr><tr><td>HN</td><td class="n">120</td><td class="n">180</td><td class="n">300</td></tr><tr><td>HCM</td><td class="n">200</td><td class="n"><b>500</b></td><td class="n">700</td></tr><tr><td>Tổng</td><td class="n">320</td><td class="n">680</td><td class="n">1.000</td></tr></table>
+<table class="small"><tr><th>Kiểu hiển thị cho ô HCM, Nhà</th><th class="n">Giá trị</th></tr><tr><td>% of Grand Total: 500 / 1.000</td><td class="n">50,0 %</td></tr><tr><td>% of Column Total: 500 / 680</td><td class="n">73,5 %</td></tr><tr><td>% of Row Total: 500 / 700</td><td class="n">71,4 %</td></tr></table></div>
+<p>Tỷ lệ tính trên <b>tổng giá trị</b>, không trên số dòng. Đề thường đặt phương án đếm số khoản để gây nhiễu.</p></div>
+<h3>5.3. Tỷ lệ tính trong PivotTable</h3>
+<p>Trường tính toán (CALCULATED FIELD) <code>= Phi / GiaTri</code> lấy tổng phí chia tổng giá trị, nên cho tỷ lệ gộp đúng. Thêm cột tỷ lệ ở nguồn rồi lấy Average trong PivotTable cho trung bình cộng, sai khi quy mô các dòng khác nhau.</p>
+<p>PivotTable đọc bản sao dữ liệu tại lần làm mới gần nhất. Thêm dòng ngoài vùng nguồn thì làm mới vẫn thiếu dòng đó. Đặt nguồn là Table (Ctrl + T) để vùng tự mở rộng.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Hàm tài chính và bảng độ nhạy</h2>
+<h3>6.1. PMT và các hàm cùng nhóm</h3>
+<pre>=PMT(rate, nper, pv, [fv], [type])</pre>
+<ul><li><b>Kỳ:</b> Lãi suất và số kỳ phải cùng đơn vị. Trả hằng tháng: Lãi năm chia 12, số năm nhân 12.</li><li><b>Dấu:</b> Tiền nhận mang dấu dương, tiền trả mang dấu âm. Khoản vay <i>pv</i> dương thì PMT âm. Muốn số dương, viết <code>-PMT(...)</code> hoặc đặt <i>pv</i> âm.</li><li><b>type:</b> 0 là cuối kỳ (mặc định), 1 là đầu kỳ.</li></ul>
+<div class="ex k"><b class="t">Ví dụ 6.1. Vay 300 triệu đồng, 9,6 %/năm, 36 tháng, trả góp đều cuối tháng</b>
+<e>"Khoản trả" = {300 * 0,8% // 1 - 1,008^{-36}} = 9,624 "triệu đồng mỗi tháng"</e>
+<table class="small"><tr><th style="width:49%">Công thức (đơn vị triệu đồng)</th><th class="n" style="width:16%">Kết quả</th><th>Ý nghĩa</th></tr>
+<tr><td><code>=PMT(9.6%/12,36,300)</code></td><td class="n">−9,624</td><td>Tiền trả mỗi tháng</td></tr>
+<tr><td><code>=IPMT(9.6%/12,1,36,300)</code></td><td class="n">−2,400</td><td>Lãi tháng 1</td></tr>
+<tr><td><code>=PPMT(9.6%/12,1,36,300)</code></td><td class="n">−7,224</td><td>Gốc tháng 1</td></tr>
+<tr><td><code>=FV(9.6%/12,12,9.624,-300)</code></td><td class="n">209,39</td><td>Dư nợ sau 12 tháng</td></tr>
+<tr><td><code>=EFFECT(9.6%,12)</code></td><td class="n">10,03 %</td><td>Lãi suất thực năm</td></tr>
+<tr><td><code>=PMT(9.6%,36,300)</code></td><td class="n">−29,903</td><td>Sai: Lãi năm dùng cho kỳ tháng</td></tr></table></div>
+<p>Lãi phẳng (300 + 300 × 9,6 % × 3) / 36 = 10,733 không phải kết quả PMT, vì tính lãi trên dư nợ ban đầu suốt kỳ vay.</p>
+<h3>6.2. NPV: Dòng tiền đầu tiên nằm ở cuối kỳ 1</h3>
+<figure><svg viewBox="0 0 640 104" width="86%"><g font-size="10.5" text-anchor="middle"><g stroke="#444"><line x1="150" y1="30" x2="600" y2="30"/><line x1="150" y1="78" x2="600" y2="78"/></g>
+<g stroke="#444"><path d="M170 25v10M300 25v10M430 25v10M560 25v10M170 73v10M300 73v10M430 73v10M560 73v10"/></g>
+<text x="66" y="34" font-weight="700">Thực tế</text><text x="66" y="76" font-weight="700" fill="#c0392b">Hàm NPV hiểu</text><text x="66" y="89" font-size="9.5" fill="#c0392b">khi gồm cả A2</text>
+<text x="170" y="19">−800</text><text x="300" y="19">300</text><text x="430" y="19">350</text><text x="560" y="19">400</text>
+<text x="300" y="68" fill="#c0392b">−800</text><text x="430" y="68" fill="#c0392b">300</text><text x="560" y="68" fill="#c0392b">350, còn 400 ở năm 4</text>
+<text x="170" y="50">Năm 0</text><text x="300" y="50">Năm 1</text><text x="430" y="50">Năm 2</text><text x="560" y="50">Năm 3</text><text x="170" y="98">Năm 0</text><text x="300" y="98">Năm 1</text><text x="430" y="98">Năm 2</text><text x="560" y="98">Năm 3</text></g></svg><figcaption>Hình 6.1. Đưa dòng tiền năm 0 vào NPV làm mọi khoản bị chiết khấu thừa một kỳ.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 6.2. A2 = −800; B2:D2 = 300, 350, 400; tỷ suất 10 %</b>
+<table class="small"><tr><th>Công thức</th><th class="n">Kết quả</th><th>Nhận xét</th></tr><tr><td><code>=A2+NPV(10%,B2:D2)</code></td><td class="n">62,51</td><td>Đúng: −800 + 862,51</td></tr><tr><td><code>=NPV(10%,A2:D2)</code></td><td class="n">56,83</td><td>Bằng 62,51 / 1,10</td></tr><tr><td><code>=NPV(10%,A2:D2)*(1+10%)</code></td><td class="n">62,51</td><td>Đúng, nhân lại <b>một</b> kỳ</td></tr></table></div>
+<span class="src">NPV bắt đầu một kỳ trước dòng tiền đầu tiên, khoản ở đầu kỳ 1 phải cộng bên ngoài: support.microsoft.com, trang NPV function · truy cập 22/12/2026</span>
+<ul><li>Sai một kỳ không đổi dấu NPV, nhưng làm sai giá trị và thứ hạng khi so với dự án tính đúng.</li><li>IRR nhận <b>cả</b> dòng tiền năm 0: <code>=IRR(A2:D2)</code>. Cần ít nhất một số âm và một số dương.</li><li>Ngày không đều: XNPV và XIRR. XNPV không chiết khấu dòng tiền đầu tiên, nên khoản ngày 0 đặt trong vùng.</li></ul>
+<h3>6.3. Bảng độ nhạy hai biến (TWO-VARIABLE DATA TABLE)</h3>
+<ol><li>Ô góc trên trái liên kết tới kết quả của mô hình.</li><li><b>Row input cell</b>: Ô đầu vào của biến nằm trên <b>hàng</b> đầu bảng.</li><li><b>Column input cell</b>: Ô đầu vào của biến nằm ở <b>cột</b> bên trái.</li></ol>
+<div class="ex"><b class="t">Ví dụ 6.3. Giá trị doanh nghiệp = FCF × (1 + g) / (WACC − g), FCF = 120</b>
+<div class="g" style="grid-template-columns:1fr 1fr"><div><p><b>Đúng:</b> Hàng là g, cột là WACC</p><table class="small"><tr><th class="n">WACC \ g</th><th class="n">2 %</th><th class="n">3 %</th><th class="n">4 %</th></tr><tr><td class="n">10 %</td><td class="n">1.530,0</td><td class="n">1.765,7</td><td class="n">2.080,0</td></tr><tr><td class="n">11 %</td><td class="n">1.360,0</td><td class="n">1.545,0</td><td class="n">1.782,9</td></tr><tr><td class="n">12 %</td><td class="n">1.224,0</td><td class="n">1.373,3</td><td class="n">1.560,0</td></tr></table></div>
+<div><p><b>Sai:</b> Đảo hai ô đầu vào</p><table class="small"><tr><th class="n">WACC \ g</th><th class="n">2 %</th><th class="n">3 %</th><th class="n">4 %</th></tr><tr><td class="n">10 %</td><td class="n">−1.650,0</td><td class="n">−1.885,7</td><td class="n">−2.200,0</td></tr><tr><td class="n">11 %</td><td class="n">−1.480,0</td><td class="n">−1.665,0</td><td class="n">−1.902,9</td></tr><tr><td class="n">12 %</td><td class="n">−1.344,0</td><td class="n">−1.493,3</td><td class="n">−1.680,0</td></tr></table></div></div>
+<p>Khi đảo, ô đầu tính 120 × 1,10 / (0,02 − 0,10). Kiểm tra nhanh: Ô ứng với giả định gốc phải bằng kết quả mô hình.</p></div>
+<table class="small"><tr><th style="width:42%">Triệu chứng</th><th>Nguyên nhân có khả năng nhất</th></tr>
+<tr><td>Mọi ô trong bảng bằng nhau</td><td>Chế độ "Automatic except for data tables", nhấn F9; hoặc ô đầu vào không ảnh hưởng tới mô hình</td></tr>
+<tr><td>Mọi ô âm dù mô hình gốc dương</td><td>Đảo Row input cell và Column input cell</td></tr>
+<tr><td>Bảng không nhận ô đầu vào</td><td>Ô đầu vào nằm ở trang tính khác</td></tr></table>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Bảng tính tám khoản vay của Lam Sơn</h2>
+<p class="lead">Công ty Tài chính Lam Sơn, biểu lãi suất và mọi khoản vay là giả định. Đơn vị: triệu đồng.</p>
+<h3>C.1. Dữ liệu và cột tính</h3>
+<p>Biểu lãi suất năm ở trang LaiSuat, A2:B5: Từ 0 là 10,8 %; từ 500 là 10,2 %; từ 1.000 là 9,6 %; từ 3.000 là 9,0 %. Kỳ trả đầu tiên là ngày cuối tháng sau tháng giải ngân.</p>
+<table class="small" style="font-size:9pt;line-height:1.2;white-space:nowrap"><tr><th>Hàng</th><th>A: Mã</th><th>B: CN</th><th>C: SP</th><th>D: Giải ngân</th><th class="n">E: Số tiền</th><th class="n">F: Tháng</th><th class="n">G: Lãi suất</th><th class="n">H: Trả mỗi tháng</th><th>I: Kỳ đầu</th></tr>
+<tr><td>2</td><td>V01</td><td>HN</td><td>Ô tô</td><td>05/10/2026</td><td class="n">600</td><td class="n">48</td><td class="n">10,2 %</td><td class="n">15,275</td><td>30/11/2026</td></tr>
+<tr><td>3</td><td>V02</td><td>HCM</td><td>Nhà</td><td>12/10/2026</td><td class="n">2.400</td><td class="n">120</td><td class="n">9,6 %</td><td class="n">31,187</td><td>30/11/2026</td></tr>
+<tr><td>4</td><td>V03</td><td>HN</td><td>Nhà</td><td>02/11/2026</td><td class="n">1.500</td><td class="n">120</td><td class="n">9,6 %</td><td class="n">19,492</td><td>31/12/2026</td></tr>
+<tr><td>5</td><td>V04</td><td>DN</td><td>Ô tô</td><td>10/11/2026</td><td class="n">450</td><td class="n">36</td><td class="n">10,8 %</td><td class="n">14,690</td><td>31/12/2026</td></tr>
+<tr><td>6</td><td>V05</td><td>HCM</td><td>Ô tô</td><td>10/11/2026</td><td class="n">800</td><td class="n">60</td><td class="n">10,2 %</td><td class="n">17,076</td><td>31/12/2026</td></tr>
+<tr><td>7</td><td>V06</td><td>HCM</td><td>Nhà</td><td>25/11/2026</td><td class="n">3.200</td><td class="n">180</td><td class="n">9,0 %</td><td class="n">32,457</td><td>31/12/2026</td></tr>
+<tr><td>8</td><td>V07</td><td>HN</td><td>Ô tô</td><td>30/11/2026</td><td class="n">500</td><td class="n">48</td><td class="n">10,2 %</td><td class="n">12,729</td><td>31/12/2026</td></tr>
+<tr><td>9</td><td>V08</td><td>DN</td><td>Nhà</td><td>01/12/2026</td><td class="n">900</td><td class="n">120</td><td class="n">10,2 %</td><td class="n">11,993</td><td>31/01/2027</td></tr>
+<tr><td></td><td colspan="4"><b>Tổng</b></td><td class="n"><b>10.350</b></td><td></td><td></td><td class="n"><b>154,900</b></td><td></td></tr></table>
+<pre>G2: =XLOOKUP(E2,LaiSuat!$A$2:$A$5,LaiSuat!$B$2:$B$5,"Thiếu",-1)
+H2: =PMT(G2/12,F2,-E2)
+I2: =EOMONTH(D2,1)</pre>
+<p>V07 đúng ngưỡng 500 nên hưởng 10,2 %. Biểu lãi suất khóa cả hai chiều vì công thức được chép xuống tám hàng.</p>
+<h3>C.2. Giải ngân tháng 11 theo chi nhánh</h3>
+<pre>=SUMIFS($E$2:$E$9,$B$2:$B$9,"HCM",$D$2:$D$9,"&gt;="&amp;DATE(2026,11,1),$D$2:$D$9,"&lt;"&amp;DATE(2026,12,1))</pre>
+<p>HCM: 800 + 3.200 = 4.000. HN: 1.500 + 500 = 2.000. DN: 450, vì V08 giải ngân ngày 01/12. Tổng 6.450.</p>
+<h3>C.3. Cơ cấu và lãi suất bình quân</h3>
+<figure data-bars="HN=2.600/2.000;HCM=6.400/4.000;DN=1.350/450" data-legend="Toàn bộ/Riêng tháng 11" data-unit="triệu đồng"><figcaption>Hình C.1. Giải ngân theo chi nhánh. % of Grand Total của toàn bộ: HN 25,1 %, HCM 61,8 %, DN 13,0 %.</figcaption></figure>
+<e>"Lãi suất bình quân" = {Σ("Số tiền" * "Lãi suất") // Σ"Số tiền"} = {996,6 // 10.350} = 9,63%</e>
+<p>Công thức: <code>=SUMPRODUCT(E2:E9,G2:G9)/SUM(E2:E9)</code>. <code>=AVERAGE(G2:G9)</code> cho 9,98 %, cao hơn vì khoản nhỏ có lãi suất cao mà trọng số bằng khoản lớn.</p>
+<h3>C.4. Độ nhạy khoản V06</h3>
+<p>Khách vay V06 trả được tối đa 33 triệu đồng mỗi tháng. Bảng độ nhạy đặt cùng trang với dữ liệu: Row input cell là F7, Column input cell là G7. Data Table lần lượt thay giá trị thử vào hai ô này rồi ghi lại kết quả của H7.</p>
+<table class="small"><tr><th class="n">Lãi suất \ Số tháng</th><th class="n">120</th><th class="n">180</th><th class="n">240</th></tr>
+<tr><td class="n">9 %</td><td class="n">40,54</td><td class="n"><b>32,46</b></td><td class="n"><b>28,79</b></td></tr>
+<tr><td class="n">10 %</td><td class="n">42,29</td><td class="n">34,39</td><td class="n"><b>30,88</b></td></tr>
+<tr><td class="n">11 %</td><td class="n">44,08</td><td class="n">36,37</td><td class="n">33,03</td></tr></table>
+<p>Số đậm nằm trong khả năng trả. Phương án hiện tại chỉ dư 0,54 triệu đồng mỗi tháng. Lãi suất thả nổi tăng 1 điểm phần trăm thì phải kéo dài kỳ hạn lên 240 tháng.</p>
+<h3>C.5. Tình huống bất lợi: Ba lỗi khi bàn giao tệp</h3>
+<table class="small"><tr><th style="width:29%">Lỗi</th><th>Hậu quả</th><th style="width:33%">Cách phát hiện</th></tr>
+<tr><td>E9 dán thành văn bản "900"</td><td><code>SUM</code> còn 9.450, thiếu 8,7 %. PivotTable tạo mới hiện Count</td><td><code>COUNT(E2:E9)</code> = 7, <code>COUNTA(E2:E9)</code> = 8</td></tr>
+<tr><td>Thay XLOOKUP bằng <code>=IF(E2&gt;=0,10.8%, IF(E2&gt;=500,10.2%,…))</code></td><td>Mọi khoản nhận 10,8 %. Lãi tính theo năm trên dư nợ ban đầu cao hơn 121,2 triệu đồng</td><td>Đếm số mức lãi suất khác nhau trong cột G: Còn 1 thay vì 4</td></tr>
+<tr><td>Dùng <code>PMT(G7,F7,-E7)</code>, quên chia 12</td><td>V06 thành 288,0 mỗi tháng</td><td>So tiền trả với lãi tháng 1: 3.200 × 9 % / 12 = 24</td></tr></table>
+<div class="box"><b class="t">Kết luận trình Trưởng phòng</b><ol><li>Giải ngân tháng 11 là 6.450 triệu đồng, HCM chiếm 62,0 %.</li><li>Lãi suất bình quân báo cáo là 9,63 %, tính theo trọng số số tiền.</li><li>V06 cần điều khoản kỳ hạn tối đa 240 tháng hoặc tăng vốn tự có trước khi áp dụng lãi suất thả nổi.</li><li>Trang kiểm soát gồm ba ô: COUNT bằng COUNTA; tổng chi nhánh bằng tổng danh mục; số khoản có lãi suất "Thiếu" bằng 0.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:29%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>Dấu $</td><td>Khóa phần đứng ngay sau. <code>$B3</code> khóa cột, <code>B$3</code> khóa hàng</td></tr>
+<tr><td>IF, IFS</td><td>Điều kiện TRUE đầu tiên. Dùng ≥ thì đặt ngưỡng cao trước. IFS thiếu mặc định trả #N/A</td></tr>
+<tr><td>Mã lỗi</td><td>#N/A không thấy · #REF! mất ô · #DIV/0! chia 0 · #VALUE! sai kiểu · #NAME? sai tên</td></tr>
+<tr><td>VLOOKUP</td><td>Số cột không đổi khi chèn cột. Luôn ghi FALSE khi tra mã</td></tr>
+<tr><td>XLOOKUP −1</td><td>Lấy ngưỡng nhỏ hơn liền kề: Bảng ghi ngưỡng "Từ"</td></tr>
+<tr><td>Khóa ghép</td><td>Nối có dấu ngăn: <code>A2&amp;"|"&amp;B2</code></td></tr>
+<tr><td>SUMIFS</td><td>Vùng cộng đứng đầu. Ngày: <code>"&gt;="&amp;DATE(...)</code> và <code>"&lt;"&amp;DATE(...)</code></td></tr>
+<tr><td>EOMONTH, EDATE</td><td>EOMONTH(d, 0) cuối tháng này; EDATE(d, n) cùng ngày sau n tháng</td></tr>
+<tr><td>PivotTable</td><td>Count do có văn bản hoặc ô trống. % of Grand Total tính trên tổng giá trị</td></tr>
+<tr><td>PMT</td><td><code>PMT(lãi năm/12, số tháng, số tiền vay)</code>, kết quả âm</td></tr>
+<tr><td>NPV, IRR</td><td><code>=A2+NPV(r,B2:D2)</code>; <code>=IRR(A2:D2)</code> gồm cả năm 0</td></tr>
+<tr><td>Data Table</td><td>Row input: Biến trên hàng đầu. Column input: Biến ở cột trái</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 14 phút.</p>
+<ol class="quiz">
+<li>Cell D5 contains <code>=B$4*$C5</code>. It is copied to F8. Cell F8 contains: A. <code>=B$4*$C8</code> · B. <code>=D$4*$C8</code> · C. <code>=D$7*$C8</code> · D. <code>=D$4*$E8</code>.</li>
+<li>C2 = 1500. Công thức <code>=IF(C2&gt;500,"Lớn",IF(C2&gt;1000,"Rất lớn","Nhỏ"))</code> trả về: A. Rất lớn · B. Nhỏ · C. #N/A · D. Lớn.</li>
+<li>A1 = 70. What does <code>=IFERROR(IFS(A1&gt;70,"Pass",A1&gt;50,"Review"), "Check")</code> return? A. Review · B. Pass · C. Check · D. #N/A.</li>
+<li>A2 = 30/11/2026. <code>=EOMONTH(A2,3)</code> trả về ngày: A. 30/02/2027 · B. 01/03/2027 · C. 28/02/2027 · D. 31/03/2027.</li>
+<li>Vùng tra cứu có 4 cột. <code>=VLOOKUP("X1",A2:D90,6,FALSE)</code> trả về: A. #N/A · B. #REF! · C. #VALUE! · D. 0.</li>
+<li>Vay 240 triệu đồng, 9 %/năm, 24 tháng, trả góp cuối tháng. Công thức cho khoản trả mỗi tháng, xấp xỉ −10,96 triệu đồng: A. <code>=PMT(9%/12,24,240000000)</code> · B. <code>=PMT(9%,24,240000000)</code> · C. <code>=PMT(9%/12,2,240000000)</code> · D. <code>=PMT(9%,2,240000000)/12</code>.</li>
+<li>A price table may get new columns inserted between the key and the price. Which formula stays correct? A. <code>=VLOOKUP(G1,A:C,3,FALSE)</code> · B. <code>=VLOOKUP(G1,A:C,3)</code> · C. <code>=VLOOKUP(G1,$A:$C,3,FALSE)</code> · D. <code>=INDEX(C:C,MATCH(G1,A:A,0))</code>.</li>
+<li>Lệnh mua: SAA 100, VSB 70, STC 30. Lệnh bán: SHD 50. SUMIFS giá trị với chiều "Mua" và mã "S*" cho: A. 200 · B. 180 · C. 130 · D. 100.</li>
+<li>Phí từ 0 là 0,5 %, từ 200 là 0,4 %, từ 1.000 là 0,3 %. E2 = 1.000. <code>=E2*XLOOKUP(E2,ngưỡng,phí,,-1)</code> cho: A. 4 · B. 3 · C. 5 · D. #N/A.</li>
+<li>Nguồn: A 30, B 50, C 20, C 20. PivotTable với Show Values As "% of Grand Total" hiện cho C: A. 33,3 % · B. 50,0 % · C. 40,0 % · D. 16,7 %.</li>
+<li>A2 = −500 today; B2:C2 = 300 and 350 at the end of years 1 and 2; rate 12 %. The correct formula and value are: A. <code>=NPV(12%,A2:C2)</code>, 41.85 · B. <code>=NPV(12%,B2:C2)-A2</code>, 1,046.88 · C. <code>=A2+NPV(12%,B2:C2)</code>, 46.88 · D. <code>=NPV(12%,A2:C2)</code>, 46.88.</li>
+<li>Khóa ghép <code>khách&amp;sản phẩm</code> của (12, 345) trùng với khóa của cặp nào? A. (12, 354) · B. (345, 12) · C. (1, 234) · D. (123, 45).</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>B</td><td>Dịch 2 cột, 3 hàng. B thành D, hàng 4 khóa; cột C khóa, hàng 5 thành 8</td></tr>
+<tr><td>2</td><td>D</td><td>1500 &gt; 500 đúng ngay</td></tr>
+<tr><td>3</td><td>A</td><td>70 không lớn hơn 70, nhưng lớn hơn 50</td></tr>
+<tr><td>4</td><td>C</td><td>Cuối tháng thứ ba sau tháng 11 là tháng 2/2027, không nhuận</td></tr>
+<tr><td>5</td><td>B</td><td>Số cột 6 vượt vùng 4 cột</td></tr>
+<tr><td>6</td><td>A</td><td>Lãi tháng 0,75 %, 24 kỳ, kết quả −10.964.338 đồng</td></tr>
+<tr><td>7</td><td>D</td><td>Không có số cột gõ cứng. Dấu $ ở phương án C không giữ được số 3</td></tr>
+<tr><td>8</td><td>C</td><td>SAA 100 + STC 30. VSB không bắt đầu bằng S</td></tr>
+<tr><td>9</td><td>B</td><td>Có ngưỡng khớp chính xác: 1.000 × 0,3 %</td></tr>
+<tr><td>10</td><td>A</td><td>40 / 120</td></tr>
+<tr><td>11</td><td>C</td><td>−500 + 267,86 + 279,02 = 46,88</td></tr>
+<tr><td>12</td><td>D</td><td>Cả hai thành "12345"</td></tr></table></div>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Excel tài chính|đọc công thức · chọn hàm · kiểm soát;Tham chiếu|$ khóa phần đứng sau|chèn cột: vùng giãn, số cứng không đổi;Điều kiện, lỗi|điều kiện đúng đầu tiên|IFS cần nhánh TRUE cuối;Tra cứu|INDEX/MATCH, XLOOKUP bền khi chèn cột|−1 cho bảng ngưỡng Từ;Khóa ghép|luôn có dấu ngăn|tránh hai cặp trùng chuỗi;SUMIFS, ngày|vùng cộng đứng đầu|đầu tháng đến trước đầu tháng sau;PivotTable|Count báo hiệu dữ liệu bẩn|tỷ lệ tính trên tổng giá trị;Hàm tài chính|PMT: cùng kỳ, ngược dấu|năm 0 cộng ngoài NPV;Độ nhạy, kiểm soát|hàng vào Row input|COUNT so với COUNTA"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>
