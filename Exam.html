@@ -1579,7 +1579,7 @@ async function initData() {
     fetchJson('data/resources.json', []),
     fetchJson('data/questions_manifest.json', []),
     fetchJson('data/knowledge/knowledge.json', {}),
-    fetchJson('data/questions/vcb-2026-real.json', []),
+    Promise.all([fetchJson('data/questions/vcb-2026-real.json', []), fetchJson('data/vcb-2026-solutions.json', {})]).then(([qs, sol]) => qs.map((q) => mergeSolution(q, sol[q.id]))),
   ]);
 
   DATA.programs = progBundle.programs || [];
@@ -1644,6 +1644,13 @@ function defaultState() {
     resourcesDone: {},
     typesStudied: {},
   };
+}
+
+// Lời giải bổ sung cho đề thật VCB: ghép khi nạp, tệp câu hỏi gốc giữ nguyên
+function mergeSolution(q, s) {
+  if (!s) return q;
+  const { answer, status, ...ex } = s;
+  return { ...q, answer: q.answer || (status === 'suggest' ? answer : q.answer), explanation: { ...ex, answer: '' } };
 }
 
 let _state = null;
@@ -3738,7 +3745,7 @@ function renderExplanation(q, session) {
     return `<div class="expl-box">
       ${reviseLink(q,session.programId)}
       <div class="row between" style="margin-bottom:8px">
-        <strong style="color:var(--ok)">Đáp án đúng: ${ansLetter}${ansText ? `. ${esc(ansText)}` : ''}</strong>
+        <strong style="color:var(--ok)">${q.unverifiedAnswer ? (q.answer ? 'Đáp án gợi ý (CHƯA XÁC MINH)' : 'Đáp án') : 'Đáp án đúng'}: ${ansLetter}${ansText ? `. ${esc(ansText)}` : ''}</strong>
         <button type="button" class="btn btn-sm" data-toggle-expl="${esc(q.id)}">Xem giải thích đầy đủ</button>
       </div>
       <div class="small">${renderMarkdown(briefText)}</div>
@@ -3748,10 +3755,11 @@ function renderExplanation(q, session) {
   return `<div class="expl-box">
     ${reviseLink(q,session.programId)}
     <div class="row between" style="margin-bottom:10px">
-      <strong style="color:var(--ok)">Đáp án chính xác: ${ansLetter}${ansText ? `. ${esc(ansText)}` : ''}</strong>
+      <strong style="color:var(--ok)">${q.unverifiedAnswer ? (q.answer ? 'Đáp án gợi ý (CHƯA XÁC MINH)' : 'Đáp án') : 'Đáp án chính xác'}: ${ansLetter}${ansText ? `. ${esc(ansText)}` : ''}</strong>
       <button type="button" class="btn btn-sm" data-toggle-expl="${esc(q.id)}">Thu gọn</button>
     </div>
-    ${c.answer ? `<div class="expl-sec">${renderMarkdown(c.answer)}</div>` : ''}
+    ${c.answer || c.brief ? `<div class="expl-sec">${renderMarkdown(c.answer || c.brief)}</div>` : ''}
+    ${c.note ? `<div class="expl-sec"><h4>Lưu ý về đáp án</h4>${renderMarkdown(c.note)}</div>` : ''}
     ${c.foundation ? `<div class="expl-sec"><h4>Kiến thức nền tảng</h4>${renderMarkdown(c.foundation)}</div>` : ''}
     ${c.analysis ? `<div class="expl-sec"><h4>Phân tích đề bài</h4>${renderMarkdown(c.analysis)}</div>` : ''}
     ${c.method ? `<div class="expl-sec"><h4>Phương pháp giải</h4>${renderMarkdown(c.method)}</div>` : ''}
@@ -3775,6 +3783,7 @@ function renderExplanation(q, session) {
     ${c.traps ? `<div class="expl-sec"><h4>Bẫy thường gặp</h4>${renderMarkdown(c.traps)}</div>` : ''}
     ${c.shortcut ? `<div class="expl-sec"><h4>Kỹ thuật làm nhanh</h4>${renderMarkdown(c.shortcut)}</div>` : ''}
     ${c.remember ? `<div class="expl-sec"><h4>Điểm cần ghi nhớ</h4>${renderMarkdown(c.remember)}</div>` : ''}
+    ${c.source ? `<div class="expl-sec"><h4>Nguồn</h4>${renderMarkdown(c.source)}</div>` : ''}
     ${
       Array.isArray(q.formulas) && q.formulas.length
         ? `<div class="expl-sec"><h4>Công thức liên quan</h4><div class="formula-expr">${q.formulas.map((f) => renderFormula(f)).join('')}</div></div>`

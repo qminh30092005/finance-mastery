@@ -9,7 +9,7 @@ function fm21Params(){return new URLSearchParams(location.hash.split('?')[1]||''
 async function fm21Questions(chapters,goal){
  if(!FM21.manifest)FM21.manifest=fm21json('data/questions_manifest.json')
  const man=await FM21.manifest,files=man.filter(m=>m.chapters.some(c=>chapters.includes(c))).map(m=>m.file)
- if(goal==='vcb'&&chapters.some(c=>c.startsWith('bank.')))files.push('data/questions/vcb-2026-real.json')
+ const real='data/questions/vcb-2026-real.json';if(goal==='vcb'&&chapters.some(c=>c.startsWith('bank.')||c==='verbal.english')){files.push(real);if(!FM21.files[real])FM21.files[real]=Promise.all([fm21json(real),fm21json('data/vcb-2026-solutions.json').catch(()=>({}))]).then(([qs,sol])=>qs.map(q=>{const s=sol[q.id];if(!s)return q;const {answer,status,...ex}=s;return {...q,answer:q.answer||(status==='suggest'?answer:q.answer),explanation:ex}}))}
  const lists=await Promise.all(files.map(f=>FM21.files[f]||(FM21.files[f]=fm21json(f))))
  const seen=new Set()
  return lists.flat().filter(q=>q&&!seen.has(q.id)&&seen.add(q.id)&&chapters.includes(q.chapter)&&q.verification!=='disputed'&&(q.programs||[]).includes(goal))
@@ -146,7 +146,7 @@ function fm21Table(tb){
  if(!rows)return '<p class="note21">Câu này có bảng dữ liệu. Mở trong phòng luyện để xem đầy đủ.</p>'
  return '<div class="tbl21"><table>'+rows.filter(r=>Array.isArray(r)&&r.length).map((r,i)=>'<tr>'+r.map(c=>i?'<td>'+esc(c)+'</td>':'<th>'+esc(c)+'</th>').join('')+'</tr>').join('')+'</table></div>'
 }
-const EXPL21=[['answer','Đáp án'],['brief','Tóm tắt'],['foundation','Cơ sở lý thuyết'],['analysis','Phân tích'],['method','Phương pháp'],['steps','Các bước'],['trap','Bẫy thường gặp'],['traps','Bẫy thường gặp'],['tip','Mẹo']]
+const EXPL21=[['answer','Đáp án'],['brief','Tóm tắt'],['note','Lưu ý về đáp án'],['foundation','Cơ sở lý thuyết'],['analysis','Phân tích'],['method','Phương pháp'],['steps','Các bước'],['trap','Bẫy thường gặp'],['traps','Bẫy thường gặp'],['tip','Mẹo'],['source','Nguồn']]
 function fm21Solution(q,docs){
  const ex=q.explanation||{},why=ex.why||(ex.options&&!Array.isArray(ex.options)?ex.options:null),unv=fm21Unverified(q),label=['A','B','C','D','E','F']
  const opts=(q.options||[]).map((o,i)=>'<li class="'+(o.id===q.answer?'ok21':'')+'"><b>'+label[i]+'.</b> '+esc(o.text)+(o.id===q.answer?' <em>'+(unv?'Đáp án gợi ý':'Đáp án')+'</em>':'')+(why&&why[o.id]?'<div class="why21">'+fm21Text(why[o.id])+'</div>':'')+'</li>').join('')
