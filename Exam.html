@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=15"></script><meta charset="utf-8" />
+  <script src="fm-ui/format.js?v=24"></script><script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=15"></script><meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="finance-mastery.svg"><title>Finance Mastery — Luyện thi Management Trainee &amp; Ngân hàng</title><style>header .fmHome{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff6e4;font:normal clamp(25px,3vw,34px)/1 "Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap}.fmHome i{color:#edca8b}.fmHome img{border-radius:22%;box-shadow:0 0 0 1px #e6bb7755}.fmHome:hover{opacity:.9}img.fmLogo{border-radius:22%;flex:none;display:block}.boot .fmLogo{margin:auto}</style>
 
@@ -1475,7 +1475,7 @@ body .equation math :is(mn,mo,mtext),body .symbol math :is(mn,mo,mtext){font-sty
 body .equation math mtext,body .symbol math mtext{font-family:"Times New Roman",serif!important}
 body .equation math annotation,body .symbol math annotation{display:none!important}
 body .equation .katex-mathml,body .symbol .katex-mathml{position:static!important;clip:auto!important;width:auto!important;height:auto!important;overflow:visible!important}
-</style></head>
+</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"></head>
 <body>
   <div id="app" class="app-shell">
     <div class="boot-screen">
@@ -2529,7 +2529,7 @@ function resolveQuestion(q, lang = 'vi') {
 // ---------- Data Table Renderer ----------
 function renderTable(t, locale = 'vi-VN') {
   if (!t) return '';
-  const cols = (t.columns || []).map((c) => `<th>${esc(c)}</th>`).join('');
+  const cols = (t.columns || t.headers || t.header || []).map((c) => `<th>${esc(c)}</th>`).join('');
   const rows = (t.rows || [])
     .map(
       (row) =>
@@ -3640,7 +3640,7 @@ function renderExamRoom(session) {
     </div>
 
     ${unverifiedNote}
-    <div class="stem-box">${renderMarkdown(resolved.stem)}</div>
+    <div class="stem-box">${fmStem(q.id,renderMarkdown(resolved.stem))}</div>
     <div class="opts-list">${optsHtml}</div>
 
     <div class="exam-footer">
@@ -3792,6 +3792,21 @@ function renderExplanation(q, session) {
   </div>`;
 }
 
+// Keep navigation separate from saved attempts and scoring.
+function fmBindOrigin(session,id){
+ if(!id||!/^[a-z0-9.-]+$/i.test(id))return
+ try{sessionStorage.setItem('fm-ui:origin:'+session.programId+':'+session.id,id)}catch{}
+}
+function fmOrigin(session){
+ try{return sessionStorage.getItem('fm-ui:origin:'+session.programId+':'+session.id)||''}catch{return ''}
+}
+function fmReviewLinks(session){
+ const id=fmOrigin(session)
+ if(!id)return ''
+ const base='study.html#topic?goal='+encodeURIComponent(session.programId)+'&id='+encodeURIComponent(id)
+ return '<a class="btn" href="'+base+'&tab=theory">Đọc lại</a><a class="btn" href="'+base+'&tab=solutions">Lời giải</a><a class="btn" href="'+base+'&tab=analysis">Phân tích</a><a class="btn btn-primary" href="'+base+'&tab=theory&advance=1">Bài tiếp theo →</a>'
+}
+
 function renderReviewView(session) {
   if (!session) return `<div class="page-container"><div class="panel">Không tìm thấy bài làm để chữa.</div></div>`;
   const sc = scoreSession(session);
@@ -3832,6 +3847,7 @@ function renderReviewView(session) {
         ${Number.isFinite(session.fmGain)?'<p><a href="study.html#progress">✦ +'+session.fmGain+' XP · Xem chuỗi ngày học</a></p>':''}<p>Hoàn thành ngày ${new Date(session.submittedAt || Date.now()).toLocaleString('vi-VN')} · Thời gian làm: <strong class="mono">${mins} phút ${secs} giây</strong></p>
       </div>
       <div class="row">
+        ${fmReviewLinks(session)}
         <a class="btn" href="study.html#progress">Ôn câu sai</a><a class="btn" href="study.html">Trang học tập</a>
         ${
           wrongQids.length
@@ -3951,7 +3967,7 @@ function renderReviewView(session) {
             ${resolved.chart ? renderChart(resolved.chart, locale, Boolean(examUiState.chartTableMode[q.id]), q.id) : ''}
             ${resolved.figure ? renderFigure(resolved.figure) : ''}
 
-            <div class="stem-box">${renderMarkdown(resolved.stem)}</div>
+            <div class="stem-box">${fmStem(q.id,renderMarkdown(resolved.stem))}</div>
             <div class="opts-list">${optsHtml}</div>
             ${renderExplanation(q, session)}
           </article>`;
@@ -4123,7 +4139,7 @@ function renderPracticeView(target) {
   return `<div class="page-container">
     <div class="page-header">
       <div>
-        <h1>Luyện tập từng dạng — ${esc(target.short)}</h1>
+        <h1>Ngân hàng đề — ${esc(target.short)}</h1>
         <p>Chọn luyện theo từng dạng chuẩn cấu trúc thi hoặc tự tạo đề tùy chỉnh theo độ khó &amp; số câu.</p>
       </div>
       <span class="tag tag-primary mono">${progQs.length} câu khả dụng</span>
@@ -4864,6 +4880,7 @@ function openStartModal(config) {
 
 function launchSession(config) {
   const session = createSession(config);
+  fmBindOrigin(session,config.fromTopic);
   examUiState.index = 0;
   examUiState.showCalc = false;
   examUiState.showScratch = false;
@@ -4903,12 +4920,13 @@ function startTimerIfNeeded() {
 }
 
 function renderShell(mainHtml, activeTarget) {
+  document.body.dataset.room=activeTarget?.programId||activeTarget?.id||'';
   const state = loadState();
   const mistakeCount = getUnresolvedMistakeQids(activeTarget.programId).length;
   const navItems = [
     { id: 'dashboard', label: 'Trang học tập', icon: 'home' },
     { id: 'learn', label: 'Giáo trình theo môn', icon: 'book', badge: `${getTypesForTarget(activeTarget).length}` },
-    { id: 'practice', label: 'Luyện tập từng dạng', icon: 'practice' },
+    { id: 'practice', label: 'Ngân hàng đề', icon: 'practice' },
     { id: 'mock', label: 'Thi thử (Mock)', icon: 'exam' },
     { id: 'cases', label: 'Business Case', icon: 'case', badge: `${DATA.cases.length}` },
   ];
@@ -4931,7 +4949,6 @@ function renderShell(mainHtml, activeTarget) {
         <img src="finance-mastery.svg" class="fmLogo" alt="" width="38" height="38">
         <div>
           <div class="brand-title">Finance <i>Mastery</i></div>
-          <div class="brand-sub">Luyện thi thực chiến</div>
         </div>
       </div>
 
@@ -5339,6 +5356,7 @@ appRoot.addEventListener('click', async (e) => {
       openStartModal({
         programId: session.programId,
         kind: 'review',
+        fromTopic: fmOrigin(session),
         title: `Làm lại câu sai — ${session.title}`,
         qids,
         minutes: null,
@@ -5904,7 +5922,7 @@ initData().then(() => {
  if(h==='resume'){let session=ps.sessions.filter(s=>!s.submittedAt&&!s.deadline).at(-1);if(session){route.page='exam';route.sessionId=session.id;route.programId=pid;examUiState.index=Math.max(0,session.qids.findIndex(id=>!session.answers[id]));return render()}}
  else{const last=new Map(ps.attempts.filter(a=>a.picked).map(a=>[a.qid,a.ok]));const requested=h==='retry'?[...last.keys()]:decodeURIComponent(h.slice(6)).split(',');let qids=requested.filter(id=>last.get(id)===false&&DATA.qById.has(id)).slice(0,10);render();if(qids.length)openStartModal({programId:pid,kind:'review',qids,minutes:0,title:'Ôn câu sai · '+qids.length+' câu'});else toast('Không còn câu sai trong nhóm này.');return}}
  if(h==='focus'||h==='focus-2'){if(h==='focus-2')localStorage['topic:numerical']='1';const st=loadState();st.activeTargetId='mt';learnUiState.selectedTypeId='numerical';learnUiState.tab='knowledge';route.page='learn';render();return}
- if(h.startsWith('drill?')){const p=new URLSearchParams(h.slice(6)),g=p.get('goal');if(['mt','gens','vcb','bidv','cma'].includes(g)){localStorage.track=g;loadState().activeTargetId=g;saveState();route.page='practice';render();const ids=(p.get('ids')||'').split(',').filter(id=>DATA.qById.has(id)),ch=(p.get('ch')||'').split(','),qids=ids.length?ids:pickPrioritizedQids(getQuestionsForProgram(g).filter(q=>ch.includes(q.chapter)),Number(p.get('n'))||15,g);history.replaceState(null,'','#practice');return openStartModal({programId:g,kind:'practice',title:(p.get('title')||'Luyện topic')+' ('+qids.length+' câu)',qids,minutes:Math.max(10,Math.round(qids.length*1.2))})}}
+ if(h.startsWith('drill?')){const p=new URLSearchParams(h.slice(6)),g=p.get('goal');if(['mt','gens','vcb','bidv','cma'].includes(g)){localStorage.track=g;loadState().activeTargetId=g;saveState();route.page='practice';render();const ids=(p.get('ids')||'').split(',').filter(id=>DATA.qById.has(id)),ch=(p.get('ch')||'').split(','),qids=ids.length?ids:pickPrioritizedQids(getQuestionsForProgram(g).filter(q=>ch.includes(q.chapter)),Number(p.get('n'))||15,g);history.replaceState(null,'','#practice');return openStartModal({fromTopic:p.get('fromTopic'),programId:g,kind:'practice',title:(p.get('title')||'Luyện topic')+' ('+qids.length+' câu)',qids,minutes:Math.max(10,Math.round(qids.length*1.2))})}}
  if(h.startsWith('read-'))return guide(h.slice(5).split('?')[0]);if(h==='mock'){if(['gens','bidv','vcb','mt','cma'].includes(localStorage.track)){loadState().activeTargetId=localStorage.track;saveState()}route.page='mock'}
  if(h==='sum'||/^p[0-4]$/.test(h)){
  const qids=h==='sum'?sets.flat():sets[Number(h[1])];
@@ -5917,4 +5935,4 @@ initData().then(() => {
 })();
   </script>
 </body>
-<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=20"></script><script src="fflate.js"></script><script src="office.js"></script></html>
+<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=24"></script><script src="fflate.js"></script><script src="office.js"></script></html>
