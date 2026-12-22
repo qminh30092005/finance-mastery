@@ -1,0 +1,12 @@
+.ex{border:1px solid #c9d7c2;background:#f7faf4;border-radius:6pt;padding:6pt 10pt;margin:7pt 0;break-inside:avoid}
+.ex b.t{display:block;color:#3f5a1c;margin-bottom:2pt}
+.uv{color:#b03a2e;font-weight:700;font-size:.85em;letter-spacing:.03em}
+table.small,.map{break-inside:auto}
+.map{font-size:.88em}
+tr{break-inside:avoid}
+.en-q{font-style:italic;color:#222;margin:3pt 0}
+.opt{margin:2pt 0 2pt 12pt;padding:0;list-style:none}
+.opt li{margin:1pt 0}
+.opt li.ok{font-weight:700;color:#3f5a1c}
+figure.fig{margin:8pt 0}
+.run h2{break-before:auto;margin-top:24pt}

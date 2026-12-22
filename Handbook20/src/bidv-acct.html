@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>BIDV – Tài chính doanh nghiệp, thanh toán, kế toán và thuế</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH BIDV</div>
+<h1>Tài chính doanh nghiệp, thanh toán, kế toán và thuế</h1>
+<div class="en">CORPORATE FINANCE, PAYMENTS, ACCOUNTING &amp; TAX</div>
+<p style="margin-top:18pt;max-width:122mm">Handbook thứ chín của lộ trình BIDV, gồm ba phần. Phần I đọc báo cáo tài chính và quyết định đầu tư. Phần II theo dòng tiền qua tài khoản, chứng từ quốc tế và sổ sách ngân hàng. Phần III xử lý thuế, đầu tư, đấu thầu và Incoterms. Master Case nối ba phần qua một lô giấy nhập khẩu và một quyết định chọn dây chuyền của Minh Phát.</p></div>
+<div class="small">
+<p><b>Đọc nội dung điều luật được dẫn:</b> Luật Thuế giá trị gia tăng 48/2024/QH15, Luật Thuế thu nhập doanh nghiệp 67/2025/QH15, Luật Thuế thu nhập cá nhân 109/2025/QH15, Luật 09/2026/QH16 sửa bốn luật thuế, qua hethongphapluat.com.</p>
+<p><b>Qua nguồn thứ cấp:</b> Nghị định 141/2026/NĐ-CP, 181/2025/NĐ-CP, 320/2025/NĐ-CP; Luật Đấu thầu hợp nhất 74/VBHN-VPQH; Luật Kinh doanh bất động sản; Thông tư 17/2024/TT-NHNN sửa bởi Thông tư 25/2025. Điểm chưa đối chiếu được văn bản gốc ghi <span class="uv">CHƯA XÁC MINH</span>.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi số liệu về Minh Phát là giả định để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu, mục lục và bản đồ</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tách nguyên nhân thay đổi ROE và chỉ ra khi nào lợi nhuận không thành tiền.</li>
+<li>Tính NPV, IRR, thời gian hoàn vốn, WACC, DSCR và chọn đúng tiêu chí khi chúng mâu thuẫn.</li>
+<li>Xử lý tình huống tài khoản, séc, L/C, nhờ thu và lập bút toán của ngân hàng.</li>
+<li>Tính thuế GTGT, TNDN, TNCN theo luật đang có hiệu lực, và theo biểu giả định của đề.</li>
+<li>Kiểm tra bảo đảm dự thầu, tiến độ thanh toán nhà ở, điểm chuyển rủi ro theo Incoterms.</li></ol>
+<div class="toc"><ol>
+<li class="c"><b>Phần I. Tài chính doanh nghiệp</b></li>
+<li class="c"><a href="#c1">Chương 1. Đọc tỷ số và DuPont</a></li>
+<li class="c"><a href="#c2">Chương 2. Dòng tiền, vốn lưu động, khả năng trả nợ</a></li>
+<li class="c"><a href="#c3">Chương 3. Quyết định đầu tư</a></li>
+<li class="c"><a href="#c4">Chương 4. Chi phí vốn, cấu trúc vốn, cổ tức và định giá</a></li>
+<li class="c"><a href="#c5">Chương 5. Hòa vốn và đòn bẩy</a></li>
+<li class="c"><b>Phần II. Thanh toán và kế toán ngân hàng</b></li>
+<li class="c"><a href="#c6">Chương 6. Tài khoản và thanh toán trong nước</a></li>
+<li class="c"><a href="#c7">Chương 7. Thanh toán quốc tế</a></li>
+<li class="c"><a href="#c8">Chương 8. Kế toán ngân hàng và tỷ giá</a></li>
+<li class="c"><b>Phần III. Thuế và pháp luật kinh doanh</b></li>
+<li class="c"><a href="#c9">Chương 9. Thuế</a></li>
+<li class="c"><a href="#c10">Chương 10. Đầu tư, đấu thầu, nhà ở, Incoterms</a></li>
+<li class="c"><a href="#cc">Master Case. Minh Phát, lô giấy nhập khẩu và hai dây chuyền</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Đọc tỷ số và DuPont</h2>
+<h3>1.1. DuPont ba nhân tố</h3>
+<e>"ROE" = {"LNST" // "Doanh thu"} * {"Doanh thu" // "Tổng tài sản"} * {"Tổng tài sản" // "Vốn chủ sở hữu"};; "ROE" = "ROS" * "Vòng quay tài sản" * "Hệ số đòn bẩy"</e>
+<table class="small"><tr><th style="width:25%">Nhân tố</th><th>Trả lời câu hỏi</th><th>Khi tăng, ngân hàng hỏi tiếp</th></tr>
+<tr><td>Biên lợi nhuận ròng (ROS)</td><td>Mỗi đồng doanh thu giữ lại bao nhiêu?</td><td>Từ hoạt động chính hay từ thu nhập một lần?</td></tr>
+<tr><td>Vòng quay tài sản</td><td>Tài sản tạo doanh thu nhanh đến đâu?</td><td>Do bán hàng tốt hơn hay do ngừng đầu tư?</td></tr>
+<tr><td>Hệ số đòn bẩy</td><td>Một đồng vốn chủ gánh bao nhiêu tài sản?</td><td>Nợ mới tạo được ROA cao hơn lãi vay không?</td></tr></table>
+<p>ROA đứng yên mà ROE tăng thì nguyên nhân duy nhất là đòn bẩy, vì ROE = ROA × Tổng tài sản / Vốn chủ.</p>
+<div class="ex"><b class="t">Ví dụ 1.1. Tách nguyên nhân ROE giảm</b>
+<table class="small"><tr><th></th><th class="n">ROS</th><th class="n">Vòng quay</th><th class="n">Đòn bẩy</th><th class="n">ROE</th></tr>
+<tr><td>Năm trước</td><td class="n">10 %</td><td class="n">1,5</td><td class="n">1,6</td><td class="n">24,0 %</td></tr>
+<tr><td>Năm nay</td><td class="n">8 %</td><td class="n">1,2</td><td class="n">2,0</td><td class="n">19,2 %</td></tr></table>
+<p>Hai nhân tố hoạt động cùng xấu đi, đòn bẩy che một phần. Nếu đòn bẩy giữ 1,6 thì ROE chỉ còn 8 % × 1,2 × 1,6 = 15,4 %.</p></div>
+<h3>1.2. So sánh giữa các ngành</h3>
+<ul><li>Bán lẻ: biên mỏng, vòng quay nhanh. Thép, điện, xi măng: biên cao hơn, vòng quay chậm, định phí lớn nên lợi nhuận nhạy với sản lượng.</li>
+<li>So ROA thay vì so riêng biên lợi nhuận. ROS 3 % × 3,0 vòng = 9 % cao hơn ROS 9 % × 0,8 vòng = 7,2 %.</li>
+<li>Kết luận về chất lượng quản lý chỉ hợp lý khi so với doanh nghiệp cùng ngành.</li></ul>
+<h3>1.3. Đòn bẩy tài chính và ROE</h3>
+<e>"ROE" = [BEP + (BEP - r_d) * {D // E}] * (1 - t);; BEP = {"EBIT" // "Tổng tài sản"}</e>
+<p class="vars"><i>r<sub>d</sub></i>: lãi suất vay; <i>D/E</i>: nợ vay trên vốn chủ; <i>t</i>: thuế suất. Công thức giả định toàn bộ nợ là nợ vay có lãi.</p>
+<table class="small"><tr><th>Lãi vay 8 %, thuế 20 %</th><th class="n">D/E = 0,5</th><th class="n">D/E = 2,0</th><th>Kết luận</th></tr>
+<tr><td>BEP 10 % (cao hơn lãi vay)</td><td class="n">8,8 %</td><td class="n">11,2 %</td><td>Vay thêm làm ROE tăng</td></tr>
+<tr><td>BEP 7 % (thấp hơn lãi vay)</td><td class="n">5,2 %</td><td class="n">4,0 %</td><td>Vay thêm làm ROE giảm</td></tr></table>
+<h3>1.4. Thanh khoản</h3>
+<e>"Hiện hành" = {"Tài sản ngắn hạn" // "Nợ ngắn hạn"};; "Nhanh" = {"Tiền" + "Đầu tư ngắn hạn" + "Phải thu" // "Nợ ngắn hạn"}</e>
+<table class="small"><tr><th>Hiện tượng</th><th>Cách đọc</th></tr>
+<tr><td>Hệ số hiện hành tăng do tồn kho</td><td>Chưa kết luận được. Xem hệ số nhanh, vòng quay tồn kho, tuổi hàng</td></tr>
+<tr><td>Hệ số hiện hành quá cao, nhiều tiền gửi không kỳ hạn</td><td>An toàn thanh khoản nhưng vốn nhàn rỗi, ROA thấp</td></tr>
+<tr><td>Vốn lưu động ròng âm vì vay ngắn hạn xây nhà xưởng</td><td>Lệch kỳ hạn, phải vay đảo liên tục, rủi ro thanh khoản</td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Doanh thu tăng 20 %, lợi nhuận giữ nguyên: ROS mới = ROS cũ / 1,2, không phải ROS cũ trừ 20 điểm.</li><li>Nợ phải trả khác nợ vay. Đề hỏi "nợ vay có lãi trên vốn chủ" thì bỏ phải trả người bán.</li><li>Đề ghi "số dư cuối kỳ" thì không lấy bình quân.</li></ul></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Dòng tiền, vốn lưu động, khả năng trả nợ</h2>
+<h3>2.1. Từ lợi nhuận đến CFO</h3>
+<e>"CFO" = "LNST" + "Khấu hao" - Δ"Phải thu" - Δ"Tồn kho" + Δ"Phải trả"</e>
+<p>Tài sản lưu động tăng thì hút tiền, nợ chiếm dụng tăng thì sinh tiền. Lợi nhuận dương mà CFO âm thường do bán chịu và tích trữ hàng. Khấu hao không phải nguyên nhân, vì khấu hao là khoản cộng lại.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Lãi mà không có tiền</b><p>LNST 30, khấu hao 12, phải thu tăng 35, tồn kho tăng 20, phải trả tăng 5 (tỷ đồng).</p>
+<e>"CFO" = 30 + 12 - 35 - 20 + 5 = -8 "tỷ đồng"</e><p>Tỷ lệ CFO / LNST âm. Kiểm tra tiếp: kỳ thu tiền có kéo dài hơn điều khoản bán hàng không, doanh thu có dồn vào tháng cuối năm không.</p></div>
+<h3>2.2. Chu kỳ chuyển đổi tiền mặt (CCC – CASH CONVERSION CYCLE)</h3>
+<e>"CCC" = "DIO" + "DSO" - "DPO";; "DIO" = {"Tồn kho" // "Giá vốn"} * 365;; "DSO" = {"Phải thu" // "Doanh thu"} * 365;; "DPO" = {"Phải trả" // "Giá vốn"} * 365</e>
+<div class="ex"><b class="t">Ví dụ 2.2. Tính từ bảng</b><p>Doanh thu 300, giá vốn 210, tồn kho 60, phải thu 45, phải trả 35 (tỷ đồng).</p>
+<e>"CCC" = 104,3 + 54,8 - 60,8 = 98,2 "ngày"</e></div>
+<p>CCC giảm chưa chắc là tốt. Nếu DPO vượt thời hạn hợp đồng với nhà cung cấp, CCC giảm vì chậm trả, có thể là dấu hiệu căng tiền và nguy cơ bị cắt nguồn hàng.</p>
+<h3>2.3. Nhu cầu vay vốn lưu động</h3>
+<e>"Nhu cầu vốn" = {"Doanh thu hoặc chi phí kế hoạch theo đề" // "Vòng quay vốn lưu động"};; "Vay ngân hàng" = "Nhu cầu vốn" - "Vốn tự có tham gia" - "Vốn khác"</e>
+<p>Dùng tử số đề cho. Trong thẩm định thực tế, tử số hợp lý là tổng chi phí bằng tiền, vì ngân hàng không tài trợ phần lãi trong giá bán.</p>
+<h3>2.4. Khả năng trả nợ</h3>
+<table class="small"><tr><th style="width:20%">Chỉ tiêu</th><th style="width:34%">Công thức</th><th>Ý nghĩa</th></tr>
+<tr><td>ICR</td><td>EBIT / Chi phí lãi vay</td><td>Chỉ đo khả năng trả <b>lãi</b></td></tr>
+<tr><td>DSCR</td><td>CFADS / (Gốc + Lãi đến hạn)</td><td>Đo khả năng trả <b>cả gốc và lãi</b> trong kỳ</td></tr>
+<tr><td>Nợ vay ròng / EBITDA</td><td>(Nợ vay − Tiền) / EBITDA</td><td>Số năm EBITDA cần để trả hết nợ vay ròng</td></tr></table>
+<p>ICR 3,5 và DSCR 0,8 cùng tồn tại được: đủ trả lãi, không đủ trả gốc. Cách xử lý là xem lại kỳ hạn hoặc tìm nguồn trả nợ khác.</p>
+<div class="ex"><b class="t">Ví dụ 2.3. Khoản vay tối đa theo DSCR</b><p>CFADS 9,6 tỷ đồng/năm, DSCR tối thiểu 1,2, trả góp đều 4 năm, lãi 9 %/năm.</p>
+<e>"Nghĩa vụ tối đa mỗi năm" = {9,6 // 1,2} = 8,0;; "Vay tối đa" = 8,0 * {1 - 1,09^{-4} // 0,09} = 25,92 "tỷ đồng"</e></div>
+<span class="src">Căn cứ trình bày báo cáo: Thông tư 99/2025/TT-BTC thay Thông tư 200/2014 từ 01/01/2026, "Báo cáo tình hình tài chính" thay tên "Bảng cân đối kế toán" · luatvietnam.vn, kpmg.com/vn · truy cập 22/12/2026</span>
+</section>
+
+<section id="c3">
+<h2>Chương 3. Quyết định đầu tư</h2>
+<h3>3.1. Dòng tiền đưa vào mô hình</h3>
+<e>"OCF" = ("Doanh thu" - "Chi phí tiền" - "Khấu hao") * (1 - t) + "Khấu hao"</e>
+<table class="small"><tr><th>Đưa vào</th><th>Không đưa vào</th></tr>
+<tr><td>Chi phí cơ hội: tiền cho thuê hoặc bán khu đất đang có</td><td>Chi phí chìm: phí khảo sát đã chi</td></tr>
+<tr><td>Vốn lưu động bỏ ra và phần thu hồi cuối dự án</td><td>Lãi vay, khi chiết khấu bằng WACC</td></tr>
+<tr><td>Tác động lên sản phẩm khác của công ty</td><td>Chi phí chung vẫn phát sinh dù không làm dự án</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 3.1. Bỏ quên vốn lưu động</b><p>Máy 900 triệu đồng, vốn lưu động 150 thu hồi cuối năm 3, OCF 380 mỗi năm trong 3 năm, chi phí vốn 12 %.</p>
+<e>"NPV thiếu vốn lưu động" = -900 + 380 * 2,4018 = 12,7;; "NPV đúng" = 12,7 - 150 + {150 // 1,12^3} = -30,5 "triệu đồng"</e>
+<p>Vốn lưu động được trả lại đủ nhưng muộn ba năm, đủ để đổi dấu quyết định.</p></div>
+<h3>3.2. Bốn tiêu chí</h3>
+<table class="small"><tr><th style="width:18%">Tiêu chí</th><th>Quy tắc</th><th>Hạn chế</th></tr>
+<tr><td>NPV</td><td>Nhận khi NPV &gt; 0</td><td>Phụ thuộc ước lượng chi phí vốn</td></tr>
+<tr><td>IRR</td><td>Nhận khi IRR &gt; chi phí vốn, dòng tiền đổi dấu một lần</td><td>Ngầm giả định tái đầu tư ở chính IRR; nhiều nghiệm khi dòng tiền đổi dấu nhiều lần; bỏ qua quy mô</td></tr>
+<tr><td>MIRR</td><td>Nhận khi MIRR &gt; chi phí vốn</td><td>Cần chọn lãi suất tái đầu tư</td></tr>
+<tr><td>PBP, DPP</td><td>Hoàn vốn trước mốc đặt ra</td><td>Bỏ qua dòng tiền sau hoàn vốn; PBP còn bỏ qua giá trị thời gian</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 3.2. Hoàn vốn có chiết khấu</b><p>Vốn 900, dòng tiền 300, 400, 500, chi phí vốn 10 %, tiền phát sinh đều trong năm.</p>
+<e>"PBP" = 2 + {900 - 700 // 500} = 2,4 "năm";; "DPP" = 2 + {900 - 272,7 - 330,6 // 375,7} = 2,79 "năm"</e></div>
+<h3>3.3. Khi NPV và IRR mâu thuẫn</h3>
+<p>Hai dự án loại trừ nhau, vốn 1.000 triệu đồng. A thu 100, 300, 1.000. B thu 650, 400, 200. IRR của A 13,7 %, của B 14,9 %.</p>
+<figure data-bars="0 %=400/250;4 %=262/173;8 %=144/104;12 %=40/42;16 %=−50/−14;20 %=−130/−65" data-legend="Dự án A/Dự án B" data-unit="NPV, triệu đồng"><figcaption>Hình 3.1. NPV theo chi phí vốn. Hai đường cắt nhau ở 11,9 %.</figcaption></figure>
+<ul><li>Chi phí vốn 10 %: NPV A 90,2, B 71,8. Chọn A dù IRR thấp hơn.</li><li>Chi phí vốn 12 %: chọn B. Dòng tiền đến muộn của A mất giá nhanh hơn khi lãi suất tăng.</li><li>Dự án độc lập, không giới hạn vốn: nhận cả hai khi NPV dương.</li></ul>
+<h3>3.4. Khấu hao và lá chắn thuế</h3>
+<e>"Lá chắn thuế" = "Khấu hao" * t</e>
+<p>Khấu hao nhanh không đổi tổng thuế cả đời tài sản, chỉ dồn phần giảm thuế về các năm đầu nên hiện giá tăng. Điều kiện: doanh nghiệp có lãi để dùng lá chắn.</p>
+<div class="ex"><b class="t">Ví dụ 3.3. Tổng số năm so với đường thẳng</b><p>Nguyên giá 2.000 triệu đồng, 4 năm, thuế 20 %, chi phí vốn 10 %. Đường thẳng 500 mỗi năm. Tổng số năm: 800, 600, 400, 200.</p>
+<e>"PV đường thẳng" = 100 * 3,1699 = 317,0;; "PV tổng số năm" = {160 // 1,1} + {120 // 1,1^2} + {80 // 1,1^3} + {40 // 1,1^4} = 332,1;; "NPV tăng" = 15,1 "triệu đồng"</e></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Dự án rủi ro hơn hoạt động hiện tại mà chiết khấu bằng WACC công ty: sai. Dùng tỷ suất theo rủi ro dự án.</li><li>IRR 28 % khi chi phí vốn 11 %: con số phóng đại vì giả định tái đầu tư ở 28 %.</li><li>IRR nhỏ hơn chi phí vốn, dòng tiền thông thường: NPV chắc chắn âm.</li></ul></div>
+</section>
+
+<section id="c4">
+<h2>Chương 4. Chi phí vốn, cấu trúc vốn, cổ tức và định giá</h2>
+<h3>4.1. CAPM và WACC</h3>
+<e>r_e = r_f + β * (r_m - r_f);; "WACC" = {E // D + E} * r_e + {D // D + E} * r_d * (1 - t)</e>
+<p>Đề cho "lợi suất thị trường" thì phải trừ <i>r<sub>f</sub></i>; đề cho "phần bù rủi ro thị trường" thì nhân thẳng với beta. Tỷ trọng ưu tiên theo giá trị thị trường hoặc cơ cấu mục tiêu, không theo giá trị sổ sách.</p>
+<div class="ex"><b class="t">Ví dụ 4.1</b><p><i>r<sub>f</sub></i> 4 %, phần bù rủi ro 7 %, beta 1,2; vốn chủ 65 %, nợ 35 %, lãi vay 9 %, thuế 20 %.</p>
+<e>r_e = 4% + 1,2 * 7% = 12,4%;; "WACC" = 0,65 * 12,4% + 0,35 * 9% * 0,8 = 10,58%</e></div>
+<h3>4.2. Vì sao vốn chủ đắt hơn nợ và nợ vẫn không thể tăng mãi</h3>
+<ul><li>Chủ nợ được trả trước, lãi cố định và được trừ thuế. Cổ đông nhận phần còn lại nên đòi lợi suất cao hơn.</li>
+<li><b>Lý thuyết đánh đổi (TRADE-OFF THEORY):</b> nợ thấp, lá chắn thuế trội hơn nên WACC giảm. Nợ vượt mức tối ưu, chi phí kiệt quệ tài chính trội hơn nên WACC tăng lại.</li>
+<li>Mua cổ phiếu quỹ bằng tiền vay: vốn chủ giảm, hệ số nợ tăng, EPS có thể tăng nhờ ít cổ phiếu hơn, rủi ro tài chính tăng.</li></ul>
+<h3>4.3. Cổ tức</h3>
+<table class="small"><tr><th></th><th>Cổ tức tiền mặt</th><th>Cổ tức cổ phiếu</th></tr>
+<tr><td>Tiền</td><td>Giảm</td><td>Không đổi</td></tr>
+<tr><td>Tổng vốn chủ</td><td>Giảm</td><td>Không đổi: lợi nhuận chưa phân phối chuyển sang vốn góp</td></tr>
+<tr><td>Khả năng trả nợ</td><td>Giảm, nhất là khi vay để chia</td><td>Không đổi</td></tr></table>
+<p>Khách hàng CFO âm, dư nợ trung hạn lớn mà vay ngắn hạn để trả cổ tức: ngân hàng nên đưa vào hợp đồng điều khoản hạn chế cổ tức.</p>
+<h3>4.4. Tăng trưởng và định giá cổ phiếu</h3>
+<e>g = "ROE" * (1 - "Tỷ lệ chi trả cổ tức");; P_0 = {D_1 // r - g} = {D_0 * (1 + g) // r - g}</e>
+<p>"Vừa trả cổ tức" cho <i>D</i><sub>0</sub>, phải nhân (1 + <i>g</i>). "Dự kiến năm tới" cho <i>D</i><sub>1</sub>, dùng ngay. Mô hình chỉ dùng được khi <i>r</i> &gt; <i>g</i>.</p>
+<div class="ex"><b class="t">Ví dụ 4.2. Hai giai đoạn</b><p>Vừa trả 2.000 đồng, tăng 15 % trong 2 năm rồi 5 % mãi mãi, <i>r</i> = 12 %.</p>
+<e>D_1 = 2.300;; D_2 = 2.645;; P_2 = {2.645 * 1,05 // 0,12 - 0,05} = 39.675;; P_0 = {2.300 // 1,12} + {2.645 + 39.675 // 1,12^2} = 35.791 "đồng"</e></div>
+<p>P/E thấp hơn ngành chưa phải cổ phiếu rẻ. Theo Gordon, P/E thấp có thể do tăng trưởng kém hoặc rủi ro cao.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Hòa vốn và đòn bẩy</h2>
+<e>Q = {F + "Lợi nhuận trước thuế mục tiêu" // P - V};; "Doanh thu" = {F + {"LNST mục tiêu" // 1 - t} // "Tỷ lệ số dư đảm phí"}</e>
+<e>"DOL" = {"Số dư đảm phí" // "EBIT"};; "DFL" = {"EBIT" // "EBIT" - "Lãi vay"};; "DTL" = "DOL" * "DFL"</e>
+<e>"Biên an toàn" = {"Doanh thu thực tế" - "Doanh thu hòa vốn" // "Doanh thu thực tế"}</e>
+<p class="vars"><i>F</i>: định phí; <i>P</i>: giá bán; <i>V</i>: biến phí đơn vị. Độ bẩy đo % thay đổi: DOL từ doanh thu sang EBIT, DFL từ EBIT sang EPS, DTL từ doanh thu sang EPS.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Doanh thu giảm truyền tới cổ đông</b><p>Số dư đảm phí 60, EBIT 20, lãi vay 8 (tỷ đồng). Doanh thu giảm 5 %.</p>
+<e>"DOL" = {60 // 20} = 3,0;; "DFL" = {20 // 12} = 1,67;; "EPS giảm" = 5% * 3,0 * 1,67 = 25%</e></div>
+<ul><li>Sát điểm hòa vốn, EBIT gần 0 nên DOL rất lớn: doanh thu đổi nhẹ, EBIT đổi mạnh.</li><li>Mẫu số của biên an toàn là doanh thu thực tế, không phải doanh thu hòa vốn.</li><li>Lợi nhuận mục tiêu sau thuế phải chia cho (1 − <i>t</i>) trước khi cộng định phí.</li></ul>
+</section>
+
+<section id="c6">
+<h2>Chương 6. Tài khoản và thanh toán trong nước</h2>
+<h3>6.1. Ai được mở và ai được ký</h3>
+<table class="small"><tr><th style="width:27%">Chủ thể</th><th>Quy tắc</th></tr>
+<tr><td>Đủ 15 tuổi trở lên, đủ năng lực theo luật</td><td>Tự mở, tự sử dụng</td></tr>
+<tr><td>Dưới 15 tuổi</td><td>Tài khoản đứng tên người đó, mở và giao dịch qua người đại diện theo pháp luật</td></tr>
+<tr><td>Tổ chức</td><td>Người đại diện theo pháp luật hoặc người được ủy quyền ký; kế toán trưởng ký theo quy định về chứng từ</td></tr>
+<tr><td>Hộ kinh doanh</td><td>Không có tư cách pháp nhân; chủ hộ chịu trách nhiệm bằng toàn bộ tài sản</td></tr></table>
+<p><b>Sinh trắc học.</b> Khi mở tài khoản điện tử, ngân hàng đối chiếu khuôn mặt với dữ liệu trong chip thẻ căn cước đã xác thực hoặc qua VNeID. Tài khoản cũ chưa đối chiếu vẫn giao dịch tại quầy, muốn giao dịch trực tuyến thì phải đối chiếu.</p>
+<h3>6.2. Phong tỏa và đóng tài khoản</h3>
+<ul><li>Phong tỏa theo văn bản của cơ quan có thẩm quyền: <b>đúng số tiền</b> yêu cầu. Yêu cầu 200 triệu đồng trên số dư 500 thì 300 còn lại dùng bình thường.</li>
+<li>Ghi Có nhầm hoặc theo yêu cầu hoàn trả của ngân hàng chuyển do sai sót: phong tỏa tối đa bằng số tiền nhầm, thông báo cho khách hàng, xử lý hoàn trả. Không tự ý trừ phần tiền của khách hàng ngoài số nhầm.</li>
+<li>Chủ tài khoản chết: đóng tài khoản, trả số dư cho người thừa kế hợp pháp hoặc người đại diện thừa kế.</li></ul>
+<h3>6.3. Chọn phương tiện thanh toán</h3>
+<table class="small"><tr><th style="width:17%">Phương tiện</th><th>Ai khởi tạo</th><th>Điểm quyết định</th></tr>
+<tr><td>Ủy nhiệm chi</td><td>Bên trả tiền</td><td>Ngân hàng bên trả trích tài khoản theo lệnh</td></tr>
+<tr><td>Ủy nhiệm thu</td><td>Bên thụ hưởng</td><td>Phải có thỏa thuận trước với bên trả và báo cho ngân hàng bên trả</td></tr>
+<tr><td>Séc</td><td>Người ký phát</td><td>Thời hạn xuất trình 30 ngày từ ngày ký phát. Thiếu tiền: người thụ hưởng có thể yêu cầu trả phần hiện có và truy đòi phần thiếu</td></tr>
+<tr><td>Thẻ ghi nợ</td><td>Chủ thẻ</td><td>Dùng tiền trong tài khoản, có thể kèm thấu chi</td></tr>
+<tr><td>Thẻ tín dụng</td><td>Chủ thẻ</td><td>Dùng hạn mức được cấp, là khoản vay</td></tr></table>
+<h3>6.4. Bù trừ và quyết toán</h3>
+<p>NAPAS chuyển mạch lệnh và tính số bù trừ. Tiền giữa các ngân hàng chỉ dịch chuyển khi số ròng được quyết toán qua tài khoản tại Ngân hàng Nhà nước. Khách hàng nhận tiền ngay vì ngân hàng thụ hưởng ghi Có trước quyết toán.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Vị thế ròng đa phương</b><p>Tỷ đồng: A trả B 80, B trả A 110, A trả C 60, C trả A 20, B trả C 40.</p>
+<table class="small"><tr><th></th><th class="n">Phải thu</th><th class="n">Phải trả</th><th class="n">Ròng</th></tr><tr><td>A</td><td class="n">130</td><td class="n">140</td><td class="n">−10</td></tr><tr><td>B</td><td class="n">80</td><td class="n">150</td><td class="n">−70</td></tr><tr><td>C</td><td class="n">100</td><td class="n">20</td><td class="n">+80</td></tr></table>
+<p>Tổng ròng bằng 0. Tổng giá trị 310 chỉ cần 80 để quyết toán.</p></div>
+<span class="src">Nguồn: Thông tư 17/2024/TT-NHNN sửa bởi Thông tư 25/2025/TT-NHNN; Nghị định 52/2024/NĐ-CP, Điều 11, 12; Luật Các công cụ chuyển nhượng 2005. Đọc qua bản giới thiệu trên luatvietnam.vn và ngân hàng câu hỏi, số điều chưa đối chiếu bản gốc · truy cập 22/12/2026</span>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Thanh toán quốc tế</h2>
+<h3>7.1. Thang rủi ro</h3>
+<figure data-flow="Trả trước (T/T)|Người mua chịu rủi ro cao nhất > L/C xác nhận|Hai ngân hàng cam kết > L/C|Ngân hàng phát hành cam kết > D/P|Trả tiền mới có chứng từ > D/A|Ký chấp nhận là có chứng từ > Ghi sổ|Người bán chịu rủi ro cao nhất" data-per="6"><figcaption>Hình 7.1. Từ trái sang phải, rủi ro chuyển dần từ người mua sang người bán.</figcaption></figure>
+<p>Trong nhờ thu, ngân hàng chỉ chuyển chứng từ và thu hộ, không cam kết trả tiền. Trong L/C, ngân hàng phát hành cam kết trả khi chứng từ phù hợp.</p>
+<h3>7.2. Sáu quy tắc UCP 600</h3>
+<table class="small"><tr><th style="width:12%">Điều</th><th>Quy tắc</th><th style="width:38%">Áp dụng</th></tr>
+<tr><td>3</td><td>L/C là không hủy ngang dù không ghi</td><td>Đừng chọn "mặc nhiên hủy ngang"</td></tr>
+<tr><td>4, 5</td><td>Độc lập với hợp đồng; ngân hàng xét chứng từ, không xét hàng hóa</td><td>Hàng kém chất lượng vẫn phải trả nếu chứng từ phù hợp</td></tr>
+<tr><td>8</td><td>Ngân hàng xác nhận cam kết độc lập, thêm vào cam kết của ngân hàng phát hành</td><td>Dùng khi lo ngân hàng hoặc quốc gia phát hành</td></tr>
+<tr><td>14b</td><td>Tối đa 5 ngày làm việc ngân hàng tiếp theo ngày xuất trình để kiểm tra</td><td>Ngày xuất trình không tính</td></tr>
+<tr><td>14c</td><td>Có vận đơn gốc: xuất trình trong 21 ngày sau ngày giao hàng và không muộn hơn ngày hết hạn L/C</td><td>Lấy mốc <b>đến trước</b></td></tr>
+<tr><td>16</td><td>Từ chối phải bằng một thông báo duy nhất, nêu từng bất hợp lệ</td><td>Quá hạn thông báo thì mất quyền từ chối</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.1. Hạn xuất trình</b><p>Giao hàng 10/6, L/C hết hạn 25/6, không quy định thời hạn xuất trình riêng. 21 ngày sau giao hàng là 01/7, nhưng L/C hết hạn trước. Hạn cuối: <b>25/6</b>. Nếu L/C hết hạn 15/7 thì hạn cuối là 01/7.</p></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>"L/C còn hiệu lực nên chứng từ hợp lệ": chưa đủ, còn mốc 21 ngày.</li><li>"Ngân hàng cử người kiểm tra hàng": ngân hàng không có nghĩa vụ này. Muốn kiểm soát chất lượng, người mua yêu cầu giấy giám định trong bộ chứng từ.</li><li>Ngoại lệ duy nhất hay được bàn là gian lận chứng từ, cần lệnh của tòa án.</li></ul></div>
+<span class="src">Nguồn: ICC, UCP 600, Điều 3, 4, 5, 8, 14, 16; URC 522 về nhờ thu. Diễn giải theo nội dung, không trích nguyên văn</span>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Kế toán ngân hàng và tỷ giá</h2>
+<h3>8.1. Đứng ở phía ngân hàng</h3>
+<p>Tiền gửi của khách là <b>nợ phải trả</b> của ngân hàng, tăng ghi Có. Khoản cho vay là <b>tài sản</b>, tăng ghi Nợ. Phần lớn câu sai do ghi theo phía khách hàng.</p>
+<table class="small"><tr><th style="width:30%">Nghiệp vụ</th><th>Nợ</th><th>Có</th></tr>
+<tr><td>Khách nộp tiền mặt</td><td>Tiền mặt tại quỹ</td><td>Tiền gửi khách hàng</td></tr>
+<tr><td>Giải ngân vào tài khoản</td><td>Cho vay khách hàng</td><td>Tiền gửi khách hàng</td></tr>
+<tr><td>Dự thu lãi vay nhóm 1</td><td>Lãi phải thu</td><td>Thu nhập lãi</td></tr>
+<tr><td>Dự chi lãi tiền gửi</td><td>Chi phí trả lãi</td><td>Lãi phải trả</td></tr>
+<tr><td>Trích dự phòng</td><td>Chi phí dự phòng</td><td>Dự phòng rủi ro</td></tr>
+<tr><td>Xử lý rủi ro nợ nhóm 5</td><td>Dự phòng rủi ro</td><td>Cho vay khách hàng; ghi ngoại bảng, tiếp tục thu nợ</td></tr></table>
+<p>Nợ chuyển từ nhóm 2 trở lên: ngừng dự thu vào thu nhập, xử lý phần đã dự thu theo chế độ tài chính, theo dõi lãi ngoại bảng và chỉ ghi thu nhập khi thực thu.</p>
+<div class="ex"><b class="t">Ví dụ 8.1. Dự thu và dự chi</b><p>Cho vay 1,5 tỷ đồng, 8,5 %/năm, 31 ngày. Tiền gửi 800 triệu đồng, 5,5 %/năm, 30 ngày.</p>
+<e>"Lãi phải thu" = 1.500.000.000 * 8,5% * {31 // 365} = 10.828.767 "đồng";; "Lãi phải trả" = 800.000.000 * 5,5% * {30 // 365} = 3.616.438 "đồng"</e></div>
+<p>Dự phòng cụ thể R = (A − C) × r và dự phòng chung 0,75 % nhóm 1 đến 4 trình bày đầy đủ tại handbook Cho vay và phương thức cấp tín dụng, chương 8.</p>
+<h3>8.2. Tỷ giá</h3>
+<ul><li>Mua, bán xét theo ngân hàng. Khách bán USD thì ngân hàng <b>mua</b>, áp dụng giá thấp.</li>
+<li>Mua tiền mặt thấp hơn mua chuyển khoản vì chi phí kiểm đếm, bảo quản, vận chuyển và rủi ro tiền giả.</li></ul>
+<e>("EUR/VND")_{"mua"} = ("EUR/USD")_{"mua"} * ("USD/VND")_{"mua"};; ("EUR/VND")_{"bán"} = ("EUR/USD")_{"bán"} * ("USD/VND")_{"bán"}</e>
+<div class="ex"><b class="t">Ví dụ 8.2. Tỷ giá chéo</b><p>USD/VND 25.180 – 25.480; EUR/USD 1,0820 – 1,0850. Khách bán 20.000 EUR chuyển khoản.</p>
+<e>20.000 * 1,0820 * 25.180 = 544.895.200 "đồng"</e></div>
+<p><b>Hạn chế ngoại hối.</b> Trong nước, giao dịch, niêm yết, quảng cáo, báo giá bằng ngoại tệ không được thực hiện, trừ trường hợp được phép theo Pháp lệnh Ngoại hối (Điều 22).</p>
+</section>
+
+<section id="c9">
+<h2>Chương 9. Thuế</h2>
+<h3>9.1. Trực thu và gián thu</h3>
+<p>Thuế gián thu (GTGT, tiêu thụ đặc biệt, xuất nhập khẩu) nằm trong giá, người nộp khác người chịu. Thuế trực thu (TNDN, TNCN) đánh trên thu nhập của chính người nộp.</p>
+<h3>9.2. Thuế giá trị gia tăng</h3>
+<e>"Khấu trừ:" "Phải nộp" = "Thuế đầu ra" - "Thuế đầu vào được khấu trừ";; "Trực tiếp:" "Phải nộp" = "Doanh thu" * "Tỷ lệ %"</e>
+<table class="small"><tr><th></th><th>Thuế suất 0 %</th><th>Không chịu thuế</th></tr>
+<tr><td>Ví dụ</td><td>Hàng hóa, dịch vụ xuất khẩu (Điều 9)</td><td>Cấp tín dụng, chứng khoán, kinh doanh ngoại tệ, phái sinh (khoản 9 Điều 5)</td></tr>
+<tr><td>Thuế đầu ra</td><td>0, có kê khai</td><td>Không có</td></tr>
+<tr><td>Thuế đầu vào</td><td>Được khấu trừ, hoàn khi chưa khấu trừ hết từ 300 triệu đồng (Điều 15)</td><td>Không được khấu trừ, tính vào chi phí</td></tr></table>
+<ul><li>Đầu vào được khấu trừ khi có hóa đơn và <b>chứng từ thanh toán không dùng tiền mặt</b> (khoản 2 Điều 14). Ngưỡng từ 5 triệu đồng, gồm cả thuế, theo Nghị định 181/2025 (Điều 26).</li>
+<li>Đầu vào dùng chung cho hoạt động chịu thuế và không chịu thuế: hạch toán riêng, không được thì phân bổ theo tỷ lệ doanh thu.</li>
+<li>Mức 8 % áp dụng đến hết 31/12/2026. Đến ngày cập nhật chưa thấy văn bản gia hạn; nếu không có văn bản mới, từ 01/01/2027 trở lại 10 %.</li></ul>
+<div class="ex"><b class="t">Ví dụ 9.1</b><p>Doanh thu chưa thuế 3 tỷ đồng, thuế suất 10 %. Thuế đầu vào 190 triệu đồng, gồm 25 triệu của hóa đơn trả bằng tiền mặt.</p>
+<e>"Phải nộp" = 300 - (190 - 25) = 135 "triệu đồng"</e></div>
+<h3>9.3. Thuế thu nhập doanh nghiệp</h3>
+<e>"Thu nhập tính thuế" = "Lợi nhuận kế toán" + "Chi phí không được trừ" - "Thu nhập miễn thuế" - "Lỗ được chuyển"</e>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Luật 67/2025/QH15, hiệu lực 01/10/2025</th></tr>
+<tr><td>Thuế suất (Điều 10)</td><td>20 %; 17 % với doanh thu năm trên 3 đến 50 tỷ đồng; 15 % với doanh thu đến 3 tỷ đồng</td></tr>
+<tr><td>Miễn thuế cổ tức (khoản 7 Điều 4)</td><td>Thu nhập được chia từ góp vốn vào doanh nghiệp trong nước, sau khi bên chia đã nộp thuế</td></tr>
+<tr><td>Không được trừ (khoản 2 Điều 9)</td><td>Phạt vi phạm hành chính; chi không đủ hóa đơn, chứng từ không dùng tiền mặt (từ 5 triệu đồng theo Nghị định 320/2025); lãi vay vượt mức khống chế với bên liên kết</td></tr>
+<tr><td>Chuyển lỗ (Điều 16)</td><td>Liên tục, tối đa 5 năm sau năm phát sinh lỗ</td></tr>
+<tr><td>Miễn thuế quy mô nhỏ</td><td>Luật 09/2026 giao Chính phủ định mức doanh thu; mức 1 tỷ đồng theo Nghị định 141/2026, đọc qua nguồn thứ cấp</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 9.2</b><p>Lợi nhuận kế toán 12 tỷ đồng, đã trừ phạt hành chính 0,3 và chi không chứng từ 0,5, đã gồm cổ tức trong nước 0,8. Thuế suất 20 %.</p>
+<e>(12 + 0,3 + 0,5 - 0,8) * 20% = 2,40 "tỷ đồng"</e></div>
+<h3>9.4. Thuế thu nhập cá nhân</h3>
+<table class="small"><tr><th>Biểu lũy tiến theo tháng (Điều 9, Luật 109/2025)</th><th class="n">Thuế suất</th><th class="n">Thuế cộng dồn đến hết bậc</th></tr>
+<tr><td>Đến 10 triệu đồng</td><td class="n">5 %</td><td class="n">0,5</td></tr><tr><td>Trên 10 đến 30</td><td class="n">10 %</td><td class="n">2,5</td></tr><tr><td>Trên 30 đến 60</td><td class="n">20 %</td><td class="n">8,5</td></tr><tr><td>Trên 60 đến 100</td><td class="n">30 %</td><td class="n">20,5</td></tr><tr><td>Trên 100</td><td class="n">35 %</td><td class="n">–</td></tr></table>
+<p>Giảm trừ bản thân 15,5 triệu đồng/tháng, mỗi người phụ thuộc 6,2 triệu đồng (Điều 10). Luật hiệu lực 01/7/2026, phần tiền lương và kinh doanh áp dụng từ kỳ tính thuế 2026. Lãi tiền gửi tại tổ chức tín dụng được miễn (khoản 6 Điều 4).</p>
+<div class="ex"><b class="t">Ví dụ 9.3. Lương gộp 60 triệu đồng, một người phụ thuộc</b>
+<e>"Thu nhập tính thuế" = 60 - 60 * 10,5% - 15,5 - 6,2 = 32,0;; "Thuế" = 10 * 5% + 20 * 10% + 2 * 20% = 2,90 "triệu đồng"</e>
+<p>Ví dụ giả định bảo hiểm bắt buộc tính trên toàn bộ lương. Chỉ 2 triệu đồng vượt bậc chịu 20 %, phần dưới giữ thuế suất cũ. Lên bậc không bao giờ làm thu nhập sau thuế giảm.</p></div>
+<h3>9.5. Hộ kinh doanh</h3>
+<ul><li>Chịu thuế TNCN, không chịu TNDN. Dưới ngưỡng doanh thu thì không nộp GTGT và TNCN.</li>
+<li>Ngưỡng gốc 500 triệu đồng/năm trong Luật 109/2025. Luật 09/2026 bỏ con số này, giao Chính phủ quy định, áp dụng từ 01/01/2026. Nghị định 141/2026 đặt <b>1 tỷ đồng/năm</b>, theo báo chí và trang chuyên ngành thuế; toàn văn nghị định <span class="uv">CHƯA XÁC MINH</span>.</li>
+<li>Tỷ lệ GTGT trực tiếp thường gặp: 1 % phân phối hàng hóa, 5 % dịch vụ không gồm nguyên vật liệu. Chi phí đầu vào không làm giảm thuế.</li></ul>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Đề cho biểu thuế hoặc mức giảm trừ giả định thì dùng số của đề, không thay bằng luật mới.</li><li>Cổ tức trong nước phải trừ ra khỏi thu nhập tính thuế, tiền phạt phải cộng vào.</li><li>0 % và không chịu thuế cho cùng thuế đầu ra bằng 0 nhưng khác quyền khấu trừ.</li></ul></div>
+<span class="src">Nguồn: Luật 48/2024/QH15, 67/2025/QH15, 109/2025/QH15, 09/2026/QH16 trên hethongphapluat.com; Nghị định 141, 181, 320 qua einvoice.vn, luatvietnam.vn, portal.mof.gov.vn; doanhnhan.baophapluat.vn · truy cập 22/12/2026</span>
+</section>
+
+<section id="c10">
+<h2>Chương 10. Đầu tư, đấu thầu, nhà ở, Incoterms</h2>
+<h3>10.1. Đầu tư</h3>
+<p>Luật Đầu tư 143/2025/QH15 có hiệu lực từ 01/3/2026. Hình thức đầu tư gồm: thành lập tổ chức kinh tế; góp vốn, mua cổ phần, mua phần vốn góp; thực hiện dự án; hợp đồng hợp tác kinh doanh (BCC). <b>BCC</b> không lập tổ chức kinh tế mới, các bên chia lợi nhuận hoặc sản phẩm theo hợp đồng. Vay vốn ngân hàng là huy động vốn, không phải hình thức đầu tư. Đề ghi "theo Luật Đầu tư 2020" vẫn cho cùng kết quả ở các điểm này.</p>
+<p>Kỳ hạn vay không nên vượt thời hạn hoạt động còn lại của dự án. Dự án còn 8 năm, đề nghị vay 12 năm: rút kỳ hạn hoặc yêu cầu căn cứ gia hạn.</p>
+<h3>10.2. Đấu thầu và bảo đảm dự thầu</h3>
+<table class="small"><tr><th style="width:26%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>Đấu thầu rộng rãi</td><td>Không hạn chế số nhà thầu, là hình thức ưu tiên</td></tr>
+<tr><td>Chỉ định thầu</td><td>Trường hợp luật định, ví dụ khắc phục ngay hậu quả thiên tai, sự cố bất khả kháng</td></tr>
+<tr><td>Giá trị bảo đảm</td><td>1–1,5 % giá gói với gói xây lắp, hỗn hợp đến 20 tỷ đồng và gói hàng hóa, phi tư vấn đến 10 tỷ đồng; 1,5–3 % với gói khác</td></tr>
+<tr><td>Hiệu lực bảo đảm</td><td>Hiệu lực hồ sơ dự thầu + 30 ngày</td></tr>
+<tr><td>Mất bảo đảm</td><td>Rút hồ sơ sau đóng thầu khi còn hiệu lực; trúng thầu mà từ chối ký hợp đồng hoặc không nộp bảo đảm thực hiện hợp đồng</td></tr></table>
+<p>Thư bảo lãnh thiếu ngày hiệu lực làm hồ sơ không hợp lệ dù đủ giá trị. Cán bộ ngân hàng phát hành thư phải đối chiếu cả hai con số với hồ sơ mời thầu.</p>
+<h3>10.3. Nhà ở hình thành trong tương lai</h3>
+<table class="small"><tr><th>Mốc thu tiền (Luật Kinh doanh bất động sản 2023, Điều 23, 25)</th><th class="n">Tối đa</th></tr>
+<tr><td>Đặt cọc</td><td class="n">5 % giá bán</td></tr><tr><td>Lần đầu, gồm tiền đặt cọc</td><td class="n">30 % giá trị hợp đồng</td></tr>
+<tr><td>Trước khi bàn giao (chủ đầu tư có vốn nước ngoài: 50 %)</td><td class="n">70 %</td></tr><tr><td>Trước khi có giấy chứng nhận</td><td class="n">95 %</td></tr></table>
+<p>Luật Kinh doanh bất động sản (sửa đổi) thông qua 21/11/2026, hiệu lực 01/7/2027. Báo chí ghi các mức 5 %, 30 %, 70 % được giữ. Bảo lãnh của ngân hàng bảo vệ người mua: hoàn tiền khi chủ đầu tư không bàn giao đúng cam kết. Bảo lãnh không bảo đảm chất lượng hay giá nhà.</p>
+<h3>10.4. Incoterms 2020: tách chi phí khỏi rủi ro</h3>
+<table class="small"><tr><th style="width:12%">Điều kiện</th><th>Rủi ro chuyển khi</th><th>Người bán trả</th><th>Thủ tục nhập khẩu</th></tr>
+<tr><td>FOB</td><td>Hàng đã xếp lên tàu tại cảng đi</td><td>Đến khi lên tàu</td><td>Người mua</td></tr>
+<tr><td>CFR</td><td>Hàng đã xếp lên tàu tại <b>cảng đi</b></td><td>Cước đến cảng đích</td><td>Người mua</td></tr>
+<tr><td>CIF</td><td>Hàng đã xếp lên tàu tại <b>cảng đi</b></td><td>Cước và bảo hiểm đến cảng đích</td><td>Người mua</td></tr>
+<tr><td>DAP</td><td>Hàng đến nơi, sẵn sàng dỡ</td><td>Mọi chi phí đến nơi</td><td><b>Người mua</b></td></tr>
+<tr><td>DDP</td><td>Hàng đến nơi, sẵn sàng dỡ</td><td>Mọi chi phí, gồm thuế nhập khẩu</td><td>Người bán</td></tr></table>
+<p>Với CIF, người bán trả bảo hiểm nhưng người mua chịu rủi ro trên biển và là người đòi bồi thường.</p>
+<span class="src">Nguồn: hethongphapluat.com (Luật Đầu tư 2025, VBHN 74/VBHN-VPQH); dauthau.asia; lsvn.vn; vietnamplus.vn và cafeland.vn về luật ngày 21/11/2026; ICC Incoterms 2020, diễn giải · truy cập 22/12/2026</span>
+</section>
+
+<section id="cc">
+<h2>Master Case. Minh Phát, lô giấy nhập khẩu và hai dây chuyền</h2>
+<p class="lead">Đơn vị: tỷ đồng, trừ khi ghi khác. Công ty và số liệu là giả định, nối tiếp các handbook trước.</p>
+<h3>C.1. Sức khỏe tài chính năm N</h3>
+<table class="small"><tr><th>Chỉ tiêu</th><th class="n">Số liệu</th><th>Chỉ tiêu</th><th class="n">Số liệu</th></tr>
+<tr><td>Doanh thu</td><td class="n">240,00</td><td>Tổng tài sản</td><td class="n">145,33</td></tr>
+<tr><td>EBIT</td><td class="n">26,40</td><td>Vốn chủ</td><td class="n">74,02</td></tr>
+<tr><td>Lãi vay</td><td class="n">3,60</td><td>Khấu hao</td><td class="n">6,00</td></tr>
+<tr><td>Lợi nhuận trước thuế</td><td class="n">22,80</td><td>ΔPhải thu / ΔTồn kho</td><td class="n">9,53 / 5,65</td></tr>
+<tr><td>LNST</td><td class="n">18,24</td><td>ΔPhải trả</td><td class="n">8,35</td></tr></table>
+<e>"ROE" = 7,60% * 1,651 * 1,963 = 24,6%;; "CFO" = 18,24 + 6,00 - 9,53 - 5,65 + 8,35 = 17,41;; {"CFO" // "LNST"} = 0,95</e>
+<p>Lợi nhuận gần như thành tiền, nhưng 8,35 đến từ tăng chiếm dụng nhà cung cấp. Nếu phải trả không tăng, CFO chỉ còn 9,06.</p>
+<h3>C.2. Mua 400.000 USD giấy bằng L/C</h3>
+<p>Giá CIF Hải Phòng, tỷ giá 25.500, thuế nhập khẩu giả định 3 %, GTGT 10 %. Minh Phát ký quỹ 30 %, BIDV cho vay phần còn lại khi thanh toán.</p>
+<figure data-flow="05/8/2027|Hàng lên tàu, rủi ro sang Minh Phát > 24/8|Xuất trình chứng từ, ngày thứ 19 > 26/8|Hạn 21 ngày của UCP > 31/8|Hết 5 ngày làm việc kiểm tra > 15/9|L/C hết hạn"><figcaption>Hình C.1. Mốc thời gian của bộ chứng từ. Xuất trình 24/8 là kịp.</figcaption></figure>
+<table class="small"><tr><th>Khoản</th><th>Cách tính</th><th class="n">Số tiền</th></tr>
+<tr><td>Giá CIF</td><td>400.000 × 25.500</td><td class="n">10,2000</td></tr><tr><td>Thuế nhập khẩu</td><td>10,2 × 3 %</td><td class="n">0,3060</td></tr>
+<tr><td>GTGT khâu nhập khẩu</td><td>(10,2 + 0,306) × 10 %</td><td class="n">1,0506</td></tr><tr><td><b>Tổng tiền phải có</b></td><td></td><td class="n"><b>11,5566</b></td></tr>
+<tr><td>Giá gốc hàng tồn kho</td><td>Không gồm GTGT được khấu trừ</td><td class="n">10,5060</td></tr></table>
+<h4>Bút toán tại BIDV khi thanh toán L/C</h4>
+<table class="small"><tr><th>Nợ</th><th class="n">Số tiền</th><th>Có</th><th class="n">Số tiền</th></tr>
+<tr><td>Tiền ký quỹ của Minh Phát</td><td class="n">3,06</td><td rowspan="2">Tiền gửi tại ngân hàng nước ngoài (NOSTRO), quy đổi</td><td class="n" rowspan="2">10,20</td></tr>
+<tr><td>Cho vay khách hàng</td><td class="n">7,14</td></tr></table>
+<e>"Dự thu lãi 30 ngày" = 7.140 * 7,8% * {30 // 365} = 45,77 "triệu đồng"</e>
+<h3>C.3. Thuế trong kỳ</h3>
+<p><b>GTGT tháng 8/2027.</b> Doanh thu chưa thuế 22, đầu vào trong nước 1,20, trong đó 0,03 trả tiền mặt cho hóa đơn trên 5 triệu đồng.</p>
+<e>2,20 - (1,20 - 0,03) - 1,0506 = -0,0206</e>
+<p>Âm nghĩa là chuyển 20,6 triệu đồng sang kỳ sau, chưa phải được hoàn thuế.</p>
+<p><b>TNDN năm N.</b> Lợi nhuận kế toán 22,80 đã trừ phạt hành chính 0,12 và chi không chứng từ 0,28, đã gồm cổ tức trong nước 0,40.</p>
+<e>(22,80 + 0,12 + 0,28 - 0,40) * 20% = 4,56</e>
+<p>Kết quả trùng 22,80 × 20 % vì các điều chỉnh triệt tiêu nhau. Không dùng sự trùng hợp này để bỏ bước điều chỉnh.</p>
+<h3>C.4. Chọn dây chuyền</h3>
+<p>Hai phương án loại trừ nhau, WACC 12 %. Dây chuyền A: vốn 60, 10 năm. Dây chuyền B: vốn 36, dòng tiền 8,5 mỗi năm trong 8 năm.</p>
+<figure data-bars="8 %=26,8/12,9;10 %=19,0/9,4;12 %=12,2/6,2;14 %=6,2/3,4;16 %=1,0/0,9;18 %=−3,6/−1,3" data-legend="A: vốn 60/B: vốn 36" data-unit="NPV, tỷ đồng"><figcaption>Hình C.2. NPV của hai dây chuyền theo chi phí vốn.</figcaption></figure>
+<table class="small"><tr><th></th><th class="n">NPV tại 12 %</th><th class="n">IRR</th><th class="n">NPV / Vốn</th></tr><tr><td>A</td><td class="n">12,15</td><td class="n">16,4 %</td><td class="n">0,20</td></tr><tr><td>B</td><td class="n">6,22</td><td class="n">16,8 %</td><td class="n">0,17</td></tr></table>
+<p>B có IRR cao hơn nhưng A tạo thêm 5,93 giá trị. Chọn A nếu vay được 42. Hai dự án khác tuổi thọ: quy về dòng tiền đều tương đương, A là 12,15 / 5,650 = 2,15 mỗi năm, B là 6,22 / 4,968 = 1,25 mỗi năm. Kết luận giữ nguyên.</p>
+<h3>C.5. Kịch bản bất lợi: doanh thu giảm 10 %, USD tăng 3 %</h3>
+<p>Giả định biến phí bằng 70 % doanh thu, định phí 45,60.</p>
+<e>"DOL" = {72,0 // 26,4} = 2,73;; "DFL" = {26,4 // 22,8} = 1,16;; "Doanh thu hòa vốn" = {45,6 // 0,3} = 152;; "Biên an toàn" = {240 - 152 // 240} = 36,7%</e>
+<table class="small"><tr><th></th><th class="n">Cơ sở</th><th class="n">Bất lợi</th><th class="n">Thay đổi</th></tr>
+<tr><td>Doanh thu</td><td class="n">240,0</td><td class="n">216,0</td><td class="n">−10,0 %</td></tr><tr><td>EBIT</td><td class="n">26,4</td><td class="n">19,2</td><td class="n">−27,3 %</td></tr>
+<tr><td>Lợi nhuận trước thuế</td><td class="n">22,8</td><td class="n">15,6</td><td class="n">−31,6 %</td></tr><tr><td>ICR</td><td class="n">7,33</td><td class="n">5,33</td><td class="n"></td></tr>
+<tr><td>ROE (vốn chủ không đổi)</td><td class="n">24,6 %</td><td class="n">16,9 %</td><td class="n"></td></tr></table>
+<p>USD tăng 3 % làm lô giấy đắt thêm 0,306 trước thuế nhập khẩu, bằng 2 % lợi nhuận trước thuế ở kịch bản bất lợi. Mua kỳ hạn USD cho 70 % giá trị còn phải trả khóa được phần lớn rủi ro này.</p>
+<div class="box"><b class="t">Đề xuất cho BIDV</b><ol><li>Mở L/C 400.000 USD, ký quỹ 30 %, yêu cầu giấy giám định giấy cuộn trong bộ chứng từ. L/C không tự bảo vệ Minh Phát về chất lượng hàng.</li><li>Kỳ hạn vay thanh toán L/C theo chu kỳ bán hàng, không vượt chu kỳ tiền mặt.</li><li>Ủng hộ dây chuyền A với điều kiện DSCR từng năm từ 1,2 theo handbook thẩm định.</li><li>Theo dõi phải trả người bán: CFO năm N dựa vào khoản này.</li></ol></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và ngưỡng</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Công thức hoặc con số</th></tr>
+<tr><td>DuPont</td><td>ROS × Vòng quay tài sản × Tổng tài sản / Vốn chủ</td></tr>
+<tr><td>CFO</td><td>LNST + Khấu hao − ΔPhải thu − ΔTồn kho + ΔPhải trả</td></tr>
+<tr><td>CCC</td><td>DIO + DSO − DPO; tồn kho và phải trả chia giá vốn</td></tr>
+<tr><td>ICR · DSCR</td><td>EBIT / Lãi vay · CFADS / (Gốc + Lãi)</td></tr>
+<tr><td>OCF dự án</td><td>(Doanh thu − Chi phí tiền) × (1 − t) + Khấu hao × t</td></tr>
+<tr><td>WACC · CAPM</td><td>w<sub>e</sub>r<sub>e</sub> + w<sub>d</sub>r<sub>d</sub>(1 − t) · r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>)</td></tr>
+<tr><td>Gordon · g</td><td>D<sub>1</sub> / (r − g) · ROE × tỷ lệ giữ lại</td></tr>
+<tr><td>DOL · DFL</td><td>Số dư đảm phí / EBIT · EBIT / (EBIT − Lãi vay)</td></tr>
+<tr><td>UCP 600</td><td>21 ngày sau giao hàng · 5 ngày làm việc kiểm tra · không hủy ngang</td></tr>
+<tr><td>Séc</td><td>Xuất trình trong 30 ngày</td></tr>
+<tr><td>GTGT</td><td>Chứng từ không tiền mặt từ 5 triệu đồng · hoàn thuế từ 300 triệu đồng</td></tr>
+<tr><td>TNDN</td><td>20 · 17 · 15 %; chuyển lỗ 5 năm</td></tr>
+<tr><td>TNCN</td><td>5 · 10 · 20 · 30 · 35 % tại 10 · 30 · 60 · 100 triệu đồng; giảm trừ 15,5 và 6,2</td></tr>
+<tr><td>Bảo đảm dự thầu</td><td>Hiệu lực hồ sơ dự thầu + 30 ngày</td></tr>
+<tr><td>Nhà ở tương lai</td><td>Cọc 5 % · lần đầu 30 % · trước bàn giao 70 % · trước sổ 95 %</td></tr></table>
+<h3>D.2. Luyện đề 10 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề.</p>
+<ol class="small">
+<li>ROS 6 %, vòng quay 1,5, ROE 18 %. Tổng tài sản / Vốn chủ: A. 1,5 · B. 2,0 · C. 3,0 · D. 0,5.</li>
+<li>LNST 20, khấu hao 5, phải thu tăng 12, tồn kho giảm 4, phải trả giảm 6. CFO: A. 11 · B. 3 · C. 23 · D. 19.</li>
+<li>CFADS 15, DSCR tối thiểu 1,25, lãi năm đầu 5. Gốc tối đa năm đầu: A. 12 · B. 10 · C. 7 · D. 13,75.</li>
+<li>Chi phí vốn 10 %. Dự án X NPV 80, IRR 15 %; dự án Y NPV 60, IRR 20 %; loại trừ nhau. Chọn: A. X · B. Y · C. Cả hai · D. Không dự án nào.</li>
+<li>Giao hàng 12/3, L/C hết hạn 10/4, không quy định khác. Hạn xuất trình vận đơn gốc: A. 10/4 · B. 02/4 · C. 01/4 · D. 27/3.</li>
+<li>Ngân hàng thu nợ gốc 100 từ tài khoản tiền gửi của khách. Bút toán: A. Nợ Tiền gửi / Có Cho vay · B. Nợ Cho vay / Có Tiền gửi · C. Nợ Tiền mặt / Có Cho vay · D. Nợ Thu nhập / Có Cho vay.</li>
+<li>Khách mua 5.000 USD chuyển khoản, bảng giá 25.150 – 25.180 – 25.480 (mua tiền mặt, mua chuyển khoản, bán). Trả bao nhiêu triệu đồng? A. 125,75 · B. 125,90 · C. 127,40 · D. 126,65.</li>
+<li>Lợi nhuận kế toán 6, đã trừ tiền phạt 0,2, gồm cổ tức trong nước 0,7; thuế 20 %. Thuế TNDN: A. 1,20 · B. 1,10 · C. 1,38 · D. 1,24.</li>
+<li>Thu nhập tính thuế tháng 45 triệu đồng theo biểu 2026. Thuế: A. 9,0 · B. 5,5 · C. 4,5 · D. 6,5 triệu đồng.</li>
+<li>Bán CIF Busan, hàng hỏng giữa biển. Bên chịu rủi ro: A. Người bán vì đã mua bảo hiểm · B. Người mua · C. Hãng tàu mặc nhiên · D. Ngân hàng phát hành.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>18 / (6 × 1,5) = 2,0</td></tr><tr><td>2</td><td>A</td><td>20 + 5 − 12 + 4 − 6 = 11</td></tr>
+<tr><td>3</td><td>C</td><td>15 / 1,25 − 5 = 7</td></tr><tr><td>4</td><td>A</td><td>Loại trừ nhau: lấy NPV lớn hơn</td></tr>
+<tr><td>5</td><td>B</td><td>12/3 + 21 ngày = 02/4, trước ngày hết hạn</td></tr><tr><td>6</td><td>A</td><td>Nợ phải trả giảm ghi Nợ, tài sản giảm ghi Có</td></tr>
+<tr><td>7</td><td>C</td><td>Ngân hàng bán: 5.000 × 25.480</td></tr><tr><td>8</td><td>B</td><td>(6 + 0,2 − 0,7) × 20 % = 1,10</td></tr>
+<tr><td>9</td><td>B</td><td>0,5 + 2,0 + 15 × 20 % = 5,5</td></tr><tr><td>10</td><td>B</td><td>Rủi ro chuyển khi hàng lên tàu tại cảng đi</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Tài chính và thuế|số liệu · chứng từ · luật;Tỷ số|DuPont ba nhân tố|ROA giữ, ROE tăng: đòn bẩy;Dòng tiền|CFO, CCC|ICR trả lãi · DSCR trả gốc và lãi;Đầu tư, vốn|NPV thắng IRR|WACC theo rủi ro dự án;Thanh toán|L/C xét chứng từ|21 ngày · 5 ngày làm việc;Kế toán ngân hàng|tiền gửi: nợ phải trả|cho vay: tài sản;Thuế, pháp luật|đầu vào cần chứng từ không tiền mặt|cộng phạt, trừ cổ tức"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>
