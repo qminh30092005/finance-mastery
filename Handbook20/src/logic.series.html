@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Dãy số, dãy chữ và mã hóa</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{font-size:11.2pt;line-height:1.42}table{font-size:10.4pt}th,td{padding:2.3pt 6pt}h3{margin:12pt 0 4pt}.toc>ol{columns:2;column-gap:14pt}.toc .c{margin:0 0 5pt}td.s,th.s{text-align:center;white-space:nowrap}.nw{white-space:nowrap}.seq{text-align:center;font-weight:700;margin:4pt 0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY LOGIC</div>
+<h1>Dãy số, dãy chữ và mã hóa</h1>
+<div class="en">NUMBER SERIES, LETTER SERIES &amp; CODING</div>
+<p style="margin-top:18pt;max-width:122mm">Sách sắp quy luật dãy theo thứ tự nên thử: hiệu, tỷ số, đệ quy, vị trí, xen kẽ. Mỗi dạng có dấu hiệu nhận ra, cách tính nhanh và bước kiểm chứng. Hai chương cuối xử lý mã hóa từ, số sai và số khuyết. Master Case dùng một bảng số liệu tám tuần cho toàn bộ kỹ năng.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> dãy hiệu, dãy nhân và đệ quy, công thức theo vị trí, số nguyên tố, phép toán chữ số, dãy xen kẽ, dãy chữ, mã chữ – số, mã hóa từ, tìm số sai và số khuyết.</p>
+<p><b>Ví dụ và câu luyện:</b> do handbook tự đặt, không lấy từ đề của đơn vị nào. Công ty trong Master Case là giả định.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Chọn đúng phép thử đầu tiên từ tốc độ tăng và chiều dao động của dãy.</li>
+<li>Tìm số tiếp theo của dãy hiệu, dãy nhân, đệ quy, dãy theo vị trí và dãy xen kẽ trong 45 đến 90 giây.</li>
+<li>Đổi chữ sang số bằng các mốc cố định và giải mã từ bằng dãy chênh lệch có dấu.</li>
+<li>Chỉ ra số sai từ dạng lệch của dãy hiệu, điền số khuyết và kiểm chứng cả hai phía.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Quy trình nhận dạng</a></li>
+<li class="c"><a href="#c2">Chương 2. Dãy hiệu</a></li>
+<li class="c"><a href="#c3">Chương 3. Dãy nhân và dãy đệ quy</a></li>
+<li class="c"><a href="#c4">Chương 4. Dãy theo vị trí, số nguyên tố và chữ số</a></li>
+<li class="c"><a href="#c5">Chương 5. Dãy xen kẽ và phép toán luân phiên</a></li>
+<li class="c"><a href="#c6">Chương 6. Dãy chữ và mã chữ – số</a></li>
+<li class="c"><a href="#c7">Chương 7. Mã hóa từ</a></li>
+<li class="c"><a href="#c8">Chương 8. Số sai và số khuyết</a></li>
+<li class="c"><a href="#cc">Master Case. Sổ lô đối soát tám tuần</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Quy trình nhận dạng</h2>
+<h3>1.1. Năm bước cho một câu dãy số (NUMBER SERIES)</h3>
+<figure data-flow="1. Đếm|số số hạng, vị trí của dấu hỏi > 2. Nhìn dáng|tăng đều, bùng nổ hay lên xuống > 3. Thử hiệu|viết dãy hiệu ngay dưới dãy gốc > 4. Thử tỷ số, vị trí|chia, so với bình phương, lập phương > 5. Kiểm chứng|chạy lại quy luật trên mọi số đã cho"><figcaption>Hình 1.1. Dừng ngay khi một quy luật khớp mọi số hạng, không thử tiếp.</figcaption></figure>
+<table class="small"><tr><th style="width:46%">Dáng của dãy</th><th>Thử trước</th><th style="width:15%">Mục</th></tr>
+<tr><td>Tăng hoặc giảm chậm, tỷ số tiến dần về 1</td><td>Hiệu bậc một, rồi hiệu bậc hai</td><td>2.1 – 2.2</td></tr>
+<tr><td>Hiệu là 1, 4, 9 hoặc 2, 3, 5, 7</td><td>Hiệu là bình phương, lập phương, số nguyên tố</td><td>2.3</td></tr>
+<tr><td>Tỷ số gần như không đổi</td><td>Nhân <i>r</i> rồi cộng hoặc trừ một hằng số</td><td>3.1 – 3.2</td></tr>
+<tr><td>Tỷ số tăng dần 2, 3, 4</td><td>Hệ số nhân thay đổi, giai thừa</td><td>3.3</td></tr>
+<tr><td>Tỷ số dao động quanh một giá trị</td><td>Đệ quy hai hoặc ba số liền trước</td><td>3.4</td></tr>
+<tr><td>Số hạng sát một số bình phương, lập phương</td><td>Công thức theo vị trí <i>n</i></td><td>4.1</td></tr>
+<tr><td>Lên xuống luân phiên, hoặc có từ 7 số hạng</td><td>Tách hai dãy con</td><td>5.1</td></tr>
+<tr><td>Hiệu không theo dạng nào, số có hai chữ số trở lên</td><td>Phép toán trên chữ số</td><td>4.4</td></tr></table>
+<h3>1.2. Tỷ số cho biết họ của dãy</h3>
+<figure data-bars="Bước 1=1,67/2,33/1,00;Bước 2=1,70/2,71/2,00;Bước 3=1,59/2,89/3,00;Bước 4=1,48/2,96/4,00" data-legend="6, 10, 17, 27, 40/3, 7, 19, 55, 163/3, 3, 6, 18, 72" data-unit="số sau / số trước"><figcaption>Hình 1.2. Tỷ số giảm dần: dãy hiệu. Tỷ số tiến về 3: nhân 3 cộng trừ hằng số. Tỷ số 1, 2, 3, 4: hệ số nhân tăng dần.</figcaption></figure>
+<h3>1.3. Khi nào quy luật đủ tin cậy</h3>
+<p>Một dãy hữu hạn luôn khớp với nhiều công thức. Đề thi quy ước chọn quy luật đơn giản nhất khớp <b>mọi</b> số đã cho. Số lần kiểm chứng thật sự bằng:</p>
+<e>"Số lần kiểm chứng" = "Số bước đã cho" - "Số tham số phải ước lượng"</e>
+<p>Dãy 2, 5, 14 có hai bước. Quy luật nhân 3 trừ 1 dùng hết hai tham số, nên chưa được kiểm chứng lần nào. Có thêm 41 và 122 thì được hai lần kiểm chứng. Cần ít nhất một lần, tốt nhất là hai.</p>
+<h3>1.4. Các mốc phải thuộc</h3>
+<table class="small"><tr><th style="width:23%">Nhóm</th><th>Giá trị</th></tr>
+<tr><td>Bình phương</td><td>1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400</td></tr>
+<tr><td>Lập phương</td><td>1, 8, 27, 64, 125, 216, 343, 512, 729, 1.000</td></tr>
+<tr><td>Lũy thừa của 2 · của 3</td><td>2, 4, 8, 16, 32, 64, 128, 256, 512, 1.024 · 3, 9, 27, 81, 243, 729</td></tr>
+<tr><td>Số nguyên tố</td><td>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47</td></tr>
+<tr><td>Giai thừa · số tam giác</td><td>1, 2, 6, 24, 120, 720 · 1, 3, 6, 10, 15, 21, 28, 36, 45</td></tr>
+<tr><td>Fibonacci</td><td>1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89</td></tr></table>
+<h3>1.5. Cụm từ tiếng Anh trong đề</h3>
+<table class="small"><tr><th style="width:44%">Cụm từ</th><th>Yêu cầu</th></tr>
+<tr><td>Which number comes next in the series?</td><td>Tìm số hạng kế tiếp</td></tr>
+<tr><td>Which two numbers come next?</td><td>Tìm hai số, đúng thứ tự. Thường là dãy xen kẽ</td></tr>
+<tr><td>Which pair correctly fills the gaps?</td><td>Điền hai chỗ khuyết, kiểm chứng cả bên trái và bên phải</td></tr>
+<tr><td>Which number in the series is <b>wrong</b>?</td><td>Tìm số sai, không phải số tiếp theo</td></tr>
+<tr><td>In a certain code, X is <b>written as</b> Y</td><td>X là từ gốc, Y là mã. Dịch theo chiều X sang Y</td></tr>
+<tr><td>term · consecutive · gap · respectively</td><td>Số hạng · liên tiếp · chỗ khuyết · theo đúng thứ tự</td></tr></table>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Dãy hiệu</h2>
+<h3>2.1. Hiệu bậc một (FIRST DIFFERENCES)</h3>
+<e>d_n = a_{n+1} - a_n;; "Số tiếp theo" = "Số cuối" + "Hiệu tiếp theo"</e>
+<ol><li>Viết hiệu có dấu ngay dưới mỗi cặp số.</li><li>Hiệu không đổi: dãy cộng đều. Hiệu tăng đều: sang mục 2.2.</li><li>Tính hiệu tiếp theo, rồi mới cộng vào số cuối.</li></ol>
+<h3>2.2. Hiệu bậc hai (SECOND DIFFERENCES)</h3>
+<figure data-pyr="6,10,17,27,40,56"><figcaption>Hình 2.1. Tháp hiệu của dãy 6, 10, 17, 27, 40. Ô tô màu là phần suy ra, đi từ tầng dưới lên.</figcaption></figure>
+<e>a_n = a_1 + (n - 1) * d_1 + {(n - 1) * (n - 2) // 2} * c</e>
+<p class="vars"><i>d</i><sub>1</sub>: hiệu đầu tiên; <i>c</i>: hiệu bậc hai không đổi. Dùng khi đề hỏi số hạng ở xa; hỏi số kế tiếp thì cộng tháp nhanh hơn.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Số hạng thứ sáu của 6, 10, 17, 27, 40</b>
+<e>a_6 = 6 + 5 * 4 + {5 * 4 // 2} * 3 = 56</e><p>Trùng kết quả 40 + 16 ở Hình 2.1.</p></div>
+<div class="ex"><b class="t">Ví dụ 2.2. Dãy giảm chậm dần: 90, 79, 69, 60, 52</b><p>Hiệu: −11, −10, −9, −8. Hiệu tiếp theo −7, số tiếp theo 45. Phương án 44 lặp lại hiệu cuối, phương án 46 bỏ qua một nấc.</p></div>
+<h3>2.3. Dãy hiệu đặc biệt</h3>
+<table class="small"><tr><th>Dãy</th><th>Hiệu</th><th>Dạng của hiệu</th><th class="n">Hiệu kế</th><th class="n">Số kế</th></tr>
+<tr><td>5, 6, 10, 19, 35</td><td>1, 4, 9, 16</td><td>Bình phương</td><td class="n">25</td><td class="n">60</td></tr>
+<tr><td>4, 5, 13, 40, 104</td><td>1, 8, 27, 64</td><td>Lập phương</td><td class="n">125</td><td class="n">229</td></tr>
+<tr><td>8, 10, 13, 18, 25, 36</td><td>2, 3, 5, 7, 11</td><td>Số nguyên tố</td><td class="n">13</td><td class="n">49</td></tr>
+<tr><td>9, 11, 15, 23, 39</td><td>2, 4, 8, 16</td><td>Lũy thừa của 2</td><td class="n">32</td><td class="n">71</td></tr>
+<tr><td>5, 6, 9, 18, 45</td><td>1, 3, 9, 27</td><td>Lũy thừa của 3</td><td class="n">81</td><td class="n">126</td></tr>
+<tr><td>2, 3, 7, 17, 36, 67</td><td>1, 4, 10, 19, 31</td><td>Hiệu bậc hai 3, 6, 9, 12</td><td class="n">46</td><td class="n">113</td></tr></table>
+<h4>Phân biệt các dãy hiệu có phần đầu giống nhau</h4>
+<table class="small"><tr><th>Hiệu đã thấy</th><th>Số kế quyết định</th></tr>
+<tr><td>2, 4, 8</td><td>16: lũy thừa của 2 · 14: hiệu bậc hai 2, 4, 6</td></tr>
+<tr><td>3, 5, 7</td><td>9: số lẻ · 11: số nguyên tố</td></tr>
+<tr><td>2, 3, 5</td><td>7: số nguyên tố · 8: Fibonacci</td></tr>
+<tr><td>1, 2, 4</td><td>8: nhân đôi · 7: hiệu bậc hai tăng 1</td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Lấy hiệu tiếp theo làm đáp án, quên cộng vào số cuối.</li><li>Kết luận từ ba số đầu. Dãy 3, 7, 15 khớp nhân 2 cộng 1, nhưng nếu số kế là 27 thì hiệu là 4, 8, 12.</li><li>Tính hiệu bậc ba khi mới có bốn số hạng: chỉ còn một giá trị nên không kiểm chứng được gì.</li></ul></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Dãy nhân và dãy đệ quy</h2>
+<h3>3.1. Cấp số nhân (GEOMETRIC SERIES)</h3>
+<p>Chia số sau cho số trước. Tỷ số có thể là phân số: 64, 96, 144, 216 có tỷ số 1,5, số tiếp theo 324. Dãy giảm nhanh có tỷ số nhỏ hơn 1.</p>
+<h3>3.2. Nhân rồi cộng hằng số</h3>
+<e>a_{n+1} = r * a_n + k;; r = {a_3 - a_2 // a_2 - a_1};; k = a_2 - r * a_1</e>
+<p class="vars">Tỷ số của hai <b>hiệu</b> liên tiếp cho đúng <i>r</i>, vì phép trừ đã khử <i>k</i>. Tỷ số của hai <b>số hạng</b> chỉ xấp xỉ <i>r</i>.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Dãy 3, 7, 19, 55, 163</b><p>Hiệu 4, 12, 36, 108 gấp 3 mỗi bước.</p>
+<e>r = {12 // 4} = 3;; k = 7 - 3 * 3 = -2;; a_6 = 163 * 3 - 2 = 487</e><p>Cách thứ hai: 163 + 108 × 3 = 487. Phương án 489 quên trừ 2.</p></div>
+<h3>3.3. Hệ số hoặc phần cộng thay đổi (CHANGING OPERATION)</h3>
+<table class="small"><tr><th>Dãy</th><th>Phép toán từng bước</th><th>Quy luật</th><th class="n">Số kế</th></tr>
+<tr><td>3, 3, 6, 18, 72</td><td>×1, ×2, ×3, ×4</td><td>Hệ số tăng 1</td><td class="n">360</td></tr>
+<tr><td>4, 6, 12, 30, 90</td><td>×1,5, ×2, ×2,5, ×3</td><td>Hệ số tăng 0,5</td><td class="n">315</td></tr>
+<tr><td>2, 5, 12, 27, 58</td><td>×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4</td><td>Phần cộng tăng 1</td><td class="n">121</td></tr>
+<tr><td>3, 2, 3, 8, 31</td><td>×1 − 1, ×2 − 1, ×3 − 1, ×4 − 1</td><td>Hệ số tăng 1, luôn trừ 1</td><td class="n">154</td></tr></table>
+<p>Cách ghi nhanh: đoán hệ số nguyên gần nhất của từng bước, viết <b>phần dư</b> ra một dòng riêng. Phần dư không đổi hoặc tăng đều thì quy luật đã rõ.</p>
+<h3>3.4. Dãy đệ quy (RECURSIVE SERIES)</h3>
+<p>Số mới được tạo từ hai hoặc ba số liền trước. Dấu hiệu: hiệu lặp lại gần đúng chính dãy gốc, hoặc tỷ số dao động quanh một giá trị.</p>
+<table class="small"><tr><th>Dãy</th><th>Quy luật</th><th>Kiểm chứng</th><th class="n">Số kế</th></tr>
+<tr><td>2, 3, 7, 12, 21, 35</td><td>Tổng hai số trước cộng 2</td><td>12 + 21 + 2 = 35</td><td class="n">58</td></tr>
+<tr><td>1, 1, 3, 5, 9, 17</td><td>Tổng ba số trước</td><td>3 + 5 + 9 = 17</td><td class="n">31</td></tr>
+<tr><td>1, 3, 4, 13, 53</td><td>Tích hai số trước cộng 1</td><td>4 × 13 + 1 = 53</td><td class="n">690</td></tr>
+<tr><td>2, 3, 8, 63</td><td>Bình phương số trước trừ 1</td><td>8 × 8 − 1 = 63</td><td class="n">3.968</td></tr></table>
+<h4>Khi hai số trước có hệ số khác nhau</h4>
+<e>a_{n+2} = p * a_{n+1} + q * a_n;; p = {a_2 * a_3 - a_1 * a_4 // a_2^2 - a_1 * a_3};; q = {a_2 * a_4 - a_3^2 // a_2^2 - a_1 * a_3}</e>
+<div class="ex"><b class="t">Ví dụ 3.2. Dãy 1, 4, 10, 28, 76</b>
+<e>p = {4 * 10 - 1 * 28 // 16 - 10} = 2;; q = {4 * 28 - 100 // 16 - 10} = 2;; a_6 = 2 * 76 + 2 * 28 = 208</e>
+<p>Số 76 chưa dùng để tìm <i>p</i>, <i>q</i> nên là bước kiểm chứng: 2 × 28 + 2 × 10 = 76. Trong phòng thi, thử nhẩm (1; 1), (1; 2), (2; 1), (2; 2) trước khi dùng công thức. Công thức không dùng được khi mẫu số bằng 0, tức ba số đầu là cấp số nhân.</p></div>
+<div class="box"><b class="t">Đo tốc độ tăng</b><p>Tăng nhanh hơn cấp số nhân, mỗi bước số chữ số gần gấp đôi: thử tích hai số trước hoặc bình phương. Tỷ số tiến về 1,62: thử tổng hai số. Tỷ số tiến về 1,84: thử tổng ba số.</p></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Dãy theo vị trí, số nguyên tố và chữ số</h2>
+<h3>4.1. Công thức theo vị trí (POSITION FORMULA)</h3>
+<p>Mỗi số được tính thẳng từ số thứ tự <i>n</i>, không cần số trước. Cách tìm: so từng số với mốc gần nhất ở mục 1.4 và ghi phần chênh.</p>
+<table class="small"><tr><th>Dấu hiệu</th><th>Công thức</th><th>Ví dụ</th><th class="n">Số kế</th></tr>
+<tr><td>Hiệu là số lẻ liên tiếp</td><td><i>n</i><sup>2</sup> − 2</td><td>−1, 2, 7, 14, 23</td><td class="n">34</td></tr>
+<tr><td>Hiệu bậc hai bằng 4</td><td>2<i>n</i><sup>2</sup></td><td>2, 8, 18, 32, 50</td><td class="n">72</td></tr>
+<tr><td>Tách được thành tích hai số cách nhau 2</td><td><i>n</i>(<i>n</i> + 2)</td><td>3, 8, 15, 24, 35</td><td class="n">48</td></tr>
+<tr><td>Hiệu bậc ba bằng 6</td><td><i>n</i><sup>3</sup> − 1</td><td>0, 7, 26, 63, 124</td><td class="n">215</td></tr>
+<tr><td>Hiệu bậc ba bằng 6, số đầu lệch dần</td><td><i>n</i><sup>3</sup> + <i>n</i></td><td>2, 10, 30, 68, 130</td><td class="n">222</td></tr>
+<tr><td>Tỷ số giảm dần về 2</td><td><i>n</i> × 2<sup><i>n</i> − 1</sup></td><td>1, 4, 12, 32, 80</td><td class="n">192</td></tr>
+<tr><td>Sát 1, 2, 6, 24, 120</td><td><i>n</i>! − 1</td><td>0, 1, 5, 23, 119</td><td class="n">719</td></tr></table>
+<p>Phép thử chung: chia số thứ <i>n</i> cho <i>n</i>. Thương đều là số nguyên thì đọc tiếp dãy thương. Với 1, 4, 12, 32, 80, thương là 1, 2, 4, 8, 16.</p>
+<h3>4.2. Dãy phân số (FRACTION SERIES)</h3>
+<p>Tách tử và mẫu thành hai dãy riêng, không đổi sang số thập phân.</p>
+<ul><li><b>Dạng thẳng:</b> 2/3, 5/7, 8/11, 11/15. Tử cộng 3, mẫu cộng 4, số tiếp theo 14/19.</li>
+<li><b>Dạng đã rút gọn:</b> 1/2, 1, 9/8, 1, 25/32. Khôi phục mẫu 2, 4, 8, 16, 32 thì tử là 1, 4, 9, 16, 25. Số tiếp theo 36/64 = 9/16.</li></ul>
+<p>Mẫu số nhảy không đều là dấu hiệu có phân số đã rút gọn. Nhân lại để mẫu thành dãy đều trước khi đọc tử.</p>
+<h3>4.3. Dãy dựa trên số nguyên tố (PRIME NUMBERS)</h3>
+<table class="small"><tr><th>Cách tạo, <i>p</i> là số nguyên tố thứ <i>n</i></th><th>Ví dụ</th><th class="n">Số kế</th></tr>
+<tr><td><i>p</i><sup>2</sup> − 1</td><td>3, 8, 24, 48, 120</td><td class="n">168</td></tr>
+<tr><td><i>p</i><sup>3</sup></td><td>8, 27, 125, 343</td><td class="n">1.331</td></tr>
+<tr><td><i>p</i> + <i>n</i></td><td>3, 5, 8, 11, 16</td><td class="n">19</td></tr>
+<tr><td>Tích hai số nguyên tố cách một: 2 × 5, 3 × 7, 5 × 11</td><td>10, 21, 55, 91, 187</td><td class="n">247</td></tr></table>
+<p>Tích hai số nguyên tố được nhận ra bằng phân tích thừa số. Dãy 6, 15, 35, 77 có thừa số lớn của số trước lặp lại ở số sau. Lỗi thường gặp là coi 9 hoặc 15 là số nguyên tố.</p>
+<h3>4.4. Phép toán trên chữ số (DIGIT OPERATIONS)</h3>
+<table class="small"><tr><th>Quy luật</th><th>Ví dụ</th><th>Bước cuối</th><th class="n">Số kế</th></tr>
+<tr><td>Cộng tổng chữ số</td><td>35, 43, 50, 55, 65</td><td>65 + 6 + 5</td><td class="n">76</td></tr>
+<tr><td>Cộng tích chữ số</td><td>23, 29, 47, 75</td><td>75 + 7 × 5</td><td class="n">110</td></tr>
+<tr><td>Nhân đôi rồi đảo chữ số</td><td>13, 62, 421, 248</td><td>248 × 2 = 496, đảo lại</td><td class="n">694</td></tr>
+<tr><td>Xếp chữ số giảm dần trừ tăng dần (KAPREKAR)</td><td>1234, 3087, 8352</td><td>8532 − 2358</td><td class="n">6174</td></tr></table>
+<ul><li>So hiệu đầu tiên với tổng và tích chữ số của số đầu. Khớp thì thử ngay ở số thứ hai.</li>
+<li>Hiệu của hai số cùng bộ chữ số luôn chia hết cho 9. Dùng để loại phương án trong dạng Kaprekar.</li>
+<li>Số 6174 cho lại chính nó, nên dãy Kaprekar dừng ở đó.</li></ul>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Dãy xen kẽ và phép toán luân phiên</h2>
+<h3>5.1. Hai dãy con (INTERLEAVED SERIES)</h3>
+<figure data-split="4,30,7,27,12,23,19,18,?" data-k="2"><figcaption>Hình 5.1. Vị trí lẻ: +3, +5, +7. Vị trí chẵn: −3, −4, −5. Dấu hỏi ở vị trí 9 nên thuộc dãy lẻ.</figcaption></figure>
+<ol><li>Đánh số vị trí, xác định dấu hỏi ở vị trí chẵn hay lẻ.</li><li>Chỉ giải dãy con chứa dấu hỏi: 4, 7, 12, 19 có hiệu 3, 5, 7. Số tiếp theo 19 + 9 = 28.</li><li>Dãy còn lại chỉ dùng để xác nhận cách tách. Giá trị kế của nó là 12, thường xuất hiện làm phương án nhiễu.</li></ol>
+<p>Mỗi dãy con cần ít nhất ba số hạng. Vì vậy dãy xen kẽ thường dài từ 7 số trở lên.</p>
+<h3>5.2. Ba dãy con và hai số cần tìm</h3>
+<figure data-split="1,20,3,2,18,6,4,15,12,?,?" data-k="3"><figcaption>Hình 5.2. Chu kỳ 3: nhân 2 · trừ 2, trừ 3 · nhân 2.</figcaption></figure>
+<p>Vị trí 10 thuộc dãy 1, 2, 4 nên bằng 8. Vị trí 11 thuộc dãy 20, 18, 15 nên bằng 15 − 4 = 11. Đáp án viết theo đúng thứ tự: 8, 11. Tách lẻ – chẵn thất bại mà dãy dài trên 9 số thì thử chu kỳ 3.</p>
+<h3>5.3. Phép toán luân phiên (ALTERNATING OPERATIONS)</h3>
+<figure data-ops="5|×3|15|−4|11|×3|33|−4|29|×3|87"><figcaption>Hình 5.3. Quy luật nằm trên mũi tên, nối hai số liền nhau.</figcaption></figure>
+<table class="small"><tr><th></th><th>Xen kẽ</th><th>Luân phiên</th></tr>
+<tr><td>Quy luật nối</td><td>Số cách nhau hai vị trí</td><td>Hai số liền nhau</td></tr>
+<tr><td>Dáng dãy</td><td>Hai dãy có thể rời xa nhau</td><td>Có cặp số gấp đôi, gấp ba hoặc bằng một nửa đứng cạnh nhau</td></tr>
+<tr><td>Kiểm chứng</td><td>Dãy còn lại cũng có quy luật</td><td>Cùng phép toán lặp lại ở bước 1, 3, 5</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.1. Chu kỳ ba phép toán: 2, 4, 12, 9, 11, 33, 30, 32</b><p>Các bước: +2, ×3, −3, +2, ×3, −3, +2. Bước tiếp theo là ×3, số tiếp theo 96. Tham số cũng có thể tăng sau mỗi chu kỳ, ví dụ +1, ×2, −1 rồi +2, ×2, −2.</p></div>
+<h3>5.4. Lũy thừa đan xen</h3>
+<p>Dãy 1, 8, 9, 64, 25, 216, 49 có cơ số bằng số thứ tự, số mũ 2 ở vị trí lẻ và 3 ở vị trí chẵn. Thấy bình phương và lập phương đứng xen nhau thì viết lại cơ số trước khi tính hiệu.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Dãy chữ và mã chữ – số</h2>
+<h3>6.1. Đổi chữ sang số</h3>
+<figure data-alpha="1"><figcaption>Hình 6.1. Vị trí tính từ đầu và từ cuối bảng chữ cái. Tổng hai vị trí luôn bằng 27. Ô đậm là các mốc cần thuộc.</figcaption></figure>
+<ul><li>Mốc xuôi: E = 5, J = 10, O = 15, T = 20, Y = 25. Từ mốc đếm thêm không quá hai chữ.</li>
+<li>Cặp gương (MIRROR LETTERS): A – Z, E – V, J – Q, M – N, O – L, T – G.</li>
+<li>Bước nhảy tính theo vị trí: từ B đến E là +3, dù chỉ bỏ qua hai chữ C và D.</li></ul>
+<e>"Vị trí sau khi quay vòng" = "Vị trí" - 26 "khi vượt 26";; "Chữ gương" = 27 - "Vị trí"</e>
+<h3>6.2. Dãy chữ (LETTER SERIES)</h3>
+<table class="small"><tr><th>Dãy</th><th>Vị trí</th><th>Quy luật</th><th class="s">Chữ kế</th></tr>
+<tr><td>D, H, L, P</td><td>4, 8, 12, 16</td><td>+4</td><td class="s">T</td></tr>
+<tr><td>C, D, F, I, M</td><td>3, 4, 6, 9, 13</td><td>+1, +2, +3, +4</td><td class="s">R</td></tr>
+<tr><td>R, U, X, A, D</td><td>18, 21, 24, 1, 4</td><td>+3, quay vòng sau Z</td><td class="s">G</td></tr>
+<tr><td>B, C, E, G, K</td><td>2, 3, 5, 7, 11</td><td>Số nguyên tố</td><td class="s">M</td></tr>
+<tr><td>A, Y, D, W, G, U, J</td><td>1, 25, 4, 23, 7, 21, 10</td><td>Xen kẽ: +3 và −2</td><td class="s">S</td></tr></table>
+<p>Dãy B, C, E phù hợp cả số nguyên tố lẫn hiệu 1, 2, 3. Chữ thứ tư quyết định: G (7) là số nguyên tố, H (8) là hiệu tăng dần.</p>
+<h3>6.3. Cặp chữ (LETTER PAIRS)</h3>
+<p>Ghi hai dãy số, một cho chữ đầu và một cho chữ sau. Sau đó xét quan hệ <b>trong</b> cặp: cách đều, gấp đôi hoặc tổng bằng 27.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. BY, DW, GT, KP</b><p>Chữ đầu 2, 4, 7, 11: +2, +3, +4, chữ kế 16 = P. Tổng trong cặp: 2 + 25, 4 + 23, 7 + 20, 11 + 16 đều bằng 27, nên chữ sau là 27 − 16 = 11 = K. Cặp tiếp theo <b>PK</b>.</p></div>
+<h3>6.4. Mã chữ – số (LETTER–NUMBER CODES)</h3>
+<table class="small"><tr><th>Quan hệ giữa số và vị trí chữ <i>L</i></th><th>Ví dụ</th><th class="s">Mã kế</th></tr>
+<tr><td><i>L</i><sup>2</sup> + 1</td><td>B5, D17, F37, H65</td><td class="s">J101</td></tr>
+<tr><td>27 − <i>L</i>, vị trí tính từ cuối</td><td>B25, E22, H19, K16</td><td class="s">N13</td></tr>
+<tr><td>Tổng số và <i>L</i> bằng 40</td><td>D36, F34, I31, M27</td><td class="s">R22</td></tr>
+<tr><td>Hai dãy độc lập, ba thành phần</td><td>C2Y, F6V, I12S, L20P</td><td class="s">O30M</td></tr></table>
+<ol><li>Tìm chữ kế tiếp, loại ngay phương án sai chữ.</li><li>Thử quan hệ số với <i>L</i>: bằng, gấp đôi, bình phương, tổng không đổi.</li><li>Không có quan hệ thì giải dãy số riêng.</li></ol>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Phương án khớp quan hệ số – chữ nhưng sai bước nhảy của chữ. Với B5, D17, F37, H65, mã I82 thỏa <i>L</i><sup>2</sup> + 1 mà vẫn sai.</li><li>Đếm ngược từ Z bằng tay. Dùng 27 − <i>L</i> an toàn hơn.</li></ul></div>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Mã hóa từ</h2>
+<h3>7.1. Chẩn đoán bằng chênh lệch có dấu (CODING – DECODING)</h3>
+<p>Viết từ gốc, viết mã ngay dưới, ghi chênh lệch vị trí có dấu cho từng cột.</p>
+<table class="small"><tr><th>Dãy chênh lệch</th><th>Quy tắc</th><th>Ví dụ</th></tr>
+<tr><td>Bằng nhau: +3, +3, +3, +3</td><td>Dịch đều</td><td>LOAN → ORDQ</td></tr>
+<tr><td>Tăng dần: +1, +2, +3, +4</td><td>Dịch theo vị trí</td><td>BOND → CQQH</td></tr>
+<tr><td>Đổi dấu: +1, −1, +2, −2</td><td>Dịch luân phiên</td><td>RISK → SHUI</td></tr>
+<tr><td>Lộn xộn, tổng mỗi cột bằng 27</td><td>Chữ gương</td><td>FUND → UFMW</td></tr>
+<tr><td>Lộn xộn, chữ mã đầu gần chữ gốc <b>cuối</b></td><td>Đảo từ rồi dịch</td><td>RATE → FUBS</td></tr>
+<tr><td>Lộn xộn, chữ mã đầu gần chữ gốc <b>thứ hai</b></td><td>Hoán đổi từng cặp</td><td>MARKET → AMKRTE</td></tr>
+<tr><td>Đầu ra là một con số</td><td>Tổng vị trí, có thể nhân số chữ cái</td><td>TAX → 135</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.1. Hai lớp mã: GOLD viết thành EMPH, tìm mã của SILVER</b>
+<ol><li>Chênh lệch theo cột: G → E là −2, O → M là −2, L → P là +4, D → H là +4. Không đều.</li>
+<li>Chữ mã đầu E là chữ gốc cuối D cộng 1. Giả thuyết: đảo từ rồi dịch +1.</li>
+<li>Kiểm chứng: DLOG → E, M, P, H. Khớp cả bốn chữ.</li>
+<li>SILVER đảo thành REVLIS, dịch +1 thành <b>SFWMJT</b>.</li></ol></div>
+<h3>7.2. Mã cho ra con số</h3>
+<e>"TAX" = (20 + 1 + 24) * 3 = 135</e>
+<p>Chia mã cho tổng vị trí. Thương bằng số chữ cái ở mọi ví dụ thì đã có quy tắc. Chỉ có một ví dụ ba chữ thì chưa phân biệt được "nhân 3 cố định" với "nhân số chữ cái", phải có ví dụ thứ hai với độ dài khác.</p>
+<h3>7.3. Giải mã ngược</h3>
+<p>Đề cho mã và hỏi từ gốc thì làm các bước theo thứ tự ngược và đổi dấu. Với quy tắc "đảo rồi +1", chiều giải mã là "−1 rồi đảo". Thứ tự hai bước này không ảnh hưởng khi phép dịch đều, nhưng có ảnh hưởng khi phép dịch phụ thuộc vị trí.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Chỉ thực hiện một trong hai lớp: phương án "chỉ dịch" và "chỉ đảo" luôn có mặt.</li><li>Dịch ngược dấu, từ mã về gốc thay vì từ gốc sang mã.</li><li>Quên quay vòng: Y + 5 là D (25 + 5 − 26 = 4).</li><li>So chữ đầu rồi chọn ngay. Cần đọc đến chữ khác nhau đầu tiên giữa các phương án.</li></ul></div>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Số sai và số khuyết</h2>
+<h3>8.1. Dạng lệch chỉ ra số sai (WRONG NUMBER)</h3>
+<p>Một số bị ghi lệch <i>e</i> làm hỏng đúng hai hiệu liền nhau: hiệu trước lệch +<i>e</i>, hiệu sau lệch −<i>e</i>. Số sai nằm giữa hai hiệu đó.</p>
+<table class="small"><tr><th>Loại dãy</th><th>Vết của một số sai</th><th>Ví dụ</th><th class="s">Sai → đúng</th></tr>
+<tr><td>Dãy hiệu</td><td>Hai hiệu liền nhau lệch ngược dấu</td><td>2, 6, 14, 26, 43, 62, 86</td><td class="s">43 → 42</td></tr>
+<tr><td>Cấp số nhân</td><td>Hai tỷ số liền nhau lệch: một cao, một thấp</td><td>2, 6, 18, 56, 162, 486</td><td class="s">56 → 54</td></tr>
+<tr><td>Bình phương, lập phương</td><td>Một số không thuộc bảng mốc</td><td>4, 9, 16, 25, 35, 49</td><td class="s">35 → 36</td></tr>
+<tr><td>Đệ quy hai số</td><td>Ba phép cộng liền nhau cùng gãy</td><td>3, 4, 7, 11, 19, 29, 47</td><td class="s">19 → 18</td></tr>
+<tr><td>Xen kẽ</td><td>Một dãy con sạch, dãy kia có vết</td><td>5, 60, 10, 54, 20, 49, 40, 42, 80, 36</td><td class="s">49 → 48</td></tr></table>
+<figure data-bars="d1=4/4;d2=8/8;d3=12/12;d4=17/16;d5=19/20;d6=24/24" data-legend="Hiệu thực tế/Hiệu đúng" data-unit="hiệu của dãy 2, 6, 14, 26, 43, 62, 86"><figcaption>Hình 8.1. Hiệu thứ tư cao hơn 1, hiệu thứ năm thấp hơn 1, nên số sai là số thứ năm: 43.</figcaption></figure>
+<ol><li>Tìm quy luật ở phần dãy khớp dài nhất.</li><li>Đánh dấu các bước gãy, chọn số nằm chung trong các bước đó.</li><li>Sửa số nghi ngờ, kiểm tra cả bước trước và bước sau. Chỉ khớp một phía thì chọn sai.</li></ol>
+<p><b>Ngoại lệ:</b> số sai ở đầu hoặc cuối dãy chỉ làm hỏng một bước. Khi chỉ có bước cuối gãy, số cuối mới là đáp án.</p>
+<h3>8.2. Số khuyết (MISSING NUMBERS)</h3>
+<ol><li>Bắt đầu từ hai số liền nhau còn đủ để tìm phép toán.</li><li>Chỗ khuyết ở giữa: tổng hai hiệu hai bên đã biết. Chia tổng này theo quy luật, không chia đôi.</li><li>Kiểm chứng chỗ khuyết với số đứng sau nó.</li></ol>
+<div class="ex"><b class="t">Ví dụ 8.1. Điền 5, 40, ?, 35, 20, 29, 40, ?</b><p>Dãy lẻ 5, ?, 20, 40: nhân 2 cho 10 và khớp cả 20, 40. Dãy chẵn 40, 35, 29: hiệu −5, −6, tiếp theo −7, được 22. Cặp cần điền: <b>10 và 22</b>. Điền 12,5 cho dãy lẻ theo cách chia đôi khoảng cách sẽ gãy ở bước 20 → 40.</p></div>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Sổ lô đối soát tám tuần</h2>
+<p class="lead">Bộ phận vận hành của Công ty Nam Hải, một công ty chứng khoán giả định, gửi sổ lô đối soát có một ô ghi sai và một dòng chưa điền. Nhiệm vụ: phục hồi sổ, dự kiến tuần 8 và chỉ ra giới hạn của dự kiến đó.</p>
+<h3>C.1. Dữ liệu</h3>
+<table class="small"><tr><th>Tuần</th><th class="s">Mã lô</th><th class="n">Số lệnh</th><th class="n">Lệnh lỗi</th><th class="n">Nhật ký hệ thống, MB</th></tr>
+<tr><td>1 (ca sáng)</td><td class="s">C24</td><td class="n">120</td><td class="n">48</td><td class="n">10</td></tr>
+<tr><td>2 (ca chiều)</td><td class="s">E22</td><td class="n">126</td><td class="n">36</td><td class="n">25</td></tr>
+<tr><td>3 (ca sáng)</td><td class="s">G20</td><td class="n">138</td><td class="n">40</td><td class="n">55</td></tr>
+<tr><td>4 (ca chiều)</td><td class="s">I18</td><td class="n">156</td><td class="n">30</td><td class="n">115</td></tr>
+<tr><td>5 (ca sáng)</td><td class="s">K16</td><td class="n">182</td><td class="n">32</td><td class="n">235</td></tr>
+<tr><td>6 (ca chiều)</td><td class="s">M14</td><td class="n">210</td><td class="n">24</td><td class="n">475</td></tr>
+<tr><td>7 (ca sáng)</td><td class="s">O12</td><td class="n">246</td><td class="n">24</td><td class="n">955</td></tr>
+<tr><td>8 (ca chiều)</td><td class="s">?</td><td class="n">?</td><td class="n">?</td><td class="n">?</td></tr></table>
+<h3>C.2. Mã lô</h3>
+<p>Vị trí chữ 3, 5, 7, …, 15 tăng 2, chữ kế 17 = Q. Tổng chữ và số luôn bằng 27, nên phần số là 27 − 17 = 10. Mã tuần 8: <b>Q10</b>.</p>
+<h3>C.3. Ô ghi sai trong cột số lệnh</h3>
+<table class="small"><tr><th>Bước</th><th class="n">1 → 2</th><th class="n">2 → 3</th><th class="n">3 → 4</th><th class="n">4 → 5</th><th class="n">5 → 6</th><th class="n">6 → 7</th></tr>
+<tr><td>Hiệu theo sổ</td><td class="n">6</td><td class="n">12</td><td class="n">18</td><td class="n"><b>26</b></td><td class="n"><b>28</b></td><td class="n">36</td></tr>
+<tr><td>Hiệu theo quy luật</td><td class="n">6</td><td class="n">12</td><td class="n">18</td><td class="n">24</td><td class="n">30</td><td class="n">36</td></tr></table>
+<p>Hai hiệu lệch +2 và −2, vậy tuần 5 ghi 182 thay cho <b>180</b>. Tuần 8: 246 + 42 = <b>288</b> lệnh.</p>
+<h3>C.4. Lệnh lỗi theo ca</h3>
+<p>Dãy lên xuống vì hai ca đan xen. Ca sáng 48, 40, 32, 24 giảm 8. Ca chiều 36, 30, 24 giảm 6, nên tuần 8 dự kiến <b>18</b>. Đọc liền dãy 32, 24, 24 rồi đoán 24 là nhầm dãy con.</p>
+<e>"Tỷ lệ lỗi tuần 8" = {18 // 288} = 6,25 "%";; "Tỷ lệ lỗi tuần 2" = {36 // 126} = 28,57 "%"</e>
+<h3>C.5. Dung lượng nhật ký</h3>
+<p>Hiệu 15, 30, 60, 120, 240, 480 gấp đôi mỗi bước.</p>
+<e>r = {30 // 15} = 2;; k = 25 - 2 * 10 = 5;; "Tuần 8" = 955 * 2 + 5 = 1.915;; "Tuần 9" = 1.915 * 2 + 5 = 3.835 "MB"</e>
+<figure data-bars="T3=55;T4=115;T5=235;T6=475;T7=955;T8 dự kiến=1.915;T9 dự kiến=3.835" data-unit="MB" data-ref="2.500:Hạn mức lưu trữ 2.500 MB"><figcaption>Hình C.1. Tuần 8 còn trong hạn mức, tuần 9 vượt 53 %.</figcaption></figure>
+<h3>C.6. Từ khóa của ca trực</h3>
+<p>Sổ ghi: AUDIT viết thành UJEVB. Đảo AUDIT được TIDUA, dịch +1 được U, J, E, V, B. Từ khóa tuần 8 nhận được là TLTJS. Dịch −1 thành SKSIR, đảo lại thành <b>RISKS</b>.</p>
+<h3>C.7. Kịch bản bất lợi và quyết định</h3>
+<p>Giả sử tuần 8 thực tế có 30 lệnh lỗi thay vì 18. Ca chiều trở thành 36, 30, 24, 30, quy luật giảm 6 bị gãy.</p>
+<table class="small"><tr><th>Khả năng</th><th>Cách kiểm tra</th><th>Hành động</th></tr>
+<tr><td>Ghi sai số</td><td>Đối chiếu với nhật ký lệnh gốc của tuần 8</td><td>Sửa sổ, giữ quy luật cũ</td></tr>
+<tr><td>Quy trình đổi</td><td>Xem ca sáng tuần 9: dự kiến 16. Nếu cũng cao hơn thì nguyên nhân không nằm ở ca chiều</td><td>Bỏ dự kiến cũ, tìm nguyên nhân vận hành</td></tr></table>
+<div class="box"><b class="t">Đề xuất</b><ol><li>Điền tuần 8: Q10 · 288 lệnh · 18 lỗi · 1.915 MB, ghi rõ là dự kiến theo quy luật dãy.</li><li>Sửa tuần 5 thành 180 sau khi đối chiếu chứng từ. Quy luật chỉ là lý do để nghi ngờ, không phải bằng chứng.</li><li>Nâng hạn mức hoặc dọn nhật ký trước tuần 9.</li></ol></div>
+<p>Giới hạn: quy luật trong đề thi do người ra đề đặt nên ngoại suy được. Số liệu kinh doanh thật chịu tác động của mùa vụ, thị trường và sai số, nên cùng một dãy đẹp chỉ là giả thuyết cần kiểm tra. Lệnh lỗi giảm đều 8 mỗi hai tuần cũng không thể kéo dài mãi, vì không thể xuống dưới 0.</p>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và dấu hiệu</h3>
+<table class="small"><tr><th style="width:31%">Nội dung</th><th>Công thức hoặc thao tác</th></tr>
+<tr><td>Hiệu bậc hai không đổi</td><td>a<sub>n</sub> = a<sub>1</sub> + (n − 1)d<sub>1</sub> + (n − 1)(n − 2)c / 2</td></tr>
+<tr><td>Nhân rồi cộng hằng số</td><td>r = tỷ số hai hiệu liên tiếp · k = a<sub>2</sub> − r × a<sub>1</sub></td></tr>
+<tr><td>Đệ quy hai số</td><td>Thử (1; 1), (1; 2), (2; 1), (2; 2), rồi mới giải p, q</td></tr>
+<tr><td>Theo vị trí</td><td>So với n<sup>2</sup>, n<sup>3</sup>, n!, 2<sup>n</sup> · chia số thứ n cho n</td></tr>
+<tr><td>Xen kẽ</td><td>Đánh số vị trí, chỉ giải dãy con chứa dấu hỏi</td></tr>
+<tr><td>Luân phiên</td><td>Ghi phép toán lên từng mũi tên, tìm chu kỳ 2 hoặc 3</td></tr>
+<tr><td>Phân số</td><td>Tách tử và mẫu, khôi phục phân số đã rút gọn</td></tr>
+<tr><td>Chữ cái</td><td>E 5, J 10, O 15, T 20, Y 25 · gương = 27 − L · vượt 26 thì trừ 26</td></tr>
+<tr><td>Mã hóa từ</td><td>Chênh lệch có dấu: đều, tăng dần, đổi dấu, tổng 27, đảo từ, đổi cặp</td></tr>
+<tr><td>Số sai</td><td>Nằm giữa hai hiệu lệch +e và −e · đệ quy: chung của ba phép cộng gãy</td></tr>
+<tr><td>Kiểm chứng</td><td>Số bước − số tham số ≥ 1, tốt nhất ≥ 2</td></tr>
+<tr><td>Thời gian</td><td>Quá 60 giây chưa thấy hướng: loại phương án, đánh dấu, làm câu khác</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn.</p>
+<ol class="small">
+<li>Which number comes next? 7, 9, 13, 21, 37, ? — A. 53 · B. 64 · C. 69 · D. 74.</li>
+<li>Số tiếp theo của 3, 4, 8, 17, 33: A. 49 · B. 56 · C. 58 · D. 69.</li>
+<li>Which number comes next? 2, 7, 22, 67, ? — A. 112 · B. 199 · C. 201 · D. 202.</li>
+<li>Số tiếp theo của 1, 2, 5, 12, 29: A. 41 · B. 58 · C. 70 · D. 72.</li>
+<li>Số tiếp theo của 3, 50, 6, 44, 11, 37, 18, 29: A. 20 · B. 25 · C. 27 · D. 36.</li>
+<li>Which number comes next? 5, 10, 26, 50, 122, ? — A. 145 · B. 170 · C. 197 · D. 226.</li>
+<li>Which letter comes next? B, E, I, N, T, ? — A. Z · B. A · C. B · D. Y.</li>
+<li>Which code comes next? E32, H29, K26, N23, ? — A. Q20 · B. P21 · C. Q21 · D. R19.</li>
+<li>In a certain code, PRICE is written as QTLGJ. How is STOCK written? A. TUPDL · B. TVRGP · C. TVRFP · D. RRLYF.</li>
+<li>Which number in the series is wrong? 3, 7, 15, 32, 63, 127 — A. 15 · B. 32 · C. 63 · D. 127.</li>
+<li>Which pair fills the gaps? 2, 6, ?, 20, 30, ? — A. 12 and 42 · B. 13 and 40 · C. 12 and 40 · D. 10 and 42.</li>
+<li>Số tiếp theo của 48, 60, 66, 78: A. 84 · B. 90 · C. 93 · D. 134.</li></ol>
+<div class="keep"><table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>Hiệu 2, 4, 8, 16, 32. Phương án A lặp hiệu 16</td></tr>
+<tr><td>2</td><td>C</td><td>Hiệu 1, 4, 9, 16, kế 25: 33 + 25</td></tr>
+<tr><td>3</td><td>D</td><td>Hiệu 5, 15, 45 gấp 3; 67 × 3 + 1. Phương án C quên cộng 1</td></tr>
+<tr><td>4</td><td>C</td><td>2 × số trước + số trước nữa: 2 × 29 + 12</td></tr>
+<tr><td>5</td><td>C</td><td>Vị trí 9 thuộc dãy lẻ 3, 6, 11, 18: 18 + 9. Phương án A là dãy chẵn</td></tr>
+<tr><td>6</td><td>B</td><td>Bình phương số nguyên tố cộng 1: 13<sup>2</sup> + 1</td></tr>
+<tr><td>7</td><td>B</td><td>Bước +3, +4, +5, +6, +7: 20 + 7 − 26 = 1</td></tr>
+<tr><td>8</td><td>A</td><td>Chữ +3: Q = 17; tổng luôn 37: 37 − 17 = 20</td></tr>
+<tr><td>9</td><td>B</td><td>Dịch +1, +2, +3, +4, +5. Phương án A dịch đều +1</td></tr>
+<tr><td>10</td><td>B</td><td>Nhân 2 cộng 1: 15 → 31 → 63</td></tr>
+<tr><td>11</td><td>A</td><td><i>n</i>(<i>n</i> + 1): 3 × 4 và 6 × 7; hiệu 4, 6, 8, 10, 12</td></tr>
+<tr><td>12</td><td>C</td><td>Cộng tổng chữ số: 78 + 15</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Dãy và mã hóa|tìm quy luật · kiểm chứng;Dãy hiệu|bậc một, bậc hai|bình phương, nguyên tố, lũy thừa;Nhân và đệ quy|r = tỷ số hai hiệu|tổng hai, ba số trước;Theo vị trí|n bình phương, n lập phương, n giai thừa|chia số thứ n cho n;Xen kẽ|đánh số vị trí trước|chu kỳ 2 hoặc 3;Chữ và mã|E J O T Y = 5 10 15 20 25|tổng gương 27, chênh lệch có dấu;Số sai, số khuyết|hai hiệu lệch ngược dấu|kiểm tra cả hai phía"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>
+(function(){
+const q=(s,f)=>document.querySelectorAll(s).forEach(e=>e.insertAdjacentHTML('afterbegin',f(e)));
+const box=(x,y,w,h,t,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${o.f}" stroke="${o.s||'#1e5a86'}"/><text x="${x+w/2}" y="${y+h/2+4}" font-size="${o.z||12}" fill="${o.c||'#17302b'}" font-weight="${o.b||400}">${t}</text>`;
+const svg=(w,h,o,p)=>`<svg viewBox="0 0 ${w} ${h}" width="${p||90}%"><g text-anchor="middle">${o}</g></svg>`;
+q('figure[data-pyr]',e=>{let r=e.dataset.pyr.split(',').map(Number),o='',W=560,st=80,y=6,lab=['Dãy','Hiệu bậc một','Hiệu bậc hai'];
+ for(let k=0;k<3;k++){const x0=110+k*st/2;r.forEach((v,i)=>{const L=i===r.length-1;o+=box(x0+i*st-22,y,44,22,(k===1&&v>0?'+':'')+v,{f:L?'#fff0d6':'#e7eff6',s:L?'#d08a1d':'#1e5a86',b:L?700:400});
+  if(k<2&&i<r.length-1)o+=`<path d="M${x0+i*st+8} ${y+22} L${x0+(i+.5)*st-6} ${y+38} M${x0+(i+1)*st-8} ${y+22} L${x0+(i+.5)*st+6} ${y+38}" stroke="#8aa" fill="none"/>`});
+  o+=`<text x="4" y="${y+15}" text-anchor="start" font-size="11" fill="#3e5a55">${lab[k]}</text>`;r=r.slice(1).map((v,i)=>v-r[i]);y+=38}
+ return svg(W,y-8,o,82)});
+q('figure[data-split]',e=>{const v=e.dataset.split.split(','),k=+e.dataset.k,st=52,W=v.length*st+90,F=['#e7eff6','#fff0d6','#eaf3e2'],S=['#1e5a86','#d08a1d','#5f8a3a'];let o='';
+ v.forEach((t,i)=>{const x=86+i*st;o+=`<text x="${x+21}" y="11" font-size="10" fill="#506a64">${i+1}</text>`+box(x,16+(i%k)*27,42,22,t,{f:F[i%k],s:S[i%k],b:t==='?'?700:400})});
+ o+=`<text x="4" y="11" text-anchor="start" font-size="10" fill="#506a64">Vị trí</text>`;for(let j=0;j<k;j++)o+=`<text x="4" y="${31+j*27}" text-anchor="start" font-size="11" fill="${S[j]}">Dãy con ${j+1}</text>`;
+ return svg(W,18+k*27,o,88)});
+q('figure[data-ops]',e=>{const p=e.dataset.ops.split('|');let o='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>',x=4;
+ p.forEach((t,i)=>{if(i%2===0){const L=i===p.length-1;o+=box(x,16,44,24,t,{f:L?'#fff0d6':'#e7eff6',s:L?'#d08a1d':'#1e5a86',b:L?700:400});x+=44}else{o+=`<line x1="${x+2}" y1="28" x2="${x+50}" y2="28" stroke="#555" stroke-width="1.3" marker-end="url(#ar)"/><text x="${x+26}" y="21" font-size="12" font-weight="700" fill="${t[0]==='×'?'#1e5a86':'#b03a2e'}">${t}</text>`;x+=52}});
+ return svg(x+4,44,o,88)});
+q('figure[data-alpha]',e=>{let o='';for(let i=0;i<26;i++){const r=i/13|0,x=70+(i%13)*42,y=4+r*62,m=(i+1)%5===0;o+=box(x,y,38,22,String.fromCharCode(65+i),{f:m?'#0f3f63':'#e7eff6',c:m?'#fff':'#0f3f63',b:700,z:13})+`<text x="${x+19}" y="${y+35}" font-size="11.5" fill="#17302b" font-weight="${m?700:400}">${i+1}</text><text x="${x+19}" y="${y+49}" font-size="11" fill="#b03a2e">${26-i}</text>`}
+ [0,1].forEach(r=>o+=`<text x="4" y="${39+r*62}" text-anchor="start" font-size="10.5" fill="#17302b">Từ đầu</text><text x="4" y="${53+r*62}" text-anchor="start" font-size="10.5" fill="#b03a2e">Từ cuối</text>`);return svg(620,122,o,97)});
+})();
+</script>
+<script src="hb.js"></script></body></html>

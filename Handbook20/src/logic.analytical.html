@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Suy luận phân tích</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.4}table{font-size:10.2pt;line-height:1.34;margin:5pt 0 6pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}h3{margin-top:13pt}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:15pt}h2{margin-bottom:7pt}h3{margin-top:10pt!important}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY LOGIC</div>
+<h1>Suy luận phân tích</h1>
+<div class="en">ANALYTICAL REASONING</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách dựng sơ đồ cho các bài sắp thứ tự, xếp lịch, bàn tròn, phân nhóm và ghép thuộc tính. Trọng tâm là suy luận trước khi thử: Tìm khối cứng, đếm chỗ trống, chia nhánh ngắn nhất. Master Case dùng một đợt kiểm toán sáu hồ sơ cho mọi kỹ thuật.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Sắp thứ tự và tầng nhà · Xếp lịch · Bàn tròn · Phân nhóm và chọn · Lưới ghép · Quan hệ, hướng đi, bất đẳng thức · Đếm cách xếp · Thay điều kiện.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi tình huống, tên gọi và câu luyện do handbook tự đặt. Số nghiệm của từng bài đã được liệt kê bằng máy để kiểm tra.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Chọn đúng sơ đồ cho mỗi dạng trong 20 giây đầu.</li>
+<li>Đổi điều kiện tiếng Anh thành ký hiệu vị trí có thể tính được.</li>
+<li>Tìm suy luận ngầm từ khối cứng, sức chứa và cặp loại trừ.</li>
+<li>Trả lời câu "Acceptable", "If", "Must", "Could", "Cannot", "Except" bằng cách ngắn nhất cho từng loại.</li>
+<li>Đếm số cách xếp hợp lệ mà không liệt kê hết.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Dựng bài và chọn cách trả lời</a></li>
+<li class="c"><a href="#c2">Chương 2. Sắp thứ tự và tầng nhà</a></li>
+<li class="c"><a href="#c3">Chương 3. Xếp lịch</a></li>
+<li class="c"><a href="#c4">Chương 4. Bàn tròn</a></li>
+<li class="c"><a href="#c5">Chương 5. Phân nhóm và chọn</a></li>
+<li class="c"><a href="#c6">Chương 6. Lưới ghép thuộc tính</a></li>
+<li class="c"><a href="#c7">Chương 7. Quan hệ, hướng đi, bất đẳng thức, lời khai</a></li>
+<li class="c"><a href="#c8">Chương 8. Đếm cách xếp và thay điều kiện</a></li>
+<li class="c"><a href="#cc">Master Case. Đợt kiểm toán sáu hồ sơ</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Chọn sơ đồ theo dấu hiệu</h4>
+<table class="small"><tr><th style="width:41%">Dấu hiệu trong đề</th><th>Sơ đồ</th><th style="width:14%">Mục</th></tr>
+<tr><td>Hạng, ghế một dãy, thứ tự xử lý, tầng nhà</td><td>Dãy ô đánh số</td><td>2.1 – 2.4</td></tr>
+<tr><td>Ngày kèm buổi, kèm kênh hoặc kèm đội</td><td>Bảng ngày × buổi, thêm một dòng thuộc tính</td><td>3.1 – 3.2</td></tr>
+<tr><td>Bàn tròn, "Facing the centre", "Opposite"</td><td>Vòng tròn, cố định một người</td><td>4.1 – 4.2</td></tr>
+<tr><td>Chọn 4 trong 7, chia hai đội, ba bàn</td><td>Cột có số chỗ, danh sách mũi tên</td><td>5.1 – 5.4</td></tr>
+<tr><td>Mỗi người một ngành, một thành phố</td><td>Lưới đánh dấu có, không</td><td>6.1 – 6.2</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Dựng bài và chọn cách trả lời</h2>
+<h3>1.1. Năm bước dựng bài</h3>
+<figure data-flow="Đối tượng|liệt kê bằng chữ cái đầu > Khung|ô, vòng, cột, lưới > Ký hiệu|đổi từng điều kiện > Suy luận ngầm|khối, sức chứa, loại trừ > Trả lời|theo loại câu hỏi"><figcaption>Hình 1.1. Bước "Suy luận ngầm" quyết định tốc độ. Phần lớn câu "Must be true" có đáp án ngay tại bước này.</figcaption></figure>
+<h3>1.2. Đổi điều kiện thành ký hiệu</h3>
+<p>Vị trí của A viết là <i>a</i>, của B viết là <i>b</i>. Khoảng cách tính bằng hiệu hai vị trí.</p>
+<table class="small"><tr><th style="width:39%">Tiếng Anh</th><th style="width:33%">Tiếng Việt</th><th>Ký hiệu</th></tr>
+<tr><td>A is earlier than B · A ranks above B</td><td>A trước B, A xếp trên B</td><td>a &lt; b</td></tr>
+<tr><td>A is <b>immediately</b> before B</td><td>A ngay trước B</td><td>b = a + 1, khối [AB]</td></tr>
+<tr><td>A and B are consecutive, in either order</td><td>A, B liền nhau, thứ tự tùy ý</td><td>|a − b| = 1</td></tr>
+<tr><td><b>Exactly two</b> are between A and B</td><td>Đúng hai đối tượng ở giữa</td><td>|a − b| = <b>3</b></td></tr>
+<tr><td><b>At least one</b> is between A and B</td><td>Có ít nhất một đối tượng ở giữa</td><td>|a − b| ≥ 2</td></tr>
+<tr><td>A is not adjacent to B</td><td>A không cạnh B</td><td>|a − b| ≥ 2</td></tr>
+<tr><td>A is at one end</td><td>A ở một đầu</td><td>a = 1 hoặc a = n</td></tr>
+<tr><td>A is chosen only if B is chosen</td><td>Chỉ chọn A nếu chọn B</td><td>A → B, phản đảo ¬B → ¬A</td></tr>
+<tr><td>A if and only if B</td><td>A khi và chỉ khi B</td><td>A và B cùng có hoặc cùng không</td></tr>
+<tr><td>Exactly one of A and B</td><td>Đúng một trong hai</td><td>A, B luôn trái nhau</td></tr></table>
+<h3>1.3. Mỗi loại câu hỏi có một cách làm riêng</h3>
+<table class="small"><tr><th style="width:33%">Câu hỏi</th><th>Cách làm nhanh</th></tr>
+<tr><td>Which could be a complete list or order?<br>(ACCEPTABLE ARRANGEMENT)</td><td>Lấy <b>từng điều kiện</b> quét qua bốn phương án, gạch phương án vi phạm. Không dựng sơ đồ</td></tr>
+<tr><td>If X is in slot 3, which must be true?<br>(LOCAL CONDITION)</td><td>Vẽ dòng mới với giả thiết, lan truyền đến khi dừng, đối chiếu</td></tr>
+<tr><td>Which must be true?</td><td>Dùng suy luận ngầm. Nếu chưa có, thử phủ định từng phương án</td></tr>
+<tr><td>Which could be true?</td><td>Tìm một cách xếp thỏa phương án. Các lịch đã dựng ở câu trước dùng lại được</td></tr>
+<tr><td>Which CANNOT be true? · all EXCEPT</td><td>Loại phương án đã từng xuất hiện trong một cách xếp hợp lệ, thử phần còn lại</td></tr>
+<tr><td>Which rule can replace rule 4?</td><td>Kiểm hai chiều: Luật mới suy ra luật cũ và luật cũ suy ra luật mới</td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Giả thiết của câu "If" chỉ dùng cho chính câu đó, không mang sang câu sau.</li><li>Một cách xếp làm phương án đúng chưa chứng minh "Must be true". Cần thử cách xếp làm phương án sai.</li><li>"Exactly two between" có hiệu vị trí 3, không phải 2.</li></ul></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Sắp thứ tự và tầng nhà</h2>
+<h3>2.1. Chuỗi so sánh</h3>
+<p>Khi mọi điều kiện đều có dạng "Cao hơn", "Thấp hơn", viết tất cả về cùng một chiều rồi ghép. Câu "Z has a lower yield than V" viết lại thành V &gt; Z trước khi ghép.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Năm quỹ theo lợi suất</b><p>A cao hơn B. C thấp hơn B. D thấp hơn A nhưng cao hơn B. E cao nhất.</p><e>E > A > D > B > C</e><p>Quỹ đứng thứ ba là D. Đề hỏi hạng thì phải xác nhận chuỗi đã đủ năm quỹ và không có nhánh rẽ.</p></div>
+<h3>2.2. Khối liền và khoảng cách cố định</h3>
+<p>Xếp đối tượng chiếm nhiều chỗ nhất trước. Khối [GH] chiếm hai ô liền. Cặp cách nhau 2 tạo khung [K _ L] chiếm ba ô, ô giữa chỉ nhận được đối tượng đơn.</p>
+<div class="ex"><b class="t">Ví dụ 2.2. Sáu hồ sơ trình ký</b><p>G, H, K, L, M, N được trình ở vị trí 1 đến 6. (1) H ngay sau G. (2) Đúng một hồ sơ nằm giữa K và L. (3) M trước G. (4) N ở vị trí 1 hoặc 6.</p>
+<ul><li>Ô giữa K và L không thể là N vì N ở đầu dãy, không thể là G hay H vì hai hồ sơ này liền nhau. Vậy ô giữa là <b>M</b>.</li><li>K, M, L thành một khối ba ô. M trước G nên khối này đứng trước [GH].</li><li>N ở đầu hoặc cuối, K và L đổi chỗ được: 2 × 2 = 4 cách.</li></ul>
+<figure><svg viewBox="0 0 640 74" width="88%"><g font-size="11" text-anchor="middle"><g fill="#e7eff6" stroke="#1e5a86"><rect x="150" y="6" width="156" height="26" rx="4"/><rect x="310" y="6" width="104" height="26" rx="4"/><rect x="418" y="6" width="50" height="26" rx="4" fill="#fff6e8"/><rect x="150" y="42" width="50" height="26" rx="4" fill="#fff6e8"/><rect x="204" y="42" width="156" height="26" rx="4"/><rect x="364" y="42" width="104" height="26" rx="4"/></g><text x="228" y="23">K/L · M · L/K</text><text x="362" y="23">G · H</text><text x="443" y="23">N</text><text x="175" y="59">N</text><text x="282" y="59">K/L · M · L/K</text><text x="416" y="59">G · H</text><text x="86" y="23">N ở vị trí 6</text><text x="86" y="59">N ở vị trí 1</text></g></svg><figcaption>Hình 2.1. Hai khung bao quát cả bốn cách xếp.</figcaption></figure>
+<p>Chắc chắn đúng: M nằm giữa K và L. Có thể đúng: G ở vị trí 5. Không thể đúng: G ở vị trí 3.</p></div>
+<h3>2.3. Ghế ngồi một dãy</h3>
+<ul><li>"To the left of" là bên trái ở bất kỳ khoảng cách nào. "Immediately to the left of" mới là sát bên trái.</li><li>Người ngồi ghế đầu chỉ có một người cạnh. Điều kiện "Không cạnh nhau" dễ thỏa hơn ở hai đầu.</li></ul>
+<h3>2.4. Tầng nhà, có tầng trống</h3>
+<p>Vẽ dọc, tầng 1 ở dưới. Xem tầng trống là một đối tượng tên X. "Ngay trên tầng trống" trở thành khối [XT].</p>
+<div class="ex"><b class="t">Ví dụ 2.3. Sáu tầng, năm công ty</b><p>(1) Tầng trống không phải tầng 1 hay tầng 6. (2) T ở ngay trên tầng trống. (3) P ở tầng chẵn, ngay trên Q. (4) R cao hơn T. (5) R và S không ở hai tầng liền kề.</p>
+<table class="small"><tr><th style="width:17%">Nhánh</th><th>Lan truyền</th><th style="width:36%">Kết quả, tầng 1 → 6</th></tr>
+<tr><td>P 2, Q 1</td><td>Trống 3, T 4: R, S ở 5 và 6, liền kề, loại. Trống 4, T 5: R 6, S 3</td><td>Q, P, S, trống, T, R</td></tr>
+<tr><td>P 4, Q 3</td><td>Trống 2 cần T ở 3, đã có Q. Trống 5 cần T ở 6, R hết chỗ</td><td>Không có</td></tr>
+<tr><td>P 6, Q 5</td><td>Trống 2, T 3: R 4, S 1. Trống 3, T 4: R hết chỗ</td><td>S, trống, T, R, Q, P</td></tr></table>
+<p>Chắc chắn đúng: R ngay trên T, S ở dưới T. Chưa xác định: Vị trí của P.</p></div>
+<div class="box"><b class="t">Chọn đối tượng để chia nhánh</b><ol><li>Đối tượng bị giới hạn ở hai hoặc ba vị trí. Ở Ví dụ 2.3 là P, không phải S.</li><li>Đối tượng xuất hiện trong nhiều điều kiện nhất.</li><li>Khối dài nhất. Khối ba ô trong dãy sáu ô chỉ có bốn cách đặt.</li></ol></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Xếp lịch</h2>
+<h3>3.1. Ngày × buổi</h3>
+<p>Lập bảng hai dòng Sáng, Chiều và một cột cho mỗi ngày. Cặp "Cùng ngày" chiếm trọn một cột, vì vậy tìm cột còn trống cả hai ô trước.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Sáu buổi phỏng vấn, thứ Hai đến thứ Tư</b><p>(1) An và Bình cùng ngày. (2) Chi phỏng vấn buổi chiều. (3) Dũng ở ngày sớm hơn Chi. (4) Giang không ở thứ Hai. (5) Nếu Dũng ở buổi chiều thì Hà ở buổi sáng. Giả thiết của câu hỏi: Chi ở thứ Ba.</p>
+<table class="small"><tr><th></th><th>Thứ Hai</th><th>Thứ Ba</th><th>Thứ Tư</th></tr><tr><td>Sáng</td><td>Dũng hoặc Hà</td><td><b>Giang</b></td><td>An hoặc Bình</td></tr><tr><td>Chiều</td><td>Hà hoặc Dũng</td><td><b>Chi</b></td><td>Bình hoặc An</td></tr></table>
+<ol><li>Chi chiều thứ Ba, nên Dũng ở thứ Hai.</li><li>An và Bình cần một ngày trống cả hai buổi, chỉ còn thứ Tư.</li><li>Giang không ở thứ Hai, nên sáng thứ Ba. Hà vào ô còn lại của thứ Hai.</li></ol>
+<p>Chắc chắn đúng: Giang phỏng vấn sáng thứ Ba. Bốn lịch hợp lệ đều có điều này.</p></div>
+<h3>3.2. Lịch có thêm một thuộc tính</h3>
+<p>Đề cho sáu tuần và hai đội, hai kênh hoặc hai bộ kiểm thử. Nhiều câu giải được bằng cách <b>đếm suất</b>, chưa cần xếp tuần.</p>
+<div class="ex"><b class="t">Ví dụ 3.2. Đếm suất của Đội B</b><p>Sáu đợt P, Q, R, S, T, U. Đội B thực hiện đúng ba đợt. P và Q khác đội. R và S không cùng thuộc Đội B. T thuộc Đội A.</p>
+<e>"Suất Đội B" = "1 (P hoặc Q)" + "tối đa 1 (R hoặc S)" + "0 (T)" + "tối đa 1 (U)" = 3</e>
+<p>Phải lấy đủ mức tối đa: U thuộc Đội B và <b>đúng một</b> trong R, S thuộc Đội B. Kết luận này không phụ thuộc vào thứ tự tuần.</p></div>
+<p>Khi <i>k</i> đợt cùng loại không được ở hai tuần liền nhau trong <i>n</i> tuần, số bộ vị trí là:</p>
+<e>"Số bộ vị trí" = {(n - k + 1)! // k! * (n - 2k + 1)!}</e>
+<p class="vars">Với <i>n</i> = 6, <i>k</i> = 3: 4! / (3! × 1!) = 4 bộ, gồm {1, 3, 5}, {1, 3, 6}, {1, 4, 6}, {2, 4, 6}. Với <i>n</i> = 7, <i>k</i> = 4: Chỉ một bộ {1, 3, 5, 7}.</p>
+<h3>3.3. Điều kiện "Nếu … thì" trong lịch</h3>
+<ul><li>Điều kiện chỉ kích hoạt khi vế "Nếu" xảy ra. Vế "Nếu" không xảy ra thì điều kiện tự thỏa.</li><li>Luôn viết sẵn phản đảo. "Nếu D ở thứ Hai thì A ở thứ Ba" cho thêm "A ở thứ Hai thì D ở thứ Ba" khi lịch chỉ có hai ngày.</li><li>Trong câu "Acceptable", kiểm điều kiện "Nếu" sau cùng, vì phải đọc hai thông tin.</li></ul>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Bàn tròn</h2>
+<h3>4.1. Hướng vào tâm</h3>
+<figure><svg viewBox="0 0 640 190" width="94%"><defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c0392b"/></marker></defs><g font-size="11" text-anchor="middle">
+<circle cx="110" cy="98" r="44" fill="#f3f8fc" stroke="#1e5a86"/><circle cx="110" cy="34" r="13" fill="#0f3f63"/><text x="110" y="38" fill="#fff" font-weight="700">A</text><path d="M110 49 V68" stroke="#0f3f63" stroke-width="1.5"/><text x="110" y="102" font-size="10">Tâm bàn</text>
+<path d="M130 36 Q168 50 174 86" fill="none" stroke="#c0392b" stroke-width="1.4" marker-end="url(#mk)"/><text x="190" y="54">Trái của A</text><path d="M90 36 Q52 50 46 86" fill="none" stroke="#c0392b" stroke-width="1.4" marker-end="url(#mk)"/><text x="30" y="54">Phải của A</text><text x="110" y="180" font-weight="700" fill="#0f3f63">Hướng vào tâm</text>
+<circle cx="330" cy="98" r="44" fill="#f3f8fc" stroke="#1e5a86"/><circle cx="330" cy="34" r="13" fill="#e3a54a"/><text x="330" y="38" font-weight="700">B</text><path d="M330 20 V5" stroke="#8a5a00" stroke-width="1.5"/><text x="330" y="102" font-size="10">Tâm bàn</text>
+<path d="M350 36 Q388 50 394 86" fill="none" stroke="#c0392b" stroke-width="1.4" marker-end="url(#mk)"/><text x="410" y="54">Phải của B</text><path d="M310 36 Q272 50 266 86" fill="none" stroke="#c0392b" stroke-width="1.4" marker-end="url(#mk)"/><text x="250" y="54">Trái của B</text><text x="330" y="180" font-weight="700" fill="#0f3f63">Hướng ra ngoài</text>
+<circle cx="545" cy="98" r="40" fill="#f3f8fc" stroke="#1e5a86"/><g font-weight="700"><text x="545" y="46">A</text><text x="598" y="74">F</text><text x="598" y="130">E</text><text x="545" y="160">D</text><text x="492" y="130">B</text><text x="492" y="74">C</text></g><path d="M545 62 V134 M514 78 L576 118 M514 118 L576 78" stroke="#8aa" stroke-dasharray="3 3"/><text x="545" y="180" font-weight="700" fill="#0f3f63">Nghiệm Ví dụ 4.1</text></g></svg><figcaption>Hình 4.1. Nhìn từ trên xuống: Người hướng vào tâm có bên trái theo chiều kim đồng hồ. Người hướng ra ngoài thì ngược lại.</figcaption></figure>
+<table class="small"><tr><th style="width:25%">Người nói đến</th><th class="c">Bên trái (LEFT)</th><th class="c">Bên phải (RIGHT)</th></tr>
+<tr><td>Hướng vào tâm (FACING THE CENTRE)</td><td class="c">Thuận chiều kim đồng hồ, +1 ghế</td><td class="c">Ngược chiều kim đồng hồ, −1 ghế</td></tr>
+<tr><td>Hướng ra ngoài (FACING OUTWARD)</td><td class="c">−1 ghế</td><td class="c">+1 ghế</td></tr></table>
+<ol><li>Cố định một người ở ghế 0 để bỏ các cách xếp chỉ khác nhau do xoay bàn.</li><li>Đặt cặp đối diện. Bàn <i>n</i> ghế, <i>n</i> chẵn: Đối diện là cộng <i>n</i> / 2 ghế.</li><li>Đặt "Thứ hai bên phải" (SECOND TO THE RIGHT) là hai ghế, có đúng một người ở giữa.</li><li>Dùng điều kiện "Không cạnh" sau cùng để chọn giữa các nhánh.</li></ol>
+<div class="ex"><b class="t">Ví dụ 4.1. Sáu người hướng vào tâm</b><p>(1) A đối diện D. (2) B ngồi thứ hai bên phải A. (3) C không cạnh D. (4) E ngay bên trái F.</p>
+<ul><li>A ghế 0, D ghế 3. B ở ghế 0 − 2, tức ghế 4.</li><li>Còn ghế 1, 2, 5. Ghế 2 cạnh D, nên C ở ghế 1 hoặc 5.</li><li>E ngay bên trái F: E = F + 1. Chỉ có F ghế 1, E ghế 2. Vậy C ghế 5.</li></ul><p>Theo chiều kim đồng hồ: A, F, E, D, B, C.</p></div>
+<h3>4.2. Có người hướng ra ngoài</h3>
+<p>Ghi mũi tên hướng ngay cạnh tên. Mọi phép "Trái", "Phải" tính theo hướng của <b>người làm mốc</b>, không theo hướng của người đang tìm.</p>
+<div class="ex"><b class="t">Ví dụ 4.2</b><p>Sáu người G, H, K, L, M, N. G hướng ra ngoài. H ngồi thứ hai bên trái G. K đối diện H và hướng vào tâm. L ngay bên trái K. M cạnh G.</p>
+<ul><li>G ghế 0, hướng ra ngoài, bên trái là −1. H ở ghế −2, tức ghế 4.</li><li>K đối diện H: Ghế 1. K hướng vào tâm, bên trái là +1. L ghế 2.</li><li>M cạnh G: Ghế 1 đã có K, nên M ghế 5. N ghế 3.</li></ul><p>Theo chiều kim đồng hồ: G, K, L, N, H, M.</p></div>
+<p>Hai câu "J ngay bên phải G" và "G ngay bên trái J" cùng đúng khi và chỉ khi G và J hướng cùng chiều. Đề thường giấu thông tin về hướng của J trong cặp câu này.</p>
+<h3>4.3. Bàn tròn kèm nghề nghiệp</h3>
+<p>Dùng hai vòng: Vòng trong ghi người, vòng ngoài ghi phòng ban. Điều kiện dạng "A ngồi thứ hai bên trái nhân viên Tín dụng" cho ghế của phòng Tín dụng trước, tên người điền sau.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Phân nhóm và chọn</h2>
+<h3>5.1. Chọn đúng số lượng</h3>
+<p>Viết mọi điều kiện thành mũi tên. Với mỗi cặp bị hỏi, cộng những người bị <b>kéo theo</b>. Tổng vượt số chỗ thì cặp đó không thể cùng chọn.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Chọn 4 trong 7 cổ phiếu</b><p>P, Q, R, S, T, U, V. (1) P → Q. (2) Không đồng thời Q và R. (3) Có ít nhất một trong S, T. (4) U → R. (5) Không đồng thời S và V.</p>
+<ul><li>Nhánh Q: Không R, không U. Còn P, S, T, V cho ba chỗ.</li><li>Nhánh R: Không Q, không P. Còn U, S, T, V cho ba chỗ.</li><li>S và V loại nhau, nên mỗi nhánh cần đủ: P hoặc U, T, và một trong S, V.</li></ul>
+<table class="small"><tr><th>Nhánh Q</th><th>Nhánh R</th></tr><tr><td>{P, Q, S, T}, {P, Q, T, V}</td><td>{R, U, S, T}, {R, U, T, V}</td></tr></table>
+<p>Nhánh không Q và không R mất cả P và U, còn S, T, V tối đa hai mã, không đủ. Chắc chắn đúng: <b>T được chọn</b>. Không thể đúng: P và U cùng được chọn, vì P → Q, U → R, trái (2).</p></div>
+<h3>5.2. Chia hết vào hai nhóm</h3>
+<ul><li>Hai nhóm: "Không ở nhóm 1" nghĩa là "Ở nhóm 2". Mỗi mũi tên có thêm một mũi tên về nhóm kia.</li><li>"Nếu N ở nhóm 1 thì O ở nhóm 2" cấm N, O cùng nhóm 1. Hai người vẫn có thể cùng nhóm 2.</li><li>Câu "Acceptable" chỉ in danh sách một nhóm. Phải ghi nhóm còn lại và kiểm cả hai.</li></ul>
+<h3>5.3. Nhóm có sức chứa khác nhau</h3>
+<div class="ex"><b class="t">Ví dụ 5.2. Ba bàn 3, 2, 2 chỗ</b><p>A đến G vào bàn X (3 chỗ), Y (2 chỗ), Z (2 chỗ). (1) A và B cùng bàn. (2) C và D khác bàn. (3) E không ở bàn X. (4) G ở bàn Y. (5) Nếu C ở bàn Y thì F ở bàn Z.</p>
+<ul><li>G đã ở Y nên cặp A, B không vào Y được.</li><li>Nếu A, B vào Z thì E chỉ còn bàn Y. X phải nhận C, D, F, trái (2). Vậy A và B ở <b>bàn X</b>.</li><li>Giả thiết "F ở bàn Y": Y đủ G, F. X còn một chỗ, E không vào được. C và D khác bàn nên một người vào X, một người vào Z.</li></ul><p>Với giả thiết này, E chắc chắn ở bàn Z. Suy luận A, B ở bàn X đúng cho mọi câu của bài.</p></div>
+<h3>5.4. Chọn nhiều nhất có thể</h3>
+<p>Tìm cặp loại trừ, chia nhánh theo cặp đó, đếm số đối tượng còn lại của từng nhánh.</p>
+<div class="ex"><b class="t">Ví dụ 5.3. Chọn tối đa trong sáu nhà cung cấp</b><p>A đến F. (1) Không cả A và B. (2) C → A. (3) Không cả C và D. (4) E chỉ khi có B hoặc D. (5) F → E.</p>
+<table class="small"><tr><th style="width:26%">Nhánh</th><th>Hệ quả</th><th style="width:27%">Bộ lớn nhất</th></tr><tr><td>Có C</td><td>Có A, không B, không D, nên không E, không F</td><td>{A, C}: 2</td></tr><tr><td>Không C</td><td>Lấy D, E, F và một trong A, B</td><td>{A, D, E, F} hoặc {B, D, E, F}: 4</td></tr></table>
+<p>Số lớn nhất là 4. C không có trong bộ lớn nhất nào.</p></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Chỉ kiểm những điều kiện có nhắc tên hai người trong cặp. Cặp P và U ở Ví dụ 5.1 không có điều kiện nào nhắc cùng lúc.</li><li>"Ít nhất một" vẫn cho phép cả hai.</li><li>Điều kiện phân cấp bậc, vai trò là một lớp riêng. Xếp nhóm trước, gán cấp bậc sau.</li></ul></div>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Lưới ghép thuộc tính</h2>
+<h3>6.1. Hai thuộc tính</h3>
+<p>Mỗi hàng, mỗi cột có đúng một dấu ●. Khi có một ●, gạch phần còn lại của hàng và cột. Khi một hàng chỉ còn một ô, ô đó là ●.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Bốn chuyên viên, bốn sản phẩm, bốn thành phố</b><p>Mai, Nga, Oanh, Phúc phụ trách vay, thẻ, bảo hiểm, trái phiếu tại Hà Nội, Hải Phòng, Đà Nẵng, Cần Thơ. (1) Người phụ trách vay ở Hà Nội. (2) Nga ở Cần Thơ. (3) Mai không phụ trách vay, không phụ trách trái phiếu. (4) Trái phiếu không ở Cần Thơ. (5) Phúc ở Đà Nẵng. (6) Thẻ không ở Hải Phòng.</p>
+<table class="small"><tr><th></th><th class="c">Vay</th><th class="c">Thẻ</th><th class="c">Bảo hiểm</th><th class="c">Trái phiếu</th><th>Thành phố</th></tr>
+<tr><td>Mai</td><td class="c">×</td><td class="c">×</td><td class="c">●</td><td class="c">×</td><td>Hải Phòng</td></tr><tr><td>Nga</td><td class="c">×</td><td class="c">●</td><td class="c">×</td><td class="c">×</td><td>Cần Thơ</td></tr>
+<tr><td>Oanh</td><td class="c">●</td><td class="c">×</td><td class="c">×</td><td class="c">×</td><td>Hà Nội</td></tr><tr><td>Phúc</td><td class="c">×</td><td class="c">×</td><td class="c">×</td><td class="c">●</td><td>Đà Nẵng</td></tr></table>
+<ol><li>Hà Nội là của Mai hoặc Oanh. Người ở Hà Nội phụ trách vay, Mai không phụ trách vay, nên Oanh ở Hà Nội. Mai ở Hải Phòng.</li><li>Trái phiếu không của Mai, không ở Cần Thơ, nên thuộc Phúc.</li><li>Thẻ không ở Hải Phòng, nên thuộc Nga. Mai phụ trách bảo hiểm.</li></ol></div>
+<p>Thuộc tính là số, ví dụ vốn 2, 3, 4, 5 triệu USD: "Hơn đúng 1 triệu" cho hai cận. Người hơn không thể có mức thấp nhất, người kém không thể có mức cao nhất.</p>
+<h3>6.2. Hình vuông Latin (LATIN SQUARE)</h3>
+<p>Mỗi kiểm toán viên đến mỗi chi nhánh đúng một lần, mỗi tuần mỗi chi nhánh có đúng một người. Mỗi hàng, mỗi cột và <b>mỗi chi nhánh</b> đều là một hoán vị.</p>
+<div class="ex"><b class="t">Ví dụ 6.2. Xét theo chi nhánh</b><p>Hà, Khôi, Lâm đến Bắc, Trung, Tây trong ba tuần. Hà đến Bắc tuần 1. Khôi không đến Bắc tuần 3.</p><p>Chỉ xét chi nhánh Bắc: Tuần 1 là Hà. Tuần 3 không phải Khôi nên là Lâm. Tuần 2 là <b>Khôi</b>. Lưới đầy đủ có hai nghiệm, nhưng câu trả lời không cần dựng cả lưới.</p></div>
+<div class="box"><b class="t">Khi không nên vẽ lưới đủ</b><p>Đề chỉ hỏi một người hoặc một tuần. Lọc các điều kiện nhắc tới đối tượng đó, xét hàng hoặc cột của nó trước. Chỉ dựng lưới đủ khi câu hỏi là "Must be true" với bốn phương án về bốn đối tượng khác nhau.</p></div>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Quan hệ, hướng đi, bất đẳng thức, lời khai</h2>
+<h3>7.1. Quan hệ huyết thống mã hóa (BLOOD RELATIONS)</h3>
+<ol><li>Dịch từng ký hiệu thành câu "Trái là … của phải".</li><li>Vẽ cây: Thế hệ trên ở trên, anh chị em cùng hàng.</li><li>Đọc quan hệ từ người được hỏi, kiểm giới tính của người đó.</li></ol>
+<table class="small"><tr><th>Đường đi trên cây</th><th>Tiếng Việt</th><th>Tiếng Anh</th></tr>
+<tr><td>Mẹ của bố · Mẹ của mẹ</td><td>Bà nội · Bà ngoại</td><td>Paternal · maternal grandmother</td></tr>
+<tr><td>Anh, em trai của bố · Của mẹ</td><td>Bác, chú · Cậu, bác trai</td><td>Paternal · maternal uncle</td></tr>
+<tr><td>Chị, em gái của bố · Của mẹ</td><td>Cô, bác gái · Dì, bác gái</td><td>Paternal · maternal aunt</td></tr>
+<tr><td>Con của anh chị em mình</td><td>Cháu trai · Cháu gái</td><td>Nephew · niece</td></tr>
+<tr><td>Con của cô, dì, chú, bác, cậu</td><td>Anh chị em họ</td><td>Cousin</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.1</b><p>"A + B": A là mẹ của B. "A − B": A là anh, em trai của B. Với "R − S + T", R là anh, em trai của S, S là mẹ của T. Vậy R là cậu hoặc bác bên mẹ của T (MATERNAL UNCLE). Giới tính của T chưa biết, nên không kết luận được T là cháu trai hay cháu gái.</p></div>
+<h3>7.2. Hướng đi và khoảng cách (DIRECTION SENSE)</h3>
+<table class="small"><tr><th>Đang hướng về</th><th class="c">Bắc</th><th class="c">Đông</th><th class="c">Nam</th><th class="c">Tây</th></tr><tr><td>Rẽ phải thành</td><td class="c">Đông</td><td class="c">Nam</td><td class="c">Tây</td><td class="c">Bắc</td></tr><tr><td>Rẽ trái thành</td><td class="c">Tây</td><td class="c">Bắc</td><td class="c">Đông</td><td class="c">Nam</td></tr></table>
+<e>d = √(x^2 + y^2)</e>
+<p class="vars"><i>x</i>: tổng đi Đông trừ tổng đi Tây; <i>y</i>: tổng đi Bắc trừ tổng đi Nam; <i>d</i>: khoảng cách đường thẳng về điểm xuất phát.</p>
+<div class="ex"><b class="t">Ví dụ 7.2</b><p>Đi về hướng Đông 8 m, rẽ trái 12 m, rẽ trái 3 m. Các đoạn là Đông 8, Bắc 12, Tây 3. Vậy <i>x</i> = 5, <i>y</i> = 12, <i>d</i> = 13 m, ở phía Đông Bắc. Tổng quãng đường 23 m là phương án gây nhiễu.</p></div>
+<p>Bộ ba số hay gặp: 3-4-5, 6-8-10, 5-12-13, 8-15-17.</p>
+<h3>7.3. Bất đẳng thức mã hóa (CODED INEQUALITIES)</h3>
+<ol><li>Giải mã ký hiệu và viết thành một dòng.</li><li>Từ biến này sang biến kia, đường đi phải <b>cùng chiều</b>. Gặp dấu ngược chiều thì không kết luận.</li><li>Có ít nhất một dấu nghiêm ngặt &gt; trên đường thì kết quả là &gt;. Toàn dấu ≥, = thì kết quả là ≥.</li></ol>
+<div class="ex"><b class="t">Ví dụ 7.3</b><p>A ≥ B &gt; C = D ≤ E.</p><table class="small"><tr><th>Kết luận</th><th>Đường đi</th><th>Đánh giá</th></tr>
+<tr><td>A &gt; D</td><td>A ≥ B &gt; C = D</td><td>Đúng, có một dấu &gt;</td></tr><tr><td>B &gt; E</td><td>B &gt; D, D ≤ E: Đổi chiều</td><td>Không kết luận</td></tr><tr><td>I. E &gt; C, II. E = C</td><td>E ≥ D = C</td><td>Hoặc I hoặc II (EITHER … OR)</td></tr></table></div>
+<p>Cặp "Hoặc I hoặc II" chỉ dùng khi hai kết luận cùng hai biến và ghép lại đúng bằng quan hệ đã chứng minh.</p>
+<h3>7.4. Đúng một người nói thật</h3>
+<p>Tìm hai câu phủ định nhau trước. Trong cặp đó có đúng một câu đúng, nên nếu đề cho "Đúng một câu đúng" thì mọi câu ngoài cặp đều sai. Phủ định câu "Tôi không làm" của người ngoài cặp thường cho ngay thủ phạm. Kỹ thuật đầy đủ nằm trong handbook Suy luận diễn dịch, Chương 4.</p>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Đếm cách xếp và thay điều kiện</h2>
+<h3>8.1. Đếm số lịch hợp lệ</h3>
+<table class="small"><tr><th style="width:44%">Cấu trúc</th><th>Số cách</th></tr>
+<tr><td><i>n</i> đối tượng khác nhau vào <i>n</i> chỗ</td><td>n!</td></tr>
+<tr><td>Hai đối tượng liền nhau, thứ tự cố định</td><td>(n − 1)!</td></tr>
+<tr><td>Hai đối tượng liền nhau, thứ tự tùy ý</td><td>2 × (n − 1)!</td></tr>
+<tr><td>A trước B, không có ràng buộc khác lên A, B</td><td>n! / 2</td></tr>
+<tr><td>A trước B trước C</td><td>n! / 6</td></tr>
+<tr><td>Không hợp lệ ở một vị trí</td><td>Tổng trừ số cách có đối tượng ở vị trí cấm</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 8.1. Năm cuộc họp trong năm ngày</b><p>A trước B. C ngay sau D. E không ở ngày 1.</p><ol><li>Khối [DC] cùng A, B, E là bốn đối tượng: 4! = 24.</li><li>A trước B: 24 / 2 = 12.</li><li>Trừ trường hợp E ở ngày 1: Còn khối [DC], A, B, có 3! / 2 = 3.</li><li>Kết quả: 12 − 3 = <b>9</b> cách.</li></ol></div>
+<p>Phép chia 2 chỉ đúng khi A và B có vai trò hoàn toàn đối xứng trong các điều kiện còn lại. Có thêm "B không ở ngày 5" thì phải chia nhánh theo vị trí của B.</p>
+<p>Khi có ngày nghỉ hoặc thuộc tính thứ hai: Đếm theo từng vị trí của ngày nghỉ, sau đó nhân với số cách gán thuộc tính <b>của từng lịch</b>. Chỉ nhân gộp khi số cách gán bằng nhau ở mọi lịch.</p>
+<h3>8.2. Thay điều kiện tương đương (RULE SUBSTITUTION)</h3>
+<p>Luật mới phải cho <b>đúng cùng tập nghiệm</b>, không chỉ cùng số nghiệm.</p>
+<div class="ex"><b class="t">Ví dụ 8.2</b><p>Năm hồ sơ R, S, T, U, V. (1) S ngay sau R. (2) V ở đầu hoặc cuối. (3) T trước R. Tìm luật thay cho (3).</p>
+<table class="small"><tr><th>Luật thay thế</th><th class="n">Số nghiệm</th><th>Đánh giá</th></tr>
+<tr><td>Luật gốc: T trước R</td><td class="n">6</td><td></td></tr>
+<tr><td>T trước S</td><td class="n">6</td><td><b>Tương đương</b>: S = R + 1 và T không nằm giữa R, S</td></tr>
+<tr><td>T ở một trong ba vị trí đầu</td><td class="n">7</td><td>Quá lỏng, cho thêm R, S, T, U, V</td></tr>
+<tr><td>T ngay trước R</td><td class="n">4</td><td>Quá chặt</td></tr>
+<tr><td>R không ở vị trí 1 và 2</td><td class="n">6</td><td>Cùng số nghiệm, khác tập nghiệm</td></tr></table>
+<p>Loại nhanh: Tìm một nghiệm của bài gốc mà luật mới cấm, hoặc một cách xếp luật mới cho phép mà bài gốc cấm.</p></div>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Đợt kiểm toán sáu hồ sơ</h2>
+<p class="lead">Công ty Hưng Phát là công ty giả định. Mọi mục dùng cùng một bộ điều kiện.</p>
+<h3>C.1. Dữ liệu</h3>
+<p>Sáu hồ sơ: A Mua sắm, B Ngân sách, C Công nợ, D Đầu tư, E Nhân sự, F Quỹ tiền mặt. Mỗi buổi kiểm một hồ sơ, từ sáng thứ Hai đến chiều thứ Tư.</p>
+<table class="small"><tr><th style="width:6%">Số</th><th>Điều kiện</th><th style="width:36%">Ký hiệu</th></tr>
+<tr><td>1</td><td>D được kiểm trước A</td><td>d &lt; a</td></tr><tr><td>2</td><td>B và C cùng một ngày</td><td>Khối trọn ngày [BC]</td></tr><tr><td>3</td><td>E vào buổi sáng</td><td>E sáng</td></tr><tr><td>4</td><td>F không ở thứ Hai</td><td>F ≠ thứ Hai</td></tr><tr><td>5</td><td>A và F khác ngày</td><td>Không [AF]</td></tr></table>
+<h3>C.2. Suy luận ngầm: Ngày thứ Hai</h3>
+<ol><li>F không ở thứ Hai theo (4).</li><li>Nếu E ở sáng thứ Hai, buổi chiều chỉ có thể là D: B, C cần trọn ngày, còn A cần D đứng trước. Khi đó [BC] chiếm một ngày, A và F bị dồn vào ngày cuối, trái (5). Vậy <b>E không ở thứ Hai</b>.</li><li>Thứ Hai chỉ còn hai khả năng: D rồi A, hoặc [BC].</li></ol>
+<table class="small"><tr><th style="width:18%">Thứ Hai</th><th>Thứ Ba và thứ Tư</th><th class="n" style="width:17%">Số lịch</th></tr>
+<tr><td>D, A</td><td>[BC] và [E, F], hai thứ tự ngày, B và C đổi buổi: 2 × 2</td><td class="n">4</td></tr>
+<tr><td>B, C hoặc C, B</td><td>[D, A] và [E, F], hai thứ tự ngày: 2. Hoặc D, F thứ Ba đổi buổi, rồi E, A thứ Tư: 2. Nhân 2 vì B, C đổi buổi</td><td class="n">8</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td class="n"><b>12</b></td></tr></table>
+<h3>C.3. Bốn câu hỏi trên cùng bảng</h3>
+<table class="small"><tr><th style="width:39%">Câu hỏi</th><th>Trả lời</th></tr>
+<tr><td>Which could be the order? D, A, B, C, E, F · D, B, C, A, E, F · E, D, B, C, A, F</td><td>Chỉ thứ tự đầu. Thứ hai trái (2). Thứ ba trái (5)</td></tr>
+<tr><td>Which must be true?</td><td>E không ở thứ Hai</td></tr>
+<tr><td>If E is on Tuesday morning, which must be true?</td><td>F chiều thứ Ba. Nếu A ở chiều thứ Ba thì D và F cùng ngày thứ Hai hoặc thứ Tư, trái (4) hoặc (1). Nếu D ở chiều thứ Ba thì A, F cùng ngày</td></tr>
+<tr><td>Which CANNOT be true?</td><td>F sáng thứ Tư. Chiều thứ Tư khi đó không nhận được A (5), D (1), E (3), B và C (2)</td></tr></table>
+<h3>C.4. Thêm hai đội</h3>
+<p>Mỗi đội kiểm đúng ba hồ sơ. Hai hồ sơ cùng ngày thuộc hai đội khác nhau. A và D thuộc hai đội khác nhau. E thuộc Đội 1.</p>
+<e>"Đội 1" = "1 (E)" + "1 (A hoặc D)" + "1 (B hoặc C)" = 3 "hồ sơ"</e>
+<p>Đội 1 đã đủ ba suất, nên <b>F chắc chắn thuộc Đội 2</b> trong mọi lịch. Kết luận chỉ dùng phép đếm suất của mục 3.2.</p>
+<h3>C.5. Họp tổng kết ở bàn tròn</h3>
+<p>Sáu trưởng nhóm hồ sơ A đến F ngồi bàn sáu ghế, hướng vào tâm. F đối diện A. D ngay bên phải E. B không cạnh F. C cạnh F.</p>
+<ul><li>A ghế 0, F ghế 3. B không cạnh F nên ở ghế 1 hoặc 5. C ở ghế 2 hoặc 4.</li><li>[DE] cần hai ghế liền, D = E − 1: Ghế 1, 2 hoặc ghế 4, 5. Vậy B và C cùng ở phía còn lại.</li><li>Hai nghiệm theo chiều kim đồng hồ: A, B, C, F, D, E và A, D, E, F, C, B. Chắc chắn đúng: B ngồi giữa A và C.</li></ul>
+<h3>C.6. Chọn ba hồ sơ trình Hội đồng quản trị</h3>
+<p>(a) A → B. (b) Đúng một trong C, D. (c) Không đồng thời B và E. (d) F chỉ khi có C.</p>
+<table class="small"><tr><th style="width:18%">Nhánh</th><th>Suy ra</th><th style="width:33%">Bộ hợp lệ</th></tr>
+<tr><td>Có D</td><td>Không C, không F. Cần hai trong A, B, E: Có A thì có B; B, E loại nhau</td><td>{A, B, D}</td></tr>
+<tr><td>Có C</td><td>Cần hai trong A, B, E, F: A, B hoặc B, F hoặc E, F</td><td>{A, B, C}, {B, C, F}, {C, E, F}</td></tr></table>
+<h3>C.7. Ghép mức rủi ro và người trình</h3>
+<p>Hội đồng chọn bộ {A, B, D}. Ba mức cao, vừa, thấp và ba người Hải, Kim, Long. A không ở mức cao. Hồ sơ mức cao do Kim trình. Long trình D. D không ở mức vừa.</p>
+<table class="small"><tr><th>Hồ sơ</th><th>Mức</th><th>Người trình</th><th>Lý do</th></tr>
+<tr><td>B Ngân sách</td><td>Cao</td><td>Kim</td><td>A không cao. D do Long trình nên không cao</td></tr><tr><td>D Đầu tư</td><td>Thấp</td><td>Long</td><td>Không cao, không vừa</td></tr><tr><td>A Mua sắm</td><td>Vừa</td><td>Hải</td><td>Phần còn lại</td></tr></table>
+<h3>C.8. Tình huống thay đổi: Quỹ tiền mặt phải kiểm vào thứ Hai</h3>
+<p>Điều kiện 4 được thay bằng "F ở thứ Hai" để kiểm quỹ bất ngờ. [BC] cần trọn thứ Ba hoặc thứ Tư, A ở ngày còn lại vì khác ngày với F. Cùng ngày với A là D hoặc E, người còn lại ở thứ Hai với F.</p>
+
+<table class="small"><tr><th style="width:27%">Thứ Hai</th><th>Ngày của A</th><th class="n" style="width:42%">Số lịch</th></tr>
+<tr><td>F và D, đổi buổi được</td><td>E sáng, A chiều</td><td class="n">2 × 2 thứ tự ngày × 2 (B, C) = 8</td></tr>
+<tr><td>E sáng, F chiều</td><td>D sáng, A chiều</td><td class="n">1 × 2 thứ tự ngày × 2 (B, C) = 4</td></tr></table>
+<div class="box"><b class="t">Đề xuất lịch</b><ol><li>Vẫn có 12 lịch, nên đổi F sang thứ Hai không làm mất độ linh hoạt.</li><li>Kết luận cũ "E không ở thứ Hai" <b>không còn đúng</b>. Đổi một điều kiện thì phải làm lại mọi suy luận ngầm.</li><li>A luôn ở chiều thứ Ba hoặc chiều thứ Tư. Phòng Mua sắm giữ trống hai buổi này.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:33%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>Đúng <i>m</i> đối tượng ở giữa</td><td>Hiệu vị trí = m + 1</td></tr>
+
+<tr><td>Tầng trống, ngày nghỉ</td><td>Xem như một đối tượng</td></tr>
+
+<tr><td>Đếm suất</td><td>Tổng mức tối đa bằng số suất thì mỗi cặp góp đúng mức tối đa</td></tr>
+<tr><td>Không liền nhau</td><td>(n − k + 1)! / [k! × (n − 2k + 1)!] bộ vị trí</td></tr>
+<tr><td>Hướng vào tâm</td><td>Trái: +1 theo kim đồng hồ. Phải: −1. Hướng ra ngoài thì đổi dấu</td></tr>
+<tr><td>Đối diện, bàn n ghế</td><td>Cộng n / 2 ghế</td></tr>
+<tr><td>Cặp không thể cùng chọn</td><td>Cộng mọi người bị kéo theo, so với số chỗ</td></tr>
+<tr><td>Hướng đi</td><td>x = Đông − Tây; y = Bắc − Nam; d = √(x² + y²)</td></tr>
+<tr><td>Bất đẳng thức</td><td>Cùng chiều mới nối. Có một dấu &gt; thì kết quả &gt;</td></tr>
+<tr><td>A trước B, đối xứng</td><td>Chia 2</td></tr>
+<tr><td>Thay điều kiện</td><td>Cùng tập nghiệm, không chỉ cùng số nghiệm</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 18 phút.</p>
+<ol class="quiz">
+<li>Năm báo cáo A, B, C, D, E ở vị trí 1 đến 5. B trước A. C ngay sau D. E ở vị trí 3. Điều chắc chắn đúng: A. A ở vị trí 5 · B. B ngay trước A · C. C ở vị trí 5 · D. D trước B.</li>
+<li>Six files A–F are reviewed in slots 1 to 6. A is immediately before B. Exactly two files are between C and D. E is last. Which file CANNOT be first? A. C · B. F · C. A · D. D.</li>
+<li>Chọn đúng 3 trong 5 mã K, L, M, N, P. K → L. Không đồng thời L và M. Có ít nhất một trong N, P. Cặp không thể cùng chọn: A. K và M · B. L và N · C. N và P · D. M và P.</li>
+<li>Bốn báo cáo A, B, C, D trình trong bốn ngày. A không ở ngày 1. B không ở ngày 4. C trước D. Số lịch hợp lệ: A. 5 · B. 6 · C. 7 · D. 9.</li>
+<li>Tòa nhà năm tầng có bốn công ty M, N, P, Q và tầng 3 trống. M ngay trên N. P cao hơn M. Điều chắc chắn đúng: A. P ở tầng 5 · B. N ở tầng 1 · C. Q ở tầng 4 · D. M ở tầng 4.</li>
+<li>Six people A–F sit around a round table facing the centre. A is opposite D. B is immediately to the right of A. C is opposite B. Who sits opposite E? A. F · B. C · C. A · D. D.</li>
+<li>X hướng ra ngoài bàn tròn. Y ngồi thứ hai bên phải X. Từ X theo chiều kim đồng hồ đến Y là: A. 1 ghế · B. 2 ghế · C. Ngược chiều 2 ghế · D. Tùy hướng của Y.</li>
+<li>"A # B": A là bố của B. "A @ B": A là chị, em gái của B. Với "P @ Q # R", P là gì của R? A. Dì bên mẹ · B. Bà nội · C. Chị em họ · D. Cô hoặc bác gái bên nội.</li>
+<li>Đi về hướng Nam 6 m, rẽ trái đi 8 m. Vị trí so với điểm xuất phát: A. 10 m, Đông Nam · B. 10 m, Tây Nam · C. 14 m, Đông Nam · D. 14 m, Tây Nam.</li>
+<li>K ≥ L = M &gt; N, P ≤ N. I. K &gt; P. II. L &gt; P. A. Chỉ I · B. Chỉ II · C. Hoặc I hoặc II · D. Cả I và II.</li>
+<li>An, Bình, Chi phụ trách vay, thẻ, bảo hiểm, mỗi người một mảng. An không phụ trách vay. Người phụ trách thẻ không phải An, không phải Chi. Chi phụ trách: A. Vay · B. Thẻ · C. Bảo hiểm · D. Không xác định.</li>
+<li>Sáu người A–F chia hai đội, mỗi đội ba người. A và B khác đội. C và D cùng đội. Nếu E cùng đội với A thì: A. C cùng đội với A · B. F cùng đội với B · C. F cùng đội với A · D. D khác đội với B.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>B</td><td>E chia dãy thành hai cặp ô. [DC] chiếm một cặp, B, A chiếm cặp kia</td></tr>
+<tr><td>2</td><td>C</td><td>|c − d| = 3 trong năm ô đầu, hai ô giữa là [AB]. A ở ô 1 thì B ở ô 2, không còn cặp cách 3</td></tr>
+<tr><td>3</td><td>A</td><td>K kéo theo L, L loại M</td></tr>
+<tr><td>4</td><td>C</td><td>C trước D có 12 cách. Trừ A ngày 1 (3) và B ngày 4 (3), cộng lại phần trùng (1): 7</td></tr>
+<tr><td>5</td><td>B</td><td>[NM] ở tầng 1, 2 hoặc 4, 5. Phải có P cao hơn M nên ở 1, 2</td></tr>
+<tr><td>6</td><td>A</td><td>Ba cặp đối diện: A–D, B–C, còn lại E–F</td></tr>
+<tr><td>7</td><td>B</td><td>Hướng ra ngoài: Bên phải theo chiều kim đồng hồ</td></tr>
+<tr><td>8</td><td>D</td><td>P là chị, em gái của bố R</td></tr>
+<tr><td>9</td><td>A</td><td>Nam rẽ trái là Đông. 6-8-10</td></tr>
+<tr><td>10</td><td>D</td><td>Hai đường đều cùng chiều và đi qua M &gt; N</td></tr>
+<tr><td>11</td><td>A</td><td>Bình phụ trách thẻ, An bảo hiểm, Chi vay</td></tr>
+<tr><td>12</td><td>C</td><td>Đội của A còn một chỗ nên C, D sang đội B. Đội B đủ ba người, F về đội A</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Suy luận phân tích|khung · suy luận ngầm · trả lời;Sắp thứ tự|khối liền, khoảng cách|tầng trống là một đối tượng;Xếp lịch|cặp cùng ngày cần trọn cột|đếm suất trước khi xếp;Bàn tròn|vào tâm: trái theo kim đồng hồ|ra ngoài: ngược lại;Phân nhóm|cộng người bị kéo theo|so với số chỗ;Lưới ghép|một hàng, một cột, một dấu|xét đối tượng bị hỏi trước;Dạng ngắn|cây gia đình, tọa độ|bất đẳng thức cùng chiều;Đếm|khối, đối xứng chia 2|trừ trường hợp cấm;Câu hỏi|If: chỉ dùng một câu|thay luật: cùng tập nghiệm"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

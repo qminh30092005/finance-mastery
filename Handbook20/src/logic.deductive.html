@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Suy luận diễn dịch</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.4}table{font-size:10.2pt;line-height:1.34;margin:5pt 0 6pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}h3{margin-top:13pt}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY LOGIC</div>
+<h1>Suy luận diễn dịch</h1>
+<div class="en">DEDUCTIVE REASONING</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách rút kết luận bắt buộc từ quy định, tam đoạn luận và lời khai đúng sai. Mỗi dạng có dấu hiệu nhận biết, cách ghi ký hiệu, đường giải ngắn và trường hợp đường ngắn không dùng được. Master Case dùng một bộ quy chế duy nhất cho toàn bộ kỹ thuật.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Câu điều kiện · Tam đoạn luận · Phủ định và De Morgan · Đúng <i>n</i> phát biểu đúng · Người nói thật, người nói dối · Liệt kê mô hình.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi quy định, tên người, tên công ty và câu luyện trong sách do handbook tự đặt để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Phân biệt "Chắc chắn đúng", "Có thể đúng", "Không thể đúng" và chọn cách kiểm tương ứng.</li>
+<li>Dịch "Only if", "Unless", "No … without", "Neither … nor" thành mũi tên đúng chiều.</li>
+<li>Nối nhiều quy định thành một chuỗi và lần ngược bằng phản đảo.</li>
+<li>Kết luận đúng từ bộ "All, No, Some" mà không phải thử từng hình.</li>
+<li>Giải câu nói thật, nói dối bằng cặp mâu thuẫn hoặc bảng thủ phạm.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Ba mức chắc chắn của kết luận</a></li>
+<li class="c"><a href="#c2">Chương 2. Câu điều kiện</a></li>
+<li class="c"><a href="#c3">Chương 3. Tam đoạn luận</a></li>
+<li class="c"><a href="#c4">Chương 4. Phát biểu đúng, phát biểu sai</a></li>
+<li class="c"><a href="#c5">Chương 5. Liệt kê mô hình</a></li>
+<li class="c"><a href="#cc">Master Case. Quy chế công cụ AI của Minh An</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Chọn đường giải theo dấu hiệu</h4>
+<table class="small"><tr><th style="width:37%">Dấu hiệu trong đề</th><th>Kỹ thuật</th><th style="width:16%">Mục</th></tr>
+<tr><td>Quy định có "Nếu", "Chỉ nếu", "Trừ khi"</td><td>Dịch thành mũi tên, viết phản đảo, nối chuỗi</td><td>2.1 – 2.4</td></tr>
+<tr><td>Câu có "Mọi", "Một số", "Không … nào"</td><td>Lấy một phần tử từ câu "Một số", đi theo mũi tên</td><td>3.2 – 3.3</td></tr>
+<tr><td>Hai kết luận I, II và phương án "Hoặc I hoặc II"</td><td>Xét riêng từng kết luận, sau đó kiểm cặp bổ sung</td><td>3.4</td></tr>
+<tr><td>"Đúng một trong bốn phát biểu là đúng"</td><td>Tìm cặp mâu thuẫn, sau đó đếm</td><td>4.1</td></tr>
+<tr><td>Mỗi người luôn nói thật hoặc luôn nói dối</td><td>Giả sử người có câu ràng buộc mạnh nhất nói thật</td><td>4.2 – 4.3</td></tr>
+<tr><td>Ba, bốn đối tượng, mỗi đối tượng có hoặc không</td><td>Liệt kê mô hình hợp lệ</td><td>5.1</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Ba mức chắc chắn của kết luận</h2>
+<h3>1.1. Mô hình hợp lệ</h3>
+<p>Mô hình là một tình huống cụ thể thỏa mọi dữ kiện của đề. Loại câu hỏi quyết định số mô hình cần dựng.</p>
+<table class="small"><tr><th style="width:31%">Câu hỏi</th><th>Định nghĩa</th><th>Cách loại một phương án</th></tr>
+<tr><td>Chắc chắn đúng<br>(MUST BE TRUE)</td><td>Đúng trong mọi mô hình</td><td>Dựng một mô hình làm phương án sai</td></tr>
+<tr><td>Có thể đúng<br>(COULD BE TRUE)</td><td>Đúng trong ít nhất một mô hình</td><td>Chứng minh phương án mâu thuẫn với dữ kiện</td></tr>
+<tr><td>Không thể đúng, chắc chắn sai<br>(CANNOT BE TRUE, MUST BE FALSE)</td><td>Sai trong mọi mô hình</td><td>Dựng một mô hình làm phương án đúng</td></tr></table>
+<p>Một mệnh đề "Không xác định được" vừa có thể đúng, vừa có thể sai. Mệnh đề này không bao giờ là đáp án của câu "Chắc chắn đúng" hay câu "Chắc chắn sai".</p>
+<div class="ex"><b class="t">Ví dụ 1.1. Một dữ kiện, bốn mức kết luận</b>
+<p>Quy định: Mọi báo cáo đã phát hành đều có hai chữ ký. Báo cáo R có hai chữ ký.</p>
+<table class="small"><tr><th>Mệnh đề</th><th style="width:29%">Mức</th><th>Lý do</th></tr>
+<tr><td>Báo cáo chỉ có một chữ ký thì chưa phát hành</td><td>Chắc chắn đúng</td><td>Phản đảo của quy định</td></tr>
+<tr><td>R đã phát hành</td><td>Không xác định</td><td>Đủ chữ ký chưa chắc đã phát hành</td></tr>
+<tr><td>R chưa phát hành</td><td>Không xác định</td><td>Quy định không cấm và không buộc</td></tr>
+<tr><td>Có báo cáo đã phát hành với một chữ ký</td><td>Chắc chắn sai</td><td>Vi phạm trực tiếp quy định</td></tr></table></div>
+<h3>1.2. Quy trình làm bài</h3>
+<figure data-flow="Đọc câu hỏi|Must, Could, Cannot > Dịch dữ kiện|mũi tên hoặc vòng tròn > Ghi sự thật đã cho|đối tượng nào, có gì > Nối chuỗi|xuôi và phản đảo > Đối chiếu phương án|dừng khi gặp đáp án"><figcaption>Hình 1.1. Đọc câu hỏi trước, vì cùng dữ kiện nhưng "Must" và "Cannot" có đáp án khác nhau.</figcaption></figure>
+<h3>1.3. Từ khóa tiếng Anh trong câu hỏi</h3>
+<table class="small"><tr><th style="width:42%">Cụm từ</th><th>Yêu cầu</th></tr>
+<tr><td>must be true · logically follows · can be inferred</td><td>Chọn điều đúng trong mọi mô hình</td></tr>
+<tr><td>could be true · is possible</td><td>Chỉ cần một mô hình</td></tr>
+<tr><td>CANNOT be true · must be FALSE</td><td>Chọn điều mâu thuẫn với dữ kiện</td></tr>
+<tr><td>each of the following could be true EXCEPT</td><td>Chọn điều không thể đúng</td></tr>
+<tr><td>Assume the statements are true</td><td>Bỏ kiến thức thực tế, chỉ dùng dữ kiện của đề</td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Câu "Must be true" thường có phương án hợp lý trong thực tế nhưng không suy ra từ đề.</li><li>Câu "Must be FALSE" thường cài một phương án chắc chắn đúng cho người đọc nhầm yêu cầu.</li><li>Phương án có "Every", "No", "None" cần bằng chứng mạnh hơn phương án có "Some", "At least one".</li></ul></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Câu điều kiện</h2>
+<h3>2.1. Dịch sang mũi tên</h3>
+<p>Ký hiệu <i>A</i> → <i>B</i> đọc là "Có <i>A</i> thì phải có <i>B</i>". <i>A</i> là điều kiện đủ (SUFFICIENT CONDITION), <i>B</i> là điều kiện cần (NECESSARY CONDITION). Ký hiệu ¬ là "Không".</p>
+<table class="small"><tr><th style="width:36%">Tiếng Anh</th><th style="width:30%">Tiếng Việt</th><th>Mũi tên</th></tr>
+<tr><td>If A, B · B if A · Whenever A, B</td><td>Nếu A thì B</td><td>A → B</td></tr>
+<tr><td>A <b>only if</b> B · Only if B, A</td><td>A chỉ xảy ra nếu có B</td><td>A → B</td></tr>
+<tr><td>A if and only if B</td><td>A khi và chỉ khi B</td><td>A → B và B → A</td></tr>
+<tr><td>A <b>unless</b> B · Unless B, A</td><td>A, trừ khi B</td><td>¬B → A</td></tr>
+<tr><td>No A <b>without</b> B</td><td>Không có A nếu thiếu B</td><td>A → B</td></tr>
+<tr><td>All A are B · Every A is B</td><td>Mọi A đều là B</td><td>A → B</td></tr>
+<tr><td><b>Only</b> A are B</td><td>Chỉ A mới là B</td><td>B → A</td></tr>
+<tr><td>No A is B</td><td>Không A nào là B</td><td>A → ¬B và B → ¬A</td></tr>
+<tr><td>Neither A nor B</td><td>Không A cũng không B</td><td>¬A và ¬B</td></tr>
+<tr><td>A or B, or both</td><td>Có ít nhất một trong hai</td><td>¬A → B và ¬B → A</td></tr>
+<tr><td>Not both A and B</td><td>Không đồng thời A và B</td><td>A → ¬B và B → ¬A</td></tr>
+<tr><td>A only if B, unless C</td><td>A chỉ khi B, trừ khi C</td><td>A và ¬C → B</td></tr></table>
+<div class="box"><b class="t">Quy tắc nhớ</b><ul><li>"If" đứng trước điều kiện đủ. "Only if" đứng trước điều kiện cần.</li><li>"Unless" thay bằng "If not". Vế nằm ngay sau "Unless" bị phủ định và đứng đầu mũi tên.</li></ul></div>
+<h3>2.2. Phản đảo và hai suy luận sai</h3>
+<table class="small"><tr><th style="width:29%">Từ quy định A → B</th><th class="c" style="width:19%">Mũi tên</th><th style="width:18%">Giá trị</th><th>Ví dụ: Giải ngân → Đủ hồ sơ</th></tr>
+<tr><td>Phản đảo (CONTRAPOSITIVE)</td><td class="c">¬B → ¬A</td><td><b>Luôn đúng</b></td><td>Thiếu hồ sơ thì không giải ngân</td></tr>
+<tr><td>Mệnh đề đảo (CONVERSE)</td><td class="c">B → A</td><td>Không suy ra</td><td>Đủ hồ sơ chưa chắc được giải ngân</td></tr>
+<tr><td>Mệnh đề nghịch (INVERSE)</td><td class="c">¬A → ¬B</td><td>Không suy ra</td><td>Chưa giải ngân không có nghĩa là thiếu hồ sơ</td></tr></table>
+<figure><svg viewBox="0 0 640 150" width="92%"><g font-size="11" text-anchor="middle">
+<rect x="20" y="10" width="280" height="126" fill="none" stroke="#8aa"/><text x="52" y="26" font-size="10">Hồ sơ</text>
+<ellipse cx="170" cy="78" rx="112" ry="50" fill="#e7eff6" stroke="#1e5a86"/><ellipse cx="150" cy="84" rx="58" ry="28" fill="#bcd4e6" stroke="#0f3f63"/>
+<text x="150" y="88" font-weight="700">Giải ngân</text><text x="222" y="54">Đủ hồ sơ</text>
+<text x="475" y="36" font-weight="700" fill="#0f3f63">Đọc hình</text>
+<text x="475" y="58">Nằm trong vòng nhỏ thì nằm trong vòng lớn.</text><text x="475" y="78">Ngoài vòng lớn thì ngoài vòng nhỏ.</text><text x="475" y="98">Vành giữa hai vòng: Đủ hồ sơ, chưa giải ngân.</text><text x="475" y="118">Vành này làm mệnh đề đảo và nghịch thất bại.</text></g></svg><figcaption>Hình 2.1. Mũi tên A → B tương đương vòng A nằm trong vòng B.</figcaption></figure>
+<h3>2.3. Nối chuỗi</h3>
+<ol><li>Viết mỗi quy định thành một mũi tên, dùng một chữ cái cho mỗi sự kiện.</li><li>Nối các mũi tên có đầu và đuôi trùng nhau.</li><li>Sự thật đã cho nằm ở đuôi mũi tên thì đi xuôi. Sự thật phủ định đầu mũi tên thì đi ngược.</li><li>Dừng khi không còn mũi tên áp dụng được. Phần còn lại là không xác định.</li></ol>
+<div class="ex"><b class="t">Ví dụ 2.1. Lần ngược ba bước</b><p>(1) Khách quá hạn trên 10 ngày thì bị chuyển nhóm nợ. (2) Khách bị chuyển nhóm nợ thì tạm dừng giải ngân. (3) Giải ngân chỉ bị tạm dừng nếu đã gửi thông báo bằng văn bản. Khách K chưa được gửi thông báo.</p>
+<e>"Quá hạn" → "Chuyển nhóm" → "Tạm dừng" → "Thông báo";; ¬"Thông báo" → ¬"Tạm dừng" → ¬"Chuyển nhóm" → ¬"Quá hạn"</e>
+<p>Kết luận: K không quá hạn trên 10 ngày. Không kết luận được K đã được giải ngân, vì "Không tạm dừng" khác "Đã giải ngân".</p></div>
+<h3>2.4. "Và", "Hoặc" trong câu điều kiện</h3>
+<e>¬(A ∧ B) = ¬A ∨ ¬B;; ¬(A ∨ B) = ¬A ∧ ¬B</e>
+<p class="vars">∧: Và; ∨: Hoặc, tính cả trường hợp cả hai. Hai đẳng thức là luật De Morgan (DE MORGAN'S LAWS): Phủ định thì đổi "Và" thành "Hoặc" và ngược lại.</p>
+<table class="small"><tr><th style="width:27%">Quy định</th><th style="width:30%">Phản đảo</th><th>Tách được thành hai mũi tên</th></tr>
+<tr><td>(A ∨ B) → C</td><td>¬C → ¬A ∧ ¬B</td><td>Có: A → C, B → C</td></tr>
+<tr><td>A → (B ∧ C)</td><td>¬B ∨ ¬C → ¬A</td><td>Có: A → B, A → C</td></tr>
+<tr><td>(A ∧ B) → C</td><td>¬C → ¬A ∨ ¬B</td><td><b>Không</b>. Chỉ có A thì chưa suy ra gì</td></tr>
+<tr><td>A → (B ∨ C)</td><td>¬B ∧ ¬C → ¬A</td><td><b>Không</b>. Biết A và ¬B thì mới suy ra C</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 2.2. Chuỗi có "Hoặc"</b><p>Nếu dự án vượt ngân sách hoặc trễ hạn thì họp bất thường. Họp bất thường chỉ được triệu tập nếu Chủ tịch đồng ý. Chủ tịch không đồng ý.</p><p>Suy ra không họp bất thường, nên dự án <b>không</b> vượt ngân sách <b>và không</b> trễ hạn. Phương án "Không vượt ngân sách hoặc không trễ hạn" yếu hơn, không phải kết luận đầy đủ.</p></div>
+<h3>2.5. Điều kiện lồng nhau</h3>
+<e>A → (B → C) "tương đương" (A ∧ B) → C</e>
+<div class="ex"><b class="t">Ví dụ 2.3. Trái phiếu chuyển đổi</b><p>Nếu trái phiếu có quyền chuyển đổi, thì nếu giá cổ phiếu vượt 30.000 đồng, trái chủ sẽ chuyển đổi. Trái phiếu V có quyền chuyển đổi và trái chủ chưa chuyển đổi.</p><p>Không có kết quả nên thiếu ít nhất một trong hai điều kiện. Quyền chuyển đổi đã có, vậy giá cổ phiếu chưa vượt 30.000 đồng.</p></div>
+<h3>2.6. "Only if" đi cùng "Unless"</h3>
+<div class="ex"><b class="t">Ví dụ 2.4. Truy cập kho dữ liệu gốc</b><p>Nhân viên chỉ được truy cập kho dữ liệu gốc nếu có phê duyệt của trưởng khối, trừ khi thuộc nhóm trực sự cố. Nhân viên H đã truy cập, không có phê duyệt, và quy định được tuân thủ.</p>
+<e>"Truy cập" ∧ ¬"Trực sự cố" → "Phê duyệt"</e><p>Không có phê duyệt, đã truy cập, nên H thuộc nhóm trực sự cố. Không suy ra được rằng mọi người trong nhóm trực đều truy cập, cũng không suy ra nhóm trực bị cấm xin phê duyệt.</p></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>"A unless B" không nói gì khi B xảy ra. Có B thì A vẫn có thể xảy ra.</li><li>"Khoản vay được duyệt chỉ khi có tài sản bảo đảm" không hứa rằng có tài sản bảo đảm thì được duyệt.</li><li>Quy định cấm "Nếu trượt kiểm tra X" chỉ có hiệu lực với đối tượng trượt X. Đối tượng đạt X không bị quy định này điều chỉnh.</li></ul></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Tam đoạn luận</h2>
+<h3>3.1. Bốn loại mệnh đề</h3>
+<figure><svg viewBox="0 0 640 132" width="97%"><g font-size="11" text-anchor="middle" stroke-width="1.3">
+<text x="80" y="14" font-weight="700" fill="#0f3f63">Mọi A là B</text><ellipse cx="80" cy="70" rx="62" ry="40" fill="#e7eff6" stroke="#1e5a86"/><circle cx="66" cy="74" r="22" fill="#bcd4e6" stroke="#0f3f63"/><text x="66" y="78">A</text><text x="116" y="66">B</text>
+<text x="240" y="14" font-weight="700" fill="#0f3f63">Không A nào là B</text><circle cx="205" cy="70" r="29" fill="#bcd4e6" stroke="#0f3f63"/><circle cx="275" cy="70" r="29" fill="#e7eff6" stroke="#1e5a86"/><text x="205" y="74">A</text><text x="275" y="74">B</text>
+<text x="400" y="14" font-weight="700" fill="#0f3f63">Một số A là B</text><circle cx="380" cy="70" r="34" fill="#bcd4e6" fill-opacity=".7" stroke="#0f3f63"/><circle cx="424" cy="70" r="34" fill="#e7eff6" fill-opacity=".7" stroke="#1e5a86"/><text x="364" y="74">A</text><text x="440" y="74">B</text><text x="402" y="75" font-weight="700" fill="#c0392b">x</text>
+<text x="560" y="14" font-weight="700" fill="#0f3f63">Một số A không là B</text><circle cx="540" cy="70" r="34" fill="#bcd4e6" fill-opacity=".7" stroke="#0f3f63"/><circle cx="584" cy="70" r="34" fill="#e7eff6" fill-opacity=".7" stroke="#1e5a86"/><text x="540" y="56">A</text><text x="600" y="74">B</text><text x="522" y="80" font-weight="700" fill="#c0392b">x</text>
+<text x="80" y="126" font-size="10">All A are B</text><text x="240" y="126" font-size="10">No A is B</text><text x="402" y="126" font-size="10">Some A are B</text><text x="562" y="126" font-size="10">Some A are not B</text></g></svg><figcaption>Hình 3.1. Dấu x là phần tử chắc chắn tồn tại.</figcaption></figure>
+<table class="small"><tr><th style="width:26%">Mệnh đề</th><th style="width:33%">Đổi chỗ A và B</th><th>Phủ định</th></tr>
+<tr><td>Mọi A là B</td><td>Không được</td><td>Một số A không là B</td></tr>
+<tr><td>Không A nào là B</td><td>Được: Không B nào là A</td><td>Một số A là B</td></tr>
+<tr><td>Một số A là B</td><td>Được: Một số B là A</td><td>Không A nào là B</td></tr>
+<tr><td>Một số A không là B</td><td>Không được</td><td>Mọi A là B</td></tr></table>
+<ul><li>"Some" nghĩa là ít nhất một, có thể là tất cả. "Some" không kéo theo "Some … not".</li><li>Phủ định của "Mọi" là "Có ít nhất một … không", không phải "Không có … nào".</li><li>Phủ định của "Mọi khoản vay có tài sản bảo đảm hoặc bảo lãnh" là "Có ít nhất một khoản vay thiếu <b>cả hai</b>".</li></ul>
+<h3>3.2. Kết hợp hai tiền đề</h3>
+<p>B là khái niệm xuất hiện ở cả hai tiền đề, gọi là trung từ (MIDDLE TERM).</p>
+<table class="small"><tr><th style="width:30%">Tiền đề 1</th><th style="width:30%">Tiền đề 2</th><th>Kết luận chắc chắn</th></tr>
+<tr><td>Mọi A là B</td><td>Mọi B là C</td><td>Mọi A là C</td></tr>
+<tr><td>Mọi A là B</td><td>Không B nào là C</td><td>Không A nào là C</td></tr>
+<tr><td>Một số A là B</td><td>Mọi B là C</td><td>Một số A là C</td></tr>
+<tr><td>Một số A là B</td><td>Không B nào là C</td><td>Một số A không là C</td></tr>
+<tr><td>Mọi A là B</td><td>Một số C không là B</td><td>Một số C không là A</td></tr>
+<tr><td>Mọi A là B</td><td><b>Một số</b> B là C</td><td>Không có kết luận về A và C</td></tr>
+<tr><td>Một số A là B</td><td><b>Một số</b> B là C</td><td>Không có kết luận về A và C</td></tr>
+<tr><td>Mọi A là B</td><td>Mọi C là B</td><td>Không có kết luận về A và C</td></tr>
+<tr><td>Không A nào là B</td><td>Không B nào là C</td><td>Không có kết luận về A và C</td></tr></table>
+<div class="box"><b class="t">Ba phép loại nhanh</b><ol><li>Hai tiền đề đều là "Một số" hoặc đều phủ định: Không có kết luận.</li><li>Có một tiền đề phủ định: Kết luận phải phủ định.</li><li>Có một tiền đề "Một số": Kết luận không thể là "Mọi" hay "Không … nào".</li></ol></div>
+<p>Ba phép này chỉ dùng để loại. Bộ "Mọi A là B, Một số B là C" qua được cả ba nhưng vẫn không có kết luận.</p>
+<h3>3.3. Đi theo một phần tử</h3>
+<p>Khi có từ ba tiền đề, lấy phần tử <i>x</i> từ câu "Một số" rồi ghi mọi thuộc tính mà <i>x</i> bắt buộc có.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Bốn tiền đề</b><ul><li>Một số nhà cung cấp mới đã ký hợp đồng khung.</li><li>Mọi nhà cung cấp ký hợp đồng khung đều có mã số thuế còn hiệu lực.</li><li>Không nhà cung cấp có mã số thuế còn hiệu lực nào nằm trong danh sách cảnh báo.</li><li>Mọi nhà cung cấp từng giao thiếu hàng đều nằm trong danh sách cảnh báo.</li></ul>
+<e>x: "Mới" ∧ "Hợp đồng khung" → "Mã số thuế" → ¬"Cảnh báo" → ¬"Giao thiếu"</e>
+<p>Kết luận: Một số nhà cung cấp mới chưa từng giao thiếu hàng. Kết luận "Không nhà cung cấp mới nào từng giao thiếu" là quá rộng, vì chỉ biết về <i>x</i>.</p></div>
+<h3>3.4. Dạng hai kết luận</h3>
+<p>Phương án "Hoặc I hoặc II" (EITHER I OR II FOLLOWS) đúng khi đủ ba điều kiện:</p>
+<ol><li>Từng kết luận riêng lẻ đều không suy ra được.</li><li>Hai kết luận cùng chủ ngữ và cùng vị ngữ.</li><li>Hai kết luận phủ định nhau: "Some" với "No", hoặc "All" với "Some … not".</li></ol>
+<table class="small"><tr><th style="width:38%">Phát biểu</th><th style="width:36%">Kết luận</th><th>Đáp án</th></tr>
+<tr><td>Mọi quỹ mở công bố giá trị tài sản ròng hằng ngày. Một số tổ chức công bố hằng ngày là quỹ hưu trí</td><td>I. Một số quỹ mở là quỹ hưu trí<br>II. Không quỹ mở nào là quỹ hưu trí</td><td>Hoặc I hoặc II: Đủ ba điều kiện</td></tr>
+<tr><td>Một số cố vấn là kế toán viên. Không kế toán viên nào là môi giới</td><td>I. Một số cố vấn không là môi giới<br>II. Một số môi giới là cố vấn</td><td>Chỉ I: I đã suy ra được, II không xác định</td></tr>
+<tr><td>Mọi hợp đồng quyền chọn là phái sinh. Không công cụ phái sinh nào là tiền gửi</td><td>I. Không quyền chọn nào là tiền gửi<br>II. Mọi phái sinh là quyền chọn</td><td>Chỉ I: II là mệnh đề đảo</td></tr></table>
+<h3>3.5. Câu "CANNOT be true" và lượng từ "Only"</h3>
+<div class="ex"><b class="t">Ví dụ 3.2. Danh mục cho vay ký quỹ</b><p>Chỉ những cổ phiếu niêm yết từ 6 tháng mới được cho vay ký quỹ. Không cổ phiếu mới lên sàn trong quý nào niêm yết từ 6 tháng.</p>
+<e>"Ký quỹ" → "Niêm yết từ 6 tháng" → ¬"Mới lên sàn"</e>
+<ul><li>Không thể đúng: Một số cổ phiếu mới lên sàn trong quý được cho vay ký quỹ.</li><li>Có thể đúng: Mọi cổ phiếu niêm yết từ 6 tháng đều được cho vay ký quỹ. "Only" không cấm điều này.</li></ul></div>
+<div class="box warn"><b class="t">Khi hình tròn dẫn đến sai</b><ul><li>Vẽ một hình rồi kết luận theo hình đó. Hình chỉ là một mô hình. Với "Some", phải vẽ thêm trường hợp ngược lại.</li><li>"Mọi A là B" theo logic hiện đại không khẳng định có A. Dạng hai kết luận thường ngầm giả định các nhóm đều có phần tử. Chỉ dùng giả định này khi đề hoặc lời giải mẫu cho phép.</li></ul></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Phát biểu đúng, phát biểu sai</h2>
+<h3>4.1. Biết trước số phát biểu đúng</h3>
+<ol><li>Tìm cặp mâu thuẫn (CONTRADICTORY PAIR): Hai câu phủ định nhau. Mỗi cặp luôn góp đúng một câu đúng.</li><li>Trừ phần của cặp khỏi tổng số câu đúng. Phần còn lại cho biết các câu khác đúng hay sai.</li><li>Tìm cặp kéo theo: Nếu S1 đúng làm S2 cũng đúng, mà đề chỉ cho một câu đúng, thì S1 sai.</li><li>Thay kết quả vào cả bốn câu và đếm lại.</li></ol>
+<table class="small"><tr><th style="width:45%">Phát biểu</th><th>Phủ định đúng</th></tr>
+<tr><td>Nếu P thì Q</td><td>P xảy ra <b>và</b> Q không xảy ra</td></tr>
+<tr><td>P chỉ khi Q</td><td>P xảy ra và Q không xảy ra</td></tr>
+<tr><td>P hoặc Q</td><td>Không P và không Q</td></tr>
+<tr><td>Cả P lẫn Q đều không</td><td>Có ít nhất một trong P, Q</td></tr>
+<tr><td>P và Q cùng loại</td><td>P và Q khác loại</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.1. Đúng một câu đúng</b><p>Đúng một trong bốn dự án A, B, C, D được cấp vốn. Trong bốn câu sau có đúng một câu đúng.</p>
+<p>S1: "B được cấp vốn." S2: "A không được cấp vốn." S3: "C hoặc D được cấp vốn." S4: "B không được cấp vốn."</p>
+<ul><li>S1 và S4 mâu thuẫn, nên câu đúng duy nhất nằm trong cặp này.</li><li>S2 và S3 đều sai. S2 sai nghĩa là A được cấp vốn.</li><li>Kiểm tra: A được cấp vốn thì S1 sai, S2 sai, S3 sai, S4 đúng. Phù hợp.</li></ul></div>
+<p>Câu điều kiện P → Q <b>đúng</b> khi P không xảy ra. Đây là lỗi phổ biến nhất trong dạng này. Câu "Nếu quỹ mua X thì mua Y" vẫn đúng khi quỹ không mua X.</p>
+<h3>4.2. Người nói thật, người nói dối</h3>
+<p>Mỗi người có một loại cố định: Người nói thật (TRUTH-TELLER) có câu đúng, người nói dối (LIAR) có câu sai. Giả định về một người phải cho kết quả khớp với chính câu người đó nói.</p>
+<div class="ex"><b class="t">Ví dụ 4.2. Ba kiểm soát viên</b><p>Dũng: "Hoa nói dối." Hoa: "Kiên nói dối." Kiên: "Dũng và Hoa đều nói dối."</p>
+<table class="small"><tr><th>Giả sử</th><th>Hệ quả</th><th>Kiểm câu của Kiên</th><th>Kết quả</th></tr>
+<tr><td>Dũng thật</td><td>Hoa dối, nên Kiên thật</td><td>"Dũng và Hoa đều dối" là sai, Kiên lại nói thật</td><td>Mâu thuẫn</td></tr>
+<tr><td>Dũng dối</td><td>Hoa thật, nên Kiên dối</td><td>Câu sai, Kiên nói dối</td><td><b>Phù hợp</b></td></tr></table>
+<p>Kết luận: Chỉ Hoa nói thật.</p></div>
+<h4>Điểm bắt đầu tốt nhất</h4>
+<ul><li>Câu "Cả hai người kia đều nói dối": Giả sử người này nói thật thì biết ngay loại của cả ba.</li><li>Câu "X và tôi cùng loại": Nếu người nói là thật thì X thật, nếu người nói là dối thì X khác loại, tức X cũng thật. Vậy X <b>luôn</b> nói thật.</li><li>Câu "X và tôi khác loại": Lập luận tương tự, X luôn nói dối.</li><li>Không ai có thể nói "Tôi nói dối". Phương án dẫn tới câu này bị loại.</li></ul>
+<h3>4.3. Câu đếm số người nói thật</h3>
+<p>Gọi <i>k</i> là số người nói thật. Thử từng giá trị <i>k</i>, đếm số câu đúng tương ứng và giữ giá trị khớp.</p>
+<div class="ex"><b class="t">Ví dụ 4.3. Bốn câu đếm</b><p>An: "Đúng một người nói dối." Bảo: "Đúng hai người nói dối." Chi: "Đúng ba người nói dối." Duy: "Cả bốn đều nói dối."</p>
+<p>Bốn câu loại trừ nhau nên có nhiều nhất một câu đúng, tức có ít nhất ba người nói dối. Bốn người cùng nói dối thì câu của Duy đúng, mâu thuẫn. Vậy có ba người nói dối và chỉ Chi nói thật.</p></div>
+<h3>4.4. Bảng thủ phạm</h3>
+<p>Khi đề hỏi ai làm và mỗi người nói một câu, lập bảng: Mỗi dòng là một nghi phạm, mỗi cột là một phát biểu. Bảng cho đáp án với mọi số câu đúng mà đề đặt ra.</p>
+<div class="ex"><b class="t">Ví dụ 4.4. Ai xóa nhầm tệp đối chiếu</b><p>Đúng một trong bốn người M, N, P, Q xóa tệp. M: "Không phải tôi." N: "Q làm." P: "M hoặc N làm." Q: "N nói sai."</p>
+<table class="small"><tr><th>Nếu người xóa là</th><th class="c">M nói</th><th class="c">N nói</th><th class="c">P nói</th><th class="c">Q nói</th><th class="c">Số câu đúng</th></tr>
+<tr><td>M</td><td class="c">Sai</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">Đúng</td><td class="c">2</td></tr>
+<tr><td>N</td><td class="c">Đúng</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">Đúng</td><td class="c"><b>3</b></td></tr>
+<tr><td>P</td><td class="c">Đúng</td><td class="c">Sai</td><td class="c">Sai</td><td class="c">Đúng</td><td class="c">2</td></tr>
+<tr><td>Q</td><td class="c">Đúng</td><td class="c">Đúng</td><td class="c">Sai</td><td class="c">Sai</td><td class="c">2</td></tr></table>
+<p>Đề cho "Đúng ba câu đúng" thì người xóa là N. Đề cho "Đúng hai câu đúng" thì chưa xác định được, còn M, P, Q.</p></div>
+<h3>4.5. Vừa tìm loại người, vừa tìm thủ phạm</h3>
+<p>Một câu gồm hai vế nối bằng "Và" chỉ đúng khi cả hai vế đúng. Người nói dối chỉ cần <b>một vế sai</b>. Vì vậy khi giả sử một người nói dối, phải tách trường hợp vế nào sai, không được phủ định cả hai vế.</p>
+<table class="small"><tr><th style="width:42%">Câu của người nói</th><th style="width:26%">Nếu nói thật</th><th>Nếu nói dối</th></tr>
+<tr><td>"Tôi không làm, và B nói thật"</td><td>Tôi vô can, B thật</td><td>Tôi làm, hoặc B dối, hoặc cả hai</td></tr>
+<tr><td>"C làm, hoặc A nói dối"</td><td>Có ít nhất một vế đúng</td><td>C không làm và A nói thật</td></tr></table>
+<p>Nên giả sử người có câu nối bằng "Và" nói thật, hoặc người có câu nối bằng "Hoặc" nói dối. Hai giả định này cho nhiều thông tin nhất.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Liệt kê mô hình</h2>
+<h3>5.1. Khi nào liệt kê</h3>
+<p>Từ ba đến bốn biến có, không và nhiều điều kiện "Khi và chỉ khi", "Trừ khi": Liệt kê nhanh hơn nối chuỗi. Bắt đầu từ điều kiện chia đôi, ví dụ "A khi và chỉ khi không B", rồi điền các biến còn lại.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Bốn dự án</b><p>(1) A được duyệt khi và chỉ khi B không được duyệt. (2) C được duyệt, trừ khi D được duyệt. (3) B chỉ được duyệt nếu D được duyệt. (4) Nếu A và C được duyệt thì D được duyệt.</p>
+<table class="small"><tr><th>Nhánh</th><th>Suy ra</th><th>Mô hình hợp lệ</th></tr>
+<tr><td>Có A, không B</td><td>Nếu có C thì có D theo (4). Nếu không C thì có D theo (2). Vậy D luôn có</td><td>{A, D}, {A, C, D}</td></tr>
+<tr><td>Có B, không A</td><td>Có D theo (3). C tự do</td><td>{B, D}, {B, C, D}</td></tr></table>
+<ul><li>Chắc chắn đúng: D được duyệt.</li><li>Có thể đúng: Đúng hai dự án được duyệt.</li><li>Không thể đúng: C được duyệt mà D không được duyệt.</li></ul></div>
+<p>"C trừ khi D" vẫn cho phép có cả C và D. Mô hình {A, C, D} chứng minh điều này.</p>
+<h3>5.2. Phản chứng cho câu "Must be true"</h3>
+<p>Để kiểm một phương án, giả sử phương án sai và tìm mâu thuẫn. Ở Ví dụ 5.1, giả sử không có D: (2) buộc có C, (3) buộc không B, (1) buộc có A, (4) buộc có D. Mâu thuẫn, vậy D chắc chắn được duyệt. Cách này không cần liệt kê đủ bốn mô hình.</p>
+<h3>5.3. Quy tắc xét duyệt theo thứ tự</h3>
+<p>Một số câu suy luận cho bảng khách hàng và bộ quy tắc "Nếu không, xét tiếp". Đi từ quy tắc 1, dừng ở quy tắc đầu tiên khớp, kiểm "Trừ khi" ngay trong quy tắc đó trước khi chuyển sang quy tắc sau.</p>
+<div class="ex"><b class="t">Ví dụ 5.2. Hồ sơ vay tiêu dùng</b><p>Quy tắc 1: Điểm dưới 620 thì từ chối. Quy tắc 2: Nếu không, tỷ lệ nợ trên thu nhập trên 45 % thì chuyển hội đồng, trừ khi có người bảo lãnh thì duyệt có điều kiện. Quy tắc 3: Còn lại thì duyệt.</p>
+<table class="small"><tr><th>Khách</th><th class="n">Điểm</th><th class="n">Nợ / Thu nhập</th><th>Bảo lãnh</th><th>Kết quả</th></tr>
+<tr><td>U</td><td class="n">610</td><td class="n">20 %</td><td>Có</td><td>Từ chối theo quy tắc 1, bảo lãnh không có tác dụng</td></tr>
+<tr><td>V</td><td class="n">620</td><td class="n">52 %</td><td>Không</td><td>Chuyển hội đồng</td></tr>
+<tr><td>W</td><td class="n">700</td><td class="n">52 %</td><td>Có</td><td>Duyệt có điều kiện</td></tr>
+<tr><td>Y</td><td class="n">640</td><td class="n">45 %</td><td>Không</td><td>Duyệt, vì 45 % không "trên 45 %"</td></tr></table></div>
+<h3>5.4. Khi đường tắt thất bại</h3>
+<table class="small"><tr><th style="width:34%">Đường tắt</th><th>Không dùng được khi</th><th style="width:30%">Thay bằng</th></tr>
+<tr><td>Nối chuỗi mũi tên</td><td>Đầu mũi tên có "Và", mới biết một vế</td><td>Xét hai trường hợp của vế còn lại</td></tr>
+<tr><td>Cặp mâu thuẫn</td><td>Không có hai câu phủ định nhau hoàn toàn</td><td>Bảng thủ phạm</td></tr>
+<tr><td>Hình tròn</td><td>Từ bốn nhóm trở lên</td><td>Đi theo một phần tử</td></tr>
+<tr><td>Liệt kê mô hình</td><td>Từ năm biến trở lên</td><td>Phản chứng trên từng phương án</td></tr></table>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Quy chế công cụ AI của Minh An</h2>
+<p class="lead">Công ty Chứng khoán Minh An là công ty giả định. Mọi mục dùng cùng năm quy định dưới đây.</p>
+<h3>C.1. Dữ liệu và mã hóa</h3>
+<table class="small"><tr><th style="width:5%">QĐ</th><th>Nội dung</th><th style="width:36%">Mũi tên</th></tr>
+<tr><td>1</td><td>Công cụ chỉ được vận hành nếu đã qua kiểm thử bảo mật</td><td>Vận hành → Bảo mật</td></tr>
+<tr><td>2</td><td>Công cụ dùng dữ liệu khách hàng phải có đánh giá tác động, trừ khi dữ liệu đã ẩn danh</td><td>Dữ liệu KH và ¬Ẩn danh → Đánh giá</td></tr>
+<tr><td>3</td><td>Không công cụ nào bị gắn cờ rủi ro cao được vận hành nếu thiếu chữ ký của Giám đốc Rủi ro</td><td>Vận hành và Cờ → Chữ ký</td></tr>
+<tr><td>4</td><td>Giám đốc Rủi ro chỉ ký nếu đã có đánh giá tác động</td><td>Chữ ký → Đánh giá</td></tr>
+<tr><td>5</td><td>Mọi công cụ của bên thứ ba đều bị gắn cờ rủi ro cao</td><td>Bên thứ ba → Cờ</td></tr></table>
+<h3>C.2. Công cụ X: Đi xuôi</h3>
+<p>X do bên thứ ba cung cấp và đang vận hành. Quy chế được tuân thủ.</p>
+<figure data-flow="Bên thứ ba|sự thật đã cho > Cờ rủi ro cao|QĐ 5 > Chữ ký|QĐ 3, vì đang vận hành > Đánh giá tác động|QĐ 4"><figcaption>Hình C.1. Chuỗi suy luận của X. Kiểm thử bảo mật suy ra riêng từ QĐ 1.</figcaption></figure>
+<p>Chắc chắn đúng: X có đủ bốn yếu tố cờ, chữ ký, đánh giá tác động, kiểm thử bảo mật. Không xác định: X có dùng dữ liệu khách hàng hay không.</p>
+<h3>C.3. Công cụ Y: Đi ngược</h3>
+<p>Y đang vận hành, dùng dữ liệu khách hàng, chưa có đánh giá tác động.</p>
+<ol><li>Không có đánh giá, nên không có chữ ký (phản đảo QĐ 4).</li><li>Đang vận hành mà không có chữ ký, nên không bị gắn cờ (QĐ 3).</li><li>Không bị gắn cờ, nên không phải của bên thứ ba (phản đảo QĐ 5).</li><li>Dùng dữ liệu khách hàng mà không có đánh giá, nên dữ liệu đã ẩn danh (QĐ 2).</li></ol>
+<h3>C.4. Kết luận cho cả nhóm công cụ</h3>
+<p>Thêm dữ kiện: Một số công cụ của phòng Phân tích do bên thứ ba cung cấp và đang vận hành.</p>
+<table class="small"><tr><th>Kết luận</th><th style="width:20%">Mức</th><th>Lý do</th></tr>
+<tr><td>Một số công cụ của phòng Phân tích có đánh giá tác động</td><td>Chắc chắn đúng</td><td>Lấy một công cụ từ "Một số", đi theo Hình C.1</td></tr>
+<tr><td>Mọi công cụ của phòng Phân tích bị gắn cờ</td><td>Không xác định</td><td>Mở rộng "Một số" thành "Mọi"</td></tr>
+<tr><td>Công cụ có đánh giá tác động đều được Giám đốc Rủi ro ký</td><td>Không xác định</td><td>Mệnh đề đảo của QĐ 4</td></tr>
+<tr><td>Một công cụ bên thứ ba đang vận hành mà chưa có đánh giá</td><td>Chắc chắn sai</td><td>Trái chuỗi QĐ 5, 3, 4</td></tr></table>
+<h3>C.5. Tìm người tắt lớp ẩn danh</h3>
+<p>Lớp ẩn danh của Y bị tắt nhầm. Đúng một trong bốn người Lâm, My, Nam, Oanh đã tắt và có đúng một câu sai.</p>
+<p>Lâm: "My tắt." My: "Không phải tôi." Nam: "My hoặc Oanh tắt." Oanh: "Không phải tôi."</p>
+<ul><li>Câu của Lâm và My phủ định nhau, nên câu sai duy nhất nằm trong cặp này.</li><li>Nam và Oanh nói đúng: Người tắt là My hoặc Oanh, và không phải Oanh.</li><li>Kết luận: My tắt. Câu sai duy nhất là câu của My.</li></ul>
+<h3>C.6. Chọn công cụ cho quý sau</h3>
+<p>Bốn công cụ P, Q, R, S. (a) Triển khai ít nhất một trong P và Q. (b) P chỉ được triển khai nếu có S. (c) R được triển khai, trừ khi có Q. (d) Không triển khai đồng thời R và S.</p>
+<table class="small"><tr><th style="width:18%">Nhánh</th><th>Suy ra</th><th style="width:33%">Mô hình</th></tr>
+<tr><td>Không có Q</td><td>(a) có P, (b) có S, (c) có R, trái (d)</td><td>Không có</td></tr>
+<tr><td>Có Q</td><td>(c) thỏa. Còn (b) và (d)</td><td>{Q}, {Q, R}, {Q, S}, {P, Q, S}</td></tr></table>
+<p>Q chắc chắn được triển khai. P và R không thể cùng triển khai, dù không quy định nào nhắc trực tiếp cặp này: P kéo theo S, S loại R.</p>
+<h3>C.7. Tình huống thay đổi: Sửa một từ trong QĐ 4</h3>
+<p>Dự thảo mới viết "Giám đốc Rủi ro ký nếu đã có đánh giá tác động", bỏ chữ "chỉ". Mũi tên đổi chiều thành Đánh giá → Chữ ký.</p>
+<table class="small"><tr><th style="width:27%">Kết luận cũ</th><th style="width:20%">Theo dự thảo</th><th>Lý do</th></tr>
+<tr><td>X có đánh giá tác động</td><td>Mất hiệu lực</td><td>Có chữ ký không còn kéo theo có đánh giá</td></tr>
+<tr><td>Y không của bên thứ ba</td><td>Mất hiệu lực</td><td>Không có đánh giá không còn kéo theo thiếu chữ ký</td></tr>
+<tr><td>Dữ liệu của Y đã ẩn danh</td><td>Giữ nguyên</td><td>Chỉ dựa vào QĐ 2</td></tr></table>
+<div class="box"><b class="t">Đề xuất cho Ban Tổng Giám đốc</b><ol><li>Giữ chữ "chỉ" trong QĐ 4. Bỏ chữ này thì công cụ rủi ro cao có thể vận hành khi chưa có đánh giá tác động.</li><li>Kiểm tra lại Y ngay: Lớp ẩn danh bị tắt nên Y đang vi phạm QĐ 2.</li><li>Ghi rõ trong QĐ 2 rằng mất ẩn danh thì phải dừng công cụ, vì quy chế hiện chưa nêu bước xử lý.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:33%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>A only if B</td><td>A → B. Điều kiện cần đứng sau "Only if"</td></tr>
+<tr><td>A unless B</td><td>¬B → A. Có B thì không kết luận được về A</td></tr>
+<tr><td>Only A are B</td><td>B → A</td></tr>
+<tr><td>Phản đảo</td><td>A → B tương đương ¬B → ¬A. Mệnh đề đảo và nghịch không suy ra</td></tr>
+<tr><td>De Morgan</td><td>¬(A ∧ B) = ¬A ∨ ¬B; ¬(A ∨ B) = ¬A ∧ ¬B</td></tr>
+<tr><td>Điều kiện lồng</td><td>A → (B → C) tương đương (A ∧ B) → C</td></tr>
+<tr><td>Phủ định "Mọi A là B"</td><td>Một số A không là B</td></tr>
+<tr><td>Phủ định "Nếu P thì Q"</td><td>P và ¬Q</td></tr>
+<tr><td>Một số A là B, Mọi B là C</td><td>Một số A là C</td></tr>
+<tr><td>Một số A là B, Không B nào là C</td><td>Một số A không là C</td></tr>
+<tr><td>Mọi A là B, Một số B là C</td><td>Không có kết luận về A và C</td></tr>
+<tr><td>Hoặc I hoặc II</td><td>Cả hai không suy ra riêng, cùng chủ ngữ và vị ngữ, phủ định nhau</td></tr>
+<tr><td>Cặp mâu thuẫn</td><td>Luôn có đúng một câu đúng, một câu sai</td></tr>
+<tr><td>"X và tôi cùng loại"</td><td>X luôn nói thật</td></tr>
+<tr><td>Câu có "Và" của người nói dối</td><td>Chỉ cần một vế sai</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 15 phút.</p>
+<ol class="quiz">
+<li>A trade is settled only if both legs are confirmed. Trade T has not been settled. What must be true? A. At least one leg is unconfirmed · B. Both legs are confirmed · C. Nothing about the confirmations can be concluded · D. Trade T will fail.</li>
+<li>Unless the client objects, the annual fee is charged. The fee was not charged. What must be true? A. The client objected · B. The client did not object · C. The fee was waived by a manager · D. Nothing can be concluded.</li>
+<li>No research note is released without a second review. Some notes on banks were released. What must be true? A. All notes on banks were reviewed twice · B. Some notes on banks had a second review · C. Every reviewed note was released · D. Some notes on banks were not released.</li>
+<li>Mọi chứng quyền là công cụ phái sinh. Một số công cụ phái sinh kém thanh khoản. I. Một số chứng quyền kém thanh khoản. II. Không chứng quyền nào kém thanh khoản. A. Chỉ I · B. Chỉ II · C. Hoặc I hoặc II · D. Không kết luận nào.</li>
+<li>Some traders are members. No member is a contractor. I. Some traders are not contractors. II. Some contractors are traders. A. Only I · B. Only II · C. Either I or II · D. Both.</li>
+<li>Câu "Mọi chi nhánh đều đạt chỉ tiêu lợi nhuận hoặc chỉ tiêu huy động" là sai. Điều chắc chắn đúng: A. Không chi nhánh nào đạt chỉ tiêu · B. Có chi nhánh đạt đúng một chỉ tiêu · C. Có chi nhánh không đạt cả hai · D. Mọi chi nhánh trượt ít nhất một chỉ tiêu.</li>
+<li>Nếu doanh thu giảm hoặc nợ xấu tăng thì hạn mức bị cắt. Hạn mức chỉ bị cắt nếu Hội đồng họp. Hội đồng không họp. Điều chắc chắn đúng: A. Doanh thu không giảm và nợ xấu không tăng · B. Doanh thu không giảm hoặc nợ xấu không tăng, chưa rõ cả hai · C. Hạn mức được tăng · D. Nợ xấu giảm.</li>
+<li>Nếu hợp đồng có điều khoản phạt, thì nếu giao trễ, bên bán phải bồi thường. Bên bán giao trễ và không phải bồi thường. Điều chắc chắn đúng: A. Hợp đồng có điều khoản phạt · B. Hợp đồng không có điều khoản phạt · C. Bên bán vi phạm hợp đồng · D. Không kết luận được.</li>
+<li>Bản gốc nằm trong đúng một trong ba két. Két 1 ghi "Bản gốc ở đây". Két 2 ghi "Bản gốc không ở đây". Két 3 ghi "Bản gốc không ở két 1". Đúng một câu đúng. Bản gốc ở: A. Két 1 · B. Két 2 · C. Két 3 · D. Không xác định.</li>
+<li>Mỗi người luôn nói thật hoặc luôn nói dối. Mai: "Nam nói dối." Nam: "Mai và Oanh cùng loại." Oanh: "Nam nói thật." A. Chỉ Mai nói thật · B. Chỉ Nam nói thật · C. Mai và Oanh nói thật · D. Cả ba nói dối.</li>
+<li>Only rated bonds are included in the index. No private placement is rated. Which CANNOT be true? A. Some rated bonds are not in the index · B. Every rated bond is in the index · C. Some private placements are in the index · D. No private placement is in the index.</li>
+<li>Đúng một trong hai thương vụ K, L được duyệt. M được duyệt, trừ khi K được duyệt. L chỉ được duyệt nếu N được duyệt. Điều có thể đúng: A. L được duyệt, M không · B. Cả K và M đều không được duyệt · C. Đúng một thương vụ được duyệt · D. L được duyệt, N không.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>C</td><td>Settled → Confirmed. Biết ¬Settled là vế nghịch, không suy ra gì</td></tr>
+<tr><td>2</td><td>A</td><td>¬Phản đối → Thu phí. Phản đảo: ¬Thu phí → Phản đối</td></tr>
+<tr><td>3</td><td>B</td><td>Released → Reviewed, áp dụng cho các báo cáo trong câu "Some"</td></tr>
+<tr><td>4</td><td>C</td><td>Trung từ "Phái sinh" chỉ khớp một phần. I và II phủ định nhau</td></tr>
+<tr><td>5</td><td>A</td><td>"Some" đi qua "No" cho "Some … not". II không xác định</td></tr>
+<tr><td>6</td><td>C</td><td>De Morgan: Có ít nhất một chi nhánh trượt cả hai</td></tr>
+<tr><td>7</td><td>A</td><td>Không họp, không cắt, ¬(Giảm ∨ Tăng) là cả hai đều không</td></tr>
+<tr><td>8</td><td>B</td><td>Có giao trễ, không có bồi thường, nên thiếu điều kiện còn lại</td></tr>
+<tr><td>9</td><td>B</td><td>Két 1 và Két 3 mâu thuẫn, nên câu của Két 2 sai</td></tr>
+<tr><td>10</td><td>A</td><td>Nam thật thì Mai dối, Oanh dối, nhưng câu của Oanh lại đúng. Vậy Nam dối, Mai thật, Oanh dối</td></tr>
+<tr><td>11</td><td>C</td><td>Index → Rated → ¬Private placement</td></tr>
+<tr><td>12</td><td>C</td><td>Mô hình {K}. Có L thì không K, nên có M và có N, loại A, B, D</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Suy luận diễn dịch|mô hình · mũi tên · phản đảo;Loại câu hỏi|Must: đúng mọi mô hình|Cannot: sai mọi mô hình;Câu điều kiện|Only if: điều kiện cần|Unless: if not;Tam đoạn luận|lấy phần tử từ câu Some|Some với Some: không kết luận;Kết hợp|De Morgan đổi Và, Hoặc|lồng nhau: gộp bằng Và;Đúng, sai|cặp mâu thuẫn rồi đếm|bảng thủ phạm;Liệt kê|chia đôi theo khi và chỉ khi|phản chứng cho Must"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

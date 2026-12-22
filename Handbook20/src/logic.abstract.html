@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Suy luận trừu tượng và không gian</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{font-size:11.1pt;line-height:1.4}table{font-size:10.3pt}th,td{padding:2.2pt 6pt}h3{margin:11pt 0 4pt}
+.toc>ol{columns:2;column-gap:14pt}.toc .c{margin:0 0 5pt}
+.cs{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.cs+.cs{margin-top:6px}
+.c1{text-align:center;font-size:9.4pt;color:#3e5a55;line-height:1.2}.c1 svg{display:block;border:1px solid #1e5a86;background:#fff;border-radius:3px;margin:0 auto 2px}.c1.q svg{background:#fff6e8;border-color:#d08a1d}.c1.a svg{border:2px solid #5f8a3a;background:#f7faf4}.c1.o svg{border-color:#9ab}
+.gr{display:grid;grid-template-columns:repeat(3,auto);gap:4px;justify-content:center}.gw{display:flex;justify-content:center;align-items:center;gap:26px}.gw .cs{max-width:150px;margin:0}.gw .n5{max-width:226px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:6pt 12pt}.qs>div{border:1px solid #d5dfe6;border-radius:5pt;padding:5pt 7pt;break-inside:avoid;font-size:10pt}.qs figure.fig{margin:4pt 0 0}.qs .gw{gap:12px}.qs .gw .cs{max-width:110px}
+td.s,th.s{text-align:center}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY LOGIC</div>
+<h1>Suy luận trừu tượng<br>và không gian</h1>
+<div class="en">ABSTRACT &amp; SPATIAL REASONING</div>
+<p style="margin-top:18pt;max-width:122mm">Sách đổi hình thành số: số cạnh, góc, vị trí, màu. Khi đã thành số, dãy hình và ma trận được giải bằng phép cộng có quay vòng thay vì cảm giác. Phần sau xử lý hình số, khối lập phương, hình chiếu và hình trải. Master Case nối năm bảng hình thành một chuỗi suy luận.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> dãy hình, chuyển động của chấm, xoay và lật gương, chu kỳ lồng nhau, ma trận 3 × 3, chồng hình, tìm hình khác loại, hình chứa số, đếm khối, hình chiếu, xoay khối, gấp hình trải.</p>
+<p><b>Hình vẽ, ví dụ và câu luyện:</b> do handbook tự đặt, không lấy từ đề của đơn vị nào.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tách một hình thành từng lớp thuộc tính và ghi mỗi lớp bằng một dãy số ngắn.</li>
+<li>Phân biệt phép xoay với phép lật gương bằng góc và bằng chiều vòng.</li>
+<li>Chọn đúng quy luật ma trận: đủ bộ ba, số học, biến đổi hoặc chồng hình, và kiểm chứng bằng hàng thứ hai.</li>
+<li>Đếm khối bị che, vẽ hình chiếu, nhận ra khối đã xoay và khối gấp được từ hình trải.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Đổi hình thành số</a></li>
+<li class="c"><a href="#c2">Chương 2. Dãy hình theo số lượng và số cạnh</a></li>
+<li class="c"><a href="#c3">Chương 3. Chuyển động của chấm</a></li>
+<li class="c"><a href="#c4">Chương 4. Xoay và lật gương</a></li>
+<li class="c"><a href="#c5">Chương 5. Chu kỳ lồng nhau và quy tắc điều kiện</a></li>
+<li class="c"><a href="#c6">Chương 6. Ma trận 3 × 3</a></li>
+<li class="c"><a href="#c7">Chương 7. Ma trận chồng hình</a></li>
+<li class="c"><a href="#c8">Chương 8. Tìm hình khác loại</a></li>
+<li class="c"><a href="#c9">Chương 9. Hình chứa số</a></li>
+<li class="c"><a href="#c10">Chương 10. Khối lập phương và hình trải</a></li>
+<li class="c"><a href="#cc">Master Case. Năm bảng kiểm soát</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Đổi hình thành số</h2>
+<h3>1.1. Quy trình cho mọi câu hình</h3>
+<figure data-flow="1. Tách lớp|mỗi vật, mỗi thuộc tính một dòng > 2. Mã hóa|cạnh, góc, vị trí, màu thành số > 3. Tìm quy luật|bắt đầu từ lớp dễ nhất > 4. Loại phương án|gạch ngay sau mỗi lớp > 5. Kiểm chứng|thử trên mọi ô đã cho"><figcaption>Hình 1.1. Loại phương án sau từng lớp, thường chỉ cần hai lớp là còn một đáp án.</figcaption></figure>
+<h3>1.2. Bộ mã dùng trong toàn sách</h3>
+<figure data-row="tri.w|sq.w|dia.w|pent.w|hex.w|cir.w|star.ws60" data-w="62" data-lab="3 cạnh|4 cạnh|4 cạnh|5 cạnh|6 cạnh|0 cạnh|5 cánh"><figcaption>Hình 1.2. Hình thoi và hình vuông cùng có 4 cạnh. Hình tròn không tính vào tổng số cạnh.</figcaption></figure>
+<figure data-row="arrow.kr0|arrow.kr45|arrow.kr90|arrow.kr135|arrow.kr180|arrow.kr225|arrow.kr270|arrow.kr315" data-w="56" data-lab="0°|45°|90°|135°|180°|225°|270°|315°"><figcaption>Hình 1.3. Góc tính theo chiều kim đồng hồ, 0° là chỉ lên. Vượt 360° thì trừ 360°.</figcaption></figure>
+<figure data-row="g3 txt@TL=0 txt@TR=1 txt@BR=2 txt@BL=3|g3 txt@TL=0 txt@TC=1 txt@TR=2 txt@MR=3 txt@BR=4 txt@BC=5 txt@BL=6 txt@ML=7|g3 txt@TL=1 txt@TC=2 txt@TR=3 txt@ML=4 txt@C=5 txt@MR=6 txt@BL=7 txt@BC=8 txt@BR=9" data-w="92" data-lab="Bốn góc: quay vòng 4|Viền: quay vòng 8|Thứ tự đọc: quay vòng 9"><figcaption>Hình 1.4. Ba cách đánh số vị trí. Chọn cách làm cho bước nhảy đều nhau.</figcaption></figure>
+<h3>1.3. Phép cộng có quay vòng</h3>
+<e>"Vị trí mới" = ("Vị trí cũ" + "Bước") " mod " m</e>
+<p class="vars"><i>m</i>: số vị trí trên quỹ đạo; mod: phần dư khi chia. Viền có <i>m</i> = 8: từ vị trí 6 đi 5 bước là 11 mod 8 = 3. Đi lùi 1 bằng tiến 7. Với thứ tự đọc 1 đến 9, dư 0 đọc là 9.</p>
+<h3>1.4. Thứ tự quét thuộc tính</h3>
+<table class="small"><tr><th style="width:22%">Lớp</th><th>Ghi ra giấy</th><th>Ví dụ mã</th></tr>
+<tr><td>Số lượng, số cạnh</td><td>Đếm từng màu riêng, cộng số cạnh</td><td>3, 4, 5 · tổng 7, 9, 11</td></tr>
+<tr><td>Màu</td><td>Đ (đen), X (xám), T (trắng)</td><td>Đ, T, Đ, T</td></tr>
+<tr><td>Góc</td><td>Bội số của 45°</td><td>0, 135, 270, 45</td></tr>
+<tr><td>Vị trí</td><td>Số trên góc, viền hoặc lưới</td><td>0, 3, 6, 1</td></tr>
+<tr><td>Kích thước</td><td>Nhỏ, vừa, lớn</td><td>1, 2, 3</td></tr>
+<tr><td>Quan hệ trong ô</td><td>Vật nào chỉ vào vật nào, trong hay ngoài</td><td>Mũi tên chỉ vào hình đen</td></tr></table>
+<h3>1.5. Cụm từ tiếng Anh trong đề</h3>
+<table class="small"><tr><th style="width:47%">Cụm từ</th><th>Yêu cầu</th></tr>
+<tr><td>Which figure completes the sequence / the matrix?</td><td>Tìm hình còn thiếu của dãy hoặc ma trận</td></tr>
+<tr><td>Which figure does <b>not belong</b> with the others?</td><td>Tìm hình khác loại</td></tr>
+<tr><td>Each figure follows the same rule</td><td>Quy luật nằm trong từng hình, không nằm giữa các hình</td></tr>
+<tr><td>seen from directly above · left-hand side faces</td><td>Nhìn từ trên · nhìn thẳng vào các mặt bên trái</td></tr>
+<tr><td>may be shown turned round, but not flipped over</td><td>Được xoay, không được lật gương</td></tr>
+<tr><td>the only hidden cubes are those needed to support</td><td>Khối bị che chỉ gồm khối đỡ bên dưới</td></tr>
+<tr><td>cannot be seen at all · face to face</td><td>Không lộ mặt nào · chạm nhau cả mặt</td></tr>
+<tr><td>net · folded · opposite face</td><td>Hình trải · gấp lại · mặt đối diện</td></tr>
+<tr><td>clockwise · anticlockwise</td><td>Theo chiều · ngược chiều kim đồng hồ</td></tr></table>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Dãy hình theo số lượng và số cạnh</h2>
+<h3>2.1. Tăng, giảm và con lắc (BOUNCE)</h3>
+<p>Dãy con lắc đi tới biên rồi quay lại theo đường cũ: 3, 4, 5, 6, 5, 4. Dãy quay vòng thì nhảy về đầu: 3, 4, 5, 6, 3, 4. Số đứng ngay sau giá trị lớn nhất quyết định loại nào.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Số cạnh con lắc, màu chu kỳ hai</b>
+<figure id="f21" data-row="hex.k|pent.g|sq.k|tri.g|sq.k|?" data-opts="pent.k|pent.g|hex.g|tri.g|sq.g"><figcaption>Hình 2.1. Đáp án B.</figcaption></figure>
+<p>Số cạnh 6, 5, 4, 3, 4: đã quay đầu ở 3, tiếp theo 5. Màu Đ, X, Đ, X, Đ, tiếp theo xám.</p></div>
+<h3>2.2. Tổng số cạnh</h3>
+<p>Các ô chứa hình lộn xộn, số lượng hình không đều: cộng số cạnh của cả ô.</p>
+<div class="ex"><b class="t">Ví dụ 2.2</b>
+<figure id="f22" data-row="tri.w@28,50s40 sq.w@72,50s36|sq.w@28,50s36 pent.w@72,50s40|pent.w@28,50s40 hex.w@72,50s40|tri.w@28,30s36 sq.w@72,30s32 hex.w@50,72s38|?" data-opts="hex.w@28,50s40 hex.w@72,50s40|sq.w@28,30s32 sq.w@72,30s32 hex.w@50,72s38|pent.w@28,30s36 pent.w@72,30s36 pent.w@50,72s36|hex.w@28,30s36 hex.w@72,30s36 sq.w@50,72s32"><figcaption>Hình 2.2. Đáp án C.</figcaption></figure>
+<p>Tổng cạnh 7, 9, 11, 13, tiếp theo 15. Bốn phương án có tổng 12, 14, 15, 16.</p></div>
+<h3>2.3. Hai bộ đếm nối nhau (ODOMETER)</h3>
+<p>Hình bên phải tăng một cạnh mỗi bước. Khi nó quay vòng từ 6 về 3, hình bên trái mới tăng một cạnh, giống đồng hồ công tơ mét. Dấu hiệu: một hình đứng yên nhiều bước rồi đổi đúng lúc hình kia quay về đầu.</p>
+<figure id="f23" data-row="tri.w@28,50s42 pent.w@72,50s42|tri.w@28,50s42 hex.w@72,50s42|sq.w@28,50s36 tri.w@72,50s42|sq.w@28,50s36 sq.w@72,50s36|sq.w@28,50s36 pent.w@72,50s42|*sq.w@28,50s36 hex.w@72,50s42" data-lab="3 – 5|3 – 6|4 – 3|4 – 4|4 – 5|4 – 6"><figcaption>Hình 2.3. Ô thứ sáu là đáp án. Ô thứ bảy sẽ là 5 – 3.</figcaption></figure>
+<h3>2.4. Mã nhị phân (BINARY CODE)</h3>
+<p>Một hàng chấm đen trắng mà số chấm đen không có quy luật thì gán trọng số 8, 4, 2, 1 từ trái sang phải, đen là có, trắng là không.</p>
+<figure id="f24" data-row="cir.w@14,50s20 cir.w@38,50s20 cir.k@62,50s20 cir.w@86,50s20|cir.w@14,50s20 cir.k@38,50s20 cir.w@62,50s20 cir.k@86,50s20|cir.k@14,50s20 cir.w@38,50s20 cir.w@62,50s20 cir.w@86,50s20|cir.k@14,50s20 cir.w@38,50s20 cir.k@62,50s20 cir.k@86,50s20|*cir.k@14,50s20 cir.k@38,50s20 cir.k@62,50s20 cir.w@86,50s20" data-lab="2|5|8|11|14 = 8 + 4 + 2"><figcaption>Hình 2.4. Giá trị tăng 3 mỗi bước. Số chấm đen là 1, 2, 1, 3, 3 nên đếm chấm không có tác dụng.</figcaption></figure>
+<h3>2.5. Bớt dần và thêm dần</h3>
+<ul><li>Ghi vật bị bỏ ở mỗi bước, không ghi vật còn lại: bỏ hình 6 cạnh, rồi 5 cạnh, tiếp theo bỏ hình 4 cạnh.</li>
+<li>Vật mới thêm thường mang màu riêng. Bước sau nó trở về màu chung, vật mới hơn nhận màu riêng đó.</li>
+<li>Bớt ở hai đầu luân phiên: ghi P, T, P, T (phải, trái) rồi mới xét màu.</li></ul>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Chuyển động của chấm</h2>
+<h3>3.1. Chọn quỹ đạo</h3>
+<table class="small"><tr><th>Dấu hiệu</th><th>Quỹ đạo</th><th>Cách ghi</th></tr>
+<tr><td>Chấm chỉ ở bốn góc</td><td>Góc, <i>m</i> = 4</td><td>0, 1, 2, 3</td></tr>
+<tr><td>Chấm không bao giờ vào tâm</td><td>Viền, <i>m</i> = 8</td><td>0 đến 7 theo chiều kim đồng hồ</td></tr>
+<tr><td>Chấm có lúc ở tâm</td><td>Thứ tự đọc, theo cột, hoặc rắn bò (ZIG-ZAG)</td><td>1 đến 9; rắn bò: 1, 2, 3, 6, 5, 4, 7, 8, 9</td></tr>
+<tr><td>Chấm nằm trên đỉnh đa giác</td><td>Đỉnh, <i>m</i> = số cạnh</td><td>Đỉnh trên cùng là 0</td></tr>
+<tr><td>Chấm nảy giữa hai mép</td><td>Con lắc</td><td>Trái, giữa, phải, giữa</td></tr></table>
+<h3>3.2. Hai chấm, hai tốc độ</h3>
+<div class="ex"><b class="t">Ví dụ 3.1</b>
+<figure id="f31" data-row="g3 dot.k@TL dot.w@TR|g3 dot.k@MR dot.w@TC|g3 dot.k@BL dot.w@TL|g3 dot.k@TC dot.w@ML|?" data-opts="g3 dot.k@BR dot.w@BL|g3 dot.k@BR dot.w@TL|g3 dot.k@BC dot.w@BL|g3 dot.k@BL dot.w@BR"><figcaption>Hình 3.1. Đáp án A.</figcaption></figure>
+<p>Theo viền, chấm đen ở 0, 3, 6, 1: bước +3, tiếp theo 4. Chấm trắng ở 2, 1, 0, 7: bước −1, tiếp theo 6. Phương án D đúng hai vị trí nhưng đổi màu.</p></div>
+<h3>3.3. Bước nhảy tăng dần</h3>
+<div class="ex"><b class="t">Ví dụ 3.2</b>
+<figure id="f32" data-row="g3 dot.k@TL|g3 dot.k@TC|g3 dot.k@MR|g3 dot.k@BL|g3 dot.k@TR|?" data-opts="g3 dot.k@BL|g3 dot.k@TC|g3 dot.k@ML|g3 dot.k@MR"><figcaption>Hình 3.2. Đáp án C.</figcaption></figure>
+<p>Vị trí 0, 1, 3, 6, 2. Các bước 1, 2, 3, 4 (6 + 4 = 10, dư 2). Bước tiếp theo 5: 2 + 5 = 7, giữa cột trái.</p></div>
+<h3>3.4. Con rắn (SNAKE)</h3>
+<p>Một nhóm chấm giữ độ dài, mỗi bước đầu tiến một ô và đuôi rút một ô. Chỉ cần theo dõi đầu; thân là các vị trí đầu vừa đi qua.</p>
+<figure id="f33" data-row="g3 dot.k@TR dot.w@TC dot.w@TL|g3 dot.k@MR dot.w@TR dot.w@TC|g3 dot.k@BR dot.w@MR dot.w@TR|*g3 dot.k@BC dot.w@BR dot.w@MR" data-lab="Đầu ở 2|Đầu ở 3|Đầu ở 4|Đầu ở 5"><figcaption>Hình 3.3. Đầu màu đen, thân hai chấm trắng. Ô thứ tư là đáp án.</figcaption></figure>
+<h3>3.5. Chấm trên đỉnh đa giác</h3>
+<figure id="f34" data-row="pent.w@50,52s70 dot.k@v5.0|pent.w@50,52s70 dot.k@v5.2|pent.w@50,52s70 dot.k@v5.4|pent.w@50,52s70 dot.k@v5.1|*pent.w@50,52s70 dot.k@v5.3" data-lab="0|2|4|1|3"><figcaption>Hình 3.4. Bước +2 trên ngũ giác: 4 + 2 = 6, dư 1; 1 + 2 = 3.</figcaption></figure>
+<p>Khi đa giác đổi số cạnh, tính lại từ đầu: đỉnh = (số bước đã đi) mod (số cạnh hiện tại). Không cộng tiếp từ góc của hình trước.</p>
+<h3>3.6. Tốc độ phụ thuộc màu</h3>
+<p>Các vật cùng màu đi cùng hướng, cùng tốc độ. Ghi bước riêng cho từng vật rồi nhóm theo màu. Vật ra khỏi mép thì xuất hiện ở mép đối diện.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Đếm 4 góc cho vật thực ra đi trên 8 vị trí viền: bước nhảy trông không đều.</li><li>Lấy thói quen đọc trái sang phải cho đường rắn bò.</li><li>Thấy chấm về vị trí đầu thì chép lại hình thứ nhất. Lớp thứ hai có thể có chu kỳ khác.</li></ul></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Xoay và lật gương</h2>
+<h3>4.1. Xoay (ROTATION)</h3>
+<e>"Góc mới" = ("Góc cũ" + "Bước xoay") " mod " 360</e>
+<p>Ghi góc của từng mũi tên thành một dãy riêng. Bước lớn hơn 180° nên đọc theo chiều ngược: +315° là −45°.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Hai mũi tên độc lập</b>
+<figure id="f41" data-row="arrow.k@28,50s40r0 arrow.w@72,50s40r90|arrow.k@28,50s40r135 arrow.w@72,50s40r45|arrow.k@28,50s40r270 arrow.w@72,50s40r0|arrow.k@28,50s40r45 arrow.w@72,50s40r315|?" data-opts="arrow.k@28,50s40r180 arrow.w@72,50s40r0|arrow.k@28,50s40r225 arrow.w@72,50s40r270|arrow.k@28,50s40r90 arrow.w@72,50s40r270|arrow.k@28,50s40r180 arrow.w@72,50s40r270"><figcaption>Hình 4.1. Đáp án D.</figcaption></figure>
+<p>Đen: 0, 135, 270, 45, bước +135, tiếp theo 180. Trắng: 90, 45, 0, 315, bước −45, tiếp theo 270.</p></div>
+<h4>Góc xoay tăng dần</h4>
+<figure id="f42" data-row="arrow.kr0|arrow.kr90|arrow.kr225|arrow.kr45|*arrow.kr270" data-w="62" data-lab="0°|90°|225°|45°|270°"><figcaption>Hình 4.2. Các bước +90, +135, +180, tiếp theo +225. Từ 45° cộng 225° là 270°.</figcaption></figure>
+<h3>4.2. Lật gương (REFLECTION)</h3>
+<figure id="f43" data-row="arrow.k@42,55s50r0 dot.k@78,30|LR arrow.k@42,55s50r0 dot.k@78,30|TB arrow.k@42,55s50r0 dot.k@78,30|D1 arrow.k@42,55s50r0 dot.k@78,30|D2 arrow.k@42,55s50r0 dot.k@78,30|R180 arrow.k@42,55s50r0 dot.k@78,30" data-lab="Hình gốc|Lật trái – phải|Lật trên – dưới|Lật qua chéo \|Lật qua chéo /|Xoay 180°"><figcaption>Hình 4.3. Lật trên – dưới và xoay 180° cho cùng hướng mũi tên. Chỉ vị trí chấm phân biệt được.</figcaption></figure>
+<table class="small"><tr><th>Phép</th><th>Góc <i>θ</i> thành</th><th>Vị trí trên viền 0 – 7</th></tr>
+<tr><td>Lật trái – phải</td><td>360 − <i>θ</i></td><td>0 ↔ 2, 7 ↔ 3, 6 ↔ 4; 1 và 5 đứng yên</td></tr>
+<tr><td>Lật trên – dưới</td><td>180 − <i>θ</i></td><td>0 ↔ 6, 1 ↔ 5, 2 ↔ 4; 3 và 7 đứng yên</td></tr>
+<tr><td>Lật qua chéo \ (trên trái – dưới phải)</td><td>270 − <i>θ</i></td><td>1 ↔ 7, 2 ↔ 6, 3 ↔ 5; 0 và 4 đứng yên</td></tr>
+<tr><td>Lật qua chéo / (dưới trái – trên phải)</td><td>90 − <i>θ</i></td><td>0 ↔ 4, 1 ↔ 3, 5 ↔ 7; 2 và 6 đứng yên</td></tr>
+<tr><td>Xoay 90° thuận chiều</td><td><i>θ</i> + 90</td><td>Cộng 2</td></tr></table>
+<p>Kết quả âm thì cộng 360. Lật trái – phải mũi tên 45° cho 315°, lật trên – dưới cho 135°.</p>
+<h3>4.3. Ảnh xoay hay ảnh gương</h3>
+<ul><li><b>Chiều vòng:</b> đọc ba chi tiết theo một chiều. Xoay giữ nguyên chiều vòng, lật gương đảo chiều vòng.</li>
+<li><b>Đứng theo mũi tên:</b> tưởng tượng đi theo hướng mũi tên, xem chấm ở bên phải hay bên trái. Xoay không đổi bên.</li>
+<li><b>Ghép phép:</b> hai lần lật bằng một lần xoay. Số lần lật lẻ luôn cho ảnh gương.</li></ul>
+<h3>4.4. Luân phiên lật và xoay</h3>
+<div class="ex"><b class="t">Ví dụ 4.2. Bước lẻ lật trái – phải, bước chẵn xoay 90° thuận chiều</b>
+<figure id="f44" data-row="arrow.k@40,60s46r45 dot.k@75,65|LR arrow.k@40,60s46r45 dot.k@75,65|LR R90 arrow.k@40,60s46r45 dot.k@75,65|LR R90 LR arrow.k@40,60s46r45 dot.k@75,65|?" data-opts="R180 arrow.k@40,60s46r45 dot.k@75,65|arrow.k@40,60s46r45 dot.k@75,65|LR arrow.k@40,60s46r45 dot.k@75,65|LR R90 arrow.k@40,60s46r45 dot.k@75,65"><figcaption>Hình 4.4. Đáp án B: dãy quay về hình đầu sau bốn bước.</figcaption></figure>
+<p>Góc mũi tên: 45, 315, 45, 315. Bước thứ tư là xoay: 315 + 90 = 405, tức 45. Một lần lật rồi một lần xoay 90° bằng một phép lật qua đường chéo. Làm cặp này hai lần là lật hai lần, nên mọi chi tiết về chỗ cũ.</p></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Dời vị trí mà quên lật hướng mũi tên.</li><li>Hình đối xứng như tam giác, mũi tên: xoay và lật có thể cho cùng hướng. Phải dùng vật thứ hai để phân biệt.</li><li>Trục lật có thể tự quay 45° mỗi bước: dọc, chéo /, ngang, chéo \.</li></ul></div>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Chu kỳ lồng nhau và quy tắc điều kiện</h2>
+<h3>5.1. Hai chu kỳ khác độ dài</h3>
+<e>"Thứ tự trong chu kỳ" = [(n - 1) " mod " k] + 1;; "Chu kỳ chung" = "BCNN"(k_1, k_2)</e>
+<p class="vars"><i>n</i>: số thứ tự ô; <i>k</i>: độ dài chu kỳ của một lớp; BCNN: bội chung nhỏ nhất. Hình chu kỳ 3 và màu chu kỳ 2 chỉ lặp cả cặp sau 6 ô.</p>
+<div class="ex"><b class="t">Ví dụ 5.1</b>
+<figure id="f51" data-row="cir.k|tri.w|sq.k|cir.w|tri.k|?" data-opts="sq.k|cir.w|sq.w|tri.w|sq.g"><figcaption>Hình 5.1. Đáp án C.</figcaption></figure>
+<p>Ô 6: hình thứ 3 trong chu kỳ tròn – tam giác – vuông, màu thứ 2 trong chu kỳ đen – trắng. Phương án A gắn cứng "hình vuông thì đen" theo ô 3.</p></div>
+<h3>5.2. Màu đi theo hình hay theo vị trí</h3>
+<table class="small"><tr><th>Cách đọc</th><th>Khi nào đúng</th><th>Cách thử</th></tr>
+<tr><td>Theo vật</td><td>Mỗi hình mang màu theo khi di chuyển, hoặc màu của nó chạy chu kỳ riêng</td><td>Theo dõi riêng hình tròn qua mọi ô</td></tr>
+<tr><td>Theo vị trí</td><td>Màu đen đi một đường riêng, hình đi đường khác</td><td>Bỏ qua hình, chỉ theo dõi ô nào đang đen</td></tr>
+<tr><td>Theo thuộc tính</td><td>Màu do số cạnh, tính chẵn lẻ hoặc số ô quyết định</td><td>Lập bảng số cạnh – màu</td></tr></table>
+<h3>5.3. Hai phép luân phiên trên ký hiệu (SYMBOL SERIES)</h3>
+<div class="ex"><b class="t">Ví dụ 5.2</b>
+<figure id="f52" data-row="tri.k@30,30s30 cir.k@70,30s24|tri.k@70,30s30 cir.k@70,70s24|sq.k@70,30s26 tri.k@70,70s30|sq.k@70,70s26 tri.k@30,70s30|?" data-opts="cir.k@30,70s24 sq.k@30,30s26|sq.k@30,70s26 tri.k@30,30s30|cir.k@70,70s24 sq.k@30,70s26|tri.k@70,70s30 cir.k@30,70s24"><figcaption>Hình 5.2. Đáp án C.</figcaption></figure>
+<p>Bước 1 và 3: dời một góc thuận chiều, hình giữ nguyên. Bước 2: đứng yên, tam giác thành vuông, tròn thành tam giác. Vậy chu kỳ biến đổi là tam giác → vuông → tròn → tam giác. Bước 4 là biến đổi tại chỗ: vuông thành tròn, tam giác thành vuông. Phương án A làm cả hai phép, phương án B dời thêm một lần.</p></div>
+<h3>5.4. Quy tắc điều kiện (CONDITIONAL RULE)</h3>
+<p>Bước đi không đều nhưng lặp theo một đặc điểm của ô hiện tại. Lập bảng hai cột: đặc điểm của ô, việc xảy ra ở ô sau.</p>
+<div class="ex"><b class="t">Ví dụ 5.3</b>
+<figure id="f53" data-row="g3 dot.k@TL|g3 dot.k@TR|g3 dot.w@BR|g3 dot.k@TR|g3 dot.k@BR|?" data-opts="g3 dot.k@BL|g3 dot.w@TR|g3 dot.w@BR|g3 dot.w@BL"><figcaption>Hình 5.3. Đáp án D.</figcaption></figure>
+<p>Ô 1, 2, 4 màu đen: ô sau tiến một góc. Ô 3 màu trắng: ô sau lùi một góc. Màu có chu kỳ Đ, Đ, T nên ô 6 trắng. Ô 5 đen ở góc 2 nên ô 6 ở góc 3, dưới trái.</p></div>
+<h3>5.5. Hai dãy con xen kẽ</h3>
+<p>Ô lẻ và ô chẵn chứa hai bộ hình khác hẳn nhau thì tách như dãy số xen kẽ. Đếm số ô để biết dấu hỏi thuộc dãy nào. Ký hiệu mới xuất hiện ở đầu hàng khi ký hiệu cuối rơi khỏi mép: so ký hiệu mới với ký hiệu vừa rơi để biết nó giữ nguyên hay biến đổi.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Ma trận 3 × 3</h2>
+<h3>6.1. Bốn họ quy luật</h3>
+<table class="small"><tr><th style="width:24%">Họ</th><th>Dấu hiệu</th><th>Phép thử</th></tr>
+<tr><td>Cố định theo hàng, cột</td><td>Cả cột cùng màu, cả hàng cùng hình</td><td>Đọc thẳng ra thuộc tính của ô thiếu</td></tr>
+<tr><td>Đủ bộ ba (LATIN SQUARE)</td><td>Ba giá trị, mỗi hàng và mỗi cột đủ một lần</td><td>Tìm giá trị còn thiếu ở hàng 3, kiểm lại ở cột 3</td></tr>
+<tr><td>Bước đều</td><td>Góc hoặc vị trí tăng đều theo hàng, theo cột</td><td>Hiệu ô 2 − ô 1 bằng ô 3 − ô 2</td></tr>
+<tr><td>Ô 1 kết hợp ô 2 thành ô 3</td><td>Ô 3 chứa mảnh của hai ô đầu, hoặc số lượng cộng trừ</td><td>Viết công thức ở hàng 1, thử ở hàng 2</td></tr></table>
+<p>Đọc theo hàng trước, theo cột sau. Mỗi lớp thuộc tính có thể theo một họ khác nhau. Quy luật chỉ khớp hàng 1 chưa có giá trị, vì hàng 1 luôn khớp nhiều quy luật.</p>
+<h3>6.2. Hai lớp đủ bộ ba</h3>
+<div class="ex"><b class="t">Ví dụ 6.1</b>
+<figure id="f61" data-grid="sq.k|cir.w|tri.g|cir.g|tri.k|sq.w|tri.w|sq.g|?" data-opts="cir.w|tri.k|cir.g|cir.k|sq.k"><figcaption>Hình 6.1. Đáp án D.</figcaption></figure>
+<p>Hàng 3 có tam giác, vuông nên thiếu tròn. Hàng 3 có trắng, xám nên thiếu đen. Cột 3 có tam giác xám, vuông trắng, cho cùng kết luận.</p></div>
+<h3>6.3. Bước đều theo hai chiều</h3>
+<div class="ex"><b class="t">Ví dụ 6.2</b>
+<figure id="f62" data-grid="arrow.ws40r0 dot.k@14,14|arrow.ws40r90 dot.k@86,50|arrow.ws40r180 dot.k@14,86|arrow.ws40r45 dot.k@86,14|arrow.ws40r135 dot.k@50,86|arrow.ws40r225 dot.k@14,14|arrow.ws40r90 dot.k@86,86|arrow.ws40r180 dot.k@14,50|?" data-opts="arrow.ws40r270 dot.k@14,14|arrow.ws40r270 dot.k@86,14|arrow.ws40r225 dot.k@86,14|arrow.ws40r270 dot.k@86,50"><figcaption>Hình 6.2. Đáp án B.</figcaption></figure>
+<p>Mũi tên: sang phải +90, xuống dưới +45. Hàng 3: 90, 180, 270. Chấm trên viền: sang phải +3, xuống dưới +2. Hàng 3: 4, 7, tiếp theo 10 mod 8 = 2, góc trên phải. Cột 3: 6, 0, 2, khớp bước +2.</p></div>
+<h3>6.4. Số học trên số cạnh và số lượng</h3>
+<div class="ex"><b class="t">Ví dụ 6.3</b>
+<figure id="f63" data-grid="hex.w@28,50s42 sq.w@72,50s36|tri.w|tri.w@28,50s42 sq.w@72,50s36|pent.w@28,50s42 pent.w@72,50s42|hex.w|sq.w|hex.w@28,50s42 hex.w@72,50s42|sq.w|?" data-opts="hex.w|pent.w@28,50s42 pent.w@72,50s42|pent.w@28,50s42 tri.w@72,50s42|hex.w@28,50s42 tri.w@72,50s42|tri.w@28,50s42 sq.w@72,50s36"><figcaption>Hình 6.3. Đáp án C.</figcaption></figure>
+<p>Tổng cạnh hàng 1: 10 − 3 = 7. Hàng 2: 10 − 6 = 4. Hàng 3: 12 − 4 = 8. Năm phương án có 6, 10, 8, 9, 7 cạnh.</p></div>
+<table class="small"><tr><th>Biến thể số học</th><th>Cách kiểm tra</th></tr>
+<tr><td>Đen cộng, trắng trừ</td><td>Đếm riêng từng màu; đếm tổng sẽ không ra quy luật</td></tr>
+<tr><td>Tổng mỗi hàng không đổi</td><td>Cộng cả ba ô ở hàng 1 và hàng 2; ô thiếu = tổng − hai ô đã biết</td></tr>
+<tr><td>Số hình ở hai ô đầu bằng số cạnh ô 3</td><td>Đếm số vật, bỏ qua loại hình</td></tr>
+<tr><td>Góc ô 1 + góc ô 2 = góc ô 3</td><td>Trừ 360 khi vượt; thử hàng có góc lớn</td></tr>
+<tr><td>Kích thước ô 1 − ô 2 = ô 3</td><td>Ước lượng theo cỡ nhỏ, vừa, lớn</td></tr></table>
+<h3>6.5. Mỗi hàng một chuỗi phép biến đổi (TRANSFORMATION)</h3>
+<div class="ex"><b class="t">Ví dụ 6.4. Ô 1 xoay 90° thuận chiều thành ô 2, ô 2 lật trên – dưới thành ô 3</b>
+<figure id="f64" data-grid="arrow.k@35,60s44r45 dot.w@78,25|R90 arrow.k@35,60s44r45 dot.w@78,25|R90 TB arrow.k@35,60s44r45 dot.w@78,25|tri.g@35,35s42r90 dot.k@75,75|R90 tri.g@35,35s42r90 dot.k@75,75|R90 TB tri.g@35,35s42r90 dot.k@75,75|arrow.w@50,30s44r90 sq.k@25,75s22|R90 arrow.w@50,30s44r90 sq.k@25,75s22|?" data-opts="R180 arrow.w@50,30s44r90 sq.k@25,75s22|R90 LR arrow.w@50,30s44r90 sq.k@25,75s22|R90 arrow.w@50,30s44r90 sq.k@25,75s22|R90 TB arrow.w@50,30s44r90 sq.k@25,75s22"><figcaption>Hình 6.4. Đáp án D.</figcaption></figure>
+<p>Hàng 3, ô 2: mũi tên chỉ xuống (180°) ở bên phải, ô vuông ở góc trên trái. Lật trên – dưới: góc 180 − 180 = 0, mũi tên chỉ lên và vẫn ở bên phải, ô vuông xuống góc dưới trái.</p></div>
+<p>Các phép thường gặp khác: gập nửa phải sang trái rồi nửa dưới lên trên; hình trong đổi vai với hình ngoài; ký hiệu biến đổi theo cột và dời góc theo hàng; ô giữa là mũi tên ra lệnh xoay ô 1 đúng bằng góc của nó.</p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Ma trận chồng hình</h2>
+<h3>7.1. Bốn phép trên tập hợp (OVERLAY)</h3>
+<figure id="f71" data-row="g3 dot.k@TL dot.k@TC dot.k@C|g3 dot.k@TC dot.k@C dot.k@BR|g3 dot.k@TL dot.k@TC dot.k@C dot.k@BR|g3 dot.k@TC dot.k@C|g3 dot.k@TL dot.k@BR|g3 dot.k@TL" data-lab="Ô 1|Ô 2|Hợp (OR)|Giao (AND)|Loại trừ (XOR)|Hiệu 1 − 2"><figcaption>Hình 7.1. Cùng hai ô đầu, bốn phép cho bốn kết quả khác nhau.</figcaption></figure>
+<table class="small"><tr><th></th><th class="s">Chỉ ở ô 1</th><th class="s">Chỉ ở ô 2</th><th class="s">Ở cả hai ô</th><th>Số phần tử, <i>c</i> là số phần tử chung</th></tr>
+<tr><td>Hợp</td><td class="s">Giữ</td><td class="s">Giữ</td><td class="s">Giữ</td><td><i>a</i> + <i>b</i> − <i>c</i></td></tr>
+<tr><td>Giao</td><td class="s">Bỏ</td><td class="s">Bỏ</td><td class="s">Giữ</td><td><i>c</i></td></tr>
+<tr><td>Loại trừ</td><td class="s">Giữ</td><td class="s">Giữ</td><td class="s">Bỏ</td><td><i>a</i> + <i>b</i> − 2<i>c</i></td></tr>
+<tr><td>Hiệu</td><td class="s">Giữ</td><td class="s">Bỏ</td><td class="s">Bỏ</td><td><i>a</i> − <i>c</i></td></tr></table>
+<p>Chỉ cần hỏi hai câu ở hàng có phần tử chung: phần tử chung còn hay mất, phần tử riêng của ô 2 còn hay mất. Hàng không có phần tử chung thì hợp và loại trừ giống hệt nhau.</p>
+<div class="ex"><b class="t">Ví dụ 7.1</b>
+<figure id="f72" data-grid="g3 dot.k@TL dot.k@BR|g3 dot.k@TL dot.k@TR|g3 dot.k@BR dot.k@TR|g3 dot.k@TC dot.k@C dot.k@BL|g3 dot.k@C dot.k@BR|g3 dot.k@TC dot.k@BL dot.k@BR|g3 dot.k@TL dot.k@TR dot.k@C dot.k@BC|g3 dot.k@TR dot.k@BC dot.k@ML|?" data-opts="g3 dot.k@TR dot.k@BC|g3 dot.k@TL dot.k@C|g3 dot.k@TL dot.k@TR dot.k@C dot.k@BC dot.k@ML|g3 dot.k@TL dot.k@C dot.k@ML|g3 dot.k@TL dot.k@ML"><figcaption>Hình 7.2. Đáp án D.</figcaption></figure>
+<p>Hàng 1: góc trên trái có ở cả hai ô thì mất, góc trên phải chỉ ở ô 2 thì còn: loại trừ. Hàng 2 khớp. Hàng 3: 4 + 3 − 2 × 2 = 3 phần tử, gồm trên trái, tâm, giữa cột trái.</p></div>
+<h3>7.2. Chồng hình có mã màu hoặc thêm một phép</h3>
+<table class="small"><tr><th>Biến thể</th><th>Quy tắc đọc</th></tr>
+<tr><td>Chung thành đen, riêng thành trắng hoặc xám</td><td>Đáp án có đủ phần tử của phép hợp, màu cho biết phần chung</td></tr>
+<tr><td>Hai ký hiệu khác nhau cùng một góc thành ×</td><td>So từng góc: giống nhau thì mất, khác nhau thì thành ×, một bên trống thì giữ</td></tr>
+<tr><td>Ưu tiên theo màu</td><td>Hai hình đè nhau, hình sẫm hơn nằm trên: đen, xám, trắng</td></tr>
+<tr><td>Triệt tiêu theo loại ký hiệu</td><td>Ký hiệu chung mất dù nằm ở hai góc khác nhau; ký hiệu còn lại giữ góc cũ</td></tr>
+<tr><td>Loại trừ rồi biến đổi</td><td>Số phần tử khớp phép loại trừ nhưng vị trí hoặc ký hiệu lệch: tìm thêm phép xoay hoặc chu kỳ</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.2. Loại trừ rồi xoay 90° thuận chiều</b>
+<figure id="f73" data-grid="g3 dot.k@TL dot.k@TC|g3 dot.k@TC dot.k@BR|g3 dot.k@TR dot.k@BL|g3 dot.k@TL dot.k@ML|g3 dot.k@ML dot.k@BC|g3 dot.k@TR dot.k@ML|g3 dot.k@TR dot.k@C|g3 dot.k@C dot.k@BC|?" data-opts="g3 dot.k@TR dot.k@BC|g3 dot.k@BR dot.k@ML|g3 dot.k@TL dot.k@MR|g3 dot.k@TL dot.k@BC"><figcaption>Hình 7.3. Đáp án B.</figcaption></figure>
+<p>Hàng 1: loại trừ cho trên trái và dưới phải, nhưng ô 3 là trên phải và dưới trái. Xoay thuận, xoay ngược hay lật đều khớp vì hình này đối xứng. Hàng 2 phân biệt: trên trái, giữa dưới thành trên phải, giữa trái, chỉ khớp xoay thuận. Hàng 3: trên phải, giữa dưới thành dưới phải, giữa trái.</p></div>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Tìm hình khác loại</h2>
+<h3>8.1. Tiêu chuẩn của đáp án (ODD ONE OUT)</h3>
+<p>Quy tắc đúng phải <b>đúng cho mọi hình còn lại</b> và sai cho đúng một hình. Đặc điểm chia nhóm 2 – 3 hoặc 2 – 2 không dùng được. Đặc điểm chỉ mô tả riêng hình bị loại, ví dụ "hình duy nhất có tam giác", cũng chưa đủ khi các hình khác cũng có điểm riêng của mình.</p>
+<table class="small"><tr><th>Thứ tự thử</th><th>Câu kiểm tra</th></tr>
+<tr><td>1. Đếm</td><td>Số vật, số cạnh, số chấm; quan hệ giữa hai số đếm: tổng, hiệu, bằng nhau</td></tr>
+<tr><td>2. Quan hệ</td><td>Mũi tên chỉ vào hình nào: đen, nhiều cạnh nhất; cặp hình cùng loại hay khác loại</td></tr>
+<tr><td>3. Màu theo thứ tự</td><td>Xếp hình theo số cạnh rồi đọc màu: trắng, xám, đen</td></tr>
+<tr><td>4. Thẳng hàng, miền kín</td><td>Ba chấm có thẳng hàng không; hình chia thành bao nhiêu miền</td></tr>
+<tr><td>5. Đối xứng, chiều vòng</td><td>Trục dọc, trục chéo, đối xứng tâm; ảnh xoay hay ảnh gương</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 8.1. Quan hệ giữa số cạnh và số chấm</b>
+<figure id="f81" data-w="80" data-opts="sq.w@50,36s46 dot.k@29,82s10 dot.k@43,82s10 dot.k@57,82s10 dot.k@71,82s10|pent.w@50,36s52 dot.k@36,82s10 dot.k@50,82s10 dot.k@64,82s10|hex.w@50,36s52 dot.k@43,82s10 dot.k@57,82s10|pent.w@50,36s52 dot.k@43,82s10 dot.k@57,82s10|tri.w@50,38s52 dot.k@22,82s10 dot.k@36,82s10 dot.k@50,82s10 dot.k@64,82s10 dot.k@78,82s10"><figcaption>Hình 8.1. Đáp án D.</figcaption></figure>
+<p>Số cạnh + số chấm: 4 + 4, 5 + 3, 6 + 2, 3 + 5 đều bằng 8. Hình D: 5 + 2 = 7.</p></div>
+<h3>8.2. Ảnh gương lẫn trong các ảnh xoay (CHIRALITY)</h3>
+<div class="ex"><b class="t">Ví dụ 8.2</b>
+<figure id="f82" data-w="80" data-opts="arrow.k@50,55s56r0 dot.k@80,28|R90 arrow.k@50,55s56r0 dot.k@80,28|LR R90 arrow.k@50,55s56r0 dot.k@80,28|R180 arrow.k@50,55s56r0 dot.k@80,28|R270 arrow.k@50,55s56r0 dot.k@80,28"><figcaption>Hình 8.2. Đáp án C.</figcaption></figure>
+<p>Đi theo mũi tên, chấm nằm phía trước bên phải ở A, B, D, E. Ở hình C, mũi tên chỉ sang phải mà chấm ở phía trên, tức bên trái người đi: đây là ảnh gương.</p></div>
+<h3>8.3. Các loại đối xứng (SYMMETRY)</h3>
+<figure id="f83" data-w="84" data-row="arrow.k@28,50s42r45 arrow.k@72,50s42r315|arrow.k@50,28s42r45 arrow.k@50,72s42r135|arrow.k@30,66s42r90 arrow.k@66,30s42r180|arrow.k@30,30s42r60 arrow.k@70,70s42r240" data-lab="Trục dọc: tổng góc 360|Trục ngang: tổng 180|Chéo \: tổng 270|Tâm: hiệu góc 180"><figcaption>Hình 8.3. Tổng hoặc hiệu hai góc cho biết loại đối xứng mà không cần tưởng tượng.</figcaption></figure>
+<p>Tổng lấy theo mod 360: cặp 315° và 225° có tổng 540, tức 180. Mũi tên trên trục dọc tự đối xứng khi chỉ lên hoặc xuống. Cặp 90° và 270° vừa có tổng 360 vừa có hiệu 180 nên thỏa cả hai loại, không dùng để kết luận.</p>
+<h3>8.4. Đếm miền kín (CLOSED REGIONS)</h3>
+<e>"Số miền trong hình" = 1 + "Số dây cắt ngang" + "Số giao điểm nằm bên trong"</e>
+<figure id="f84" data-w="84" data-row="cir.ws80 line.ks86r0|cir.ws80 line.k@38,50s86r0 line.k@62,50s86r0|cir.ws80 line.ks86r0 line.ks86r90|cir.ws80 line.k@50,64s92r90 line.k@42,48s92r30 line.k@58,48s92r330" data-lab="1 + 1 + 0 = 2|1 + 2 + 0 = 3|1 + 2 + 1 = 4|1 + 3 + 3 = 7"><figcaption>Hình 8.4. Công thức yêu cầu không có ba dây đi qua cùng một điểm. Ba dây đồng quy chỉ tạo 6 miền.</figcaption></figure>
+<p>Hai hình lồng nhau không chạm nhau tạo sẵn 2 miền. Đường chỉ cắt vành ngoài thêm 1 miền. Đường cắt qua cả hai hình thêm 2 miền, vì vành và phần trong đều bị tách đôi.</p>
+</section>
+
+<section id="c9" class="run">
+<h2>Chương 9. Hình chứa số</h2>
+<h3>9.1. Thứ tự thử phép tính</h3>
+<table class="small"><tr><th style="width:26%">Bố cục</th><th>Thử lần lượt</th></tr>
+<tr><td>Vuông, số ở tâm</td><td>Tổng bốn góc; tổng × hệ số; tích hai số trên trừ tổng hai số dưới; hiệu hai tích chéo; tổng bình phương chéo trừ chéo; tổng mọi chữ số</td></tr>
+<tr><td>Tam giác, số ở giữa</td><td>Tổng × 2; đỉnh × tổng đáy; tích trừ đỉnh còn lại; tổng bình phương; tổng ba tích từng cặp</td></tr>
+<tr><td>Tròn bốn ô</td><td>Hai ô dưới là tổng và hiệu của hai ô trên; hai ô dưới ghép thành tích của hai ô trên</td></tr>
+<tr><td>Chữ thập</td><td>Tích dọc + tích ngang; hiệu dọc × tổng ngang</td></tr>
+<tr><td>Lục giác, tròn tám ô</td><td>Hai ô đối diện có tổng hoặc tích không đổi; ba đỉnh xen kẽ trừ ba đỉnh còn lại</td></tr>
+<tr><td>Kim tự tháp</td><td>Ô trên = tổng, tích, hoặc tích trừ tổng của hai ô dưới; ẩn ở đáy thì giải ngược</td></tr>
+<tr><td>Lưới 3 × 3</td><td>Cột 3 từ cột 1 và 2: tổng, tích, bình phương trừ; rồi thử hàng 3 từ hàng 1 và 2</td></tr></table>
+<p>Số ở tâm lớn hơn nhiều tổng các góc thì có phép nhân hoặc bình phương. Nhỏ hơn thì có phép trừ. Thử ở hình 1, xác nhận ở hình 2, chỉ sau đó mới tính hình 3.</p>
+<div class="ex"><b class="t">Ví dụ 9.1. Hiệu và tổng nhân nhau</b>
+<figure id="f91" data-w="96" data-row="nsq:3,5,6,4,16|nsq:7,2,9,5,36|nsq:4,6,8,3,?"><figcaption>Hình 9.1. Đáp án 50.</figcaption></figure>
+<p>Hình 1 có tổng góc 18, lớn hơn tâm 16, nên có phép trừ. (3 + 5) × (6 − 4) = 16. Hình 2: (7 + 2) × (9 − 5) = 36. Hình 3: (4 + 6) × (8 − 3) = 50.</p></div>
+<div class="ex"><b class="t">Ví dụ 9.2. Giải ngược một đỉnh</b>
+<figure id="f92" data-w="96" data-row="ntri:4,5,3,11|ntri:7,6,4,17|ntri:5,8,?,51"><figcaption>Hình 9.2. Đáp án 7.</figcaption></figure>
+<p>Trái × phải − đỉnh trên: 5 × 3 − 4 = 11; 6 × 4 − 7 = 17. Hình 3: 8 × <i>x</i> − 5 = 51, <i>x</i> = 56 / 8 = 7. Kết quả không nguyên là dấu hiệu lập sai phương trình.</p></div>
+<h3>9.2. Dãy hình chứa số</h3>
+<p>So các ô cùng vị trí mà không thấy quy luật thì số đã bị xoay chỗ. Tính tổng từng hình trước: tổng tăng đều nghĩa là mỗi ô được cộng cùng một lượng.</p>
+<div class="ex"><b class="t">Ví dụ 9.3. Xoay ngược chiều kim đồng hồ rồi cộng 3</b>
+<figure id="f93" data-w="96" data-row="ncir:3,5,8,6|ncir:8,11,9,6|ncir:14,12,9,11|ncir:?,12,14,17"><figcaption>Hình 9.3. Đáp án 15.</figcaption></figure>
+<p>Tổng 22, 34, 46 tăng 12 mỗi bước, tức mỗi ô cộng 3. Hình 4 có tổng 58, ô thiếu bằng 58 − 12 − 14 − 17 = 15. Kiểm chứng: ô trên phải của hình 3 là 12, cộng 3 rồi chuyển sang trên trái, bằng 15.</p></div>
+<p>Cách tính tổng không dùng được khi phép toán xen kẽ (×2 rồi −3) hoặc khi mỗi ô cộng thêm ô kề bên. Khi đó phải dò từng số.</p>
+</section>
+
+<section id="c10" class="run">
+<h2>Chương 10. Khối lập phương và hình trải</h2>
+<h3>10.1. Mặt bằng có số tầng là công cụ chung</h3>
+<figure id="f101" data-w="118" data-row="iso:232-220-100|plan:232-220-100|side:232|side:123" data-lab="Khối xếp|Nhìn từ trên, ghi số tầng|Nhìn vào mặt trái (sáng)|Nhìn vào mặt phải (sẫm)"><figcaption>Hình 10.1. Góc trên trái của mặt bằng là góc sau của khối. Cạnh dưới của mặt bằng là phía trước bên trái.</figcaption></figure>
+<ol><li>Vẽ mặt bằng, ghi chiều cao từng cột. Mọi câu đếm, chiếu, xoay đều làm trên mặt bằng.</li>
+<li><b>Nhìn từ trên:</b> mỗi cột là một ô, không phụ thuộc chiều cao.</li>
+<li><b>Nhìn vào mặt trái:</b> lấy số lớn nhất của từng <b>cột</b> mặt bằng, từ trái sang phải: 2, 3, 2.</li>
+<li><b>Nhìn vào mặt phải:</b> lấy số lớn nhất của từng <b>hàng</b>, từ hàng trước ra hàng sau: 1, 2, 3.</li></ol>
+<p>Nhìn từ phía đối diện cho ảnh gương: 2, 3, 2 và 3, 2, 1. Hình không thuộc nhóm này không phải hình chiếu của khối.</p>
+<h3>10.2. Đếm khối (CUBE COUNTING)</h3>
+<table class="small"><tr><th style="width:30%">Đề hỏi</th><th>Cách tính với khối ở Hình 10.1</th><th class="n">Kết quả</th></tr>
+<tr><td>Tổng số khối</td><td>Cộng mặt bằng: (2 + 3 + 2) + (2 + 2) + 1</td><td class="n">12</td></tr>
+<tr><td>Số khối thêm để thành hình hộp</td><td>Dài × rộng × cao lớn nhất: 3 × 3 × 3 − 12</td><td class="n">15</td></tr>
+<tr><td>Số khối không thấy</td><td>Tổng số khối trừ số khối có mặt lộ ra</td><td class="n">4</td></tr>
+<tr><td>Số cặp mặt chạm nhau</td><td>Dọc: tổng (cao − 1) = 6. Ngang: số nhỏ hơn của mỗi cặp cột kề, cộng lại 11</td><td class="n">17</td></tr></table>
+<p>Câu hỏi "chạm đúng ba khối khác": với mỗi khối, đếm trên, dưới và bốn bên. Kiểm tra bằng tổng: tổng số lần chạm của mọi khối phải bằng 2 × 17 = 34.</p>
+<h3>10.3. Dãy khối</h3>
+<div class="ex"><b class="t">Ví dụ 10.1. Đổi mỗi hình thành một hàng số</b>
+<figure id="f102" data-w="92" data-row="iso:211|iso:222|iso:213|?" data-opts="iso:214|iso:224|iso:223|iso:124"><figcaption>Hình 10.2. Đáp án B.</figcaption></figure>
+<p>Chiều cao từ cột sau đến cột trước: 2 1 1, 2 2 2, 2 1 3. Cột sau luôn 2, cột giữa luân phiên 1 và 2, cột trước tăng 1. Tiếp theo 2 2 4. Các quy luật khác: hoán vị vòng chiều cao, chuyển khối giữa hai cột (tổng không đổi), thêm khối theo chiều kim đồng hồ. Khối tô màu có quy luật riêng, xét sau khi đã có chiều cao.</p></div>
+<h3>10.4. Xoay khối (ROTATION OF SOLIDS)</h3>
+<p>Xoay quanh trục đứng chỉ làm xoay mặt bằng. So mặt bằng của phương án với bốn tư thế xoay. Mặt bằng chỉ khớp sau khi lật thì đó là ảnh gương, phải loại.</p>
+<div class="ex"><b class="t">Ví dụ 10.2. Phương án nào là khối đã cho sau khi xoay</b>
+<figure id="f103" data-w="92" data-row="iso:311-010" data-opts="iso:30-11-10|iso:03-11-01|iso:10-31-10|iso:113-010"><figcaption>Hình 10.3. Đáp án B.</figcaption></figure>
+<p>Khối gốc: đứng ở tháp cao 3, nhìn dọc hàng ba cột, khối chìa ra nằm bên <b>phải</b>. Ở A và D, khối chìa nằm bên trái: ảnh gương. Ở C, tháp nằm giữa hàng: vật khác. Chỉ B giữ tháp ở đầu hàng và khối chìa bên phải.</p></div>
+<p>Khối bị lật nghiêng trong không gian: chọn một khối góc, ghi ba nhánh theo độ dài và đọc chiều vòng của chúng khi nhìn từ phía ngoài vào khối góc. Xoay mọi hướng đều giữ chiều vòng.</p>
+<h3>10.5. Hình trải (CUBE NETS)</h3>
+<table class="small"><tr><th>Quy tắc</th><th>Nội dung</th></tr>
+<tr><td>Mặt đối diện trên dải thẳng</td><td>Hai ô cách nhau đúng một ô trong cùng hàng hoặc cột là hai mặt đối diện</td></tr>
+<tr><td>Mặt đối diện ở bậc thang</td><td>Hai đầu của hình chữ Z gồm một đoạn thẳng nối ở hai phía cũng đối diện nhau; hoặc xác định bằng cách loại trừ hai cặp kia</td></tr>
+<tr><td>Loại nhanh</td><td>Khối lộ hai mặt đối diện cùng lúc là không thể</td></tr>
+<tr><td>Kiểm chiều vòng</td><td>Ba mặt quanh một đỉnh phải có cùng chiều vòng trên hình trải và trên khối</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 10.3. Khối nào gấp được từ hình trải</b>
+<figure id="f104" data-w="96" data-row="net:★...-●▲◆○-.♣.." data-opts="cube:★,●,◆|cube:★,◆,▲|cube:▲,◆,★|cube:♣,▲,◆"><figcaption>Hình 10.4. Đáp án C. Ký hiệu không có hướng riêng.</figcaption></figure>
+<ol><li>Dải ● ▲ ◆ ○: ● đối diện ◆, ▲ đối diện ○. Còn lại ★ đối diện ♣. Loại A vì lộ cả ● và ◆.</li>
+<li>Lấy ▲ làm mặt trước: ● bên trái, ◆ bên phải, ★ gấp lên trên, ♣ xuống dưới.</li>
+<li>Khối có ★ trên, ▲ trái, ◆ phải là đúng. Đọc trên → trái → phải: ★, ▲, ◆.</li>
+<li>Chiều vòng cho phép ▲, ◆, ★ và ◆, ★, ▲. Phương án C khớp. Phương án B đọc ★, ◆, ▲ là ảnh gương.</li>
+<li>Phương án D có ♣, mặt đối diện của ★. Thay ★ bằng mặt đối diện thì chiều vòng đảo lại: ♣, ◆, ▲ mới đúng, nên D sai.</li></ol></div>
+<div class="box"><b class="t">Mẹo thay mặt đối diện</b><p>Biết một đỉnh đúng, thay một mặt bằng mặt đối diện thì đổi chỗ hai mặt còn lại. Chỉ cần gấp một đỉnh là suy ra được cả tám đỉnh.</p></div>
+</section>
+
+<section id="cc">
+<h2>Master Case. Năm bảng kiểm soát</h2>
+<p class="lead">Kho quỹ của một tổ chức giả định dùng năm bảng hình để kiểm tra người trực ca. Kết quả của bảng trước là dữ liệu của bảng sau. Thời gian cho cả năm bảng là 6 phút.</p>
+<h3>C.1. Bảng A: ma trận hai vật</h3>
+<figure id="fa" data-w="48" data-grid="arrow.ks40r0 dot.k@14,14|arrow.ws40r45 dot.k@86,14|arrow.gs40r90 dot.k@86,86|arrow.ws40r90 dot.k@86,50|arrow.gs40r180 dot.k@50,86|arrow.ks40r270 dot.k@14,50|arrow.gs40r45 dot.k@14,86|arrow.ks40r180 dot.k@14,14|?" data-opts="arrow.ws40r270 dot.k@86,14|arrow.gs40r315 dot.k@86,14|arrow.ws40r315 dot.k@86,14|arrow.ws40r315 dot.k@86,50|arrow.ws40r225 dot.k@86,14"><figcaption>Hình C.1. Bảng A.</figcaption></figure>
+<table class="small"><tr><th>Lớp</th><th>Hàng 1</th><th>Hàng 2</th><th>Hàng 3</th><th>Phương án còn lại</th></tr>
+<tr><td>Góc, bước riêng từng hàng</td><td>0, 45, 90 (+45)</td><td>90, 180, 270 (+90)</td><td>45, 180, <b>315</b> (+135)</td><td>B, C, D</td></tr>
+<tr><td>Màu, đủ bộ ba</td><td>Đ, T, X</td><td>T, X, Đ</td><td>X, Đ, <b>T</b></td><td>C, D</td></tr>
+<tr><td>Chấm trên viền, +2</td><td>0, 2, 4</td><td>3, 5, 7</td><td>6, 0, <b>2</b></td><td>C</td></tr></table>
+<p>Kết quả A: phương án <b>C</b>, mũi tên trắng 315°, chấm ở vị trí 2.</p>
+<h3>C.2. Bảng B: dãy bắt đầu từ kết quả A</h3>
+<figure id="fb" data-row="arrow.ws40r315 dot.k@86,14|arrow.ks40r0 dot.k@14,50|arrow.ws40r90 dot.k@86,86|arrow.ks40r225 dot.k@50,14|?" data-opts="arrow.ws40r0 dot.k@14,86|arrow.ks40r45 dot.k@14,86|arrow.ws40r45 dot.k@14,50|arrow.ws40r45 dot.k@14,86"><figcaption>Hình C.2. Bảng B.</figcaption></figure>
+<p>Góc: +45, +90, +135, tiếp theo +180: 225 + 180 = 405, tức 45. Màu xen kẽ: trắng. Chấm: 2, 7, 4, 1, bước −3, tiếp theo 1 − 3 + 8 = 6, góc dưới trái. Kết quả B: phương án <b>D</b>. Chuỗi vị trí 2, 7, 4, 1, 6 dùng cho hai bảng sau.</p>
+<h3>C.3. Bảng C: chồng hình từ các vị trí của bảng B</h3>
+<figure id="fc" data-w="46" data-grid="g3 dot.k@TR dot.k@ML|g3 dot.k@ML dot.k@BR|g3 dot.k@TR dot.k@BR|g3 dot.k@ML dot.k@BR|g3 dot.k@BR dot.k@TC|g3 dot.k@ML dot.k@TC|g3 dot.k@BR dot.k@TC|g3 dot.k@TC dot.k@BL|?" data-opts="g3 dot.k@TC|g3 dot.k@BR dot.k@BL|g3 dot.k@BR dot.k@TC dot.k@BL|g3 dot.k@BR"><figcaption>Hình C.3. Bảng C.</figcaption></figure>
+<p>Hàng 1: {2, 7} và {7, 4} cho {2, 4}. Vị trí chung 7 mất, hai vị trí riêng còn: loại trừ. Hàng 2 xác nhận: {7, 4} và {4, 1} cho {7, 1}. Hàng 3: {4, 1} và {1, 6} cho <b>{4, 6}</b>, phương án <b>B</b>.</p>
+<h3>C.4. Bảng D: hình số</h3>
+<figure id="fd" data-w="96" data-row="nsq:2,7,4,1,15|nsq:7,4,1,6,31|nsq:4,1,6,3,?"><figcaption>Hình C.4. Bốn góc theo chiều kim đồng hồ là chuỗi vị trí của bảng B, nối tiếp 2, 7, 4, 1, 6, 3.</figcaption></figure>
+<e>2 * 4 + 7 * 1 = 15;; 7 * 1 + 4 * 6 = 31;; 4 * 6 + 1 * 3 = 27</e>
+<p>Tâm bằng tổng hai tích chéo. Kết quả D: <b>27</b>.</p>
+<h3>C.5. Bảng E: khối niêm phong</h3>
+<p>Khối xếp ở Hình 10.1 phải được bổ sung thành hình hộp có số khối bằng kết quả D. Hình hộp bao là 3 × 3 × 3 = 27, đúng bằng kết quả D. Khối hiện có 12, cần thêm <b>15</b>. Nếu bảng D ra số khác 27, sai sót nằm ở một trong các bảng trước, vì hình hộp nhỏ nhất chứa khối này có đúng 27 khối.</p>
+<h3>C.6. Kịch bản bất lợi: chỉ còn 20 giây cho bảng A</h3>
+<table class="small"><tr><th>Lớp xét đầu tiên</th><th>Phương án bị loại</th><th class="s">Còn lại</th><th>Nhận xét</th></tr>
+<tr><td>Góc</td><td>A, E</td><td class="s">3</td><td>Phải tính bước của từng hàng</td></tr>
+<tr><td>Màu</td><td>B</td><td class="s">4</td><td>Nhanh nhưng loại ít</td></tr>
+<tr><td>Vị trí chấm</td><td>D</td><td class="s">4</td><td>Nhanh nhưng loại ít</td></tr>
+<tr><td>Màu và vị trí chấm</td><td>B, D</td><td class="s">3</td><td>Bằng kết quả của lớp góc</td></tr></table>
+<div class="box"><b class="t">Quyết định khi thiếu thời gian</b><ol><li>Nhìn các phương án trước để biết chúng khác nhau ở lớp nào. Ở bảng A, góc nhận ba giá trị, còn màu và vị trí chấm chỉ nhận hai, nên góc là lớp phân loại mạnh nhất.</li><li>Giải lớp mạnh nhất. Còn C và hai phương án lệch một thuộc tính, xét tiếp màu rồi chấm.</li><li>Chưa xong sau 60 giây: chọn trong số còn lại, đánh dấu, chuyển câu. Đoán từ 3 phương án có xác suất đúng 33,3 %, từ 5 phương án chỉ 20 %.</li></ol></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và dấu hiệu</h3>
+<table class="small"><tr><th style="width:27%">Nội dung</th><th>Công thức hoặc thao tác</th></tr>
+<tr><td>Vị trí quay vòng</td><td>(cũ + bước) mod m; góc m = 4, viền m = 8, đa giác m = số cạnh</td></tr>
+<tr><td>Góc</td><td>0° chỉ lên, thuận chiều kim đồng hồ, vượt 360 thì trừ 360</td></tr>
+<tr><td>Lật gương</td><td>Trái – phải 360 − θ · trên – dưới 180 − θ · chéo \ 270 − θ · chéo / 90 − θ</td></tr>
+<tr><td>Xoay hay gương</td><td>Xoay giữ chiều vòng; hai lần lật bằng một lần xoay</td></tr>
+<tr><td>Chu kỳ lồng nhau</td><td>Mỗi lớp một chu kỳ; cả hình lặp sau bội chung nhỏ nhất</td></tr>
+<tr><td>Ma trận</td><td>Cố định, đủ bộ ba, bước đều, ô 1 kết hợp ô 2; luôn thử ở hàng 2</td></tr>
+<tr><td>Chồng hình</td><td>Hợp a + b − c · giao c · loại trừ a + b − 2c · hiệu a − c</td></tr>
+<tr><td>Khác loại</td><td>Quy tắc đúng cho mọi hình còn lại; đếm, quan hệ, màu, miền kín, đối xứng</td></tr>
+<tr><td>Miền kín</td><td>1 + số dây + số giao điểm bên trong</td></tr>
+<tr><td>Hình số</td><td>So tâm với tổng góc để chọn nhân hay trừ; dãy số xoay chỗ thì tính tổng</td></tr>
+<tr><td>Đếm khối</td><td>Cộng mặt bằng; bổ sung = hộp bao − tổng</td></tr>
+<tr><td>Hình chiếu</td><td>Trái: lớn nhất từng cột mặt bằng · phải: lớn nhất từng hàng, từ trước ra sau</td></tr>
+<tr><td>Hình trải</td><td>Cách một ô là đối diện; thay mặt đối diện thì đổi chỗ hai mặt kia</td></tr>
+<tr><td>Thời gian</td><td>Dãy 45 giây, ma trận 60 – 75 giây, khối và hình trải 75 – 90 giây</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu và hình do handbook tự soạn.</p>
+<div class="qs">
+<div><b>1.</b> Which figure completes the sequence?<figure id="q1" data-w="46" data-row="tri.w|sq.g|pent.k|?" data-opts="hex.g|hex.w|tri.w|pent.w"></figure></div>
+<div><b>2.</b> Which figure completes the sequence?<figure id="q2" data-w="46" data-row="g3 dot.k@TC|g3 dot.k@BR|g3 dot.k@ML|g3 dot.k@TR|?" data-opts="g3 dot.k@BR|g3 dot.k@BL|g3 dot.k@BC|g3 dot.k@TL"></figure></div>
+<div><b>3.</b> Mũi tên tiếp theo là hình nào?<figure id="q3" data-w="46" data-row="arrow.kr45|arrow.kr0|arrow.kr270|arrow.kr135|?" data-opts="arrow.kr0|arrow.kr90|arrow.kr270|arrow.kr315"></figure></div>
+<div><b>4.</b> Hai phép lật luân phiên. Hình tiếp theo là hình nào?<figure id="q4" data-w="46" data-row="arrow.k@38,60s50r45 dot.k@80,45|LR arrow.k@38,60s50r45 dot.k@80,45|LR TB arrow.k@38,60s50r45 dot.k@80,45|LR TB LR arrow.k@38,60s50r45 dot.k@80,45|?" data-opts="arrow.k@38,60s50r45 dot.k@80,45|LR arrow.k@38,60s50r45 dot.k@80,45|R90 arrow.k@38,60s50r45 dot.k@80,45|R180 arrow.k@38,60s50r45 dot.k@80,45"></figure></div>
+<div><b>5.</b> Which figure completes the matrix?<figure id="q5" data-w="42" data-grid="cir.w|tri.g|sq.k|sq.w|cir.g|tri.k|tri.w|sq.g|?" data-opts="cir.g|sq.k|cir.k|tri.k"></figure></div>
+<div><b>6.</b> Which figure completes the matrix?<figure id="q6" data-w="42" data-grid="g3 dot.k@TL dot.k@TC dot.k@BR|g3 dot.k@TC dot.k@BL|g3 dot.k@TL dot.k@BR|g3 dot.k@TR dot.k@C dot.k@BL|g3 dot.k@C dot.k@TL dot.k@BL|g3 dot.k@TR|g3 dot.k@TL dot.k@C dot.k@BR dot.k@BC|g3 dot.k@BR dot.k@TR dot.k@TL|?" data-opts="g3 dot.k@C dot.k@BC dot.k@TR|g3 dot.k@TL dot.k@BR|g3 dot.k@C|g3 dot.k@C dot.k@BC"></figure></div>
+<div><b>7.</b> Số nào thay dấu hỏi? A. 24 · B. 27 · C. 36 · D. 48.<figure id="q7" data-w="66" data-row="ntri:3,8,2,18|ntri:5,7,3,20|ntri:4,9,3,?"></figure></div>
+<div><b>8.</b> Which figure does not belong with the others?<figure id="q8" data-w="52" data-opts="R90 arrow.ks56r0 sq.g@78,72s20|R180 arrow.ks56r0 sq.g@78,72s20|R270 arrow.ks56r0 sq.g@78,72s20|LR R180 arrow.ks56r0 sq.g@78,72s20"></figure></div>
+<div><b>9.</b> Which figure does not belong with the others?<figure id="q9" data-w="52" data-opts="sq.w@50,36s46 dot.k@36,82s10 dot.k@50,82s10 dot.k@64,82s10|hex.w@50,36s52 dot.k@29,82s10 dot.k@43,82s10 dot.k@57,82s10 dot.k@71,82s10|tri.w@50,38s52 dot.k@43,82s10 dot.k@57,82s10|pent.w@50,36s52 dot.k@29,82s10 dot.k@43,82s10 dot.k@57,82s10 dot.k@71,82s10"></figure></div>
+<div><b>10.</b> How many cubes are in this stack? Assume the only hidden cubes are those needed for support. A. 7 · B. 8 · C. 9 · D. 10.<figure id="q10" data-w="92" data-row="iso:231-110-100"></figure></div>
+<div><b>11.</b> Which option shows the stack seen looking straight at its left-hand (lighter) faces?<figure id="q11" data-w="66" data-row="iso:222-310-100" data-opts="side:132|side:322|side:223|side:312"></figure></div>
+<div><b>12.</b> When the net is folded, which symbol is opposite ◆? A. ★ · B. ● · C. ▲ · D. ♣.<figure id="q12" data-w="92" data-row="net:★●▲.-..◆○-...♣"></figure></div>
+</div>
+<div class="keep" style="margin-top:8pt"><table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>Số cạnh 3, 4, 5, 6; màu T, X, Đ rồi quay về trắng</td></tr>
+<tr><td>2</td><td>C</td><td>Viền 1, 4, 7, 2: bước +3, tiếp theo 5 là giữa dưới</td></tr>
+<tr><td>3</td><td>D</td><td>Bước −45, −90, −135, tiếp theo −180: 135 − 180 + 360 = 315</td></tr>
+<tr><td>4</td><td>A</td><td>Lật trái – phải, trên – dưới, trái – phải, trên – dưới: hai lần xoay 180°, về hình đầu</td></tr>
+<tr><td>5</td><td>C</td><td>Hàng 3 thiếu hình tròn; cột 3 luôn đen</td></tr>
+<tr><td>6</td><td>D</td><td>Hiệu ô 1 − ô 2: bỏ chấm chung, chấm riêng của ô 2 không xuất hiện. Phương án A là loại trừ</td></tr>
+<tr><td>7</td><td>A</td><td>(Trái − phải) × đỉnh: (9 − 3) × 4</td></tr>
+<tr><td>8</td><td>D</td><td>Đi theo mũi tên, ô vuông ở phía sau bên phải; riêng D ở bên trái</td></tr>
+<tr><td>9</td><td>B</td><td>Số chấm = số cạnh − 1; lục giác cần 5 chấm</td></tr>
+<tr><td>10</td><td>C</td><td>(2 + 3 + 1) + (1 + 1) + 1 = 9</td></tr>
+<tr><td>11</td><td>B</td><td>Mặt bằng 2 2 2 / 3 1 0 / 1 0 0: lớn nhất từng cột 3, 2, 2. Phương án A là nhìn vào mặt phải</td></tr>
+<tr><td>12</td><td>D</td><td>★ đối diện ▲ (cách một ô). Lấy ▲ làm mặt trước: ● trái, ★ sau, ◆ dưới, ○ phải, ♣ trên</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Suy luận trừu tượng|tách lớp · mã hóa · kiểm chứng;Dãy hình|cạnh, tổng cạnh, con lắc|chu kỳ lồng nhau, điều kiện;Chuyển động|góc 4, viền 8, đỉnh đa giác|bước đều hoặc tăng dần;Xoay và lật|360 − θ, 180 − θ|chiều vòng tách xoay và gương;Ma trận|bộ ba, bước đều, số học|hợp, giao, loại trừ, hiệu;Khác loại, hình số|đúng cho mọi hình còn lại|tâm so với tổng góc;Khối và hình trải|mặt bằng ghi số tầng|đối diện, chiều vòng ba mặt"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>
+(function(){
+const P={TL:[25,25],TC:[50,25],TR:[75,25],ML:[25,50],C:[50,50],MR:[75,50],BL:[25,75],BC:[50,75],BR:[75,75]},SZ={dot:13,arrow:62,star:44,txt:16},N={tri:3,sq:4,dia:4,pent:5,hex:6},OP={LR:1,TB:1,D1:1,D2:1,R90:1,R180:1,R270:1},K='#17302b',FC={k:K,w:'#fff',g:'#aab6ba'};
+const md=a=>((a%360)+360)%360,f1=v=>Math.round(v*100)/100;
+function item(t){const m=/^([a-z]+)(?:\.([kwg]))?(?:@([A-Z]{1,2}|v\d\.\d|[\d.]+,[\d.]+))?(?:s([\d.]+))?(?:r([\d.]+))?(?:=(.*))?$/.exec(t);if(!m)throw t;let p=[50,50];
+ if(m[3]){if(P[m[3]])p=P[m[3]];else if(m[3][0]==='v'){const [n,i]=m[3].slice(1).split('.').map(Number),a=i*2*Math.PI/n;p=[50+35*Math.sin(a),52-35*Math.cos(a)]}else p=m[3].split(',').map(Number)}
+ return{n:m[1],f:m[2]||'k',x:p[0],y:p[1],s:+(m[4]||SZ[m[1]]||62),r:+(m[5]||0),t:m[6]}}
+const T={LR:i=>({x:100-i.x,y:i.y,r:-i.r}),TB:i=>({x:i.x,y:100-i.y,r:180-i.r}),D1:i=>({x:i.y,y:i.x,r:270-i.r}),D2:i=>({x:100-i.y,y:100-i.x,r:90-i.r}),R90:i=>({x:100-i.y,y:i.x,r:i.r+90}),R180:i=>({x:100-i.x,y:100-i.y,r:i.r+180}),R270:i=>({x:i.y,y:100-i.x,r:i.r+270})};
+function parse(c){const w=c.trim().replace(/^\*/,'').split(' '),ops=[],it=[];let g=0;for(const t of w){if(OP[t])ops.push(t);else if(t==='g3')g=1;else it.push(item(t))}ops.forEach(o=>it.forEach(i=>Object.assign(i,T[o](i),{r:md(T[o](i).r)})));return{g,it}}
+const SY={arrow:360,tri:120,sq:90,dia:90,pent:72,hex:60,line:180};
+const norm=c=>/:/.test(c)?c:parse(c).it.map(i=>[i.n,i.f,f1(i.x),f1(i.y),i.s,SY[i.n]?f1(i.r%SY[i.n]):0,i.t||''].join('/')).sort().join(' ');
+const poly=(x,y,R,n,o)=>[...Array(n)].map((_,i)=>{const a=o+i*2*Math.PI/n;return f1(x+R*Math.sin(a))+','+f1(y-R*Math.cos(a))}).join(' ');
+const tx=(x,y,s,z,o='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${K}" ${o}>${s}</text>`;
+function dr(i){const{x,y,s,n}=i,R=s/2,a=`fill="${FC[i.f]}" stroke="${K}" stroke-width="2" stroke-linejoin="round"`,rt=i.r?` transform="rotate(${i.r} ${x} ${y})"`:'';
+ if(n==='dot'||n==='cir')return`<circle cx="${x}" cy="${y}" r="${n==='cir'?R*.92:R}" ${a}/>`;
+ if(n==='txt')return tx(x,y+s*.35,i.t,s,'font-weight="700"');
+ if(n==='line')return`<line x1="${x}" y1="${y-R}" x2="${x}" y2="${y+R}" stroke="${K}" stroke-width="2"${rt}/>`;
+ if(n==='sq'){const h=s*.42;return`<rect x="${x-h}" y="${y-h}" width="${2*h}" height="${2*h}" ${a}${rt}/>`}
+ if(n==='star'){const q=[...Array(10)].map((_,k)=>{const b=k*Math.PI/5,r=k%2?R*.42:R;return f1(x+r*Math.sin(b))+','+f1(y-r*Math.cos(b))}).join(' ');return`<polygon points="${q}" ${a}${rt}/>`}
+ if(n==='arrow'){const w=s*.11,h=s*.27,p=[[0,-R],[h,-R+s*.38],[w,-R+s*.38],[w,R],[-w,R],[-w,-R+s*.38],[-h,-R+s*.38]].map(q=>f1(x+q[0])+','+f1(y+q[1])).join(' ');return`<polygon points="${p}" ${a}${rt}/>`}
+ return`<polygon points="${poly(x,n==='tri'?y+R*.15:y,R,N[n],0)}" ${a}${rt}/>`}
+const map=s=>s.split('-').map(r=>[...r].map(Number));
+function iso(s){const M=map(s),c=[];M.forEach((r,b)=>r.forEach((h,a)=>{for(let z=0;z<h;z++)c.push([a,b,z])}));c.sort((p,q)=>p[0]+p[1]-q[0]-q[1]||p[2]-q[2]);
+ const X=(a,b)=>(a-b)*.866,Y=(a,b,z)=>(a+b)*.5-z;let x0=9,x1=-9,y0=9,y1=-9;c.forEach(([a,b,z])=>{x0=Math.min(x0,X(a,b+1));x1=Math.max(x1,X(a+1,b));y0=Math.min(y0,Y(a,b,z+1));y1=Math.max(y1,Y(a+1,b+1,z))});
+ const k=Math.min(92/(x1-x0),92/(y1-y0),24),ox=50-k*(x0+x1)/2,oy=50-k*(y0+y1)/2,pt=(a,b,z)=>f1(ox+k*X(a,b))+','+f1(oy+k*Y(a,b,z)),pg=(q,f)=>`<polygon points="${q.join(' ')}" fill="${f}" stroke="${K}" stroke-width="1" stroke-linejoin="round"/>`;
+ return c.map(([a,b,z])=>pg([pt(a,b,z+1),pt(a+1,b,z+1),pt(a+1,b+1,z+1),pt(a,b+1,z+1)],'#fff')+pg([pt(a,b+1,z+1),pt(a+1,b+1,z+1),pt(a+1,b+1,z),pt(a,b+1,z)],'#d3e2ee')+pg([pt(a+1,b,z+1),pt(a+1,b+1,z+1),pt(a+1,b+1,z),pt(a+1,b,z)],'#7fa7c9')).join('')}
+const gridSq=(w,h,cb)=>{const k=Math.min(88/w,88/h,24),ox=50-k*w/2,oy=50-k*h/2;let o='';for(let r=0;r<h;r++)for(let c=0;c<w;c++){const t=cb(r,c);if(t!==null)o+=`<rect x="${f1(ox+c*k)}" y="${f1(oy+r*k)}" width="${f1(k)}" height="${f1(k)}" fill="#e7eff6" stroke="${K}" stroke-width="1.3"/>`+(t?tx(ox+(c+.5)*k,oy+(r+.5)*k+k*.2,t,k*.58):'')}return o};
+const S={iso,plan:s=>{const M=map(s);return gridSq(M[0].length,M.length,(r,c)=>M[r][c]?String(M[r][c]):null)},side:s=>{const v=[...s].map(Number),h=Math.max(...v);return gridSq(v.length,h,(r,c)=>h-r<=v[c]?'':null)},
+ net:s=>{const R=s.split('-').map(r=>[...r]);return gridSq(Math.max(...R.map(r=>r.length)),R.length,(r,c)=>R[r][c]&&R[r][c]!=='.'?R[r][c]:null)},
+ cube:s=>{const[t,l,r]=s.split(','),g=(p,f)=>`<polygon points="${p}" fill="${f}" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>`;return g('50,8 88,29 50,50 12,29','#fff')+g('12,29 50,50 50,93 12,72','#e3edf5')+g('88,29 50,50 50,93 88,72','#b9d0e2')+tx(50,36,t,20)+tx(31,68,l,20)+tx(69,68,r,20)},
+ nsq:s=>{const v=s.split(',');return`<rect x="8" y="8" width="84" height="84" fill="#fff" stroke="${K}" stroke-width="1.6"/><circle cx="50" cy="50" r="17" fill="#fff6e8" stroke="${K}" stroke-width="1.4"/>`+tx(24,30,v[0],16)+tx(76,30,v[1],16)+tx(76,82,v[2],16)+tx(24,82,v[3],16)+tx(50,55.5,v[4],16,'font-weight="700"')},
+ ntri:s=>{const v=s.split(',');return`<polygon points="50,20 86,82 14,82" fill="#fff6e8" stroke="${K}" stroke-width="1.6"/>`+tx(50,15,v[0],15)+tx(8,92,v[1],15)+tx(92,92,v[2],15)+tx(50,69,v[3],16,'font-weight="700"')},
+ ncir:s=>{const v=s.split(',');return`<circle cx="50" cy="50" r="42" fill="#fff" stroke="${K}" stroke-width="1.6"/><path d="M50 8V92M8 50H92" stroke="${K}" stroke-width="1.4"/>`+tx(33,40,v[0],15)+tx(67,40,v[1],15)+tx(67,72,v[2],15)+tx(33,72,v[3],15)}};
+function cell(c,w,lab,cls=''){c=c.trim();let o;if(c==='?'){o=tx(50,66,'?',44,'font-weight="700"');cls+=' q'}else{if(c[0]==='*'){cls+=' a';c=c.slice(1)}const m=/^([a-z]+):(.*)$/.exec(c);if(m)o=S[m[1]](m[2]);else{const p=parse(c);o=(p.g?'<path d="M37.5 8V92M62.5 8V92M8 37.5H92M8 62.5H92" stroke="#c9d6df" stroke-width=".9" fill="none"/>':'')+p.it.map(dr).join('')}}
+ return`<div class="c1${cls}" ${lab?`style="max-width:${Math.max(w+34,96)}px"`:''}><svg viewBox="0 0 100 100" width="${w}" height="${w}">${o}</svg>${lab||''}</div>`}
+document.querySelectorAll('figure[data-row],figure[data-grid],figure[data-opts]').forEach(e=>{const d=e.dataset,w=+(d.w||74),L=(d.lab||'').split('|'),ow=Math.round(d.row||d.grid?Math.min(w,/^(iso|cube)/.test(d.opts||"")?84:w<60&&!d.grid?w-2:Math.min(w<50&&!e.closest(".qs")?54:w,66)):w);let h='';
+ const op=d.opts?`<div class="cs n${d.opts.split("|").length}">${d.opts.split('|').map((c,i)=>cell(c,ow,'ABCDE'[i],' o')).join('')}</div>`:'';
+ if(d.grid){const g=+(d.w||56);h=`<div class="gw"><div class="gr">${d.grid.split('|').map(c=>cell(c,g,'')).join('')}</div>${op}</div>`}else h=(d.row?`<div class="cs">${d.row.split('|').map((c,i)=>cell(c,w,L[i]||'')).join('')}</div>`:'')+op;
+ e.insertAdjacentHTML('afterbegin',h)});
+window.absFig={norm,parse,map};
+})();
+</script>
+<script src="hb.js"></script></body></html>

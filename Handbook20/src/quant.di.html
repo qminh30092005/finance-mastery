@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Phân tích số liệu từ bảng và biểu đồ</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>body{font-size:11.2pt;line-height:1.4}.eq{margin:4pt 0;padding:3pt 8pt}math[display=block]{margin:5pt auto}math[display=block]:has(mfrac){margin:8pt auto}h3{margin:12pt 0 4pt}.fig{margin:6pt 0}td,th{padding:2pt 6pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}sup,sub{line-height:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Phân tích số liệu từ bảng và biểu đồ</h1>
+<div class="en">DATA INTERPRETATION</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách đọc đúng một bảng hoặc biểu đồ, chọn phép tính ngắn nhất và loại phương án nhiễu trong điều kiện bị giới hạn thời gian. Nội dung đi từ tỷ trọng, tăng trưởng, bình quân gia quyền đến chỉ tiêu phái sinh, chỉ số, báo cáo tài chính và các chỉ tiêu riêng của từng ngành.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> cột chồng, cột nhóm, biểu đồ tròn, biểu đồ kết hợp, biểu đồ đường, chỉ số gốc 100, bảng tài chính, bảng tỷ giá, bộ câu hỏi nhiều nguồn số liệu, bài toán ngược và kịch bản.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi doanh nghiệp, biểu đồ và số liệu do handbook tự đặt để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Ghi đúng đơn vị, mẫu số và kỳ gốc trước khi tính.</li>
+<li>Tính tỷ trọng, CAGR, đóng góp vào tăng trưởng và tác động cơ cấu bằng số phép tính ít nhất.</li>
+<li>Suy ra số tuyệt đối từ biểu đồ kết hợp, biểu đồ chỉ số và đoạn mô tả đi kèm.</li>
+<li>Đọc bảng tài chính để tính biên lợi nhuận, vòng quay, dòng tiền tự do và chênh lệch ngân sách.</li>
+<li>Giải bài ngược, bài kịch bản và bài "nhận định nào được số liệu hỗ trợ" mà không tính thừa.</li></ol>
+<h4>Mục lục</h4>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Quy trình đọc số liệu và tính nhanh</a></li>
+<li class="c"><a href="#c2">Chương 2. Tỷ trọng và tăng trưởng</a></li>
+<li class="c"><a href="#c3">Chương 3. Bình quân gia quyền và thay đổi cơ cấu</a></li>
+<li class="c"><a href="#c4">Chương 4. Biểu đồ kết hợp và chỉ tiêu phái sinh</a></li>
+<li class="c"><a href="#c5">Chương 5. Biểu đồ đường và chỉ số</a></li>
+<li class="c"><a href="#c6">Chương 6. Bảng tài chính</a></li>
+<li class="c"><a href="#c7">Chương 7. Chỉ tiêu theo ngành</a></li>
+<li class="c"><a href="#c8">Chương 8. Bài ngược, kịch bản và nhận định</a></li>
+<li class="c"><a href="#cc">Master Case. Đông Hưng tăng trưởng qua kênh trực tuyến</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Quy trình đọc số liệu và tính nhanh</h2>
+<h3>1.1. Năm bước</h3>
+<figure data-flow="Khung|Tiêu đề, đơn vị, kỳ, ghi chú: 15 giây > Câu hỏi|Gạch chân chỉ tiêu, kỳ, mẫu số > Lấy số|Chỉ ghi số cần, kèm đơn vị > Ước lượng|Loại 2 phương án > Tính|Đủ độ chính xác để chọn"><figcaption>Hình 1.1. Đọc khung một lần cho cả bộ câu hỏi, không đọc lại theo từng câu.</figcaption></figure>
+<h3>1.2. Từ khóa tiếng Anh</h3>
+<table class="small"><tr><th style="width:36%">Cụm từ</th><th>Phép tính</th></tr>
+<tr><td>what percentage of total ... came from</td><td>Phần / Tổng cùng kỳ</td></tr>
+<tr><td>what share of the <b>increase</b> was contributed by</td><td>Mức tăng của phần / Mức tăng của tổng</td></tr>
+<tr><td>by how many percentage points</td><td>Hiệu hai tỷ lệ</td></tr>
+<tr><td>by what percentage did ... change</td><td>Mới / Cũ − 1</td></tr>
+<tr><td>year-on-year · from 2022 to 2025</td><td>So với năm liền trước · 3 kỳ, không phải 4</td></tr>
+<tr><td>holding ... constant, had ... stayed at</td><td>Chỉ đổi một biến, giữ các biến khác</td></tr>
+<tr><td>combined, blended, taken together</td><td>Tổng tử / Tổng mẫu, không trung bình các tỷ lệ</td></tr>
+<tr><td>implied</td><td>Suy ngược từ công thức cho trong đoạn mô tả</td></tr>
+<tr><td>minimum number ... must be added</td><td>Làm tròn lên</td></tr>
+<tr><td>net new, net of</td><td>Đã trừ phần có sẵn hoặc phần rời đi</td></tr></table>
+<h3>1.3. Kỹ thuật tính nhanh</h3>
+<table class="small"><tr><th style="width:30%">Tình huống</th><th>Cách làm</th><th>Khi nào không dùng</th></tr>
+<tr><td>So sánh hai tỷ lệ <i>a/b</i> và <i>c/d</i></td><td>So <i>a</i> × <i>d</i> với <i>c</i> × <i>b</i></td><td>Đề hỏi giá trị, không chỉ thứ hạng</td></tr>
+<tr><td>Tăng trưởng của tích</td><td><i>a</i> + <i>b</i> + <i>a</i> × <i>b</i>, với 8 % và 5 % là 13,4 %</td><td>Bỏ <i>a</i> × <i>b</i> khi cả hai trên 5 %</td></tr>
+<tr><td>Mẫu số chung lặp lại</td><td>Bỏ 365, 8.760, 1.000 khi chỉ tính tỷ trọng</td><td>Khi đề hỏi số tuyệt đối</td></tr>
+<tr><td>Phương án cách xa nhau</td><td>Làm tròn đến 2 chữ số có nghĩa</td><td>Phương án lệch dưới 2 %</td></tr>
+<tr><td>Hệ số thuộc lòng</td><td>1/6 = 16,7 %; 1/7 = 14,3 %; 1/8 = 12,5 %; 1/9 = 11,1 %; 1/12 = 8,3 %</td><td></td></tr></table>
+<h3>1.4. Nguồn gốc của phương án nhiễu</h3>
+<table class="small"><tr><th style="width:42%">Phương án sai được tạo bằng cách</th><th>Cách phát hiện</th></tr>
+<tr><td>Trung bình cộng các tỷ lệ</td><td>Quy mô các nhóm có khác nhau không</td></tr>
+<tr><td>Dùng mẫu số của kỳ khác hoặc nhóm khác</td><td>Đọc lại cụm đứng sau "of" và "total"</td></tr>
+<tr><td>Đếm sai số kỳ của CAGR</td><td>Lấy năm cuối trừ năm đầu</td></tr>
+<tr><td>Lẫn điểm phần trăm với phần trăm</td><td>Đơn vị trong câu hỏi</td></tr>
+<tr><td>Quên một hệ số: 3 tháng, 100 JPY, 1.000</td><td>Kiểm tra độ lớn</td></tr>
+<tr><td>Trả lời số liền trước trong chuỗi tính</td><td>Đọc lại câu hỏi trước khi chọn</td></tr></table>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Tỷ trọng và tăng trưởng</h2>
+<p>Các ví dụ của chương dùng chung Hình 2.1.</p>
+<figure data-c="stack" data-cat="2023;2024;2025;2026" data-s="Thực phẩm:900,960,1050,1120;Gia dụng:500,520,490,560;Mỹ phẩm:200,260,320,400" data-u="tỷ đồng"><figcaption>Hình 2.1. Bán lẻ Bình Minh, doanh thu theo ngành hàng. Tổng ghi trên đầu cột.</figcaption></figure>
+<h3>2.1. Tỷ trọng trong biểu đồ cột chồng (STACKED BAR)</h3>
+<e>"Tỷ trọng Mỹ phẩm 2026" = {400 // 2.080} = 19,2"%"</e>
+<p>Nhiều đề không ghi tổng, phải cộng các phần. Chia cho phần còn lại (400 / 1.680 = 23,8 %) là lỗi thường gặp.</p>
+<h3>2.2. Tỷ trọng tăng hay giảm</h3>
+<p>Một phần tăng tỷ trọng khi và chỉ khi nó tăng <b>nhanh hơn tổng</b>. Không cần tính hai tỷ trọng, chỉ so hệ số tăng.</p>
+<table class="small"><tr><th>2026 / 2023</th><th class="n">Thực phẩm</th><th class="n">Gia dụng</th><th class="n">Mỹ phẩm</th><th class="n">Tổng</th></tr>
+<tr><td>Hệ số tăng</td><td class="n">1,24</td><td class="n">1,12</td><td class="n">2,00</td><td class="n">1,30</td></tr>
+<tr><td>Tỷ trọng</td><td class="n">Giảm</td><td class="n">Giảm</td><td class="n">Tăng</td><td class="n"></td></tr></table>
+<h3>2.3. Tốc độ tăng trưởng kép bình quân (CAGR – COMPOUND ANNUAL GROWTH RATE)</h3>
+<e>"CAGR" = ({V_n // V_0})^{1 / n} - 1</e>
+<p class="vars"><i>V</i><sub>0</sub>, <i>V<sub>n</sub></i>: giá trị đầu và cuối; <i>n</i>: số khoảng cách năm.</p>
+<table class="small"><tr><th>Hệ số tăng tổng</th><th class="n">5 %</th><th class="n">10 %</th><th class="n">15 %</th><th class="n">20 %</th><th class="n">25 %</th></tr>
+<tr><td>2 năm</td><td class="n">1,103</td><td class="n">1,210</td><td class="n">1,323</td><td class="n">1,440</td><td class="n">1,563</td></tr>
+<tr><td>3 năm</td><td class="n">1,158</td><td class="n">1,331</td><td class="n">1,521</td><td class="n">1,728</td><td class="n">1,953</td></tr>
+<tr><td>4 năm</td><td class="n">1,216</td><td class="n">1,464</td><td class="n">1,749</td><td class="n">2,074</td><td class="n">2,441</td></tr>
+<tr><td>5 năm</td><td class="n">1,276</td><td class="n">1,611</td><td class="n">2,011</td><td class="n">2,488</td><td class="n">3,052</td></tr></table>
+<p>Mỹ phẩm 2023–2026: hệ số 2,00 trong 3 năm, hơi trên 1,953, nên CAGR hơi trên 25 %; số đúng 26,0 %. Chia đều 100 % / 3 = 33,3 % luôn cao hơn CAGR khi tăng trưởng dương.</p>
+<p><b>Dự phóng theo CAGR:</b> giá trị năm sau = giá trị cuối × (1 + CAGR). Mỹ phẩm 2027: 400 × 1,26 = 504. Không nhân thêm lũy thừa <i>n</i>.</p>
+<h3>2.4. Đóng góp vào tăng trưởng (CONTRIBUTION TO GROWTH)</h3>
+<e>"Đóng góp"_i = {Δ"Phần"_i // Δ"Tổng"}</e>
+<figure data-bars="Thực phẩm (+220 tỷ)=45,8;Gia dụng (+60 tỷ)=12,5;Mỹ phẩm (+200 tỷ)=41,7" data-unit="% của mức tăng tổng"><figcaption>Hình 2.2. Tổng tăng 480 trong 2023–2026. Mỹ phẩm chỉ chiếm 19,2 % doanh thu nhưng góp 41,7 % mức tăng.</figcaption></figure>
+<p>Ba con số dễ lẫn của Mỹ phẩm: tỷ trọng 19,2 %, tốc độ tăng 100 %, đóng góp 41,7 %. Đề thường đặt cả ba vào phương án.</p>
+<h3>2.5. Tỷ trọng năm sau khi biết hai tốc độ tăng</h3>
+<e>s_1 = s_0 * {1 + g_"phần" // 1 + g_"tổng"}</e>
+<table class="small"><tr><th>Trường hợp</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Thị phần 24 %, công ty tăng 30 %, thị trường tăng 12 %</td><td>24 % × 1,30 / 1,12</td><td class="n">27,9 %</td></tr>
+<tr><td>Phần chiếm 20 % tăng 30 %, các phần khác đứng yên</td><td>0,26 / (1 + 0,06)</td><td class="n">24,5 %</td></tr></table>
+<p>Trường hợp hai thường xuất hiện với biểu đồ tròn. Trả lời 26 % là quên rằng tổng cũng tăng.</p>
+<h3>2.6. Nếu phần này tăng như phần kia</h3>
+<p>Gia dụng tăng từ 2023 theo CAGR của Thực phẩm: 500 × 1.120 / 900 = 622,2, cao hơn thực tế 62,2. Cùng số năm nên nhân thẳng hệ số tăng, không cần tính CAGR.</p>
+<h3>2.7. Xếp hạng tăng trưởng</h3>
+<ul><li>Đề hỏi tăng trưởng <b>phần trăm</b>, không phải mức tăng tuyệt đối. Nhóm nhỏ thường thắng.</li>
+<li>Bảng chia theo nửa năm hoặc quý: cộng đủ năm trước khi so. So nửa cuối với nửa đầu cho thứ hạng khác.</li>
+<li>So nhiều năm: tính hệ số năm sau / năm trước, bỏ ngay các năm giảm.</li></ul>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Bình quân gia quyền và thay đổi cơ cấu</h2>
+<h3>3.1. Quy tắc chung</h3>
+<e>"Tỷ lệ gộp" = {Σ"Tử số"_i // Σ"Mẫu số"_i} = Σ w_i * "Tỷ lệ"_i</e>
+<p>Trọng số là <b>mẫu số</b> của chính tỷ lệ đó: biên lợi nhuận lấy trọng số doanh thu, lãi suất lấy số dư, doanh thu mỗi bưu kiện lấy số bưu kiện, tỷ lệ kết hợp lấy phí bảo hiểm.</p>
+<p>Công ty A doanh thu 1.000, biên 8 %; công ty B doanh thu 250, biên 14 %. Biên gộp (80 + 35) / 1.250 = 9,2 %, không phải 11 %.</p>
+<h3>3.2. Biểu đồ tròn đi với bảng lãi suất</h3>
+<figure data-c="pie" data-s="Không kỳ hạn 0,4 %:25;Đến 6 tháng 4,2 %:35;6–12 tháng 5,4 %:28;Trên 12 tháng 6,0 %:12" data-u="% tổng tiền gửi"><figcaption>Hình 3.1. Ngân hàng Sông Mã: cơ cấu tiền gửi 180.000 tỷ đồng và lãi suất từng loại.</figcaption></figure>
+<e>"Chi phí tiền gửi" = 0,25 * 0,4 + 0,35 * 4,2 + 0,28 * 5,4 + 0,12 * 6,0 = 3,80"%"</e>
+<p>Trung bình đơn giản bốn lãi suất cho 4,00 %, sai vì bỏ qua cơ cấu.</p>
+<h3>3.3. Tác động của dịch chuyển cơ cấu (MIX SHIFT)</h3>
+<e>Δ"Tỷ lệ gộp" = "Phần dịch chuyển" * ("Tỷ lệ nơi đến" - "Tỷ lệ nơi đi")</e>
+<div class="ex"><b class="t">Ví dụ 3.1. Hai câu nối nhau</b><p>4 điểm phần trăm chuyển từ không kỳ hạn sang 6–12 tháng.</p>
+<e>Δ"Chi phí" = 4"%" * (5,4 - 0,4) = 0,20 "điểm";; Δ"Chi phí lãi" = 180.000 * 0,20"%" = 360 "tỷ đồng"</e>
+<p>Bài ngược: muốn giữ chi phí 3,80 % bằng cách giảm lãi suất loại đến 6 tháng, mức giảm là 0,20 / 0,35 = 0,571 điểm, tức 57 điểm cơ bản. Mẫu số là tỷ trọng của loại được điều chỉnh.</p></div>
+<h3>3.4. Phân rã thay đổi của tỷ lệ gộp</h3>
+<e>"Tác động cơ cấu" = Σ(w_1 - w_0) * r_0;; "Tác động tỷ lệ" = Σ w_1 * (r_1 - r_0)</e>
+<p class="vars"><i>w</i>: tỷ trọng; <i>r</i>: tỷ lệ của từng nhóm; chỉ số 0 là kỳ trước, 1 là kỳ này. Cộng hai phần bằng đúng thay đổi của tỷ lệ gộp. Master Case áp dụng công thức này.</p>
+<h3>3.5. Chỉ số gia quyền vốn hóa (MARKET-CAP WEIGHTED INDEX)</h3>
+<table class="small"><tr><th>Cổ phiếu</th><th class="n">Số lượng, triệu</th><th class="n">Giá đầu, nghìn đồng</th><th class="n">Giá cuối</th><th class="n">Vốn hóa đầu, tỷ đồng</th><th class="n">Vốn hóa cuối</th></tr>
+<tr><td>M</td><td class="n">300</td><td class="n">50</td><td class="n">54</td><td class="n">15.000</td><td class="n">16.200</td></tr>
+<tr><td>N</td><td class="n">100</td><td class="n">120</td><td class="n">114</td><td class="n">12.000</td><td class="n">11.400</td></tr>
+<tr><td>K</td><td class="n">800</td><td class="n">25</td><td class="n">28</td><td class="n">20.000</td><td class="n">22.400</td></tr>
+<tr><td><b>Tổng</b></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"><b>47.000</b></td><td class="n"><b>50.000</b></td></tr></table>
+<p>Chỉ số tăng 50.000 / 47.000 − 1 = 6,4 %. Trung bình ba mức tăng giá (8 %, −5 %, 12 %) là 5,0 %; cổ phiếu giá cao nhất không phải cổ phiếu có trọng số lớn nhất.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Biểu đồ kết hợp và chỉ tiêu phái sinh</h2>
+<h3>4.1. Hai trục, một phép nhân</h3>
+<figure data-c="combo" data-cat="2022;2023;2024;2025;2026" data-s="Số cửa hàng, cột:200,240,300,330,375;Doanh thu mỗi cửa hàng, đường (tỷ đồng):4.0,4.3,4.1,4.4,4.6"><figcaption>Hình 4.1. Chuỗi cà phê Lá Xanh. Cột và đường dùng hai trục khác nhau, độ cao không so được với nhau.</figcaption></figure>
+<table class="small"><tr><th></th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>Doanh thu, tỷ đồng</td><td class="n">800</td><td class="n">1.032</td><td class="n">1.230</td><td class="n">1.452</td><td class="n">1.725</td></tr>
+<tr><td>Tăng so với năm trước</td><td class="n"></td><td class="n"><b>29,0 %</b></td><td class="n">19,2 %</td><td class="n">18,0 %</td><td class="n">18,8 %</td></tr></table>
+<p>Để tìm năm tăng nhanh nhất, nhân hai hệ số: 2023 là 1,20 × 1,075 = 1,29. Năm 2024 số cửa hàng tăng 25 %, nhanh nhất, nhưng doanh thu mỗi cửa hàng giảm.</p>
+<h3>4.2. Tỷ lệ giảm nhưng số tuyệt đối tăng</h3>
+<p>Dư nợ từ 150 lên 210 nghìn tỷ đồng, tỷ lệ nợ xấu (NPL RATIO) từ 2,4 % xuống 2,0 %. Nợ xấu từ 3,60 lên 4,20, tăng 16,7 %. Nhận định "chất lượng tài sản cải thiện" đúng về tỷ lệ, không đúng về số tuyệt đối. Tính nhanh: 1,40 × 0,833 − 1.</p>
+<h3>4.3. Phân rã tăng trưởng: quy mô và năng suất</h3>
+<e>"Tác động mạng lưới" = ΔN * r_0;; "Tác động năng suất" = N_1 * Δr</e>
+<p class="vars"><i>N</i>: số cửa hàng; <i>r</i>: doanh thu mỗi cửa hàng. Cách chia theo định nghĩa của đề; ở đây phần tương tác nằm trong năng suất.</p>
+<p>Lá Xanh 2024–2026: tổng tăng 495. Mạng lưới 75 × 4,1 = 307,5, bằng 62,1 %. Năng suất 375 × 0,5 = 187,5, bằng 37,9 %.</p>
+<h3>4.4. Giá trị ẩn trong đoạn mô tả (IMPLIED VALUE)</h3>
+<p>Doanh thu cho vay ký quỹ 360 và 407 tỷ đồng, đoạn mô tả cho lợi suất 12 % và 11 %. Dư nợ bình quân 360 / 0,12 = 3.000 và 407 / 0,11 = 3.700, tăng 23,3 %. Doanh thu chỉ tăng 13,1 %, vì lợi suất giảm. Phải đọc đoạn mô tả trước khi kết luận từ biểu đồ.</p>
+<h3>4.5. Dự phóng ngược và làm tròn</h3>
+<div class="ex"><b class="t">Ví dụ 4.1. Số cửa hàng cần mở</b><p>Mục tiêu 2027 là 2.000 tỷ đồng, doanh thu mỗi cửa hàng tăng theo CAGR 2022–2026.</p>
+<e>1 + g = ({4,6 // 4,0})^{1 / 4} = 1,0356;; "Doanh thu mỗi cửa hàng" = 4,6 * 1,0356 = 4,764;; "Số cửa hàng" = {2.000 // 4,764} = 419,9</e>
+<p>Cần 420 cửa hàng, mở thêm 45. Làm tròn <b>lên</b> tổng số trước, trừ số đang có sau. Bỏ qua tăng trưởng năng suất cho 435, tức 60 cửa hàng mới.</p></div>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Biểu đồ đường và chỉ số</h2>
+<h3>5.1. Chỉ số gốc 100 (INDEX)</h3>
+<figure data-c="line" data-min="80" data-cat="Q1;Q2;Q3;Q4" data-s="Nhà máy A:100,110,105,120;Nhà máy B:100,96,102,108;Nhà máy C:100,130,150,180" data-u="Q1 = 100"><figcaption>Hình 5.1. Chỉ số sản lượng. Sản lượng Q1: A 500, B 1.500, C 200 GWh.</figcaption></figure>
+<p>Chỉ số chỉ cho biết thay đổi so với gốc của <b>chính chuỗi đó</b>. Đường C cao nhất không có nghĩa sản lượng C lớn nhất.</p>
+<table class="small"><tr><th>Q4</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">Tổng</th></tr>
+<tr><td>Sản lượng = Gốc × Chỉ số / 100</td><td class="n">600</td><td class="n">1.620</td><td class="n">360</td><td class="n">2.580</td></tr></table>
+<ul><li>Tỷ trọng C: 360 / 2.580 = 14,0 %. Lấy 180 / 408 = 44,1 % là cộng các chỉ số khác gốc.</li>
+<li>Tổng tăng 2.580 / 2.200 − 1 = 17,3 %. Trung bình ba chỉ số là 136, gợi ra 36 %, sai.</li>
+<li>So cả năm: cộng chỉ số các quý của từng chuỗi, nhân gốc, rồi mới cộng các chuỗi.</li></ul>
+<h3>5.2. Lợi suất giữa hai thời điểm</h3>
+<p>Mua ở Q2, giữ đến Q4: A tăng 120 / 110 − 1 = 9,1 %, không phải 10 điểm hay 20 %. Chia đều tiền vào A và C ở Q2 thì lợi suất là trung bình cộng (9,1 % + 38,5 %) / 2 = 23,8 %. Trung bình cộng đúng ở đây vì hai khoản đầu tư <b>bằng tiền</b> nhau.</p>
+<h3>5.3. Mức sụt giảm tối đa (MAXIMUM DRAWDOWN)</h3>
+<e>"MDD" = min({"Giá" // "Đỉnh lũy kế trước đó"} - 1)</e>
+<figure data-c="line" data-min="40" data-cat="1;2;3;4;5;6;7;8;9" data-s="Giá:52,58,55,61,54,50,57,63,59" data-u="nghìn đồng, theo phiên"><figcaption>Hình 5.2. Đỉnh 61 ở phiên 4, đáy 50 ở phiên 6: MDD = 50 / 61 − 1 = −18,0 %.</figcaption></figure>
+<p>Đỉnh phải đứng <b>trước</b> đáy. Giá cao nhất cả kỳ là 63 ở phiên 8, sau đáy 50, nên 50 / 63 không hợp lệ. Mỗi lần có đỉnh mới thì bắt đầu một đợt sụt giảm mới.</p>
+<h3>5.4. Nhiều đường, hai đường cắt nhau</h3>
+<p>Đếm số kỳ X cao hơn Y: ghi dấu của hiệu từng kỳ, không ước lượng bằng mắt. Với câu ngoại suy "tháng nào Y vượt X", chỉ cần theo dõi <b>tỷ số</b>.</p>
+<div class="ex"><b class="t">Ví dụ 5.1</b><p>Tháng 1 đến tháng 6: X từ 40 lên 60, Y từ 30 lên 54. Mỗi bên giữ tốc độ tăng kép theo tháng.</p>
+<e>{1 + g_Y // 1 + g_X} = ({1,8 // 1,5})^{1 / 5} = 1,0371;; "Tỷ số Y/X sau " k " tháng" = 0,9 * 1,0371^k</e>
+<p><i>k</i> = 2: 0,968; <i>k</i> = 3: 1,004. Y vượt X lần đầu ở tháng 9. Từ tháng 1 đến tháng 6 là 5 khoảng, không phải 6.</p></div>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Bảng tài chính</h2>
+<h3>6.1. Bộ số liệu dùng chung</h3>
+<table class="small"><tr><th>Bao bì Hòa Phú, tỷ đồng</th><th class="n">2025</th><th class="n">2026</th><th>Bao bì Hòa Phú, tỷ đồng</th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>Doanh thu</td><td class="n">3.650,0</td><td class="n">4.380,0</td><td>Phải thu</td><td class="n">400,0</td><td class="n">540,0</td></tr>
+<tr><td>Giá vốn</td><td class="n">2.920,0</td><td class="n">3.504,0</td><td>Tồn kho</td><td class="n">320,0</td><td class="n">432,0</td></tr>
+<tr><td>Chi phí bán hàng, quản lý</td><td class="n">292,0</td><td class="n">394,2</td><td>Phải trả</td><td class="n">240,0</td><td class="n">288,0</td></tr>
+<tr><td>Lãi vay</td><td class="n">60,0</td><td class="n">75,0</td><td>Tổng tài sản</td><td class="n">3.000,0</td><td class="n">3.448,0</td></tr>
+<tr><td>Lợi nhuận sau thuế</td><td class="n">302,4</td><td class="n">325,4</td><td>Vốn chủ sở hữu</td><td class="n">1.500,0</td><td class="n">1.600,0</td></tr></table>
+<p class="small">Năm 2026: khấu hao 120; đầu tư tài sản cố định 300; vay ròng 300; cổ tức 225,4. Số dư cuối kỳ, năm 365 ngày.</p>
+<h3>6.2. Biên lợi nhuận hoạt động (OPERATING MARGIN)</h3>
+<p>2025: (3.650 − 2.920 − 292) / 3.650 = 12,0 %. 2026: 481,8 / 4.380 = 11,0 %. Thay đổi <b>−1,0 điểm phần trăm</b>, tương đương −8,3 % về tỷ lệ. Lợi nhuận hoạt động tăng 10,0 % trong khi biên giảm. Lãi vay không thuộc lợi nhuận hoạt động dù nằm trong bảng.</p>
+<h3>6.3. Vòng quay và chu kỳ tiền</h3>
+<table class="small"><tr><th>Chỉ tiêu</th><th>Công thức</th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Kỳ thu tiền (DSO)</td><td>Phải thu / Doanh thu × 365</td><td class="n">40,0</td><td class="n">45,0</td><td class="n">+5,0</td></tr>
+<tr><td>Kỳ tồn kho (DIO)</td><td>Tồn kho / <b>Giá vốn</b> × 365</td><td class="n">40,0</td><td class="n">45,0</td><td class="n">+5,0</td></tr>
+<tr><td>Kỳ trả tiền (DPO)</td><td>Phải trả / <b>Giá vốn</b> × 365</td><td class="n">30,0</td><td class="n">30,0</td><td class="n">0,0</td></tr>
+<tr><td><b>Chu kỳ tiền (CCC)</b></td><td>DSO + DIO − DPO</td><td class="n">50,0</td><td class="n">60,0</td><td class="n"><b>+10,0</b></td></tr></table>
+<p>Tính nhanh: tồn kho tăng 35 %, giá vốn tăng 20 %, nên DIO = 40 × 1,35 / 1,20 = 45.</p>
+<h3>6.4. DuPont và giả định giữ một nhân tố</h3>
+<table class="small"><tr><th></th><th class="n">Biên ròng</th><th class="n">Vòng quay tài sản</th><th class="n">Hệ số đòn bẩy</th><th class="n">ROE</th></tr>
+<tr><td>2025</td><td class="n">8,28 %</td><td class="n">1,217</td><td class="n">2,000</td><td class="n">20,2 %</td></tr>
+<tr><td>2026</td><td class="n">7,43 %</td><td class="n">1,270</td><td class="n">2,155</td><td class="n">20,3 %</td></tr></table>
+<p>ROE gần như đứng yên, nhưng nếu đòn bẩy giữ ở 2,000 thì ROE 2026 chỉ còn ROA × 2 = 325,4 / 3.448 × 2 = 18,9 %. Đòn bẩy đã che phần biên lợi nhuận giảm. Đề hỏi "nhân tố thay đổi mạnh nhất" thì so <b>phần trăm thay đổi</b> của từng nhân tố: −10,3 %, +4,4 %, +7,8 %. Đọc ghi chú xem dùng số dư cuối kỳ hay bình quân.</p>
+<h3>6.5. Dòng tiền</h3>
+<e>"CFO" = 325,4 + 120 - 140 - 112 + 48 = 241,4;; "FCF" = 241,4 - 300 = -58,6;; "FCFE" = -58,6 + 300 = 241,4</e>
+<table class="small"><tr><th>Câu hỏi</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Tỷ lệ chuyển đổi tiền (CASH CONVERSION)</td><td>CFO / LNST = 241,4 / 325,4</td><td class="n">74,2 %</td></tr>
+<tr><td>Cổ tức được FCFE bao phủ</td><td>241,4 / 225,4</td><td class="n">107,1 %</td></tr>
+<tr><td>Cổ tức được FCF bao phủ</td><td>FCF âm</td><td class="n">Không có</td></tr></table>
+<p>Cổ tức trông đủ nguồn theo FCFE, nhưng toàn bộ nguồn đó đến từ vay mới 300. Dấu của vốn lưu động: "change in receivables 140" với ghi chú "balance increased" là tiền <b>ra</b>.</p>
+<h3>6.6. Thanh khoản và tỷ lệ cho vay trên tiền gửi (LDR – LOAN-TO-DEPOSIT RATIO)</h3>
+<ul><li>Hệ số thanh toán nhanh theo định nghĩa của đề. Cộng đủ nợ ngắn hạn: phải trả, vay ngắn hạn, chi phí phải trả. Bỏ tồn kho, trả trước và nợ dài hạn.</li>
+<li>Dư nợ 330, tiền gửi 360: LDR 91,7 %. Muốn về 85 % mà không đổi dư nợ, tiền gửi phải tăng 91,7 / 85 − 1 = 7,8 %. Lấy 91,7 − 85 = 6,7 % là sai.</li></ul>
+<h3>6.7. Ngân sách và thực tế (VARIANCE ANALYSIS)</h3>
+<table class="small"><tr><th>Trà đóng chai, một quý</th><th class="n">Ngân sách</th><th class="n">Thực tế</th></tr>
+<tr><td>Sản lượng, triệu lít</td><td class="n">60</td><td class="n">56</td></tr>
+<tr><td>Giá bán · biến phí, nghìn đồng/lít</td><td class="n">18,0 · 11,0</td><td class="n">19,0 · 11,4</td></tr>
+<tr><td>Định phí · lợi nhuận, tỷ đồng</td><td class="n">300 · 120</td><td class="n">310 · 115,6</td></tr></table>
+<figure data-bars="Ngân sách=120,0;Sản lượng=−28,0;Giá bán=56,0;Biến phí đơn vị=−22,4;Định phí=−10,0;Thực tế=115,6" data-unit="tỷ đồng"><figcaption>Hình 6.1. Bốn chênh lệch cộng lại bằng −4,4, đúng bằng thực tế trừ ngân sách.</figcaption></figure>
+<table class="small"><tr><th>Chênh lệch</th><th>Công thức</th><th>Áp dụng</th></tr>
+<tr><td>Giá bán</td><td>(Giá thực tế − Giá ngân sách) × Lượng <b>thực tế</b></td><td>1,0 × 56 = +56,0, thuận lợi</td></tr>
+<tr><td>Sản lượng, trên lợi nhuận</td><td>(Lượng thực tế − Lượng ngân sách) × Số dư đảm phí <b>ngân sách</b></td><td>−4 × 7,0 = −28,0, bất lợi</td></tr>
+<tr><td>Sản lượng, trên doanh thu</td><td>(Lượng thực tế − Lượng ngân sách) × Giá ngân sách</td><td>−4 × 18 = −72,0</td></tr>
+<tr><td>Biến phí đơn vị</td><td>(Ngân sách − Thực tế) × Lượng thực tế</td><td>−0,4 × 56 = −22,4</td></tr></table>
+<p>Hòa vốn theo số thực tế: 310 / (19,0 − 11,4) = 40,8 triệu lít. Đề ghi "ACTUAL" thì cả ba số đều lấy cột thực tế.</p>
+<p>Ngân sách năm sau bằng thực tế trừ 5 %: tổng ngân sách 2.000, thực tế 2.180, ngân sách mới 2.071, tăng 3,6 % so với <b>ngân sách</b> cũ. Tính trên tổng, không tính từng phòng ban.</p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Chỉ tiêu theo ngành</h2>
+<h3>7.1. Bảng công thức</h3>
+<p>Đề luôn cho công thức trong đoạn mô tả. Biết trước cấu trúc giúp đọc nhanh hơn và nhận ra biến nào có thể bỏ khi so sánh.</p>
+<table class="small"><tr><th style="width:17%">Ngành</th><th>Công thức</th><th>Bẫy</th></tr>
+<tr><td>Viễn thông</td><td>Doanh thu quý = Thuê bao × Doanh thu bình quân mỗi thuê bao tháng (ARPU) × 3</td><td>Quên nhân 3 tháng</td></tr>
+<tr><td>Khách sạn</td><td>Doanh thu phòng = Số phòng × Công suất × Giá phòng bình quân đêm (ADR) × 365</td><td>Giá cao nhất không phải doanh thu cao nhất</td></tr>
+<tr><td>Bệnh viện</td><td>Ngày giường = Giường × Công suất × 365; Lượt = Ngày giường / Số ngày nằm; Doanh thu mỗi lượt = Doanh thu mỗi ngày × Số ngày nằm</td><td>Giảm ngày nằm làm tăng số lượt</td></tr>
+<tr><td>Hàng không</td><td>Doanh thu mỗi ghế-km (RASK) = Doanh thu mỗi khách-km (YIELD) × Hệ số ghế (LOAD FACTOR); Lợi nhuận = (RASK − Chi phí mỗi ghế-km (CASK)) × Số ghế-km cung ứng (ASK)</td><td>YIELD tính trên khách, CASK tính trên ghế</td></tr>
+<tr><td>Điện</td><td>GWh = MW × 8,76 × Hệ số công suất</td><td>Tỷ trọng công suất khác tỷ trọng sản lượng</td></tr>
+<tr><td>Bảo hiểm</td><td>Tỷ lệ kết hợp = (Bồi thường + Chi phí) / Phí được hưởng</td><td>Trung bình cộng các nghiệp vụ</td></tr>
+<tr><td>Thanh toán</td><td>Lợi nhuận góp = Giá trị thanh toán (TPV) × (Tỷ lệ thu phí (TAKE RATE) − Chi phí đối tác)</td><td>Chỉ nhìn doanh thu ròng</td></tr>
+<tr><td>Sàn thương mại</td><td>Giá trị hàng hóa giao dịch (GMV) = Người mua × Tần suất × Giá trị đơn; Góp mỗi đơn = Giá trị đơn × Tỷ lệ thu phí − Trợ giá</td><td>Trợ giá tính theo đơn, không theo GMV</td></tr>
+<tr><td>Giáo dục</td><td>Giáo viên = Học sinh / Tỷ lệ, làm tròn lên</td><td>Quên bù người nghỉ</td></tr>
+<tr><td>Vận tải</td><td>Doanh thu = Sản lượng × Cước mỗi đơn vị</td><td>Tỷ trọng sản lượng khác tỷ trọng doanh thu</td></tr></table>
+<h3>7.2. Hàng không: từ lãi sang lỗ</h3>
+<div class="ex"><b class="t">Ví dụ 7.1</b><p>ASK 3,0 tỷ ghế-km, hệ số ghế 84 %, doanh thu mỗi khách-km 1.700 đồng, CASK 1.380 đồng.</p>
+<e>"RASK" = 1.700 * 0,84 = 1.428;; "Lợi nhuận" = (1.428 - 1.380) * 3,0 = 144 "tỷ đồng";; "Hệ số ghế hòa vốn" = {1.380 // 1.700} = 81,2"%"</e>
+<p>Kịch bản doanh thu mỗi khách-km giảm 3 %, hệ số ghế giảm 2 điểm: RASK = 1.649 × 0,82 = 1.352,2, thấp hơn CASK 27,8 đồng, lỗ 83,5 tỷ đồng. Hai thay đổi nhỏ đủ đảo dấu vì biên chỉ có 48 đồng trên 1.428.</p></div>
+<h3>7.3. Bảo hiểm: rút khỏi một nghiệp vụ</h3>
+<table class="small"><tr><th>Tỷ đồng</th><th class="n">Phí</th><th class="n">Bồi thường</th><th class="n">Chi phí</th><th class="n">Tỷ lệ kết hợp</th></tr>
+<tr><td>Xe</td><td class="n">900</td><td class="n">585</td><td class="n">270</td><td class="n">95,0 %</td></tr>
+<tr><td>Tài sản</td><td class="n">600</td><td class="n">270</td><td class="n">210</td><td class="n">80,0 %</td></tr>
+<tr><td>Sức khỏe</td><td class="n">500</td><td class="n">420</td><td class="n">90</td><td class="n">102,0 %</td></tr>
+<tr><td><b>Toàn công ty</b></td><td class="n">2.000</td><td class="n">1.275</td><td class="n">570</td><td class="n"><b>92,3 %</b></td></tr></table>
+<p>Bỏ nghiệp vụ Sức khỏe nhưng 50 chi phí chung vẫn ở lại: (855 + 530) / 1.500 = 92,3 %. Tỷ lệ không cải thiện dù bỏ nghiệp vụ trên 100 %. Chi phí chung phải phân bổ lại cho phần còn lại.</p>
+<h3>7.4. Bệnh viện, khách sạn</h3>
+<ul><li>200 giường, công suất 80 %, 3,5 triệu đồng/ngày: 58.400 ngày giường, doanh thu 204,4 tỷ đồng. Số ngày nằm 5,0 nên doanh thu mỗi lượt là 17,5 triệu đồng.</li>
+<li>Công suất lên 84 %, ngày nằm còn 4,5, doanh thu mỗi lượt giữ nguyên: 200 × 0,84 × 365 / 4,5 × 17,5 = 238,5 tỷ đồng. Tính nhanh: 204,4 × (84/80) × (5,0/4,5).</li>
+<li>Khách sạn 100 phòng × 70 % × 2,0 = 140 so với 180 phòng × 75 % × 1,2 = 162 triệu đồng/đêm. Bỏ 365 khi chỉ xếp hạng.</li></ul>
+<h3>7.5. Điện: tỷ trọng, đóng góp, cắt giảm</h3>
+<ul><li>Hai vùng thêm 40 MW hệ số 20 % và 60 MW hệ số 15 %: đóng góp 8,0 và 9,0, vùng hai góp 52,9 %, không phải 60 %.</li>
+<li>Sản lượng bán 282 GWh, bằng 94 % mức có thể phát. Phần bị cắt là 282 × 6/94 = 18 GWh, không phải 6 % × 282 = 16,9. Pin thu lại 90 %: 16,2 GWh × 2.000 đồng/kWh = 32,4 tỷ đồng.</li></ul>
+<h3>7.6. Thanh toán và sàn thương mại</h3>
+<table class="small"><tr><th>Ví điện tử</th><th class="n">Q1</th><th class="n">Q4</th><th class="n">Thay đổi</th></tr>
+<tr><td>TPV, nghìn tỷ đồng</td><td class="n">50</td><td class="n">70</td><td class="n">+40,0 %</td></tr>
+<tr><td>Tỷ lệ thu phí · chi phí đối tác</td><td class="n">0,48 % · 0,20 %</td><td class="n">0,40 % · 0,20 %</td><td class="n"></td></tr>
+<tr><td>Doanh thu ròng, tỷ đồng</td><td class="n">240</td><td class="n">280</td><td class="n">+16,7 %</td></tr>
+<tr><td><b>Lợi nhuận góp, tỷ đồng</b></td><td class="n">140</td><td class="n">140</td><td class="n"><b>0,0 %</b></td></tr></table>
+<p>Quy mô tăng 40 % nhưng lợi nhuận góp đứng yên. Chi phí theo quy mô làm phần giảm của tỷ lệ thu phí tác động gần gấp đôi lên biên góp: 0,28 % xuống 0,20 %.</p>
+<p>Sàn thương mại, bài ngược: 8,0 triệu đơn, giá trị đơn 300 nghìn đồng, trợ giá 20 nghìn đồng mỗi đơn, mục tiêu góp 70 tỷ đồng. Góp mỗi đơn cần 8,75, nên tỷ lệ thu phí = (8,75 + 20) / 300 = 9,58 %.</p>
+<h3>7.7. Trường học: tuyển bao nhiêu người</h3>
+<e>"Tuyển" = ⌈{"Học sinh mới" // "Tỷ lệ"}⌉ - "Đang có" + "Nghỉ việc"</e>
+<p class="vars">⌈ ⌉: làm tròn lên số nguyên gần nhất.</p><p>7.040 học sinh, 16 học sinh/giáo viên: 440 giáo viên. Năm sau thêm 460 học sinh, 5 % giáo viên nghỉ. Cần 7.500 / 16 = 468,75, làm tròn 469; tuyển 469 − 440 + 22 = 51.</p>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Bài ngược, kịch bản và nhận định</h2>
+<h3>8.1. Ba loại câu khó</h3>
+<table class="small"><tr><th style="width:20%">Loại</th><th>Cách làm</th><th>Kiểm tra</th></tr>
+<tr><td>Bài ngược (REVERSE)</td><td>Viết công thức xuôi, thay số đã biết, giải biến còn lại. Tính trên một đơn vị khi có thể</td><td>Thay kết quả vào công thức xuôi</td></tr>
+<tr><td>Kịch bản (WHAT IF)</td><td>Nhân hệ số thay đổi vào kết quả gốc. Phân biệt "giảm 3 %" với "giảm 3 điểm phần trăm"</td><td>Biến nào đề nói giữ nguyên</td></tr>
+<tr><td>Nhận định được hỗ trợ (SUPPORTED STATEMENT)</td><td>Tính trước nhận định chỉ cần một phép tính. Nhận định "more than 25 %" thì so với ngưỡng, không tính đủ số</td><td>Đúng theo số liệu, không theo hiểu biết bên ngoài</td></tr></table>
+<h3>8.2. Chọn biểu đồ khớp số liệu</h3>
+<p>Doanh thu bốn quý 140, 165, 150, 190; chi phí 110, 125, 130, 140. Lợi nhuận 30, 40, 20, 50. Biểu đồ đúng có Q3 thấp nhất và Q4 cao nhất. Chỉ cần xác định cột cao nhất, thấp nhất và một tỷ lệ dễ thấy, ví dụ Q2 gấp đôi Q3.</p>
+<h3>8.3. Ghép bảng tỷ lệ với biểu đồ tổng</h3>
+<p>Bảng cho cơ cấu của từng vùng, biểu đồ cho doanh thu từng vùng. Muốn có tỷ trọng của một dòng sản phẩm trên toàn quốc phải đổi ra tiền ở từng vùng rồi mới cộng.</p>
+<table class="small"><tr><th>Vùng</th><th class="n">Doanh thu</th><th class="n">Tỷ lệ Thẻ</th><th class="n">Doanh thu Thẻ</th></tr>
+<tr><td>Bắc</td><td class="n">900</td><td class="n">20 %</td><td class="n">180</td></tr>
+<tr><td>Trung</td><td class="n">400</td><td class="n">15 %</td><td class="n">60</td></tr>
+<tr><td>Nam</td><td class="n">1.200</td><td class="n">30 %</td><td class="n">360</td></tr></table>
+<p>Nam góp 360 / 600 = 60 % doanh thu Thẻ. Hai số nhiễu: 30 % là tỷ lệ Thẻ trong doanh thu Nam; 46,2 % là 30 / (20 + 15 + 30).</p>
+<h3>8.4. Bảng nhiều đồng tiền</h3>
+<table class="small"><tr><th>Chi nhánh</th><th>Doanh thu</th><th>Tỷ giá</th><th class="n">Tỷ đồng</th></tr>
+<tr><td>Singapore</td><td>8,0 triệu SGD</td><td>19.600 đồng/SGD</td><td class="n">156,8</td></tr>
+<tr><td>Nhật Bản</td><td>900 triệu JPY</td><td>17.200 đồng/<b>100</b> JPY</td><td class="n">154,8</td></tr>
+<tr><td>Campuchia</td><td>6,0 triệu USD</td><td>25.900 đồng/USD</td><td class="n">155,4</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td></td><td class="n"><b>467,0</b></td></tr></table>
+<p>Doanh thu Nhật Bản tính bằng USD: 154,8 tỷ / 25.900 = 5,98 triệu USD. Bảng có cả giá mua và giá bán thì khách <b>mua</b> ngoại tệ dùng giá bán của ngân hàng.</p>
+<h3>8.5. Phân bổ thời gian</h3>
+<table class="small"><tr><th>Loại câu</th><th class="n">Thời gian</th><th>Hành động khi quá giờ</th></tr>
+<tr><td>Đọc một số, tỷ trọng, biên lợi nhuận</td><td class="n">30–45 giây</td><td>Ước lượng, chọn, đi tiếp</td></tr>
+<tr><td>CAGR, xếp hạng, bình quân gia quyền</td><td class="n">60–75 giây</td><td>Loại theo khoảng của bảng ở mục 2.3</td></tr>
+<tr><td>Bài ngược, kịch bản nhiều biến, nhận định</td><td class="n">90–120 giây</td><td>Thử phương án vào công thức xuôi</td></tr></table>
+<p class="small">Mức thời gian là gợi ý luyện tập của handbook, không phải quy định của kỳ thi.</p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Đông Hưng tăng trưởng qua kênh trực tuyến</h2>
+<p class="lead">Tập đoàn Bán lẻ Đông Hưng (giả định). Đơn vị: tỷ đồng, trừ khi ghi khác.</p>
+<figure data-c="stack" data-cat="2023;2024;2025;2026" data-s="Cửa hàng:1800,1900,1950,2000;Bán buôn:600,640,650,700;Trực tuyến:400,560,800,1100" data-u="tỷ đồng"><figcaption>Hình C.1. Doanh thu theo kênh.</figcaption></figure>
+<figure data-c="combo" data-cat="2023;2024;2025;2026" data-s="Doanh thu, cột:2800,3100,3400,3800;Biên lợi nhuận hoạt động, đường (%):7.5,7.8,8.1,7.2"><figcaption>Hình C.2. Doanh thu tăng đều, biên lợi nhuận hoạt động giảm trong năm 2026.</figcaption></figure>
+<table class="small"><tr><th></th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>Biên lợi nhuận gộp: Cửa hàng · Trực tuyến · Bán buôn</td><td class="n">28 % · 20 % · 12 %</td><td class="n">28 % · 18 % · 12 %</td></tr>
+<tr><td>Chi phí hoạt động toàn tập đoàn</td><td class="n">510</td><td class="n">570</td></tr>
+<tr><td>Đơn hàng trực tuyến, triệu</td><td class="n">2,00</td><td class="n">2,75</td></tr>
+<tr><td>Chi phí giao hàng mỗi đơn, nghìn đồng</td><td class="n">45</td><td class="n">45</td></tr></table>
+<h3>C.1. Tăng trưởng đến từ đâu</h3>
+<table class="small"><tr><th>Câu hỏi</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Tỷ trọng trực tuyến 2026</td><td>1.100 / 3.800</td><td class="n">28,9 %</td></tr>
+<tr><td>CAGR trực tuyến 2023–2026</td><td>2,75<sup>1/3</sup> − 1</td><td class="n">40,1 %</td></tr>
+<tr><td>Đóng góp của trực tuyến vào tăng trưởng 2023–2026</td><td>700 / 1.000</td><td class="n">70,0 %</td></tr>
+<tr><td>Giá trị mỗi đơn 2025 và 2026</td><td>800 / 2,00 và 1.100 / 2,75</td><td class="n">400 nghìn đồng</td></tr></table>
+<p>Giá trị đơn không đổi, nên toàn bộ tăng trưởng trực tuyến đến từ số đơn.</p>
+<h3>C.2. Vì sao biên gộp giảm</h3>
+<e>"Biên gộp 2025" = {546 + 160 + 78 // 3.400} = 23,06"%";; "Biên gộp 2026" = {560 + 198 + 84 // 3.800} = 22,16"%"</e>
+<p>Biên 2026 nếu giữ biên từng kênh như 2025: (560 + 220 + 84) / 3.800 = 22,74 %.</p>
+<table class="small"><tr><th>Nguyên nhân</th><th>Cách tính</th><th class="n">Điểm phần trăm</th></tr>
+<tr><td>Cơ cấu chuyển sang trực tuyến</td><td>22,74 − 23,06</td><td class="n">−0,32</td></tr>
+<tr><td>Biên trực tuyến giảm 20 % xuống 18 %</td><td>22,16 − 22,74</td><td class="n">−0,58</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td class="n"><b>−0,90</b></td></tr></table>
+<h3>C.3. Trực tuyến có tạo thêm lợi nhuận</h3>
+<table class="small"><tr><th>Kênh trực tuyến</th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Doanh thu</td><td class="n">800,0</td><td class="n">1.100,0</td><td class="n">+37,5 %</td></tr>
+<tr><td>Lợi nhuận gộp</td><td class="n">160,0</td><td class="n">198,0</td><td class="n">+23,8 %</td></tr>
+<tr><td>Chi phí giao hàng</td><td class="n">90,0</td><td class="n">123,8</td><td class="n">+37,5 %</td></tr>
+<tr><td><b>Lợi nhuận góp</b></td><td class="n">70,0</td><td class="n">74,3</td><td class="n"><b>+6,1 %</b></td></tr>
+<tr><td>Góp mỗi đơn, nghìn đồng</td><td class="n">35</td><td class="n">27</td><td class="n">−22,9 %</td></tr></table>
+<p>Lợi nhuận hoạt động toàn tập đoàn đi từ 784 − 510 = 274 xuống 842 − 570 = 272. Tập đoàn bán thêm 400 mà lợi nhuận không tăng.</p>
+<h3>C.4. Bài ngược và kịch bản bất lợi 2027</h3>
+<p>Giả định trực tuyến tăng 30 % lên 1.430, hai kênh kia đứng yên, tổng 4.130.</p>
+<table class="small"><tr><th>Câu hỏi</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Biên trực tuyến cần có để giữ biên gộp 22,16 %</td><td>(4.130 × 22,16 % − 644) / 1.430</td><td class="n">19,0 %</td></tr>
+<tr><td>Bất lợi: biên trực tuyến 16 %, chi phí hoạt động tăng 8 %</td><td>644 + 228,8 − 615,6</td><td class="n">257,2</td></tr>
+<tr><td>Biên lợi nhuận hoạt động khi bất lợi</td><td>257,2 / 4.130</td><td class="n">6,2 %</td></tr></table>
+<div class="box"><b class="t">Kết luận từ số liệu</b><ol><li>Trực tuyến tạo 70 % tăng trưởng doanh thu nhưng năm 2026 chỉ thêm 4,3 tỷ đồng lợi nhuận góp.</li><li>Biên trực tuyến giảm gây tác động lớn hơn dịch chuyển cơ cấu, nên ưu tiên chính sách giá và khuyến mại trước khi hạn chế kênh.</li><li>Nâng giá trị đơn có tác dụng trực tiếp: chi phí giao hàng cố định theo đơn, tăng giá trị đơn 10 % thêm 7,2 nghìn đồng góp mỗi đơn ở biên 18 %.</li><li>Số liệu không cho biết khách trực tuyến có chuyển từ cửa hàng sang hay không. Nhận định về điều đó không được hỗ trợ.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:31%">Nội dung</th><th>Công thức và lưu ý</th></tr>
+<tr><td>Tỷ trọng tăng khi</td><td>Hệ số tăng của phần &gt; hệ số tăng của tổng</td></tr>
+<tr><td>CAGR</td><td>(Cuối / Đầu)<sup>1/n</sup> − 1, n = năm cuối − năm đầu</td></tr>
+<tr><td>Đóng góp vào tăng trưởng</td><td>ΔPhần / ΔTổng</td></tr>
+<tr><td>Tỷ trọng kỳ sau</td><td>s × (1 + g<sub>phần</sub>) / (1 + g<sub>tổng</sub>)</td></tr>
+<tr><td>Tỷ lệ gộp</td><td>Tổng tử / Tổng mẫu</td></tr>
+<tr><td>Dịch chuyển cơ cấu</td><td>Phần dịch chuyển × (tỷ lệ nơi đến − nơi đi)</td></tr>
+<tr><td>Cơ cấu · tỷ lệ</td><td>Σ(w<sub>1</sub> − w<sub>0</sub>)r<sub>0</sub> · Σw<sub>1</sub>(r<sub>1</sub> − r<sub>0</sub>)</td></tr>
+<tr><td>Tăng trưởng của tích</td><td>(1 + a)(1 + b) − 1</td></tr>
+<tr><td>Mạng lưới · năng suất</td><td>ΔN × r<sub>0</sub> · N<sub>1</sub> × Δr</td></tr>
+<tr><td>Chỉ số</td><td>Gốc × Chỉ số / 100; lợi suất = Chỉ số cuối / Chỉ số lúc mua − 1</td></tr>
+<tr><td>MDD</td><td>Đáy / Đỉnh trước đó − 1</td></tr>
+<tr><td>DSO · DIO · DPO</td><td>Chia doanh thu · giá vốn · giá vốn, nhân 365</td></tr>
+<tr><td>CFO · FCF · FCFE</td><td>LNST + KH − ΔPhải thu − ΔTồn kho + ΔPhải trả · − Capex · + Vay ròng</td></tr>
+<tr><td>Chênh lệch giá · lượng</td><td>ΔGiá × Lượng thực tế · ΔLượng × Số dư đảm phí ngân sách</td></tr>
+<tr><td>Mẫu số cần để đạt tỷ lệ</td><td>Tăng (Tỷ lệ cũ / Tỷ lệ mới − 1)</td></tr>
+<tr><td>Hàng không · hòa vốn</td><td>(YIELD × Hệ số ghế − CASK) × ASK · CASK / YIELD</td></tr>
+<tr><td>Bảo hiểm</td><td>(Bồi thường + Chi phí) / Phí</td></tr>
+<tr><td>Phần bị cắt</td><td>Sản lượng thực × c / (1 − c), c là tỷ lệ bị cắt</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn. Câu 1–6 dùng bảng Dược Hải Vân. Thời gian gợi ý 14 phút.</p>
+<table class="small"><tr><th>Doanh thu, tỷ đồng</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n">Biên gộp 2026</th></tr>
+<tr><td>Thuốc kê đơn</td><td class="n">600</td><td class="n">660</td><td class="n">700</td><td class="n">40 %</td></tr>
+<tr><td>Thuốc không kê đơn</td><td class="n">300</td><td class="n">330</td><td class="n">396</td><td class="n">30 %</td></tr>
+<tr><td>Thiết bị</td><td class="n">100</td><td class="n">150</td><td class="n">204</td><td class="n">20 %</td></tr></table>
+<ol class="small">
+<li>Tỷ trọng Thiết bị trong tổng doanh thu 2026: A. 13,2 % · B. 15,7 % · C. 18,6 % · D. 20,4 %.</li>
+<li>What share of the increase in total revenue from 2024 to 2026 came from non-prescription drugs? A. 30,5 % · B. 32,0 % · C. 33,3 % · D. 34,7 %.</li>
+<li>CAGR of Equipment revenue, 2024–2026: A. 26,8 % · B. 36,0 % · C. 42,8 % · D. 52,0 %.</li>
+<li>Biên lợi nhuận gộp toàn công ty 2026: A. 30,0 % · B. 32,4 % · C. 33,8 % · D. 35,0 %.</li>
+<li>In how many of the three segments was the share of total revenue higher in 2026 than in 2024? A. 0 · B. 1 · C. 2 · D. 3.</li>
+<li>Năm 2027 tổng doanh thu tăng 10 %, Thiết bị tăng 30 %. Tỷ trọng Thiết bị: A. 17,3 % · B. 18,5 % · C. 20,4 % · D. 35,7 %.</li>
+<li>Loans grow 25 % while the NPL ratio falls from 2,0 % to 1,8 %. The NPL amount: A. Falls 10,0 % · B. Falls 0,2 % · C. Rises 12,5 % · D. Rises 15,0 %.</li>
+<li>Doanh thu 1.300, phải thu cuối kỳ 195. DSO, năm 365 ngày: A. 48,7 · B. 54,8 · C. 60,0 · D. 66,7.</li>
+<li>Airline yield is 1.600 per RPK and CASK is 1.240 per ASK. Break-even load factor: A. 22,5 % · B. 71,4 % · C. 77,5 % · D. 129,0 %.</li>
+<li>Budget: 40 units at 25,0. Actual: 38 units at 26,2. Sales price variance: A. +45,6 · B. +48,0 · C. −50,0 · D. −4,4.</li>
+<li>Gốc: A 800, B 1.200 (chỉ số 100). Kỳ này chỉ số A 125, B 90. Tổng sản lượng thay đổi: A. +4,0 % · B. +7,5 % · C. +15,0 % · D. −4,0 %.</li>
+<li>Prices: 80, 92, 88, 75, 84, 96, 85. Maximum drawdown: A. −11,5 % · B. −14,8 % · C. −18,5 % · D. −21,9 %.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>204 / 1.300; 18,6 % là chia cho phần còn lại</td><td>7</td><td>C</td><td>1,25 × 0,9 − 1</td></tr>
+<tr><td>2</td><td>B</td><td>96 / 300</td><td>8</td><td>B</td><td>195 / 1.300 × 365 = 54,75</td></tr>
+<tr><td>3</td><td>C</td><td>√2,04 − 1; 52 % là chia đều</td><td>9</td><td>C</td><td>1.240 / 1.600</td></tr>
+<tr><td>4</td><td>C</td><td>(280 + 118,8 + 40,8) / 1.300</td><td>10</td><td>A</td><td>1,2 × 38, dùng lượng thực tế</td></tr>
+<tr><td>5</td><td>C</td><td>Tổng 1,30; ba phần 1,17; 1,32; 2,04</td><td>11</td><td>A</td><td>(1.000 + 1.080) / 2.000 − 1</td></tr>
+<tr><td>6</td><td>B</td><td>15,69 % × 1,3 / 1,1</td><td>12</td><td>C</td><td>75 / 92 − 1; đỉnh 96 đến sau đáy 75</td></tr></table>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Đọc số liệu|đơn vị · mẫu số · kỳ gốc;Tỷ trọng|so hệ số tăng với tổng|đóng góp khác tỷ trọng;Gia quyền|tổng tử / tổng mẫu|cơ cấu và tỷ lệ tách riêng;Chỉ tiêu phái sinh|nhân hai trục trước khi so|tỷ lệ giảm, số tuyệt đối tăng;Chỉ số, đường|nhân lại với gốc|đỉnh phải trước đáy;Bảng tài chính|DIO, DPO chia giá vốn|FCFE có thể đến từ vay nợ;Bài ngược|viết công thức xuôi trước|đếm người, cửa hàng: làm tròn lên"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script>
+/* Bieu do rieng cua handbook nay: data-c = stack | combo | line | pie; data-s = "Ten:so,so;..." (dau cham thap phan) */
+(function(){
+const C=['#1e5a86','#e3a54a','#7fa7c9','#5f8f6b'],W=640,e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const f=x=>{let [a,b]=String(x).split('.');a=a.replace(/\B(?=(\d{3})+$)/g,'.');return b?a+','+b:a};
+const T=(x,y,s,o)=>'<text x="'+x+'" y="'+y+'" '+(o||'')+'>'+e(s)+'</text>';
+document.querySelectorAll('figure[data-c]').forEach(g=>{
+ const k=g.dataset.c,S=g.dataset.s.split(';').map(s=>{const i=s.lastIndexOf(':');return{n:s.slice(0,i),r:s.slice(i+1).split(','),v:s.slice(i+1).split(',').map(Number)}}),cat=(g.dataset.cat||'').split(';'),u=g.dataset.u||'';
+ let o='',H=150,top=36,h=top+H+22;const sw=(W-40)/cat.length,X=i=>20+sw*(i+.5);
+ const leg=()=>{let x=20;S.forEach((s,j)=>{o+='<rect x="'+x+'" y="3" width="10" height="10" fill="'+C[j]+'"/>'+T(x+14,12,s.n,'text-anchor="start"');x+=30+s.n.length*5.4});if(u)o+=T(W-12,12,'Đơn vị: '+u,'text-anchor="end" font-size="9.5" fill="#506a64"')};
+ const axis=()=>{o+='<line x1="20" y1="'+(top+H)+'" x2="'+(W-20)+'" y2="'+(top+H)+'" stroke="#888"/>';cat.forEach((c,i)=>o+=T(X(i),top+H+14,c))};
+ if(k==='stack'){leg();const tot=cat.map((_,i)=>S.reduce((a,s)=>a+s.v[i],0)),mx=Math.max(...tot);cat.forEach((_,i)=>{let y=top+H;S.forEach((s,j)=>{const q=s.v[i]/mx*H;y-=q;o+='<rect x="'+(X(i)-38)+'" y="'+y+'" width="76" height="'+(q-1)+'" fill="'+C[j]+'"/>'+T(X(i),y+q/2+3.5,f(s.r[i]),'fill="'+(j===1||j===2?'#17302b':'#fff')+'"')});o+=T(X(i),y-5,f(tot[i]),'font-weight="700"')});axis()}
+ if(k==='combo'){leg();const a=S[0],b=S[1],ma=Math.max(...a.v),mn=Math.min(...b.v),mb=Math.max(...b.v),Y=v=>top+44-(v-mn)/(mb-mn)*30;
+  cat.forEach((_,i)=>{const q=a.v[i]/ma*(H-62);o+='<rect x="'+(X(i)-26)+'" y="'+(top+H-q)+'" width="52" height="'+q+'" fill="'+C[0]+'"/>'+T(X(i),top+H-q+13,f(a.r[i]),'fill="#fff"')});
+  o+='<polyline fill="none" stroke="'+C[1]+'" stroke-width="2.2" points="'+b.v.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';b.v.forEach((v,i)=>o+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.5" fill="'+C[1]+'"/>'+T(X(i),Y(v)-7,f(b.r[i]),'font-weight="700" fill="#8a5a00"'));axis()}
+ if(k==='line'){leg();const al=S.flatMap(s=>s.v),mn=+g.dataset.min||0,mx=Math.max(...al),Y=v=>top+H-(v-mn)/(mx-mn)*(H-8);
+  S.forEach((s,j)=>{o+='<polyline fill="none" stroke="'+C[j]+'" stroke-width="2.2" points="'+s.v.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';s.v.forEach((v,i)=>{const same=j>0&&s.v[i]===S[0].v[i];o+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.2" fill="'+C[j]+'"/>'+(same?'':T(X(i),Y(v)+(j===1?14:-7),f(s.r[i]),'font-weight="700" fill="'+(j===1?'#8a5a00':C[j])+'"'))})});axis();if(mn)o+=T(W-22,top+H-4,'Trục bắt đầu từ '+mn,'text-anchor="end" font-size="9" fill="#506a64"')}
+ if(k==='pie'){const cx=170,cy=88,r=78;let a=-Math.PI/2;h=176;S.forEach((s,j)=>{const b=a+s.v[0]/100*2*Math.PI,m=(a+b)/2;o+='<path d="M'+cx+' '+cy+'L'+(cx+r*Math.cos(a))+' '+(cy+r*Math.sin(a))+'A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+(cx+r*Math.cos(b))+' '+(cy+r*Math.sin(b))+'Z" fill="'+C[j]+'" stroke="#fff" stroke-width="1.5"/>'+T(cx+r*.62*Math.cos(m),cy+r*.62*Math.sin(m)+4,f(s.r[0])+' %','font-weight="700" fill="'+(j===1||j===2?'#17302b':'#fff')+'"');const y=52+j*24;o+='<rect x="320" y="'+(y-9)+'" width="11" height="11" fill="'+C[j]+'"/>'+T(338,y,s.n,'text-anchor="start" font-size="11"');a=b});if(u)o+=T(320,26,'Đơn vị: '+u,'text-anchor="start" font-size="9.5" fill="#506a64"')}
+ g.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 '+W+' '+h+'" width="92%"><g font-size="10.2" text-anchor="middle" fill="#17302b">'+o+'</g></svg>')});
+})();
+</script>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc: ngoac cung chieu cao voi noi dung, dau am mot ngoi */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('math mo').forEach(m=>{const n=m.nextElementSibling;if(tx(m)==='\u221A'&&n){const s=mk('msqrt');m.replaceWith(s);s.append(n)}});
+document.querySelectorAll('msup,msub,msubsup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;
+ const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}else if(/^ms/.test(p.localName)&&tx(p.firstElementChild)===')')d++;L.unshift(p);p=p.previousElementSibling}
+ L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){if(p.localName==='mo'&&tx(p)==='(')d++;if(p.localName==='mo'&&tx(p)===')'&&--d===0)break;if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(tx(m)==='\u0394')m.setAttribute('mathvariant','normal')});
+document.querySelectorAll('#cd ol.small>li').forEach(l=>{const m=/^([\s\S]*?)\s*A\. ([\s\S]*?) \u00B7 B\. ([\s\S]*?) \u00B7 C\. ([\s\S]*?) \u00B7 D\. ([\s\S]*?)\.?\s*$/.exec(l.innerHTML);if(!m)return;
+ const o=m.slice(2),k=Math.max(...o.map(x=>x.replace(/<[^>]+>/g,'').length));l.style.breakInside='avoid';
+ l.innerHTML=m[1]+'<div style="display:grid;grid-template-columns:repeat('+(k<20?4:k<46?2:1)+',1fr);column-gap:8pt">'+o.map((x,i)=>'<span>'+'ABCD'[i]+'. '+x+'</span>').join('')+'</div>'});
+})();
+</script></body></html>

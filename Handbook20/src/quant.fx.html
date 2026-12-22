@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tỷ giá và quy đổi ngoại tệ</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>body{font-size:11.2pt;line-height:1.4}.eq{margin:4pt 0;padding:3pt 8pt}math[display=block]{margin:5pt auto}math[display=block]:has(mfrac){margin:8pt auto}h3{margin:12pt 0 4pt}.fig{margin:6pt 0}td,th{padding:2pt 6pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}sup,sub{line-height:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Tỷ giá và quy đổi ngoại tệ</h1>
+<div class="en">FOREIGN EXCHANGE CALCULATIONS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách đi từ cách đọc một báo giá hai chiều đến quy đổi qua đồng tiền trung gian, tỷ giá kỳ hạn, lợi suất có và không phòng ngừa, chênh lệch tỷ giá trên khoản phải thu và tỷ giá hòa vốn của doanh nghiệp xuất khẩu. Trọng tâm là chọn đúng tỷ giá trước khi bấm máy.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> giá mua và giá bán, tỷ giá chéo, mức tăng và giảm giá, ngang giá lãi suất, phòng ngừa tỷ giá, chuyển tiền, hòa vốn.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi tỷ giá, ngân hàng và doanh nghiệp trong sách do handbook tự đặt, không phải số thị trường.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Xác định trong vài giây ngân hàng dùng giá mua hay giá bán cho từng bước quy đổi.</li>
+<li>Suy ra tỷ giá chéo hai chiều khi ngân hàng không niêm yết trực tiếp.</li>
+<li>Phân biệt mức tăng của USD với mức giảm của VND và quy đổi lợi suất sang đồng tiền khác.</li>
+<li>Tính tỷ giá kỳ hạn lý thuyết và so sánh kết quả có và không phòng ngừa.</li>
+<li>Giải các bài doanh nghiệp: chênh lệch tỷ giá theo năm tài chính, chọn dịch vụ chuyển tiền, tỷ giá hòa vốn.</li></ol>
+<h4>Mục lục</h4>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Đọc báo giá hai chiều</a></li>
+<li class="c"><a href="#c2">Chương 2. Chuỗi quy đổi và tỷ giá chéo</a></li>
+<li class="c"><a href="#c3">Chương 3. Thay đổi tỷ giá và lợi suất quy đổi</a></li>
+<li class="c"><a href="#c4">Chương 4. Tỷ giá kỳ hạn và phòng ngừa</a></li>
+<li class="c"><a href="#c5">Chương 5. Bài toán của doanh nghiệp và cá nhân</a></li>
+<li class="c"><a href="#cc">Master Case. Tràng Lam xuất khẩu gốm</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Đọc báo giá hai chiều</h2>
+<h3>1.1. Đồng yết giá, đồng định giá</h3>
+<p>Cặp A/B = <i>x</i> nghĩa là 1 đơn vị A đổi được <i>x</i> đơn vị B. A là đồng yết giá (BASE CURRENCY), B là đồng định giá (QUOTE CURRENCY). Giá mua (BID) là giá ngân hàng <b>mua A</b>, giá bán (ASK, OFFER) là giá ngân hàng <b>bán A</b>. Giá bán luôn cao hơn giá mua, phần chênh là chi phí của khách hàng.</p>
+<table class="small"><tr><th>Bảng dùng trong Chương 1 và 2</th><th class="n">Giá mua</th><th class="n">Giá bán</th></tr>
+<tr><td>USD/VND</td><td class="n">25.200</td><td class="n">25.500</td></tr>
+<tr><td>EUR/USD</td><td class="n">1,0900</td><td class="n">1,0940</td></tr>
+<tr><td>USD/JPY</td><td class="n">150,00</td><td class="n">150,60</td></tr>
+<tr><td>AUD/USD</td><td class="n">0,6500</td><td class="n">0,6530</td></tr></table>
+<h3>1.2. Chọn chiều</h3>
+<figure data-flow="Xác định A|Đồng đứng trước trong cặp > Khách đưa A|Ngân hàng mua A, dùng giá mua > Khách nhận A|Ngân hàng bán A, dùng giá bán > Kiểm tra|Khách luôn nhận ít hơn hoặc trả nhiều hơn"><figcaption>Hình 1.1. Bước kiểm tra cuối thay được việc học thuộc hai chiều.</figcaption></figure>
+<table class="small"><tr><th style="width:42%">Tín hiệu trong đề</th><th>Việc khách làm</th><th>Tỷ giá dùng</th></tr>
+<tr><td>importer pays a supplier, needs USD, buys dollars</td><td>Nhận USD</td><td>USD/VND giá bán</td></tr>
+<tr><td>exporter receives, sells, converts into VND</td><td>Đưa USD</td><td>USD/VND giá mua</td></tr>
+<tr><td>at what rate will the bank <b>buy</b> euros</td><td>Đưa EUR</td><td>EUR giá mua</td></tr>
+<tr><td>bank buying rate / bank selling rate</td><td colspan="2">Nhìn từ phía ngân hàng, giống giá mua / giá bán</td></tr>
+<tr><td>per 100 JPY</td><td colspan="2">Chia số JPY cho 100 trước khi nhân</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 1.1. Cùng 80.000 USD</b>
+<e>"Nhập khẩu mua" = 80.000 * 25.500 = 2.040 "triệu đồng";; "Xuất khẩu bán" = 80.000 * 25.200 = 2.016 "triệu đồng"</e>
+<p>Chênh lệch 24 triệu đồng, bằng 1,19 % giá trị theo giá mua. Dùng giá trung bình 25.350 chỉ đúng khi đề ghi "mid rate".</p></div>
+<h3>1.3. Đơn vị niêm yết</h3>
+<p>JPY, KRW, IDR thường niêm yết theo 100 đơn vị. Với 17.000 đồng/100 JPY, khoản 2,4 triệu JPY bằng 24.000 × 17.000 = 408 triệu đồng. Kiểm tra bằng độ lớn: 1 JPY khoảng 170 đồng, nên 1 triệu JPY khoảng 170 triệu đồng.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Chuỗi quy đổi và tỷ giá chéo</h2>
+<h3>2.1. Quy đổi qua đồng trung gian</h3>
+<p>Mỗi bước là một giao dịch riêng với ngân hàng, chọn chiều riêng. Khách bán EUR lấy USD rồi bán USD lấy VND: cả hai bước dùng giá mua.</p>
+<e>150.000 "EUR" * 1,0900 = 163.500 "USD";; 163.500 "USD" * 25.200 = 4.120,2 "triệu đồng"</e>
+<h3>2.2. Ba dạng tỷ giá chéo (CROSS RATE)</h3>
+<table class="small"><tr><th>Dạng</th><th>Giá mua chéo</th><th>Giá bán chéo</th><th>Ví dụ</th></tr>
+<tr><td><b>Nối tiếp:</b> A/U và U/B, tìm A/B</td><td>Mua × Mua</td><td>Bán × Bán</td><td>EUR/VND: 1,0900 × 25.200 = <b>27.468</b>; 1,0940 × 25.500 = <b>27.897</b></td></tr>
+<tr><td><b>U đứng đầu cả hai:</b> U/A và U/B, tìm A/B</td><td>U/B mua ÷ U/A bán</td><td>U/B bán ÷ U/A mua</td><td>JPY/VND: 25.200 / 150,60 = <b>167,33</b>; 25.500 / 150,00 = <b>170,00</b></td></tr>
+<tr><td><b>U đứng sau cả hai:</b> A/U và B/U, tìm A/B</td><td>A/U mua ÷ B/U bán</td><td>A/U bán ÷ B/U mua</td><td>EUR/AUD: 1,0900 / 0,6530 = <b>1,6692</b>; 1,0940 / 0,6500 = <b>1,6831</b></td></tr></table>
+<p>Khi nhân, ghép cùng chiều. Khi chia, ghép ngược chiều. Kết quả đúng luôn cho khoảng giá mua và giá bán <b>rộng nhất</b> trong các cách ghép, vì khách chịu hai lần chênh lệch.</p>
+<figure data-flow="Khách đưa 1 EUR|Ngân hàng mua EUR ở 1,0900 USD > Có 1,0900 USD|Khách bán tiếp USD > Ngân hàng mua USD|Trả 150,00 JPY mỗi USD > Khách nhận 163,50 JPY|1,0900 × 150,00"><figcaption>Hình 2.1. Giá mua EUR/JPY suy từ dòng tiền thật, không cần nhớ công thức.</figcaption></figure>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Lấy giá mua ở bước một và giá bán ở bước hai: kết quả nằm giữa hai giá đúng và thường có trong phương án nhiễu.</li><li>EUR/USD 1,09 nhưng JPY/USD không phải 150: phải đọc lại thứ tự hai đồng tiền trước khi nhân.</li><li>Đề hỏi giá trị chéo qua VND với một tỷ giá duy nhất mỗi đồng: chia hai số VND, không cần xét chiều.</li></ul></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Thay đổi tỷ giá và lợi suất quy đổi</h2>
+<h3>3.1. USD tăng và VND giảm không cùng tỷ lệ</h3>
+<p>USD/VND tăng <i>x</i> thì USD lên giá (APPRECIATE) <i>x</i>, còn VND mất giá (DEPRECIATE) một tỷ lệ nhỏ hơn, vì giá của VND là nghịch đảo của tỷ giá.</p>
+<e>"Thay đổi của USD" = {S_1 // S_0} - 1;; "Thay đổi của VND" = {S_0 // S_1} - 1 = -{x // 1 + x}</e>
+<p class="vars"><i>S</i><sub>0</sub>, <i>S</i><sub>1</sub>: tỷ giá USD/VND đầu và cuối kỳ; <i>x</i>: mức tăng của tỷ giá.</p>
+<figure data-bars="2 %=2,00/1,96;4 %=4,00/3,85;5 %=5,00/4,76;10 %=10,00/9,09;25 %=25,00/20,00" data-legend="USD tăng/VND giảm" data-unit="%"><figcaption>Hình 3.1. Chênh lệch nhỏ khi tỷ giá đổi ít, đáng kể khi đổi mạnh.</figcaption></figure>
+<p>Từ 25.000 lên 26.000: USD tăng 4,00 %, VND giảm 3,85 %. Đề hỏi đồng nào thì lấy giá của đồng đó.</p>
+<h3>3.2. Lợi suất quy đổi</h3>
+<e>1 + r_"nội tệ" = (1 + r_"ngoại tệ") * (1 + x)</e>
+<p class="vars"><i>x</i>: mức thay đổi giá của <b>đồng tiền tài sản</b> so với đồng tiền của nhà đầu tư.</p>
+<table class="small"><tr><th>Nhà đầu tư</th><th>Tài sản</th><th>Cách tính</th><th class="n">Lợi suất</th></tr>
+<tr><td>Việt Nam, tính bằng VND</td><td>Quỹ USD lãi 6 %, USD/VND tăng 3 %</td><td>1,06 × 1,03 − 1</td><td class="n">9,18 %</td></tr>
+<tr><td>Nước ngoài, tính bằng USD</td><td>Cổ phiếu VND lãi 15 %, USD/VND từ 25.000 lên 25.750</td><td>1,15 / 1,03 − 1</td><td class="n">11,65 %</td></tr></table>
+<p>Nhà đầu tư nước ngoài <b>chia</b> cho mức tăng USD/VND. Ba lỗi thường gặp: cộng trừ thẳng 15 % − 3 % = 12 %; nhân thay vì chia; tính lợi suất VND rồi bỏ qua tỷ giá. Có cổ tức nhận cuối kỳ thì cộng vào giá bán rồi quy đổi cùng tỷ giá cuối kỳ: cổ tức 2,5 % giá mua cho 1,175 / 1,03 − 1 = 14,08 %.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Tỷ giá kỳ hạn và phòng ngừa</h2>
+<h3>4.1. Ngang giá lãi suất có bảo hiểm (COVERED INTEREST RATE PARITY)</h3>
+<e>F = S * {1 + i_"VND" * T // 1 + i_"USD" * T}</e>
+<p class="vars"><i>F</i>, <i>S</i>: tỷ giá kỳ hạn (FORWARD) và giao ngay (SPOT), VND trên 1 USD; <i>i</i>: lãi suất năm; <i>T</i>: thời hạn tính bằng năm, dưới một năm dùng lãi đơn.</p>
+<p>Quy tắc nhớ: lãi suất của đồng nào thì đi cùng vị trí của đồng đó. VND ở tử số vì tỷ giá đo bằng VND. Đồng có lãi suất cao hơn có tỷ giá kỳ hạn yếu hơn.</p>
+<div class="ex"><b class="t">Ví dụ 4.1</b><p>S = 25.500; lãi suất VND 5,5 %, USD 4,2 %.</p>
+<e>F_"1 năm" = 25.500 * {1,055 // 1,042} = 25.818;; F_"6 tháng" = 25.500 * {1,0275 // 1,021} = 25.662</e>
+<p>Tính nhẩm: S × (1 + 5,5 % − 4,2 %) = 25.832, cao hơn 14 đồng. Cách này đủ để loại phương án, không đủ khi hai phương án cách nhau vài chục đồng.</p></div>
+<h3>4.2. Lợi suất có và không phòng ngừa (HEDGED, UNHEDGED)</h3>
+<e>r_"không phòng ngừa" = (1 + r) * {S_1 // S_0} - 1;; r_"có phòng ngừa" = (1 + r) * {F // S_0} - 1;; "Chênh lệch" = (1 + r) * {S_1 - F // S_0}</e>
+<div class="ex"><b class="t">Ví dụ 4.2. Quỹ trái phiếu USD</b><p>Lãi 4,5 % bằng USD; S<sub>0</sub> = 25.500; F = 25.806 (+1,2 %); tỷ giá cuối kỳ 26.265 (+3,0 %).</p>
+<e>"Không phòng ngừa" = 1,045 * 1,030 - 1 = 7,64"%";; "Có phòng ngừa" = 1,045 * 1,012 - 1 = 5,75"%";; "Chênh lệch" = 1,045 * 1,8 = 1,88 "điểm phần trăm"</e></div>
+<figure data-bars="−2 %=2,4/5,8;0 %=4,5/5,8;+1,2 %=5,8/5,8;+3 %=7,6/5,8;+5 %=9,7/5,8" data-legend="Không phòng ngừa/Có phòng ngừa" data-unit="Lợi suất VND, %"><figcaption>Hình 4.1. Lợi suất theo mức thay đổi của USD/VND. Phòng ngừa cố định kết quả ở 5,75 %, hòa vốn khi tỷ giá cuối kỳ bằng tỷ giá kỳ hạn.</figcaption></figure>
+<p>Nếu chỉ bán kỳ hạn phần gốc, lãi 4,5 % vẫn chịu tỷ giá giao ngay: 1,012 + 0,045 × 1,03 − 1 = 5,84 %. Đề phải nói rõ bán kỳ hạn "principal" hay "principal plus return".</p>
+<p>Kết quả sau khi biết tỷ giá cuối kỳ không dùng để chê quyết định phòng ngừa. Mục đích là loại biến động, không phải tối đa lợi suất.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Bài toán của doanh nghiệp và cá nhân</h2>
+<h3>5.1. Chênh lệch tỷ giá trên khoản phải thu, phải trả</h3>
+<p>Khoản mục tiền tệ có gốc ngoại tệ được đánh giá lại vào cuối năm theo dữ kiện đề. Chênh lệch của mỗi năm chỉ tính từ <b>lần ghi nhận gần nhất</b>.</p>
+<table class="small"><tr><th>Khoản phải thu 90.000 USD</th><th class="n">Tỷ giá</th><th class="n">Giá trị, triệu đồng</th><th class="n">Chênh lệch ghi vào kỳ</th></tr>
+<tr><td>Lập hóa đơn, năm N</td><td class="n">25.200</td><td class="n">2.268,0</td><td class="n"></td></tr>
+<tr><td>Cuối năm N</td><td class="n">25.600</td><td class="n">2.304,0</td><td class="n">+36,0 vào năm N</td></tr>
+<tr><td>Thu tiền, năm N + 1</td><td class="n">25.450</td><td class="n">2.290,5</td><td class="n"><b>−13,5</b> vào năm N + 1</td></tr>
+<tr><td>Cộng hai năm</td><td class="n"></td><td class="n"></td><td class="n">+22,5</td></tr></table>
+<p>Khoản <b>phải trả</b> đảo dấu toàn bộ cột cuối: tỷ giá tăng thì lỗ. Kiểm tra bằng tổng: 90.000 × (25.450 − 25.200) = 22,5 triệu đồng.</p>
+<h3>5.2. Chọn dịch vụ chuyển tiền (REMITTANCE)</h3>
+<e>"Tiền nhận" = ("Số gửi" - "Phí cố định") * "Tỷ giá";; "Tiền nhận" = "Số gửi" * (1 - "Phí tỷ lệ") * "Tỷ giá"</e>
+<table class="small"><tr><th>Gửi USD, phí trừ trước khi đổi</th><th class="n">Tỷ giá</th><th class="n">Phí</th><th class="n">Nhận khi gửi 2.000 USD</th><th class="n">Nhận khi gửi 500 USD</th></tr>
+<tr><td>P</td><td class="n">25.380</td><td class="n">10 USD</td><td class="n">50.506.200</td><td class="n">12.436.200</td></tr>
+<tr><td>Q</td><td class="n">25.300</td><td class="n">0</td><td class="n">50.600.000</td><td class="n"><b>12.650.000</b></td></tr>
+<tr><td>R</td><td class="n">25.550</td><td class="n">1 %</td><td class="n">50.589.000</td><td class="n">12.647.250</td></tr>
+<tr><td>T</td><td class="n">25.450</td><td class="n">5 USD</td><td class="n"><b>50.772.750</b></td><td class="n">12.597.750</td></tr></table>
+<p>Phương án tốt nhất phụ thuộc số tiền gửi. T vượt Q khi (<i>x</i> − 5) × 25.450 &gt; 25.300<i>x</i>, tức là <i>x</i> trên 848 USD. Phí cố định chỉ đáng kể với khoản nhỏ. Tỷ giá cao nhất và phí thấp nhất đều có thể là phương án nhiễu.</p>
+<h3>5.3. Tỷ giá hòa vốn của doanh nghiệp xuất khẩu</h3>
+<p>Doanh thu USD, chi phí một phần USD, một phần VND. Đặt mọi khoản theo tỷ giá <i>R</i>:</p>
+<e>P * R - C_"USD" * R - C_"VND" ≥ m * P * R;; R ≥ {C_"VND" // P * (1 - m) - C_"USD"}</e>
+<p class="vars"><i>P</i>: giá bán bằng USD; <i>C</i>: chi phí đơn vị theo từng đồng tiền; <i>m</i>: biên lợi nhuận tối thiểu trên doanh thu.</p>
+<div class="ex"><b class="t">Ví dụ 5.1</b><p>Giá bán 12 USD, chi phí 3 USD và 180.000 đồng, biên tối thiểu 15 %.</p>
+<e>R ≥ {180.000 // 12 * 0,85 - 3} = {180.000 // 7,2} = 25.000 "đồng/USD"</e><p>Hòa vốn (<i>m</i> = 0) ở 180.000 / 9 = 20.000 đồng/USD.</p></div>
+<figure data-bars="23.000=9,8;24.000=12,5;25.000=15,0;26.000=17,3;27.000=19,4" data-unit="Biên lợi nhuận, %" data-ref="15:Mục tiêu 15 %"><figcaption>Hình 5.1. Biên lợi nhuận tăng theo USD/VND, tăng chậm dần vì doanh thu ở mẫu số cũng tăng.</figcaption></figure>
+<p>Nếu bỏ sót chi phí USD, tỷ giá tối thiểu tính ra sẽ thấp hơn mức đúng. Áp biên 15 % lên chi phí thay vì doanh thu là lỗi thứ hai. Chi phí USD là phòng ngừa tự nhiên (NATURAL HEDGE): càng lớn thì rủi ro ròng càng nhỏ.</p>
+</section>
+
+<section id="cc" class="run"><div class="keep" style="break-inside:avoid">
+<h2>Master Case. Tràng Lam xuất khẩu gốm</h2>
+<p class="lead">Công ty Gốm Tràng Lam (giả định) bán hàng cho khách Hoa Kỳ và nhập men màu từ Nhật Bản.</p>
+<table class="small"><tr><th style="width:34%">Dữ kiện</th><th>Số liệu</th></tr>
+<tr><td>Báo giá ngân hàng</td><td>USD/VND 25.250 / 25.550; USD/JPY 150,40 / 151,20</td></tr>
+<tr><td>Hóa đơn xuất khẩu</td><td>250.000 USD, ghi nhận tháng 11/2026 ở 25.250; cuối năm 25.480; thu tháng 02/2027 ở 25.310</td></tr>
+<tr><td>Hóa đơn nhập men</td><td>9.000.000 JPY, trả ngay</td></tr>
+<tr><td>Kỳ hạn 3 tháng</td><td>Ngân hàng mua USD ở 25.300. Lãi suất VND 5,6 %/năm, USD 4,4 %/năm</td></tr>
+<tr><td>Mỗi bộ sản phẩm</td><td>Giá bán 15 USD, chi phí 4 USD và 230.000 đồng, biên mục tiêu 12 %</td></tr></table></div>
+<h3>C.1. Trả tiền men màu</h3>
+<p>Ngân hàng không niêm yết JPY/VND. Tràng Lam nhận JPY nên cần giá bán JPY: mua USD bằng VND ở 25.550, bán USD lấy JPY ở 150,40.</p>
+<e>"JPY/VND bán" = {25.550 // 150,40} = 169,88;; "Tiền trả" = 9.000.000 * 169,88 = 1.528,9 "triệu đồng"</e>
+<p>Công ty có sẵn USD từ xuất khẩu. Đổi thẳng USD sang JPY chỉ tốn 9.000.000 / 150,40 = 59.840 USD, tránh được một lần bán USD ở 25.250 rồi mua lại ở 25.550, tiết kiệm 59.840 × 300 = 18,0 triệu đồng.</p>
+<h3>C.2. Khoản phải thu qua hai năm tài chính</h3>
+<table class="small"><tr><th>Thời điểm</th><th class="n">Giá trị, triệu đồng</th><th class="n">Chênh lệch</th></tr>
+<tr><td>Ghi nhận 11/2026</td><td class="n">6.312,5</td><td class="n"></td></tr>
+<tr><td>31/12/2026</td><td class="n">6.370,0</td><td class="n">+57,5 vào năm 2026</td></tr>
+<tr><td>Thu 02/2027</td><td class="n">6.327,5</td><td class="n">−42,5 vào năm 2027</td></tr></table>
+<h3>C.3. Có nên bán kỳ hạn</h3>
+<e>F_"lý thuyết" = 25.250 * {1 + 0,056 / 4 // 1 + 0,044 / 4} = 25.250 * {1,014 // 1,011} = 25.325</e>
+<p>Giá ngân hàng chào 25.300 thấp hơn mức lý thuyết 25 đồng, tương đương 6,2 triệu đồng cho cả hóa đơn. Đây là chi phí của việc cố định tỷ giá.</p>
+<h3>C.4. Biên lợi nhuận và kịch bản bất lợi</h3>
+<e>R_"tối thiểu" = {230.000 // 15 * 0,88 - 4} = {230.000 // 9,2} = 25.000 "đồng/USD"</e>
+<figure data-bars="24.000=9,4;24.500=10,7;24.800=11,5;25.000=12,0;25.250=12,6" data-unit="Biên lợi nhuận, %"><figcaption>Hình C.1. Biên lợi nhuận mỗi bộ theo tỷ giá bán USD.</figcaption></figure>
+<table class="small"><tr><th>Tỷ giá khi thu tiền</th><th class="n">Không phòng ngừa</th><th class="n">Bán kỳ hạn 25.300</th><th class="n">Chênh lệch</th></tr>
+<tr><td>25.310 (thực tế)</td><td class="n">6.327,5</td><td class="n">6.325,0</td><td class="n">+2,5</td></tr>
+<tr><td>24.800 (bất lợi)</td><td class="n">6.200,0</td><td class="n">6.325,0</td><td class="n">−125,0</td></tr></table>
+<p>Vùng an toàn chỉ có 1,0 %: từ 25.250 xuống 25.000. Ở 24.800, biên còn 11,5 %, dưới mục tiêu.</p>
+<div class="box"><b class="t">Đề xuất</b><ol><li>Trả JPY bằng USD thu từ xuất khẩu, không quay vòng qua VND.</li><li>Bán kỳ hạn phần USD còn lại sau khi trừ nhu cầu JPY. Bỏ lỡ 2,5 triệu ở kịch bản thực tế là chi phí hợp lý để tránh mất 125 triệu ở kịch bản xấu.</li><li>Đưa điều khoản điều chỉnh giá vào hợp đồng mới khi USD/VND xuống dưới 25.000.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Quy tắc và công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>Khách đưa A · khách nhận A</td><td>Giá mua A/B · giá bán A/B</td></tr>
+<tr><td>Tỷ giá chéo, nhân</td><td>Mua × Mua · Bán × Bán</td></tr>
+<tr><td>Tỷ giá chéo, chia</td><td>Mua ÷ Bán · Bán ÷ Mua</td></tr>
+<tr><td>Đồng định giá mất giá</td><td>x / (1 + x) khi tỷ giá tăng x</td></tr>
+<tr><td>Lợi suất quy đổi</td><td>(1 + r)(1 + x) − 1; nhà đầu tư nước ngoài vào VND: (1 + r) / (1 + x) − 1</td></tr>
+<tr><td>Kỳ hạn</td><td>S × (1 + i<sub>VND</sub>T) / (1 + i<sub>USD</sub>T)</td></tr>
+<tr><td>Không trừ có phòng ngừa</td><td>(1 + r) × (S<sub>1</sub> − F) / S<sub>0</sub></td></tr>
+<tr><td>Phải thu</td><td>Ngoại tệ × (tỷ giá mới − tỷ giá ghi nhận gần nhất); phải trả đảo dấu</td></tr>
+<tr><td>Chuyển tiền</td><td>Trừ phí trước, nhân tỷ giá sau; so số tiền nhận cuối cùng</td></tr>
+<tr><td>Tỷ giá tối thiểu</td><td>C<sub>VND</sub> / [P(1 − m) − C<sub>USD</sub>]</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn. Câu 1, 2, 4 dùng bảng: USD/VND 25.180 / 25.480; EUR/USD 1,0800 / 1,0850; USD/JPY 148,00 / 148,50. Thời gian gợi ý 13 phút.</p>
+<ol class="small">
+<li>An importer buys USD 40,000 with VND. It pays (VND million): A. 1.007,2 · B. 1.013,2 · C. 1.019,2 · D. 1.025,0.</li>
+<li>An exporter converts EUR 100,000 to VND through USD. It receives (VND million): A. 2.719,4 · B. 2.732,0 · C. 2.751,8 · D. 2.764,6.</li>
+<li>USD/VND tăng từ 24.500 lên 25.480. So với USD, VND: A. Giảm 4,00 % · B. Giảm 3,85 % · C. Tăng 4,00 % · D. Giảm 4,17 %.</li>
+<li>Khách mua JPY bằng VND qua USD. Giá mỗi JPY: A. 169,56 · B. 170,14 · C. 171,58 · D. 172,16.</li>
+<li>A foreign fund earns 20 % in VND while USD/VND rises 5 %. USD return: A. 14,29 % · B. 15,00 % · C. 25,00 % · D. 26,00 %.</li>
+<li>Spot 25.000; lãi suất VND 6 %, USD 4 %. Kỳ hạn 1 năm: A. 24.528 · B. 25.000 · C. 25.481 · D. 25.500.</li>
+<li>Phải thu 50.000 USD: ghi nhận 25.000, cuối năm N 25.300, thu năm N + 1 ở 25.200. Năm N + 1 ghi (triệu đồng): A. Lãi 10 · B. Lỗ 5 · C. Lãi 15 · D. Lỗ 15.</li>
+<li>Cùng số liệu câu 7 nhưng là khoản phải trả. Năm N ghi (triệu đồng): A. Lãi 15 · B. Lỗ 15 · C. Lãi 5 · D. Lỗ 10.</li>
+<li>JPY 2.5 million at VND 17,200 per 100 JPY equals (VND million): A. 4,3 · B. 43 · C. 430 · D. 43.000.</li>
+<li>A USD fund returns 6 %. Forward is 1 % above spot; year-end spot is 4 % above. Unhedged minus hedged return: A. 3,00 pp · B. 3,18 pp · C. 7,06 pp · D. 10,24 pp.</li>
+<li>Gửi 1.000 USD. X: 25.400, phí 8 USD. Y: 25.250, không phí. Z: 25.500, phí 1,2 %. Nhận nhiều nhất: A. X · B. Y · C. Z · D. X và Z bằng nhau.</li>
+<li>Giá bán 8 USD, chi phí 2 USD và 120.000 đồng, biên tối thiểu 10 % doanh thu. Tỷ giá tối thiểu: A. 20.000 · B. 22.000 · C. 23.077 · D. 24.000.</li></ol>
+<table class="small"><tr><th>Câu</th><th style="white-space:nowrap">Đáp án</th><th>Lời giải ngắn</th><th>Câu</th><th style="white-space:nowrap">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>40.000 × 25.480, giá bán</td><td>7</td><td>B</td><td>50.000 × (25.200 − 25.300)</td></tr>
+<tr><td>2</td><td>A</td><td>100.000 × 1,0800 × 25.180</td><td>8</td><td>B</td><td>Phải trả, tỷ giá tăng 300: lỗ 15 triệu</td></tr>
+<tr><td>3</td><td>B</td><td>24.500 / 25.480 − 1</td><td>9</td><td>C</td><td>25.000 × 17.200</td></tr>
+<tr><td>4</td><td>D</td><td>25.480 / 148,00, chia ngược chiều</td><td>10</td><td>B</td><td>1,06 × (4 − 1)</td></tr>
+<tr><td>5</td><td>A</td><td>1,20 / 1,05 − 1</td><td>11</td><td>B</td><td>25.196.800; 25.250.000; 25.194.000</td></tr>
+<tr><td>6</td><td>C</td><td>25.000 × 1,06 / 1,04 = 25.480,8</td><td>12</td><td>C</td><td>120.000 / (8 × 0,9 − 2)</td></tr></table>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Tỷ giá|chọn chiều trước, tính sau;Báo giá|đưa A: giá mua|nhận A: giá bán;Tỷ giá chéo|nhân: cùng chiều|chia: ngược chiều;Thay đổi giá|VND giảm x / (1 + x)|nước ngoài: chia cho 1 + x;Kỳ hạn|lãi suất cao, kỳ hạn yếu|hòa vốn khi giao ngay = kỳ hạn;Phải thu, phải trả|tính từ lần ghi gần nhất|phải trả đảo dấu;Doanh nghiệp|phí trừ trước khi đổi|tỷ giá tối thiểu theo biên"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc: ngoac cung chieu cao voi noi dung, dau am mot ngoi */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('math mo').forEach(m=>{const n=m.nextElementSibling;if(tx(m)==='\u221A'&&n){const s=mk('msqrt');m.replaceWith(s);s.append(n)}});
+document.querySelectorAll('msup,msub,msubsup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;
+ const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}else if(/^ms/.test(p.localName)&&tx(p.firstElementChild)===')')d++;L.unshift(p);p=p.previousElementSibling}
+ L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){if(p.localName==='mo'&&tx(p)==='(')d++;if(p.localName==='mo'&&tx(p)===')'&&--d===0)break;if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(tx(m)==='\u0394')m.setAttribute('mathvariant','normal')});
+document.querySelectorAll('#cd ol.small>li').forEach(l=>{const m=/^([\s\S]*?)\s*A\. ([\s\S]*?) \u00B7 B\. ([\s\S]*?) \u00B7 C\. ([\s\S]*?) \u00B7 D\. ([\s\S]*?)\.?\s*$/.exec(l.innerHTML);if(!m)return;
+ const o=m.slice(2),k=Math.max(...o.map(x=>x.replace(/<[^>]+>/g,'').length));l.style.breakInside='avoid';
+ l.innerHTML=m[1]+'<div style="display:grid;grid-template-columns:repeat('+(k<20?4:k<46?2:1)+',1fr);column-gap:8pt">'+o.map((x,i)=>'<span>'+'ABCD'[i]+'. '+x+'</span>').join('')+'</div>'});
+})();
+</script></body></html>

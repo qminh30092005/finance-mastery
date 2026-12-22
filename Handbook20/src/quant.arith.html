@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Số học ứng dụng: bình quân, tỷ lệ, năng suất</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Số học ứng dụng: bình quân, tỷ lệ, năng suất</h1>
+<div class="en">APPLIED ARITHMETIC: AVERAGES, RATIOS AND RATES</div>
+<p style="margin-top:18pt;max-width:122mm">Sách xử lý nhóm câu số học trong bài thi định lượng: bình quân gia quyền, điểm cần đạt, chia theo tỷ lệ, năng suất, tốc độ, biểu phí lũy tiến và ước lượng. Phần lớn câu sai không do phép tính mà do chọn nhầm trọng số, vì vậy mỗi mục bắt đầu bằng cách nhận ra trọng số đúng. Master Case dùng một bộ số liệu của Chứng khoán Sông Trà.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> bình quân gia quyền và điều hòa, quy tắc đòn bẩy, trung bình mục tiêu, phân bổ theo tỷ lệ, năng suất, tốc độ, biểu phí lũy tiến, ước lượng tỷ số.</p>
+<p><b>Ví dụ:</b> mọi doanh nghiệp, số liệu và câu luyện do handbook tự đặt để học.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Chỉ ra trọng số đúng của một tỷ lệ bình quân trong vài giây, trước khi tính.</li>
+<li>Giải câu pha trộn, điểm cần đạt và thay thành viên bằng một dòng, không lập hệ phương trình.</li>
+<li>Chia một khoản tiền theo hai yếu tố, theo vốn và thời gian, hoặc có phần ưu tiên trả trước.</li>
+<li>Quy bài làm chung và bài tốc độ về năng suất, đổi đúng đơn vị.</li>
+<li>Tính ngược biểu phí lũy tiến và so sánh tỷ số bằng mốc chung.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Bình quân gia quyền</a><ol><li>1.1. Chọn trọng số · 1.2. Độ lệch so với mốc · 1.3. Năng lực sẵn có · 1.4. Bình quân điều hòa · 1.5. Quy tắc đòn bẩy · 1.6. Chuyển tỷ trọng</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Trung bình mục tiêu</a><ol><li>2.1. Điểm cần đạt · 2.2. Thay thành viên · 2.3. Thêm một nhóm</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Tỷ lệ và phân bổ</a><ol><li>3.1. Hai yếu tố · 3.2. Vốn và thời gian · 3.3. Phần ưu tiên · 3.4. Nối tỷ lệ · 3.5. Chuyển lượng giữa hai phần</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Năng suất và tốc độ</a></li>
+<li class="c"><a href="#c5">Chương 5. Biểu phí lũy tiến và ước lượng</a></li>
+<li class="c"><a href="#c6">Chương 6. Từ khóa tiếng Anh và bảng chọn phương pháp</a></li>
+<li class="c"><a href="#cc">Master Case. Chứng khoán Sông Trà</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Bình quân gia quyền</h2>
+<h3>1.1. Chọn trọng số</h3>
+<e>"Bình quân gia quyền" = {w_1 * x_1 + w_2 * x_2 + "…" + w_n * x_n // w_1 + w_2 + "…" + w_n}</e>
+<p class="vars"><i>x<sub>i</sub></i>: tỷ lệ hoặc giá trị của nhóm <i>i</i>; <i>w<sub>i</sub></i>: trọng số của nhóm <i>i</i>.</p>
+<p>Bình quân gia quyền (WEIGHTED AVERAGE) có một quy tắc chọn trọng số duy nhất: <b>trọng số là mẫu số của tỷ lệ cần gộp</b>. Khi đó tử số của phép gộp có nghĩa kinh tế, ví dụ phí bảo hiểm nhân tỷ lệ bồi thường ra số tiền bồi thường.</p>
+<table class="small"><tr><th style="width:36%">Tỷ lệ cần gộp</th><th style="width:30%">Trọng số</th><th>Trọng số sai hay gặp</th></tr>
+<tr><td>Giá vốn mỗi cổ phiếu</td><td>Số cổ phiếu từng lô</td><td>Số lần mua</td></tr>
+<tr><td>Doanh số mỗi nhân viên</td><td>Số nhân viên</td><td>Số chi nhánh</td></tr>
+<tr><td>Lãi suất vay</td><td>Dư nợ</td><td>Số khoản vay</td></tr>
+<tr><td>Tỷ lệ bồi thường (LOSS RATIO)</td><td>Phí bảo hiểm được hưởng</td><td>Số nghiệp vụ</td></tr>
+<tr><td>Hiệu suất sử dụng công suất (UTILISATION)</td><td>Năng lực trong số ngày chạy</td><td>Công suất mỗi ngày</td></tr>
+<tr><td>Lợi suất danh mục</td><td>Giá trị <b>đầu kỳ</b></td><td>Giá trị cuối kỳ</td></tr></table>
+<p>Kết quả luôn nằm giữa giá trị nhỏ nhất và lớn nhất, nghiêng về nhóm có trọng số lớn. Nhận xét này thường loại được hai phương án trước khi tính.</p>
+<h3>1.2. Tính nhanh bằng độ lệch so với mốc</h3>
+<p>Chọn một mốc <i>m</i> tròn, chỉ bình quân phần lệch. Phép biến đổi này đúng tuyệt đối, không phải ước lượng.</p>
+<e>"Bình quân" = m + {w_1 * (x_1 - m) + "…" + w_n * (x_n - m) // w_1 + "…" + w_n}</e>
+<div class="ex"><b class="t">Ví dụ 1.1. Giá vốn ba lô cổ phiếu</b><p>Mua 1.500 cổ phiếu giá 32.000 đồng, 2.500 giá 30.000, 1.000 giá 35.000. Lấy mốc 30.000.</p>
+<e>"Giá vốn" = 30.000 + {1.500 * 2.000 + 2.500 * 0 + 1.000 * 5.000 // 5.000} = 31.600 "đồng"</e>
+<p>Trung bình cộng ba mức giá cho 32.333 đồng, cao hơn thực tế vì lô đắt nhất lại là lô nhỏ nhất.</p></div>
+<h3>1.3. Năng lực sẵn có thực tế</h3>
+<p>Khi các đơn vị hoạt động số ngày khác nhau, trọng số là công suất ngày nhân số ngày hoạt động. Tối giản trọng số thành số nguyên nhỏ trước khi nhân.</p>
+<div class="ex"><b class="t">Ví dụ 1.2. Hai xưởng, một xưởng mở muộn</b><p>Xưởng 1: 120 tấn/ngày, 300 ngày, hiệu suất 80 %. Xưởng 2: 200 tấn/ngày, 90 ngày, hiệu suất 60 %.</p>
+<e>"Trọng số" = (120 * 300) : (200 * 90) = 36.000 : 18.000 = 2 : 1;; "Hiệu suất chung" = {2 * 80% + 1 * 60% // 3} = 73,3%</e>
+<p>Gia quyền theo công suất ngày cho 67,5 %, sai vì coi Xưởng 2 chạy đủ năm.</p></div>
+<h3>1.4. Bình quân điều hòa khi mỗi kỳ chi cùng số tiền</h3>
+<p>Đầu tư định kỳ (DOLLAR-COST AVERAGING) giữ số tiền cố định nên số đơn vị mua được tỷ lệ nghịch với giá. Giá vốn là bình quân điều hòa (HARMONIC MEAN).</p>
+<e>"Giá vốn" = {"Tổng tiền" // "Tổng số đơn vị"} = {n // {1 // P_1} + {1 // P_2} + "…" + {1 // P_n}}</e>
+<div class="ex"><b class="t">Ví dụ 1.3. Ba tháng, mỗi tháng 24 triệu đồng</b><p>Giá chứng chỉ quỹ 12.000, 15.000, 20.000 đồng.</p>
+<e>"Số đơn vị" = 2.000 + 1.600 + 1.200 = 4.800;; "Giá vốn" = {72.000.000 // 4.800} = 15.000 "đồng"</e></div>
+<table class="small"><tr><th>Đề cho</th><th>Loại bình quân</th><th>So với trung bình cộng của giá</th></tr>
+<tr><td>Mỗi kỳ cùng số <b>tiền</b></td><td>Điều hòa</td><td>Luôn thấp hơn khi giá thay đổi</td></tr>
+<tr><td>Mỗi kỳ cùng số <b>đơn vị</b></td><td>Trung bình cộng</td><td>Bằng nhau</td></tr>
+<tr><td>Tiền và đơn vị đều khác nhau</td><td>Gia quyền theo số đơn vị</td><td>Tùy số liệu</td></tr></table>
+<h3>1.5. Quy tắc đòn bẩy</h3>
+<p>Biết giá trị bình quân và hai giá trị thành phần, cần tìm tỷ trọng: dùng quy tắc đòn bẩy (ALLIGATION). Tỷ trọng của một nhóm tỷ lệ với khoảng cách từ bình quân đến nhóm <b>kia</b>.</p>
+<e>w_"cao" = {"Bình quân" - "Mức thấp" // "Mức cao" - "Mức thấp"}</e>
+<figure><svg viewBox="0 0 640 112" width="88%"><g font-size="12" text-anchor="middle"><line x1="80" y1="52" x2="560" y2="52" stroke="#1e5a86" stroke-width="4"/><path d="M260 56 l-11 20 h22z" fill="#0f3f63"/><circle cx="80" cy="52" r="11" fill="#1e5a86"/><circle cx="560" cy="52" r="8" fill="#e3a54a"/><text x="80" y="28" font-weight="700">6 %</text><text x="560" y="28" font-weight="700">10 %</text><text x="260" y="94" font-weight="700">Bình quân 7,5 %</text><text x="170" y="42" fill="#8a5a00">1,5 → tỷ trọng khoản 10 %</text><text x="410" y="42" fill="#1e5a86">2,5 → tỷ trọng khoản 6 %</text></g></svg><figcaption>Hình 1.1. Điểm tựa gần khoản nào thì khoản đó nặng hơn.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 1.4. Hai khoản vay</b><p>Tổng dư nợ 60 tỷ đồng, lãi suất 6 % và 10 %, bình quân 7,5 %.</p>
+<e>w_"10 %" = {7,5 - 6 // 10 - 6} = 37,5%;; "Dư nợ lãi 10 %" = 37,5% * 60 = 22,5 "tỷ đồng"</e>
+<p>Kiểm tra hướng: bình quân gần 6 % hơn nên khoản 10 % phải dưới một nửa. Phương án 37,5 tỷ là khoản còn lại.</p></div>
+<h3>1.6. Chuyển một phần tỷ trọng</h3>
+<e>Δ"Bình quân" = "Tỷ trọng được chuyển" * ("Tỷ lệ nơi đến" - "Tỷ lệ nơi đi")</e>
+<div class="ex"><b class="t">Ví dụ 1.5. Đổi cơ cấu danh mục</b><p>Cổ phiếu chiếm 40 % danh mục, lợi suất −6 %. Trái phiếu có lợi suất 4 %. Giả sử đầu năm đã chuyển 30 % phần cổ phiếu sang trái phiếu.</p>
+<e>"Tỷ trọng chuyển" = 30% * 40% = 12%;; Δ"Lợi suất" = 12% * [4% - (-6%)] = 1,2 "điểm phần trăm"</e></div>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Lấy trung bình của các trung bình khi quy mô nhóm khác nhau.</li><li>Quên dấu âm: chênh giữa 4 % và −6 % là 10, không phải 2.</li><li>"Một nửa phần cổ phiếu" là một nửa tỷ trọng cổ phiếu, không phải 50 % danh mục.</li></ul></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Trung bình mục tiêu</h2>
+<h3>2.1. Điểm cần đạt ở lần cuối</h3>
+<p>Mỗi lần trước thiếu bao nhiêu so với mục tiêu thì lần cuối phải bù đủ bấy nhiêu, cộng thêm chính mức mục tiêu.</p>
+<e>x = M + n * (M - A)</e>
+<p class="vars"><i>x</i>: giá trị cần đạt ở lần thứ <i>n</i> + 1; <i>M</i>: trung bình mục tiêu; <i>A</i>: trung bình của <i>n</i> lần đã có.</p>
+<div class="ex"><b class="t">Ví dụ 2.1</b><p>Doanh số bình quân 5 tháng là 64 tỷ đồng, mục tiêu bình quân 6 tháng là 67.</p><e>x = 67 + 5 * (67 - 64) = 82 "tỷ đồng"</e>
+<p>Lấy 64 + 15 = 79 là sai, vì tháng thứ sáu cũng phải đạt mức 67 trước khi bù cho năm tháng kia.</p></div>
+<h3>2.2. Thay một thành viên</h3>
+<p>Số người giữ nguyên nên tổng thay đổi bằng số người nhân mức thay đổi của trung bình.</p>
+<e>"Người mới" = "Người rời đi" + n * Δ"Trung bình"</e>
+<div class="ex"><b class="t">Ví dụ 2.2</b><p>Nhóm 12 người bình quân 45 hợp đồng. Một người có 30 hợp đồng được thay, bình quân mới là 47.</p><e>"Người mới" = 30 + 12 * 2 = 54 "hợp đồng"</e></div>
+<h3>2.3. Thêm một nhóm</h3>
+<e>"Bình quân nhóm thêm" = M + {n * (M - A) // k}</e>
+<p class="vars"><i>k</i>: số người thêm vào. Mục 2.1 là trường hợp <i>k</i> = 1.</p>
+<div class="ex"><b class="t">Ví dụ 2.3. Kiểm tra tính khả thi</b><p>20 học viên có điểm bình quân 6,0 trên thang 10. Thêm 5 học viên để bình quân đạt 6,4.</p><e>"Bình quân nhóm thêm" = 6,4 + {20 * 0,4 // 5} = 8,0</e>
+<p>Nếu mục tiêu là 7,0 thì nhóm thêm phải đạt 7,0 + 4,0 = 11,0, vượt thang điểm nên không thể đạt.</p></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Tỷ lệ và phân bổ</h2>
+<h3>3.1. Phân bổ theo hai yếu tố</h3>
+<p>Đề ghi "theo tỷ lệ số nhân sự nhân với điểm" thì trọng số là <b>tích</b> hai yếu tố, không phải tổng.</p>
+<e>"Phần của nhóm" = "Tổng quỹ" * {"Trọng số của nhóm" // "Tổng trọng số"}</e>
+<div class="ex"><b class="t">Ví dụ 3.1. Quỹ thưởng 420 triệu đồng</b>
+<table class="small"><tr><th>Phòng</th><th class="n">Nhân sự</th><th class="n">Điểm</th><th class="n">Trọng số</th><th class="n">Tiền thưởng</th></tr>
+<tr><td>A</td><td class="n">30</td><td class="n">1,2</td><td class="n">36</td><td class="n">144</td></tr><tr><td>B</td><td class="n">50</td><td class="n">0,9</td><td class="n">45</td><td class="n">180</td></tr><tr><td>C</td><td class="n">24</td><td class="n">1,0</td><td class="n">24</td><td class="n">96</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">104</td><td class="n"></td><td class="n">105</td><td class="n">420</td></tr></table>
+<p>Một phần trọng số ứng với 420 / 105 = 4 triệu đồng. Chỉ chia theo nhân sự thì phòng B nhận 201,9, sai vì bỏ điểm hiệu suất.</p></div>
+<h3>3.2. Chia lợi nhuận theo vốn và thời gian</h3>
+<div class="ex"><b class="t">Ví dụ 3.2</b><p>An góp 500 triệu trong 12 tháng, Bình 750 triệu trong 8 tháng, Chi 300 triệu trong 10 tháng. Lợi nhuận 250 triệu đồng.</p>
+<e>6.000 : 6.000 : 3.000 = 2 : 2 : 1;; "Bình" = 250 * {2 // 5} = 100 "triệu đồng"</e>
+<p>Góp gấp rưỡi An nhưng chỉ bằng hai phần ba thời gian nên Bình nhận bằng An.</p></div>
+<h3>3.3. Có phần ưu tiên trả trước</h3>
+<figure data-flow="Lợi nhuận|480 triệu > Trừ phần ưu tiên|15 % × 480 = 72 cho Hà > Phần còn lại|408 triệu > Chia 5 : 3 theo vốn|Hà 255 · Nam 153 > Cộng dồn|Hà 327 · Nam 153"><figcaption>Hình 3.1. Thứ tự chia khi thành viên điều hành nhận phí quản lý trước.</figcaption></figure>
+<p>Phần ưu tiên trừ vào <b>tổng</b> lợi nhuận, trước khi chia. Người nhận ưu tiên vẫn dự phần còn lại. Nếu đề hỏi người kia, chỉ cần một phép: 480 × 85 % × 3/8 = 153.</p>
+<h3>3.4. Nối hai tỷ lệ</h3>
+<p>Hai tỷ lệ có một đại lượng chung thì quy đại lượng chung về cùng số phần, bằng bội chung nhỏ nhất.</p>
+<div class="ex"><b class="t">Ví dụ 3.3. Quỹ 1.950 triệu đồng</b><p>Bán lẻ : Doanh nghiệp = 5 : 6. Doanh nghiệp : Nguồn vốn = 8 : 7. Bội chung của 6 và 8 là 24.</p>
+<e>"BL" : "DN" : "NV" = 20 : 24 : 21;; "Một phần" = {1.950 // 65} = 30;; "NV" = 21 * 30 = 630 "triệu đồng"</e>
+<p>Tổng quỹ chia hết cho tổng số phần là dấu hiệu nối đúng.</p></div>
+<h3>3.5. Chuyển một lượng giữa hai phần</h3>
+<p>Bước đầu tiên là xác định đại lượng <b>không đổi</b>, rồi quy cả hai tỷ lệ về cùng số phần của đại lượng đó.</p>
+<table class="small"><tr><th style="width:34%">Tình huống</th><th style="width:22%">Không đổi</th><th>Ví dụ</th></tr>
+<tr><td>Chuyển từ phần này sang phần kia</td><td>Tổng</td><td>3 : 2 thành 7 : 8 sau khi chuyển 70. Quy về 15 phần: 9 : 6 thành 7 : 8. Hai phần là 70, tổng 15 × 35 = <b>525</b></td></tr>
+<tr><td>Thêm vào một phần từ bên ngoài</td><td>Phần còn lại</td><td>4 : 3 thành 6 : 7 sau khi thêm 50 vào phần sau. Quy phần đầu về 12: 12 : 9 thành 12 : 14. Năm phần là 50, phần đầu = <b>120</b></td></tr>
+<tr><td>Thêm cùng một lượng vào cả hai</td><td>Hiệu</td><td>2 : 5 thành 1 : 2 sau khi thêm 12. Quy hiệu về 3: 2 : 5 thành 3 : 6. Một phần là 12, ban đầu <b>24 : 60</b></td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Cộng lượng chuyển vào tổng. Chuyển nội bộ không làm tổng thay đổi.</li><li>Trả lời phần trước khi chuyển trong khi đề hỏi sau khi chuyển, hoặc trả lời một phần khi đề hỏi tổng.</li></ul></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Năng suất và tốc độ</h2>
+<h3>4.1. Công việc chung</h3>
+<p>Không cộng, trừ thời gian của các nhóm. Đổi thời gian thành năng suất (WORK RATE), rồi mới cộng. Chọn khối lượng bằng bội chung của các số ngày để mọi năng suất là số nguyên.</p>
+<e>"Năng suất" = {1 // T};; "Thời gian làm chung" = {T_A * T_B // T_A + T_B}</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Một nhóm rời đi</b><p>A làm một mình 10 ngày, B 15 ngày. Làm chung 3 ngày rồi A chuyển việc. Đặt khối lượng 30 phần: A làm 3 phần/ngày, B 2 phần/ngày.</p>
+<e>"Đã xong" = 3 * (3 + 2) = 15;; "B làm nốt" = {30 - 15 // 2} = 7,5 "ngày"</e></div>
+<table class="small"><tr><th style="width:36%">Biến thể</th><th>Cách lập</th></tr>
+<tr><td>Hỏi "thêm bao nhiêu ngày"</td><td>Chỉ lấy phần sau. Hỏi "tổng số ngày" thì cộng phần trước</td></tr>
+<tr><td>Một nhóm tham gia muộn</td><td>Trừ phần làm một mình, phần còn lại chia tổng năng suất</td></tr>
+<tr><td>Vừa có việc mới vừa xử lý</td><td>Năng suất ròng = năng suất xử lý − lượng phát sinh mỗi ngày</td></tr>
+<tr><td>Đề cho số người và số ngày</td><td>Tổng công việc = số người × số ngày; người tăng thì ngày giảm theo tỷ lệ nghịch</td></tr></table>
+<h3>4.2. Tốc độ bình quân</h3>
+<p>Tốc độ bình quân (AVERAGE SPEED) là tổng quãng đường chia tổng thời gian. Đi và về cùng quãng đường thì trọng số là thời gian, kết quả là bình quân điều hòa và luôn thấp hơn trung bình cộng.</p>
+<e>"Khứ hồi" = {2 * v_1 * v_2 // v_1 + v_2}</e>
+<div class="ex"><b class="t">Ví dụ 4.2. Đổi đơn vị ở bước cuối</b><p>Đi 45 km/h, về 30 km/h, hỏi mét trên giây.</p>
+<e>{2 * 45 * 30 // 75} = 36 "km/h";; {36 // 3,6} = 10 "m/s"</e><p>Quãng đường đề cho không cần dùng. Trung bình cộng 37,5 km/h dẫn tới phương án sai 10,4 m/s.</p></div>
+<p>Hai chặng có cùng <b>thời gian</b> thì mới được lấy trung bình cộng. Quãng đường hai chặng khác nhau thì quay về định nghĩa gốc.</p>
+<table class="small"><tr><th>Đổi đơn vị</th><th>Quy tắc</th><th>Đổi đơn vị</th><th>Quy tắc</th></tr>
+<tr><td>km/h sang m/s</td><td>Chia 3,6</td><td>Phút sang giờ thập phân</td><td>Chia 60; 20 phút = 1/3 giờ</td></tr>
+<tr><td>Tỷ đồng × %</td><td>1 % của 1 tỷ = 10 triệu</td><td>Triệu đồng × %</td><td>0,1 % của 1 triệu = 1 nghìn</td></tr></table>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Biểu phí lũy tiến và ước lượng</h2>
+<h3>5.1. Biểu phí lũy tiến từng phần</h3>
+<p>Mỗi mức phí chỉ áp cho phần giá trị nằm trong bậc. Muốn tính ngược từ phí ra giá trị, lập phí lũy kế tại từng mốc trước, rồi xác định phí đã cho rơi vào bậc nào.</p>
+<table class="small"><tr><th>Phần giá trị lệnh, triệu đồng</th><th class="n">Mức phí</th><th class="n">Phí tối đa của bậc, nghìn đồng</th><th class="n">Phí lũy kế, nghìn đồng</th></tr>
+<tr><td>Đến 200</td><td class="n">0,30 %</td><td class="n">600</td><td class="n">600</td></tr><tr><td>Trên 200 đến 1.000</td><td class="n">0,20 %</td><td class="n">1.600</td><td class="n">2.200</td></tr><tr><td>Trên 1.000</td><td class="n">0,10 %</td><td class="n">không giới hạn</td><td class="n"></td></tr></table>
+<figure data-xy='[{"t":"Phí theo giá trị lệnh","x":"V, triệu đồng (0 đến 2.000)","y":"F","l":[[0,0,10,17.1,""],[10,17.1,50,62.9,""],[50,62.9,100,91.4,""],[10,0,10,17.1,"",2],[50,0,50,62.9,"",2],[85,0,85,82.9,"",2],[0,82.9,85,82.9,"",2],[11,8,11,8,"200; phí 600",2],[51,48,51,48,"1.000; phí 2.200",2],[86,66,86,66,"1.700; phí 2.900",2]],"p":[[10,17.1,""],[50,62.9,""],[85,82.9,""]]}]'><figcaption>Hình 5.1. F là phí, nghìn đồng. Độ dốc mỗi đoạn là mức phí của bậc, đường không nhảy tại các mốc.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 5.1. Từ phí 2.900 nghìn đồng ra giá trị lệnh</b><p>Phí vượt mốc lũy kế 2.200 nên lệnh nằm ở bậc ba.</p>
+<e>"Phần vượt mốc 1.000" = {2.900 - 2.200 // 0,10%} = 700.000 "nghìn" = 700 "triệu đồng";; "Giá trị lệnh" = 1.000 + 700 = 1.700 "triệu đồng"</e>
+<p>Kiểm tra: 600 + 1.600 + 700 = 2.900. Phí bình quân 0,171 %, nằm giữa mức cao nhất và thấp nhất.</p></div>
+<div class="box"><b class="t">Phân biệt hai loại biểu phí</b><p><b>Lũy tiến từng phần (TIERED, MARGINAL):</b> đề có cụm "on the portion between". Mỗi phần một mức phí.</p><p><b>Theo bậc toàn phần (SLAB):</b> đề có cụm "on the entire amount if the value exceeds". Một mức phí cho toàn bộ giá trị, nên phí nhảy bậc tại mốc.</p></div>
+<h3>5.2. So sánh tỷ số bằng mốc chung</h3>
+<p>Khi chỉ cần biết tỷ số nào lớn nhất, chọn một bội số chung <i>k</i> gần mọi tỷ số rồi so phần dư.</p>
+<e>{A // B} = k + {A - k * B // B}</e>
+<div class="ex"><b class="t">Ví dụ 5.2. Doanh thu trên mỗi nhân viên, mốc <i>k</i> = 3</b>
+<table class="small"><tr><th>Công ty</th><th class="n">Doanh thu</th><th class="n">Nhân viên</th><th class="n">3 × Nhân viên</th><th class="n">Phần dư</th><th>Nhận xét</th></tr>
+<tr><td>A</td><td class="n">12.460</td><td class="n">4.120</td><td class="n">12.360</td><td class="n">+100</td><td>Khoảng 0,02 trên mỗi người</td></tr>
+<tr><td>B</td><td class="n">8.930</td><td class="n">3.050</td><td class="n">9.150</td><td class="n">−220</td><td>Dưới mốc, loại</td></tr>
+<tr><td>C</td><td class="n">21.700</td><td class="n">7.090</td><td class="n">21.270</td><td class="n">+430</td><td>Khoảng 0,06, <b>lớn nhất</b></td></tr>
+<tr><td>D</td><td class="n">5.310</td><td class="n">1.805</td><td class="n">5.415</td><td class="n">−105</td><td>Dưới mốc, loại</td></tr></table></div>
+<p>Hai tỷ số còn quá sát thì nhân chéo: <i>A</i>/<i>B</i> &gt; <i>C</i>/<i>D</i> khi <i>A</i> × <i>D</i> &gt; <i>C</i> × <i>B</i>, với mẫu số dương.</p>
+<h3>5.3. Giới hạn của ước lượng</h3>
+<ul><li>Khoảng cách giữa hai phương án gần nhất từ 5 % trở lên: được làm tròn đến hai chữ số có nghĩa.</li><li>Khoảng cách dưới 2 %: tính đủ, chỉ làm tròn ở bước cuối.</li><li>Làm tròn tử và mẫu cùng chiều để sai số triệt tiêu một phần. Làm tròn ngược chiều thì sai số cộng dồn.</li></ul>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Từ khóa tiếng Anh và bảng chọn phương pháp</h2>
+<table class="small"><tr><th style="width:36%">Cụm từ trong đề</th><th>Nghĩa và hệ quả</th></tr>
+<tr><td>same amount every month</td><td>Cùng số tiền: bình quân điều hòa</td></tr>
+<tr><td>same number of units</td><td>Cùng số đơn vị: trung bình cộng</td></tr>
+<tr><td>overall, combined, blended, across all</td><td>Phải gia quyền, không lấy trung bình của các trung bình</td></tr>
+<tr><td>in proportion to X multiplied by Y</td><td>Trọng số là tích X × Y</td></tr>
+<tr><td>first, prior to, the remaining</td><td>Có phần ưu tiên, trừ trước khi chia</td></tr>
+<tr><td>respectively</td><td>Ghép theo đúng thứ tự liệt kê</td></tr>
+<tr><td>diverted, moved, transferred from … to</td><td>Tổng không đổi</td></tr>
+<tr><td>how many more days</td><td>Chỉ phần còn lại, không tính thời gian đã làm</td></tr>
+<tr><td>returns along the same route</td><td>Cùng quãng đường: công thức khứ hồi</td></tr>
+<tr><td>on the portion between … and …</td><td>Lũy tiến từng phần</td></tr>
+<tr><td>round to the nearest 100</td><td>Làm tròn ở bước cuối, đúng đơn vị đề yêu cầu</td></tr></table>
+<h3>6.1. Chọn phương pháp theo dữ kiện</h3>
+<table class="small"><tr><th style="width:46%">Đề cho và hỏi</th><th>Phương pháp nhanh nhất</th></tr>
+<tr><td>Các nhóm và tỷ lệ từng nhóm, hỏi tỷ lệ chung</td><td>Tối giản trọng số, tính độ lệch so với mốc</td></tr>
+<tr><td>Tỷ lệ chung và hai tỷ lệ thành phần, hỏi quy mô</td><td>Quy tắc đòn bẩy</td></tr>
+<tr><td>Trung bình hiện tại và mục tiêu</td><td>Mục tiêu + phần phải bù</td></tr>
+<tr><td>Hai tỷ lệ trước và sau</td><td>Tìm đại lượng không đổi, quy về cùng số phần</td></tr>
+<tr><td>Thời gian làm một mình của từng nhóm</td><td>Khối lượng bằng bội chung, cộng năng suất</td></tr>
+<tr><td>Phí đã trả, hỏi giá trị</td><td>Phí lũy kế tại từng mốc</td></tr></table>
+</section>
+
+<section id="cc">
+<h2>Master Case. Chứng khoán Sông Trà</h2>
+<p class="lead">Công ty và số liệu là giả định. Ban giám đốc cần chốt chỉ tiêu Quý 4, quỹ thưởng, cơ cấu nợ và tiến độ hồ sơ trong một cuộc họp.</p>
+<h3>C.1. Hiệu suất chung của ba chi nhánh, Quý 3</h3>
+<table class="small"><tr><th>Chi nhánh</th><th class="n">Số môi giới</th><th class="n">Doanh thu phí mỗi người, triệu đồng</th><th class="n">Doanh thu phí, triệu đồng</th><th class="n">Điểm chất lượng</th></tr>
+<tr><td>Bắc</td><td class="n">24</td><td class="n">250</td><td class="n">6.000</td><td class="n">1,00</td></tr><tr><td>Trung</td><td class="n">16</td><td class="n">310</td><td class="n">4.960</td><td class="n">1,25</td></tr><tr><td>Nam</td><td class="n">40</td><td class="n">220</td><td class="n">8.800</td><td class="n">0,95</td></tr>
+<tr><td><b>Toàn công ty</b></td><td class="n">80</td><td class="n"><b>247</b></td><td class="n">19.760</td><td class="n"></td></tr></table>
+<p>Tính nhanh với mốc 220 và trọng số 3 : 2 : 5: 220 + (3 × 30 + 2 × 90) / 10 = 247. Trung bình cộng ba chi nhánh là 260, cao hơn thực tế vì chi nhánh Nam đông nhất lại có hiệu suất thấp nhất.</p>
+<h3>C.2. Chỉ tiêu Quý 4</h3>
+<p>Bình quân ba quý đầu năm là 241 triệu đồng mỗi người, mục tiêu cả năm 245.</p>
+<e>"Quý 4" = 245 + 3 * (245 - 241) = 257 "triệu đồng";; {257 // 247} - 1 = 4,0%</e>
+<p>Mức tăng 4,0 % so với Quý 3 là khả thi nếu chi nhánh Nam không giảm.</p>
+<h3>C.3. Quỹ thưởng 1.640 triệu đồng</h3>
+<p>Trích trước 10 % cho bộ phận kiểm soát tuân thủ. Phần còn lại 1.476 chia theo số môi giới nhân điểm chất lượng: 24, 20, 38, tổng 82, mỗi phần 18 triệu đồng.</p>
+<figure data-bars="Bắc (tổng 432)=18,0;Trung (tổng 360)=22,5;Nam (tổng 684)=17,1" data-unit="triệu đồng mỗi người"><figcaption>Hình C.1. Tiền thưởng mỗi người. Nam nhận tổng thưởng lớn nhất nhưng mức mỗi người thấp nhất.</figcaption></figure>
+<h3>C.4. Cơ cấu nợ vay 50 tỷ đồng</h3>
+<p>Hai khoản vay lãi 6,4 % và 8,8 %, bình quân 7,3 %.</p>
+<e>w_"8,8 %" = {7,3 - 6,4 // 8,8 - 6,4} = 37,5%;; "Dư nợ lãi 8,8 %" = 18,75 "tỷ đồng"</e>
+<p>Chuyển 10 tỷ từ khoản 8,8 % sang khoản 6,4 % tức chuyển 20 % tỷ trọng: lãi suất bình quân giảm 20 % × 2,4 = 0,48 điểm phần trăm, còn 6,82 %. Tiền lãi giảm 0,24 tỷ đồng mỗi năm. Phí trả nợ trước hạn phải thấp hơn khoản tiết kiệm này thì mới nên chuyển.</p>
+<h3>C.5. Tồn đọng 2.400 hồ sơ mở tài khoản, hạn 10 ngày</h3>
+<p>Nhóm Bắc làm một mình 20 ngày (120 hồ sơ/ngày), nhóm Nam 12 ngày (200 hồ sơ/ngày). Hai nhóm làm chung 5 ngày được 1.600 hồ sơ, còn 800.</p>
+<table class="small"><tr><th>Phương án sau ngày thứ 5</th><th class="n">Làm nốt</th><th class="n">Tổng thời gian</th><th>So với hạn 10 ngày</th></tr>
+<tr><td>Nam ở lại, Bắc rút</td><td class="n">800 / 200 = 4,0 ngày</td><td class="n">9,0 ngày</td><td>Đạt</td></tr>
+<tr><td>Bắc ở lại, Nam rút</td><td class="n">800 / 120 = 6,7 ngày</td><td class="n">11,7 ngày</td><td>Trễ</td></tr>
+<tr><td>Cả hai ở lại</td><td class="n">800 / 320 = 2,5 ngày</td><td class="n">7,5 ngày</td><td>Đạt, dư 2,5 ngày</td></tr></table>
+<h3>C.6. Biểu phí của khách hàng lớn</h3>
+<p>Công ty dùng biểu lũy tiến ở mục 5.1. Đối thủ chào phí cố định 0,16 %. Với lệnh 1.700 triệu đồng, Sông Trà thu 2.900 nghìn, đối thủ thu 2.720 nghìn. Trên 1.000 triệu, phí của Sông Trà là 2.200 + (<i>V</i> − 1.000) = 1.200 + <i>V</i> nghìn đồng, với <i>V</i> tính bằng triệu đồng.</p>
+<e>1.200 + V = 1,6 * V;; V = 2.000 "triệu đồng"</e>
+<p>Lệnh dưới 2.000 triệu, đối thủ rẻ hơn ở mọi bậc. Lệnh trên 2.000 triệu, Sông Trà rẻ hơn.</p>
+<h3>C.7. Kịch bản bất lợi</h3>
+<p>Hiệu suất chi nhánh Nam ở Quý 4 giảm 10 %, từ 220 xuống 198, hai chi nhánh kia giữ mức Quý 3. Nam chiếm nửa số người nên bình quân toàn công ty giảm 50 % × 22 = 11, còn 236.</p>
+<e>"Bình quân cả năm" = {3 * 241 + 236 // 4} = 239,75 "triệu đồng"</e>
+<p>Kết quả thấp hơn mục tiêu 5,25 triệu đồng mỗi người. Để vẫn đạt 257, hai chi nhánh Bắc và Trung phải bình quân 257 + 59 = 316 mỗi người, trong khi hiện nay là 274. Mục tiêu không còn thực tế.</p>
+<div class="box"><b class="t">Quyết định đề xuất</b><ol><li>Giữ mục tiêu 257 cho Quý 4 nhưng đặt chỉ tiêu theo dõi riêng cho chi nhánh Nam, vì chi nhánh này chiếm một nửa trọng số.</li><li>Để nhóm Nam ở lại xử lý hồ sơ sau ngày thứ 5.</li><li>Chuyển 10 tỷ dư nợ sang khoản lãi thấp khi phí trả trước hạn dưới 0,24 tỷ đồng.</li><li>Giảm phí có chọn lọc cho nhóm lệnh 1.000 đến 2.000 triệu đồng, nơi công ty kém cạnh tranh.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Bình quân gia quyền</td><td>Tổng (trọng số × tỷ lệ) / tổng trọng số; trọng số là mẫu số của tỷ lệ</td></tr>
+<tr><td>Độ lệch so với mốc</td><td>Mốc + bình quân gia quyền của phần lệch</td></tr>
+<tr><td>Điều hòa</td><td><i>n</i> / tổng (1 / <i>P<sub>i</sub></i>); dùng khi mỗi kỳ cùng số tiền</td></tr>
+<tr><td>Quy tắc đòn bẩy</td><td>Tỷ trọng mức cao = (bình quân − thấp) / (cao − thấp)</td></tr>
+<tr><td>Chuyển tỷ trọng</td><td>Tỷ trọng chuyển × (tỷ lệ nơi đến − tỷ lệ nơi đi)</td></tr>
+<tr><td>Điểm cần đạt</td><td><i>M</i> + <i>n</i>(<i>M</i> − <i>A</i>)</td></tr>
+<tr><td>Thay thành viên</td><td>Người rời đi + <i>n</i> × thay đổi trung bình</td></tr>
+<tr><td>Thêm nhóm <i>k</i> người</td><td><i>M</i> + <i>n</i>(<i>M</i> − <i>A</i>) / <i>k</i></td></tr>
+<tr><td>Phân bổ</td><td>Tổng × trọng số nhóm / tổng trọng số; trừ phần ưu tiên trước</td></tr>
+<tr><td>Chuyển nội bộ · thêm từ ngoài · thêm đều</td><td>Tổng không đổi · phần kia không đổi · hiệu không đổi</td></tr>
+<tr><td>Làm chung</td><td><i>T<sub>A</sub>T<sub>B</sub></i> / (<i>T<sub>A</sub></i> + <i>T<sub>B</sub></i>)</td></tr>
+<tr><td>Khứ hồi</td><td>2<i>v</i><sub>1</sub><i>v</i><sub>2</sub> / (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub>); km/h chia 3,6 ra m/s</td></tr>
+<tr><td>Biểu lũy tiến, tính ngược</td><td>Mốc bậc + (phí − phí lũy kế tại mốc) / mức phí của bậc</td></tr>
+<tr><td>So sánh tỷ số</td><td>So (<i>A</i> − <i>kB</i>) / <i>B</i> với cùng <i>k</i></td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề. Thời gian gợi ý: 15 phút.</p>
+<ol class="small">
+<li>An investor buys 400 shares at 52.000 and 600 shares at 47.000. Average cost per share: A. 49.500 · B. 49.000 · C. 50.000 · D. 48.500.</li>
+<li>Mỗi tháng đầu tư 36 triệu đồng, giá chứng chỉ quỹ hai tháng là 18.000 và 12.000. Giá vốn bình quân: A. 15.000 · B. 14.400 · C. 14.000 · D. 16.000.</li>
+<li>Two loans total 250 billion at 5 % and 12 %; the blended rate is 7,8 %. Amount borrowed at 12 %: A. 150 · B. 125 · C. 100 · D. 70.</li>
+<li>Điểm bình quân 6 bài là 70. Điểm bài thứ bảy để bình quân đạt 72: A. 74 · B. 82 · C. 86 · D. 84.</li>
+<li>A team of 10 averages 52 contracts. A member with 40 is replaced and the average becomes 54. The new member has: A. 60 · B. 42 · C. 54 · D. 72.</li>
+<li>X : Y = 4 : 5, Y : Z = 3 : 2, tổng 1.110. Phần của Z: A. 450 · B. 360 · C. 300 · D. 201,8.</li>
+<li>Lợi nhuận 500. P nhận trước 12 % phí quản lý, phần còn lại chia P : Q = 3 : 2. Q nhận: A. 200 · B. 176 · C. 140 · D. 324.</li>
+<li>Export : domestic is 3 : 1. After 45 tonnes are moved from export to domestic, the ratio is 9 : 7. Total volume: A. 180 · B. 135 · C. 320 · D. 240.</li>
+<li>P làm một mình 8 ngày, Q 12 ngày. Q làm trước 2 ngày rồi P cùng làm. Tổng thời gian từ lúc bắt đầu: A. 4,8 ngày · B. 6,0 ngày · C. 4,0 ngày · D. 6,8 ngày.</li>
+<li>A courier travels out at 60 km/h and back at 40 km/h. Average speed in m/s: A. 13,9 · B. 48,0 · C. 13,3 · D. 12,5.</li>
+<li>Phí 0,5 % cho 50 triệu đầu, 0,3 % cho phần từ 50 đến 300 triệu, 0,1 % cho phần trên 300 triệu. Phí đã trả 1.350 nghìn đồng. Giá trị lệnh, triệu đồng: A. 650 · B. 450 · C. 270 · D. 600.</li>
+<li>Tỷ số lớn nhất: A. 7.450 / 2.480 · B. 5.120 / 1.650 · C. 9.900 / 3.310 · D. 3.060 / 1.040.</li></ol>
+<table class="small"><tr><th style="width:8%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>47.000 + 0,4 × 5.000</td></tr><tr><td>2</td><td>B</td><td>72 triệu / (2.000 + 3.000) đơn vị</td></tr>
+<tr><td>3</td><td>C</td><td>(7,8 − 5) / 7 = 40 %; 40 % × 250</td></tr><tr><td>4</td><td>D</td><td>72 + 6 × 2</td></tr>
+<tr><td>5</td><td>A</td><td>40 + 10 × 2</td></tr><tr><td>6</td><td>C</td><td>12 : 15 : 10, tổng 37 phần, một phần 30</td></tr>
+<tr><td>7</td><td>B</td><td>500 × 88 % × 2/5</td></tr><tr><td>8</td><td>D</td><td>12 : 4 thành 9 : 7; ba phần là 45, tổng 16 phần</td></tr>
+<tr><td>9</td><td>B</td><td>24 phần: Q làm trước 4, còn 20 chia 5 mỗi ngày = 4 ngày; 2 + 4</td></tr><tr><td>10</td><td>C</td><td>2 × 60 × 40 / 100 = 48 km/h; chia 3,6</td></tr>
+<tr><td>11</td><td>A</td><td>Lũy kế 250 + 750 = 1.000; còn 350 / 0,1 % = 350 triệu</td></tr><tr><td>12</td><td>B</td><td>Mốc 3: phần dư +10, +170, −30, −60</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Số học ứng dụng|trọng số · đại lượng không đổi · năng suất;Bình quân|trọng số là mẫu số của tỷ lệ|cùng số tiền: điều hòa;Quy tắc đòn bẩy|khoảng cách đến mức kia|kiểm tra hướng nghiêng;Trung bình mục tiêu|M + n(M − A)|thay người: n × Δ trung bình;Tỷ lệ, phân bổ|tích trọng số, trừ ưu tiên trước|chuyển nội bộ: tổng không đổi;Năng suất, tốc độ|cộng năng suất, không cộng thời gian|khứ hồi: 2ab / (a + b);Biểu phí, ước lượng|phí lũy kế tại từng mốc|so phần dư quanh mốc k"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

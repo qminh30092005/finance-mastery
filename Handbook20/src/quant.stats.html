@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thống kê và xác suất</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>body{font-size:11.2pt;line-height:1.4}.eq{margin:4pt 0;padding:3pt 8pt}math[display=block]{margin:5pt auto}math[display=block]:has(mfrac){margin:8pt auto}h3{margin:12pt 0 4pt}.fig{margin:6pt 0}td,th{padding:2pt 6pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}sup,sub{line-height:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Thống kê và xác suất</h1>
+<div class="en">STATISTICS &amp; PROBABILITY</div>
+<p style="margin-top:18pt;max-width:122mm">Sách trình bày các công cụ thống kê dùng trong đề tuyển dụng tài chính: bình quân gia quyền, độ lệch chuẩn, xác suất có điều kiện, giá trị kỳ vọng, khoảng tin cậy và hồi quy. Mỗi công cụ gắn với một quyết định cụ thể về cho vay, đầu tư hoặc định giá.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> trung bình và trung vị, độ phân tán, danh mục hai tài sản, tổ hợp, Bayes, nhị thức, giá trị kỳ vọng, Chebyshev, khoảng tin cậy, beta.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi ví dụ, tổ chức và số liệu do handbook tự đặt để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tính bình quân gia quyền, tìm ngược tỷ trọng và nhận ra nghịch lý Simpson.</li>
+<li>Dùng đúng độ lệch chuẩn, hệ số biến thiên và Sharpe; cộng rủi ro theo thời gian và theo danh mục.</li>
+<li>Chọn đúng mẫu số cho xác suất có điều kiện và giải Bayes bằng bảng 10.000 người.</li>
+<li>Định giá quyền rút lui và phí bảo hiểm bằng giá trị kỳ vọng.</li>
+<li>Biết khi nào được dùng quy tắc 68–95–99,7 và khi nào chỉ được dùng Chebyshev.</li></ol>
+<h4>Mục lục</h4>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Trung bình và cơ cấu</a></li>
+<li class="c"><a href="#c2">Chương 2. Độ phân tán và rủi ro</a></li>
+<li class="c"><a href="#c3">Chương 3. Xác suất</a></li>
+<li class="c"><a href="#c4">Chương 4. Giá trị kỳ vọng và quyết định</a></li>
+<li class="c"><a href="#c5">Chương 5. Phân phối, ước lượng và hồi quy</a></li>
+<li class="c"><a href="#cc">Master Case. Sông Thao cho vay tiêu dùng</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Từ khóa tiếng Anh và công cụ tương ứng</h4>
+<table class="small"><tr><th style="width:40%">Cụm từ trong đề</th><th>Công cụ</th></tr>
+<tr><td>given that, if ... is flagged, of those who</td><td>Xác suất có điều kiện, thu hẹp mẫu số</td></tr>
+<tr><td>at least one</td><td>1 trừ xác suất không có lần nào</td></tr>
+<tr><td>at most <i>k</i>, no more than <i>k</i></td><td>Cộng từ 0 đến <i>k</i></td></tr>
+<tr><td>independent · unrelated</td><td>Được nhân xác suất</td></tr>
+<tr><td>approximately normal</td><td>Quy tắc 68–95–99,7</td></tr>
+<tr><td>nothing is known about its shape, guaranteed minimum</td><td>Chebyshev</td></tr>
+<tr><td>blended, overall, combined</td><td>Bình quân gia quyền theo quy mô</td></tr></table>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Trung bình và cơ cấu</h2>
+<h3>1.1. Bình quân gia quyền (WEIGHTED AVERAGE)</h3>
+<e>R_p = Σ_{i=1}^n w_i * R_i;; w_i = {V_i // Σ_{j=1}^n V_j}</e>
+<p class="vars"><i>V<sub>i</sub></i>: giá trị <b>đầu kỳ</b> của khoản <i>i</i>; <i>R<sub>i</sub></i>: lợi suất trong kỳ; <i>w<sub>i</sub></i>: tỷ trọng.</p>
+<div class="ex"><b class="t">Ví dụ 1.1. Danh mục 1.000 triệu đồng</b><p>500 lãi 10 %, 300 lỗ 5 %, 200 lãi 6 %.</p>
+<e>R_p = {50 - 15 + 12 // 1.000} = 4,7"%"</e><p>Trung bình cộng đơn giản cho 3,67 %. Làm bằng tiền lãi nhanh hơn làm bằng tỷ trọng và ít sai dấu.</p></div>
+<h3>1.2. Tìm ngược tỷ trọng</h3>
+<e>w_"thấp" = {R_"cao" - R_"mục tiêu" // R_"cao" - R_"thấp"}</e>
+<p>Tỷ trọng của mỗi loại tỷ lệ với khoảng cách từ mục tiêu đến loại <b>còn lại</b>. Danh mục 600 triệu đồng gồm trái phiếu 5 % và cổ phiếu 13 %, mục tiêu 11 %: trái phiếu (13 − 11) / (13 − 5) = 25 %, tức 150 triệu đồng. Kiểm tra: mục tiêu gần loại nào hơn thì loại đó chiếm tỷ trọng lớn hơn.</p>
+<h3>1.3. Thêm một quan sát</h3>
+<e>x_{n + 1} = "Mục tiêu" + n * ("Mục tiêu" - "Trung bình cũ")</e>
+<p>Trung bình 5 tháng là 80, muốn trung bình 6 tháng đạt 84: tháng thứ sáu phải đạt 84 + 5 × 4 = 104. Quan sát mới phải bù phần thiếu của mọi kỳ trước, không chỉ của kỳ cuối.</p>
+<h3>1.4. Trung bình và trung vị (MEAN, MEDIAN)</h3>
+<p>Dãy 9, 11, 12, 14, 16, 18, 20, 92: trung bình 192 / 8 = 24, trung vị (14 + 16) / 2 = 15. Một giá trị ngoại lai (OUTLIER) kéo trung bình, hầu như không ảnh hưởng trung vị. Phân phối lệch phải thường có trung bình lớn hơn trung vị. Phải sắp xếp dãy trước khi lấy trung vị; số quan sát chẵn thì lấy trung bình hai số giữa.</p>
+<h3>1.5. Nghịch lý Simpson (SIMPSON'S PARADOX)</h3>
+<table class="small"><tr><th></th><th class="n">Dư nợ A</th><th class="n">Tỷ lệ nợ xấu A</th><th class="n">Dư nợ B</th><th class="n">Tỷ lệ nợ xấu B</th></tr>
+<tr><td>Cá nhân</td><td class="n">30</td><td class="n">5,0 %</td><td class="n">70</td><td class="n">4,5 %</td></tr>
+<tr><td>Doanh nghiệp</td><td class="n">70</td><td class="n">2,0 %</td><td class="n">30</td><td class="n">1,6 %</td></tr>
+<tr><td><b>Toàn bộ</b></td><td class="n">100</td><td class="n"><b>2,90 %</b></td><td class="n">100</td><td class="n"><b>3,63 %</b></td></tr></table>
+<figure data-bars="Cá nhân=5,00/4,50;Doanh nghiệp=2,00/1,60;Toàn bộ=2,90/3,63" data-legend="Ngân hàng A/Ngân hàng B" data-unit="Tỷ lệ nợ xấu, %"><figcaption>Hình 1.1. B thấp hơn ở từng phân khúc nhưng cao hơn khi gộp, vì B tập trung vào phân khúc rủi ro cao.</figcaption></figure>
+<p>Kết luận về chất lượng thẩm định dùng số từng phân khúc. Kết luận về rủi ro toàn danh mục dùng số gộp. Tỷ lệ gộp luôn nằm giữa tỷ lệ thấp nhất và cao nhất của các phân khúc.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Độ phân tán và rủi ro</h2>
+<h3>2.1. Độ lệch chuẩn theo kịch bản</h3>
+<e>E(R) = Σ_{i=1}^n p_i * R_i;; σ^2 = Σ_{i=1}^n p_i * (R_i - E(R))^2</e>
+<div class="ex"><b class="t">Ví dụ 2.1</b>
+<table class="small"><tr><th>Kịch bản</th><th class="n">Xác suất</th><th class="n">Lợi suất</th><th class="n">Lệch so với 5 %</th><th class="n">Xác suất × bình phương lệch</th></tr>
+<tr><td>Xấu</td><td class="n">25 %</td><td class="n">−8 %</td><td class="n">−13</td><td class="n">42,25</td></tr>
+<tr><td>Cơ sở</td><td class="n">50 %</td><td class="n">6 %</td><td class="n">1</td><td class="n">0,50</td></tr>
+<tr><td>Tốt</td><td class="n">25 %</td><td class="n">16 %</td><td class="n">11</td><td class="n">30,25</td></tr></table>
+<e>E(R) = -2 + 3 + 4 = 5"%";; σ = √{73,00} = 8,54"%"</e>
+<p>Tính bằng đơn vị phần trăm để tránh số thập phân nhỏ. Bỏ trọng số xác suất là lỗi phổ biến nhất.</p></div>
+<h3>2.2. Biến đổi tuyến tính và hệ số biến thiên (CV – COEFFICIENT OF VARIATION)</h3>
+<e>Y = a * X + b;; μ_Y = a * μ_X + b;; σ_Y = |a| * σ_X;; "CV" = {σ // μ}</e>
+<p>Nhân làm thay đổi cả trung bình và độ lệch chuẩn cùng tỷ lệ nên CV giữ nguyên. Cộng hằng số dương chỉ tăng trung bình nên CV giảm.</p>
+<div class="ex"><b class="t">Ví dụ 2.2. Giá phòng</b><p>Trung bình 50 USD, độ lệch chuẩn 10 USD, CV 20 %. Tăng giá 20 %, đổi 25.000 đồng/USD, cộng phí 200.000 đồng.</p>
+<e>μ = 50 * 30.000 + 200.000 = 1.700.000;; σ = 10 * 30.000 = 300.000;; "CV" = 17,6"%"</e></div>
+<h3>2.3. CV và Sharpe có thể trái chiều</h3>
+<e>"Sharpe" = {E(R) - r_f // σ}</e>
+<table class="small"><tr><th>Lãi suất phi rủi ro 3 %</th><th class="n">E(R)</th><th class="n">σ</th><th class="n">CV, thấp hơn tốt</th><th class="n">Sharpe, cao hơn tốt</th></tr>
+<tr><td>Quỹ A</td><td class="n">13 %</td><td class="n">16 %</td><td class="n">1,23</td><td class="n"><b>0,625</b></td></tr>
+<tr><td>Quỹ B</td><td class="n">7 %</td><td class="n">8 %</td><td class="n"><b>1,14</b></td><td class="n">0,500</td></tr></table>
+<p>CV tính rủi ro trên toàn bộ lợi suất, Sharpe chỉ tính trên phần vượt lãi suất phi rủi ro. Quỹ có lợi suất thấp gần <i>r<sub>f</sub></i> thường trông tốt theo CV và kém theo Sharpe.</p>
+<h3>2.4. Danh mục hai tài sản</h3>
+<e>σ_p^2 = w_1^2 * σ_1^2 + w_2^2 * σ_2^2 + 2 * w_1 * w_2 * σ_1 * σ_2 * ρ</e>
+<figure data-bars="−1=10,2;−0,5=11,6;0=12,8;0,2=13,3;0,5=14,0;1=15,0" data-unit="Độ lệch chuẩn danh mục, %"><figcaption>Hình 2.1. Tỷ trọng 70/30, độ lệch chuẩn 18 % và 8 %. Chỉ khi ρ = 1 mới bằng bình quân gia quyền 15,0 %.</figcaption></figure>
+<p>Với ρ = 0,2: 0,015876 + 0,000576 + 0,001210 = 0,017662, căn bậc hai là 13,3 %. Kiểm tra nhanh: đáp án bằng bình quân gia quyền hoặc cao hơn là sai khi ρ &lt; 1. Bỏ số hạng thứ ba tương đương ρ = 0.</p>
+<h3>2.5. Tổng nhiều kỳ độc lập</h3>
+<e>μ_"tổng" = n * μ;; σ_"tổng" = √{n} * σ</e>
+<p>Mỗi ngày trung bình 80 khách, độ lệch chuẩn 12, các ngày độc lập. Tổng 25 ngày: trung bình 2.000, độ lệch chuẩn 5 × 12 = 60, khoảng 95 % là 1.880 đến 2.120. Nhân 25 × 12 = 300 chỉ đúng khi các ngày biến động hoàn toàn cùng chiều. Độ lệch chuẩn của <b>trung bình</b> 25 ngày thì chia: 12 / 5 = 2,4.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Xác suất</h2>
+<h3>3.1. Tổ hợp và "ít nhất một"</h3>
+<e>C(n,k) = {n! // k! * (n - k)!};; "Có ít nhất một" = "Tổng số cách" - "Số cách không có ai"</e>
+<p>Chọn 3 người từ 6 chuyên viên và 4 trợ lý, có ít nhất một trợ lý: C(10, 3) − C(6, 3) = 120 − 20 = 100. Cách chọn trước 1 trợ lý rồi chọn 2 người từ 9 người còn lại cho 4 × 36 = 144 là sai, vì đếm trùng các nhóm có từ hai trợ lý.</p>
+<e>P("ít nhất một") = 1 - (1 - p_1) * (1 - p_2) * ... * (1 - p_n)</e>
+<p>Hai hồ sơ thầu độc lập, xác suất thắng 70 % và 50 %: 1 − 0,3 × 0,5 = 85 %. Cộng 70 % + 50 % vượt 100 %, dấu hiệu rõ của cách làm sai.</p>
+<h3>3.2. Bảng hai chiều (TWO-WAY TABLE)</h3>
+<table class="small"><tr><th>800 khách hàng</th><th class="n">Có bảo hiểm</th><th class="n">Không bảo hiểm</th><th class="n">Tổng</th></tr>
+<tr><td>Dùng ứng dụng</td><td class="n">150</td><td class="n">330</td><td class="n">480</td></tr>
+<tr><td>Không dùng</td><td class="n">50</td><td class="n">270</td><td class="n">320</td></tr>
+<tr><td>Tổng</td><td class="n">200</td><td class="n">600</td><td class="n">800</td></tr></table>
+<table class="small"><tr><th style="width:44%">Câu hỏi</th><th>Mẫu số</th><th class="n">Kết quả</th></tr>
+<tr><td>P(có bảo hiểm khi biết dùng ứng dụng)</td><td>480 người dùng ứng dụng</td><td class="n">150 / 480 = 31,3 %</td></tr>
+<tr><td>P(dùng ứng dụng khi biết có bảo hiểm)</td><td>200 người có bảo hiểm</td><td class="n">150 / 200 = 75,0 %</td></tr>
+<tr><td>P(vừa dùng ứng dụng vừa có bảo hiểm)</td><td>800 người</td><td class="n">150 / 800 = 18,8 %</td></tr></table>
+<p>Nhóm đứng sau "given", "among", "selected from" là mẫu số. Khi đề có <b>hai</b> điều kiện, thu hẹp hai lần: đơn bị trả lại qua ba kênh là 90, 60, 150, loại kênh thứ hai thì mẫu số còn 240 và xác suất kênh thứ nhất là 90 / 240 = 37,5 %.</p>
+<h3>3.3. Độc lập (INDEPENDENCE)</h3>
+<e>"Số kỳ vọng nếu độc lập" = {"Tổng dòng × Tổng cột" // "Tổng chung"}</e>
+<p>480 × 200 / 800 = 120. Thực tế 150 nên hai đặc điểm có liên hệ. Liên hệ không chứng minh nhân quả: người dùng ứng dụng có thể trẻ hơn hoặc thu nhập cao hơn.</p>
+<h3>3.4. Bayes bằng bảng 10.000 người</h3>
+<p>Tỷ lệ vỡ nợ 5 %. Mô hình gắn cờ 80 % người sẽ vỡ nợ và 12 % người không vỡ nợ. Hỏi xác suất vỡ nợ của một người bị gắn cờ.</p>
+<figure><svg viewBox="0 0 640 176" width="92%"><g font-size="10.5" text-anchor="middle">
+<g stroke="#8aa" stroke-width="1.4" fill="none"><path d="M130 88L200 44M130 88L200 132M330 44L420 22M330 44L420 66M330 132L420 110M330 132L420 154"/></g>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="10" y="68" width="120" height="40" rx="6"/><rect x="200" y="24" width="130" height="40" rx="6"/><rect x="200" y="112" width="130" height="40" rx="6"/><rect x="420" y="50" width="210" height="32" rx="6"/><rect x="420" y="138" width="210" height="32" rx="6"/></g>
+<g fill="#fff0d8" stroke="#d08a1d"><rect x="420" y="6" width="210" height="32" rx="6"/><rect x="420" y="94" width="210" height="32" rx="6"/></g>
+<g fill="#17302b"><text x="70" y="92">10.000 người vay</text><text x="265" y="41">500 vỡ nợ</text><text x="265" y="55" font-size="9.5">5 %</text><text x="265" y="129">9.500 không vỡ nợ</text><text x="265" y="143" font-size="9.5">95 %</text><text x="525" y="26">Gắn cờ: 80 % × 500 = 400</text><text x="525" y="70">Bỏ sót: 100</text><text x="525" y="114">Gắn cờ nhầm: 12 % × 9.500 = 1.140</text><text x="525" y="158">Không gắn cờ: 8.360</text></g></g></svg>
+<figcaption>Hình 3.1. Chỉ hai nhánh màu cam nằm trong mẫu số.</figcaption></figure>
+<e>P("vỡ nợ" | "gắn cờ") = {400 // 400 + 1.140} = 26,0"%"</e>
+<figure data-bars="1 %=6,3;5 %=26,0;10 %=42,6;20 %=62,5" data-unit="P(vỡ nợ khi bị gắn cờ), %"><figcaption>Hình 3.2. Cùng một mô hình, độ tin cậy của cờ phụ thuộc mạnh vào tỷ lệ vỡ nợ nền.</figcaption></figure>
+<p>Bỏ qua tỷ lệ nền (BASE RATE) và trả lời 80 % là nhầm P(cờ khi vỡ nợ) với P(vỡ nợ khi có cờ).</p>
+<h3>3.5. Phân phối nhị thức (BINOMIAL)</h3>
+<e>P(X = k) = C(n,k) * p^k * (1 - p)^{n - k}</e>
+<p>Sáu khoản vay độc lập, xác suất vỡ nợ mỗi khoản 5 %. Nhiều nhất một khoản: 0,95<sup>6</sup> + 6 × 0,05 × 0,95<sup>5</sup> = 0,7351 + 0,2321 = 96,7 %. Từ hai khoản trở lên: 3,3 %. Quên hệ số 6 cho 77,4 %. Các khoản vay cùng ngành không độc lập, nên xác suất thực của nhiều vụ vỡ nợ cùng lúc cao hơn.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Giá trị kỳ vọng và quyết định</h2>
+<h3>4.1. Giá trị kỳ vọng (EXPECTED VALUE)</h3>
+<p>NPV 50 với xác suất 30 %, 15 với 45 %, −40 với 25 %: 15 + 6,75 − 10 = 11,75. Đây là trung bình dài hạn, không phải kết quả sẽ xảy ra. Doanh nghiệp không chịu được khoản lỗ 40 thì giá trị kỳ vọng dương chưa đủ để đầu tư.</p>
+<h3>4.2. Phí bảo hiểm</h3>
+<e>"Phí" = {"Bồi thường kỳ vọng" // 1 - "Tỷ lệ chi phí" - "Tỷ lệ lợi nhuận"}</e>
+<p>Xác suất 3 % bồi thường 400 và 8 % bồi thường 100: kỳ vọng 12 + 8 = 20. Chi phí 20 % và lợi nhuận 5 % tính <b>trên phí</b>: 20 / 0,75 = 26,7. Cách 20 × 1,25 = 25,0 chỉ đúng khi các tỷ lệ tính trên bồi thường.</p>
+<h3>4.3. Giá trị của quyền rút lui (OPTION TO WITHDRAW)</h3>
+<p>Chuẩn bị thầu tốn 1,5 tỷ đồng, xác suất thắng 50 %. Sau khảo sát, 55 % khả năng điều kiện tốt (NPV +20), 45 % xấu (NPV −12). Hợp đồng cho rút lui với mức phạt 2.</p>
+<figure><svg viewBox="0 0 640 190" width="95%"><g font-size="10.5" text-anchor="middle">
+<g stroke="#8aa" stroke-width="1.4" fill="none"><path d="M110 95L180 60M110 95L180 150M280 60L350 28M280 60L350 98M460 98L520 80M460 98L520 122"/></g>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="5" y="75" width="105" height="40" rx="6"/><rect x="180" y="40" width="100" height="40" rx="6"/><rect x="180" y="132" width="100" height="36" rx="6"/><rect x="350" y="10" width="110" height="36" rx="6"/><rect x="350" y="80" width="110" height="36" rx="6"/></g>
+<rect x="520" y="62" width="115" height="32" rx="6" fill="#f6e3e0" stroke="#c0392b"/><rect x="520" y="106" width="115" height="32" rx="6" fill="#eaf3e3" stroke="#3f5a1c"/>
+<g fill="#17302b"><text x="57" y="92">Dự thầu</text><text x="57" y="106" font-size="9.5">chi 1,5</text><text x="230" y="57">Thắng 50 %</text><text x="230" y="71" font-size="9.5">khảo sát</text><text x="230" y="154">Thua 50 %: 0</text><text x="405" y="26">Tốt 55 %</text><text x="405" y="39" font-size="9.5">xây, +20</text><text x="405" y="96">Xấu 45 %</text><text x="405" y="109" font-size="9.5">chọn cách ít lỗ nhất</text><text x="577" y="82">Xây: −12</text><text x="577" y="126">Rút lui: −2</text></g></g></svg>
+<figcaption>Hình 4.1. Quyền rút lui chỉ thay đổi nhánh xấu.</figcaption></figure>
+<e>"Không có quyền" = 0,5 * (11 - 5,4) - 1,5 = 1,30;; "Có quyền" = 0,5 * (11 - 0,9) - 1,5 = 3,55;; "Giá trị quyền" = 0,5 * 0,45 * (12 - 2) = 2,25 "tỷ đồng"</e>
+<p>Dòng cuối là đường tắt: xác suất đi đến nhánh xấu nhân với phần lỗ tránh được. Chi phí chuẩn bị thầu triệt tiêu trong phép trừ. Quên nhân xác suất thắng cho 4,5.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Phân phối, ước lượng và hồi quy</h2>
+<h3>5.1. Quy tắc 68–95–99,7 (EMPIRICAL RULE)</h3>
+<figure><svg viewBox="0 0 640 190" width="88%"><path d="M200 150C230 128 245 40 320 40C395 40 410 128 440 150Z" fill="none"/>
+<path d="M60 150C130 149 165 143 190 128C235 100 262 30 320 30C378 30 405 100 450 128C475 143 510 149 580 150Z" fill="#e7eff6" stroke="#1e5a86" stroke-width="1.6"/>
+<g stroke="#8aa" stroke-dasharray="3 3"><path d="M320 30V150M255 72V150M385 72V150M190 128V150M450 128V150M125 147V150M515 147V150"/></g>
+<g font-size="10.5" text-anchor="middle" fill="#17302b"><text x="287" y="118">34 %</text><text x="353" y="118">34 %</text><text x="224" y="142" font-size="10">13,5 %</text><text x="416" y="142" font-size="10">13,5 %</text><text x="152" y="124" font-size="9.5">2,35 %</text><text x="488" y="124" font-size="9.5">2,35 %</text>
+<text x="125" y="165">μ − 3σ</text><text x="190" y="165">μ − 2σ</text><text x="255" y="165">μ − σ</text><text x="320" y="165">μ</text><text x="385" y="165">μ + σ</text><text x="450" y="165">μ + 2σ</text><text x="515" y="165">μ + 3σ</text>
+<g fill="#506a64" font-size="9.5"><text x="125" y="180">−7 %</text><text x="190" y="180">−2 %</text><text x="255" y="180">3 %</text><text x="320" y="180">8 %</text><text x="385" y="180">13 %</text><text x="450" y="180">18 %</text><text x="515" y="180">23 %</text></g></g></svg>
+<figcaption>Hình 5.1. Phân phối chuẩn, dòng dưới là quỹ có trung bình 8 % và độ lệch chuẩn 5 %.</figcaption></figure>
+<p>Lợi suất dưới −2 %: <i>z</i> = −2, một đuôi, 2,5 %. Từ 3 % đến 18 %: 34 + 47,5 = 81,5 %. Trả lời 5 % cho câu một đuôi là lỗi lấy cả hai đuôi.</p>
+<h3>5.2. Chebyshev khi không biết dạng phân phối</h3>
+<e>P(|X - μ| &lt; k * σ) ≥ 1 - {1 // k^2}</e>
+<table class="small"><tr><th><i>k</i></th><th class="n">1,5</th><th class="n">2</th><th class="n">2,5</th><th class="n">3</th></tr>
+<tr><td>Tối thiểu theo Chebyshev</td><td class="n">55,6 %</td><td class="n">75,0 %</td><td class="n">84,0 %</td><td class="n">88,9 %</td></tr>
+<tr><td>Phân phối chuẩn</td><td class="n">86,6 %</td><td class="n">95,4 %</td><td class="n">98,8 %</td><td class="n">99,7 %</td></tr></table>
+<p>Trung bình 40, độ lệch chuẩn 6, khoảng 22 đến 58: <i>k</i> = 3, tối thiểu 88,9 %. Khoảng phải đối xứng quanh trung bình. Đề ghi "skewed" mà chọn 95 % là sai.</p>
+<h3>5.3. Khoảng tin cậy cho tỷ lệ (CONFIDENCE INTERVAL)</h3>
+<e>"SE" = √{{p * (1 - p) // n}};; "Khoảng tin cậy 95 %" = p ± 1,96 * "SE"</e>
+<p>Mẫu 500 khách, 100 người rời bỏ: <i>p</i> = 20 %, SE = 1,79 %, biên sai số 3,51 %, khoảng 16,5 % đến 23,5 %. Muốn giảm biên sai số một nửa phải tăng mẫu <b>bốn</b> lần. Công thức cần mẫu ngẫu nhiên và <i>np</i>, <i>n</i>(1 − <i>p</i>) đều từ 10 trở lên.</p>
+<h3>5.4. Beta và hệ số xác định</h3>
+<e>β = ρ * {σ_i // σ_m};; R^2 = ρ^2</e>
+<p>ρ = 0,5; cổ phiếu 24 %; thị trường 16 %: β = 0,75 và <i>R</i>² = 25 %. Nghĩa là 25 % biến động của cổ phiếu gắn với thị trường, 75 % là rủi ro riêng. Beta đo độ nhạy, <i>R</i>² đo mức giải thích; beta cao vẫn có thể đi với <i>R</i>² thấp.</p>
+<h3>5.5. Hồi quy về trung bình (REGRESSION TO THE MEAN)</h3>
+<e>z_"dự báo" = ρ * z_"đã biết";; Y = μ_Y + ρ * {σ_Y // σ_X} * (X - μ_X)</e>
+<p>Điểm hai kỳ thi có trung bình 70, độ lệch chuẩn 8, ρ = 0,6. Kỳ này 86 điểm, <i>z</i> = 2, dự báo kỳ kia <i>z</i> = 1,2, tức 79,6 điểm. Hỏi theo chiều ngược lại cũng nhân ρ, không chia cho ρ: dự báo luôn kéo về trung bình. Điểm giảm sau một kỳ rất cao không chứng minh năng lực đi xuống.</p>
+</section>
+
+<section id="cc" class="run"><div class="keep" style="break-inside:avoid">
+<h2>Master Case. Sông Thao cho vay tiêu dùng</h2>
+<p class="lead">Công ty Tài chính Sông Thao (giả định). Một khoản vay chuẩn 100 triệu đồng, kỳ hạn một năm.</p>
+<table class="small"><tr><th>Sản phẩm</th><th class="n">Dư nợ, tỷ đồng</th><th class="n">Xác suất vỡ nợ</th></tr>
+<tr><td>Xe máy</td><td class="n">500</td><td class="n">3 %</td></tr><tr><td>Điện máy</td><td class="n">300</td><td class="n">6 %</td></tr><tr><td>Tiền mặt</td><td class="n">200</td><td class="n">11 %</td></tr></table></div>
+<p>Khi vỡ nợ, công ty mất 60 % khoản vay, tức 60 triệu đồng. Khoản vay tốt mang về 4 triệu đồng sau mọi chi phí. Mô hình chấm điểm gắn cờ 75 % người sẽ vỡ nợ và 10 % người trả tốt; người bị gắn cờ sẽ bị từ chối.</p>
+<h3>C.1. Rủi ro toàn danh mục</h3>
+<e>"Xác suất vỡ nợ" = {15 + 18 + 22 // 1.000} = 5,5"%";; "Tổn thất kỳ vọng" = 5,5"%" * 60"%" * 1.000 = 33 "tỷ đồng"</e>
+<p>Tiền mặt chỉ chiếm 20 % dư nợ nhưng góp 22/55 = 40 % số vỡ nợ. Nếu cơ cấu chuyển sang 35/30/35, xác suất vỡ nợ tăng lên 1,05 + 1,80 + 3,85 = 6,7 % dù từng sản phẩm không xấu đi.</p>
+<h3>C.2. Cờ của mô hình đáng tin đến đâu</h3>
+<p>Trên 1.000 khách: 55 vỡ nợ, gắn cờ 41,25; 945 trả tốt, gắn cờ nhầm 94,5. P(vỡ nợ khi bị gắn cờ) = 41,25 / 135,75 = 30,4 %. Gần 70 % người bị từ chối thực ra trả được nợ. Điều đó chưa đủ để bỏ mô hình, vì một khoản xấu mất bằng 15 khoản tốt.</p>
+<h3>C.3. Giá trị kỳ vọng của việc dùng mô hình</h3>
+<table class="small"><tr><th>Trên 1.000 hồ sơ, triệu đồng</th><th>Không dùng mô hình</th><th>Dùng mô hình</th></tr>
+<tr><td>Khoản tốt được duyệt</td><td>945 × 4 = 3.780</td><td>850,5 × 4 = 3.402</td></tr>
+<tr><td>Khoản xấu được duyệt</td><td>55 × 60 = 3.300</td><td>13,75 × 60 = 825</td></tr>
+<tr><td><b>Lợi nhuận kỳ vọng</b></td><td><b>480</b></td><td><b>2.577</b></td></tr></table>
+<h3>C.4. Kịch bản bất lợi</h3>
+<figure data-bars="3 %=2.080/3.042;5,5 %=480/2.577;8 %=−1.120/2.112;10 %=−2.400/1.740" data-legend="Không mô hình/Có mô hình" data-unit="triệu đồng trên 1.000 hồ sơ"><figcaption>Hình C.1. Lợi nhuận kỳ vọng theo xác suất vỡ nợ nền.</figcaption></figure>
+<p>Không có mô hình, điểm hòa vốn là 4 / (4 + 60) = 6,25 %. Mẫu 600 khoản vay gần nhất có 33 khoản vỡ nợ: 5,5 % ± 1,96 × 0,93 % cho khoảng 3,7 % đến 7,3 %. Khoảng này chứa 6,25 %, nên chưa thể khẳng định danh mục có lãi nếu không sàng lọc.</p>
+<div class="box"><b class="t">Đề xuất</b><ol><li>Dùng mô hình: lợi nhuận kỳ vọng tăng 2.097 triệu đồng trên 1.000 hồ sơ và vẫn dương khi tỷ lệ vỡ nợ lên 10 %.</li><li>Người bị gắn cờ chuyển sang thẩm định bổ sung thay vì từ chối ngay, vì 70 % trong số đó trả tốt.</li><li>Đặt trần tỷ trọng cho vay tiền mặt: rủi ro tăng chủ yếu qua thay đổi cơ cấu.</li><li>Theo dõi tỷ lệ vỡ nợ theo từng sản phẩm, không chỉ số gộp.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức và lưu ý</th></tr>
+<tr><td>Tìm ngược tỷ trọng</td><td>w<sub>thấp</sub> = (R<sub>cao</sub> − mục tiêu) / (R<sub>cao</sub> − R<sub>thấp</sub>)</td></tr>
+<tr><td>Quan sát cần thêm</td><td>Mục tiêu + n × (Mục tiêu − Trung bình cũ)</td></tr>
+<tr><td>Phương sai</td><td>Σp × (R − E(R))²</td></tr>
+<tr><td>Biến đổi aX + b</td><td>μ: aμ + b · σ: |a|σ · cộng b dương làm CV giảm</td></tr>
+<tr><td>Sharpe · CV</td><td>(E(R) − r<sub>f</sub>) / σ · σ / μ</td></tr>
+<tr><td>Danh mục hai tài sản</td><td>w<sub>1</sub>²σ<sub>1</sub>² + w<sub>2</sub>²σ<sub>2</sub>² + 2w<sub>1</sub>w<sub>2</sub>σ<sub>1</sub>σ<sub>2</sub>ρ</td></tr>
+<tr><td>Tổng n kỳ độc lập</td><td>nμ · σ√n; trung bình n kỳ: σ / √n</td></tr>
+<tr><td>Ít nhất một</td><td>1 − P(không lần nào)</td></tr>
+<tr><td>Có điều kiện · Bayes</td><td>P(A và B) / P(B) · lập bảng 10.000 người</td></tr>
+<tr><td>Độc lập</td><td>Ô = Tổng dòng × Tổng cột / Tổng chung</td></tr>
+<tr><td>Nhị thức</td><td>C(n, k) p<sup>k</sup>(1 − p)<sup>n−k</sup></td></tr>
+<tr><td>Phí bảo hiểm</td><td>Bồi thường kỳ vọng / (1 − chi phí − lợi nhuận)</td></tr>
+<tr><td>Giá trị quyền rút lui</td><td>P(nhánh xấu) × (lỗ khi làm − lỗ khi rút)</td></tr>
+<tr><td>Chebyshev · chuẩn</td><td>1 − 1/k² · 68–95–99,7 cho 1, 2, 3σ</td></tr>
+<tr><td>Khoảng tin cậy 95 %</td><td>p ± 1,96 × √[p(1 − p)/n]</td></tr>
+<tr><td>Beta · R²</td><td>ρσ<sub>i</sub> / σ<sub>m</sub> · ρ²</td></tr>
+<tr><td>Dự báo hồi quy</td><td>z dự báo = ρ × z đã biết, theo cả hai chiều</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề. Thời gian gợi ý 13 phút.</p>
+<ol class="small">
+<li>Danh mục 700 triệu đồng gồm tài sản lãi 5 % và 12 %, lợi suất chung 9 %. Số tiền ở tài sản 5 % (triệu đồng): A. 280 · B. 300 · C. 350 · D. 400.</li>
+<li>The mean of 6 observations is 50. The 7th needed for a mean of 52 is: A. 54 · B. 58 · C. 62 · D. 64.</li>
+<li>Prices have mean 200 and standard deviation 50. A flat fee of 50 is added to every price. New CV: A. 20,0 % · B. 25,0 % · C. 31,3 % · D. 40,0 %.</li>
+<li>Chọn 2 người từ 5 nam và 3 nữ, có ít nhất một nữ. Số cách: A. 15 · B. 18 · C. 21 · D. 28.</li>
+<li>Three independent bids have win probabilities 30 %, 40 % and 50 %. P(at least one win): A. 6 % · B. 60 % · C. 79 % · D. 94 %.</li>
+<li>Fraud rate 2 %. A test flags 95 % of frauds and 5 % of genuine cases. P(fraud | flagged): A. 27,9 % · B. 38,0 % · C. 50,0 % · D. 95,0 %.</li>
+<li>Bốn khoản vay độc lập, xác suất vỡ nợ 20 %. P(nhiều nhất một khoản vỡ nợ): A. 41,0 % · B. 51,2 % · C. 59,0 % · D. 81,9 %.</li>
+<li>Equal weights, volatilities 20 % and 12 %, correlation 0. Portfolio volatility: A. 11,7 % · B. 13,6 % · C. 16,0 % · D. 23,3 %.</li>
+<li>ρ = 0,8; cổ phiếu 25 %; thị trường 20 %. Beta và R²: A. 1,00 và 80 % · B. 1,00 và 64 % · C. 0,64 và 80 % · D. 1,25 và 64 %.</li>
+<li>Mean 100, standard deviation 10, shape unknown. Guaranteed minimum share between 75 and 125: A. 75,0 % · B. 84,0 % · C. 95,0 % · D. 98,8 %.</li>
+<li>Bồi thường kỳ vọng 24. Chi phí 30 % và lợi nhuận 10 % tính trên phí. Phí: A. 31,2 · B. 33,6 · C. 34,3 · D. 40,0.</li>
+<li>Doanh số ngày có trung bình 30, độ lệch chuẩn 5, các ngày độc lập. Khoảng 95 % cho tổng 16 ngày: A. 320–640 · B. 440–520 · C. 460–500 · D. 470–490.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>(12 − 9) / (12 − 5) × 700 = 300</td><td>7</td><td>D</td><td>0,8⁴ + 4 × 0,2 × 0,8³ = 0,4096 + 0,4096</td></tr>
+<tr><td>2</td><td>D</td><td>52 + 6 × 2 = 64</td><td>8</td><td>A</td><td>√(0,0100 + 0,0036) = 11,7 %</td></tr>
+<tr><td>3</td><td>A</td><td>50 / 250</td><td>9</td><td>B</td><td>0,8 × 25/20 = 1,00; 0,8² = 64 %</td></tr>
+<tr><td>4</td><td>B</td><td>C(8, 2) − C(5, 2) = 28 − 10</td><td>10</td><td>B</td><td>k = 2,5; 1 − 1/6,25</td></tr>
+<tr><td>5</td><td>C</td><td>1 − 0,7 × 0,6 × 0,5</td><td>11</td><td>D</td><td>24 / 0,60</td></tr>
+<tr><td>6</td><td>A</td><td>190 / (190 + 490) trên 10.000 trường hợp</td><td>12</td><td>B</td><td>480 ± 2 × 5 × 4</td></tr></table>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Thống kê, xác suất|xác định mẫu số trước;Trung bình|gia quyền theo quy mô|gộp có thể đảo kết luận;Phân tán|ρ thấp giảm rủi ro|tổng n kỳ: nhân căn n;Xác suất|ít nhất một: lấy phần bù|Bayes: bảng 10.000 người;Kỳ vọng|phí = kỳ vọng / (1 − tỷ lệ)|quyền chỉ cứu nhánh xấu;Phân phối|chuẩn: 68–95–99,7|không rõ dạng: Chebyshev;Hồi quy|beta: độ nhạy, R²: giải thích|dự báo kéo về trung bình"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc: ngoac cung chieu cao voi noi dung, dau am mot ngoi */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('math mo').forEach(m=>{const n=m.nextElementSibling;if(tx(m)==='\u221A'&&n){const s=mk('msqrt');m.replaceWith(s);s.append(n)}});
+document.querySelectorAll('msup,msub,msubsup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;
+ const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}else if(/^ms/.test(p.localName)&&tx(p.firstElementChild)===')')d++;L.unshift(p);p=p.previousElementSibling}
+ L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){if(p.localName==='mo'&&tx(p)==='(')d++;if(p.localName==='mo'&&tx(p)===')'&&--d===0)break;if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(tx(m)==='\u0394')m.setAttribute('mathvariant','normal')});
+document.querySelectorAll('#cd ol.small>li').forEach(l=>{const m=/^([\s\S]*?)\s*A\. ([\s\S]*?) \u00B7 B\. ([\s\S]*?) \u00B7 C\. ([\s\S]*?) \u00B7 D\. ([\s\S]*?)\.?\s*$/.exec(l.innerHTML);if(!m)return;
+ const o=m.slice(2),k=Math.max(...o.map(x=>x.replace(/<[^>]+>/g,'').length));l.style.breakInside='avoid';
+ l.innerHTML=m[1]+'<div style="display:grid;grid-template-columns:repeat('+(k<20?4:k<46?2:1)+',1fr);column-gap:8pt">'+o.map((x,i)=>'<span>'+'ABCD'[i]+'. '+x+'</span>').join('')+'</div>'});
+})();
+</script></body></html>

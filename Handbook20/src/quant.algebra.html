@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Đại số ứng dụng trong kinh doanh</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-xy] svg{width:84%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Đại số ứng dụng trong kinh doanh</h1>
+<div class="en">APPLIED ALGEBRA FOR BUSINESS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách chuyển một tình huống kinh doanh thành phương trình và giải bằng con đường ngắn nhất: giả định tất cả thuộc một loại, trừ vế, quy tắc đường chéo, tìm điểm cân bằng, lấy trung điểm hai nghiệm. Mỗi phương pháp đi kèm điều kiện dùng và dấu hiệu nhận ra khi nó không còn đúng. Master Case dùng một bộ số liệu của nền tảng học trực tuyến Vàm Cỏ.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> hệ phương trình bậc nhất, tỷ lệ có ẩn, bất phương trình biểu giá, pha trộn và pha loãng, công việc lệch thời gian, hàm mũ, dãy truy hồi, hàm bậc hai và giá tối ưu.</p>
+<p><b>Ví dụ:</b> mọi doanh nghiệp, số liệu và câu luyện do handbook tự đặt để học.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Dịch đề tiếng Anh thành phương trình với ít ẩn nhất.</li>
+<li>Giải câu hai loại sản phẩm bằng một phép chia, giải bảng ba ẩn bằng hai phép trừ.</li>
+<li>Tính tỷ lệ pha trộn, nồng độ sau nhiều lần thay thế và lượng cần bổ sung.</li>
+<li>Tìm kỳ đầu tiên vượt mốc trong tăng trưởng kép và trong mô hình có cả rời bỏ lẫn gia nhập.</li>
+<li>Tìm giá tối đa hóa lợi nhuận từ hàm cầu tuyến tính và phân biệt với giá tối đa hóa doanh thu.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Từ đề bài đến phương trình</a><ol><li>1.1. Quy trình · 1.2. Bảng dịch cụm từ · 1.3. Thử ngược phương án</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Phương trình và hệ bậc nhất</a><ol><li>2.1. Hai loại sản phẩm · 2.2. Phí cố định và phí tỷ lệ · 2.3. Tỷ lệ có ẩn · 2.4. Bảng ba ẩn · 2.5. So hai biểu giá</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Pha trộn và pha loãng</a><ol><li>3.1. Quy tắc đường chéo · 3.2. Thay thế lặp lại · 3.3. Bổ sung để khôi phục</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Công việc lệch thời gian</a></li>
+<li class="c"><a href="#c5">Chương 5. Hàm mũ và dãy truy hồi</a><ol><li>5.1. Đếm chu kỳ · 5.2. Kỳ đầu tiên vượt mốc · 5.3. Hai đại lượng ngược chiều · 5.4. Rời bỏ và gia nhập</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Hàm bậc hai và giá tối ưu</a></li>
+<li class="c"><a href="#cc">Master Case. Nền tảng học trực tuyến Vàm Cỏ</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Từ đề bài đến phương trình</h2>
+<h3>1.1. Quy trình</h3>
+<figure data-flow="Đọc câu hỏi cuối|đại lượng nào, đơn vị nào > Đặt ẩn|đúng đại lượng được hỏi > Lập phương trình|số phương trình bằng số ẩn > Giải|đường tắt trước, thế vế sau > Kiểm tra|thay vào dữ kiện chưa dùng"><figcaption>Hình 1.1. Đặt ẩn đúng đại lượng được hỏi để không trả lời nhầm đại lượng còn lại.</figcaption></figure>
+<p>Phương án nhiễu phổ biến nhất trong nhóm câu này là <b>ẩn còn lại</b>, tiếp theo là giá trị <b>trước</b> thay đổi khi đề hỏi sau thay đổi.</p>
+<h3>1.2. Bảng dịch cụm từ tiếng Anh</h3>
+<table class="small"><tr><th style="width:40%">Cụm từ</th><th>Phương trình hoặc hệ quả</th></tr>
+<tr><td>a fixed fee per trade plus a percentage of value</td><td>Phí = <i>F</i> × số lệnh + <i>r</i> × giá trị</td></tr>
+<tr><td>5 % of the tickets were redeemed with points</td><td>Giá hiệu dụng = 95 % × giá vé</td></tr>
+<tr><td>the ratio of X to Y is 4 : 7</td><td><i>X</i> = 4<i>k</i>, <i>Y</i> = 7<i>k</i>, cùng một <i>k</i></td></tr>
+<tr><td>strictly cheaper · no more expensive</td><td>Dấu &lt; · dấu ≤</td></tr>
+<tr><td>smallest whole number for which</td><td>Giải bất phương trình rồi lấy số nguyên kế tiếp</td></tr>
+<tr><td>triples every 4 months</td><td>Nhân 3 sau mỗi 4 tháng, số chu kỳ = số tháng / 4</td></tr>
+<tr><td>first exceed · first be no higher than</td><td>Làm tròn <b>lên</b> số kỳ</td></tr>
+<tr><td>draws off and replaces with</td><td>Lượng chất còn lại nhân với phần không bị rút</td></tr>
+<tr><td>a linear function of price</td><td>Xác định đường thẳng qua hai điểm</td></tr>
+<tr><td>contribution, profit · revenue</td><td>Có trừ chi phí biến đổi · Không trừ chi phí</td></tr></table>
+<h3>1.3. Thử ngược phương án</h3>
+<p>Thử ngược (BACKSOLVING) hợp lệ khi phương án là số cụ thể và kiểm tra nhanh hơn giải. Bắt đầu từ phương án ở giữa: kết quả quá lớn thì loại luôn phương án lớn hơn. Điều kiện chia hết thường đủ để loại: số người, số vé phải nguyên; đại lượng 7<i>k</i> phải chia hết cho 7. Không dùng được khi đề yêu cầu làm tròn và các phương án sát nhau.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Phương trình và hệ bậc nhất</h2>
+<h3>2.1. Hai loại sản phẩm: giả định tất cả thuộc một loại</h3>
+<e>"Số lượng loại cao" = {"Tổng thực tế" - "Tổng nếu tất cả là loại thấp" // "Mức cao" - "Mức thấp"}</e>
+<table class="small"><tr><th style="width:50%">Đề</th><th>Giải một dòng</th><th class="n">Đáp số</th></tr>
+<tr><td>360 hợp đồng, phí 2,0 và 3,5 triệu, tổng phí 885 triệu. Số hợp đồng phí 3,5</td><td>(885 − 720) / 1,5</td><td class="n">110</td></tr>
+<tr><td>Vốn 500, hai quỹ có lợi suất 5 % và 9 %, cần thu nhập 33. Số tiền vào quỹ 9 %</td><td>(33 − 25) / 4 %</td><td class="n">200</td></tr>
+<tr><td>800 vé, 10 % vé thường là vé tặng, vé thường 1,0, vé VIP 2,5, thu 1.040 triệu. Số vé VIP</td><td>(1.040 − 720) / (2,5 − 0,9)</td><td class="n">200</td></tr></table>
+<p>Ở dòng ba, giá hiệu dụng của vé thường là 0,9 vì vé tặng không tạo doanh thu. Mẫu số phải dùng giá hiệu dụng này, không dùng 1,0. Phương pháp chỉ áp dụng khi tổng số lượng cố định và có đúng hai loại.</p>
+<h3>2.2. Phí cố định và phí theo tỷ lệ</h3>
+<p>Một khách hàng cho một phương trình, hai ẩn, nên chưa xác định được biểu phí. Cần hai khách hàng có cơ cấu khác nhau.</p>
+<div class="ex"><b class="t">Ví dụ 2.1</b><p>Khách A: 10 lệnh, giá trị 500, phí 1,40 triệu đồng. Khách B: 25 lệnh, giá trị 300, phí 1,60. Hỏi phí của 30 lệnh, giá trị 900.</p>
+<e>10 * F + 500 * r = 1,40;; 25 * F + 300 * r = 1,60</e>
+<p>Nhân dòng một với 2,5 rồi trừ dòng hai: 950<i>r</i> = 1,90, <i>r</i> = 0,2 %, <i>F</i> = 0,04.</p>
+<e>"Phí" = 30 * 0,04 + 900 * 0,2% = 3,00 "triệu đồng"</e>
+<p>Lấy phí khách A nhân 3 cho 4,20 là coi toàn bộ phí tỷ lệ với số lệnh.</p></div>
+<h3>2.3. Tỷ lệ có ẩn</h3>
+<div class="ex"><b class="t">Ví dụ 2.2</b><p>Nhân viên phân tích : chuyên viên = 5 : 8. Sau khi thêm 10 nhân viên phân tích và bớt 4 chuyên viên, tỷ lệ là 3 : 4. Hỏi số chuyên viên hiện nay.</p>
+<e>{5 * k + 10 // 8 * k - 4} = {3 // 4};; 20 * k + 40 = 24 * k - 12;; k = 13</e><p>Ban đầu 65 : 104, hiện nay 75 : 100. Đáp số là <b>100</b>. Phương án 104 là số ban đầu, 75 là nhóm kia.</p></div>
+<h3>2.4. Bảng ba ẩn</h3>
+<p>Không dùng định thức. Trừ hai tháng kề nhau có một cột không đổi, mỗi phép trừ loại một ẩn.</p>
+<div class="ex"><b class="t">Ví dụ 2.3. Giá ba gói cước</b>
+<table class="small"><tr><th>Tháng</th><th class="n">Gói S</th><th class="n">Gói M</th><th class="n">Gói L</th><th class="n">Doanh thu, triệu đồng</th></tr>
+<tr><td>1</td><td class="n">500</td><td class="n">300</td><td class="n">100</td><td class="n">128</td></tr><tr><td>2</td><td class="n">500</td><td class="n">350</td><td class="n">140</td><td class="n">148</td></tr><tr><td>3</td><td class="n">450</td><td class="n">350</td><td class="n">160</td><td class="n">149</td></tr></table>
+<e>"Tháng 2 trừ tháng 1": 50 * M + 40 * L = 20.000;; "Tháng 3 trừ tháng 2": -50 * S + 20 * L = 1.000</e>
+<p>Suy ra <i>M</i> = 400 − 0,8<i>L</i> và <i>S</i> = 0,4<i>L</i> − 20 (nghìn đồng). Thay vào tháng 1: 60<i>L</i> + 110.000 = 128.000, <i>L</i> = 300, <i>M</i> = 160, <i>S</i> = 100. Kiểm tra tháng 3: 45 + 56 + 48 = 149.</p></div>
+<h3>2.5. So hai biểu giá</h3>
+<e>"Điểm hòa" = {"Chênh lệch phí cố định" // "Chênh lệch đơn giá biến đổi"}</e>
+<figure data-xy='[{"t":"Chi phí tháng theo lượng dùng","x":"x, đơn vị (0 đến 150)","y":"C","l":[[0,20,100,95,"A"],[0,38,100,83,"B",1],[60,0,60,65,"",2]],"p":[[60,65,""]]}]'><figcaption>Hình 2.1. C là chi phí tháng. A = 1.200 + 30<i>x</i>, B = 2.280 + 18<i>x</i>. Hai đường cắt nhau tại <i>x</i> = 90.</figcaption></figure>
+<p>Tại 90 đơn vị hai gói bằng nhau, nên gói B rẻ hơn <b>hẳn</b> từ 91 đơn vị. Đề ghi "strictly" hoặc "smallest whole number" thì đáp án là 91, đề ghi "no more expensive" thì là 90.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Pha trộn và pha loãng</h2>
+<h3>3.1. Quy tắc đường chéo</h3>
+<e>"Lượng thấp" : "Lượng cao" = ("Cao" - "Đích") : ("Đích" - "Thấp")</e>
+<figure><svg viewBox="0 0 640 122" width="78%"><g font-size="12" text-anchor="middle"><rect x="90" y="6" width="150" height="26" rx="5" fill="#e7eff6" stroke="#1e5a86"/><text x="165" y="24">Loại A: 12 %, giá 8</text><rect x="90" y="90" width="150" height="26" rx="5" fill="#e7eff6" stroke="#1e5a86"/><text x="165" y="108">Loại B: 30 %, giá 11</text><rect x="278" y="48" width="84" height="26" rx="5" fill="#0f3f63"/><text x="320" y="66" fill="#fff" font-weight="700">Đích 18 %</text><path d="M240 24 L278 52 M362 70 L400 98 M240 98 L278 70 M362 52 L400 24" stroke="#888" stroke-width="1.4" fill="none"/><text x="478" y="24" font-weight="700">30 − 18 = 12 → 2 phần A</text><text x="478" y="108" font-weight="700">18 − 12 = 6 → 1 phần B</text></g></svg><figcaption>Hình 3.1. Lượng của mỗi loại tỷ lệ với khoảng cách từ đích đến loại kia.</figcaption></figure>
+<p>Giá thành hỗn hợp dùng đúng tỷ lệ lượng vừa tìm: (2 × 8 + 1 × 11) / 3 = 9,0 triệu đồng/tấn. Đảo tỷ lệ cho 10,0, lấy trung bình cộng cho 9,5. Đích gần loại nào thì loại đó nhiều hơn.</p>
+<h3>3.2. Thay thế lặp lại</h3>
+<e>"Lượng chất còn lại" = "Lượng ban đầu" * {(1 - {"Lượng rút mỗi lần" // "Dung tích"})}^n</e>
+<p class="vars"><i>n</i>: số lần rút và thay. Điều kiện: dung tích không đổi, hỗn hợp trộn đều trước mỗi lần rút, phần thay vào không chứa chất đang xét.</p>
+<div class="ex"><b class="t">Ví dụ 3.1</b><p>Bồn 600 lít chứa 50 % dầu A. Hai lần liên tiếp rút 150 lít hỗn hợp, thay bằng dầu B nguyên chất.</p><e>"Dầu A còn lại" = 300 * 0,75^2 = 168,75 "lít"</e><p>Trừ cố định 75 lít mỗi lần cho 150 là sai, vì lần rút thứ hai đã loãng hơn.</p></div>
+<h3>3.3. Bổ sung để khôi phục tỷ trọng</h3>
+<p>Thêm chất nguyên chất làm tăng cả tử và mẫu.</p>
+<e>x = {"Lượng cần có theo dung tích cũ" - "Lượng hiện có" // 1 - "Tỷ trọng đích"}</e>
+<div class="ex"><b class="t">Ví dụ 3.2</b><p>Tiếp Ví dụ 3.1, cần đưa dầu A về 40 %.</p><e>x = {40% * 600 - 168,75 // 1 - 40%} = {71,25 // 0,6} = 118,75 "lít"</e><p>Kiểm tra: 287,5 / 718,75 = 40 %. Phương án 71,25 quên rằng tổng dung tích tăng.</p></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Công việc lệch thời gian</h2>
+<p>Gọi <i>T</i> là tổng thời gian từ lúc bắt đầu. Mỗi dây chuyền chạy <i>T</i> trừ khoảng nó vắng mặt. Tổng phần việc bằng 1.</p>
+<e>{T - "Vắng của A" // T_A} + {T - "Vắng của B" // T_B} = 1</e>
+<div class="ex"><b class="t">Ví dụ 4.1</b><p>A làm một mình 10 giờ, B 15 giờ. A bắt đầu, B vào sau 1 giờ, A dừng 2 giờ trước khi xong việc.</p>
+<e>{T - 2 // 10} + {T - 1 // 15} = 1;; 3 * (T - 2) + 2 * (T - 1) = 30;; T = 7,6 "giờ"</e></div>
+<figure><svg viewBox="0 0 640 92" width="88%"><g font-size="11"><text x="8" y="27">A</text><text x="8" y="57">B</text><rect x="30" y="14" width="434" height="18" fill="#1e5a86"/><rect x="108" y="44" width="515" height="18" fill="#e3a54a"/><text x="247" y="27" fill="#fff" text-anchor="middle">A chạy 5,6 giờ, xong 56 %</text><text x="365" y="57" text-anchor="middle">B chạy 6,6 giờ, xong 44 %</text><line x1="30" y1="70" x2="623" y2="70" stroke="#666"/><text x="30" y="84" text-anchor="middle">0</text><text x="108" y="84" text-anchor="middle">1</text><text x="464" y="84" text-anchor="middle">5,6</text><text x="617" y="84" text-anchor="middle">7,6 giờ</text></g></svg><figcaption>Hình 4.1. Thời gian chạy của hai dây chuyền.</figcaption></figure>
+<p>Kiểm tra bằng cận dưới: chạy chung suốt mất 10 × 15 / 25 = 6 giờ. Có thời gian vắng mặt nên đáp án phải lớn hơn 6 và nhỏ hơn 10. Cận này thường loại được hai phương án.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Hàm mũ và dãy truy hồi</h2>
+<h3>5.1. Đếm chu kỳ</h3>
+<e>V_t = V_0 * b^{t / "độ dài chu kỳ"}</e>
+<p>Tăng gấp đôi sau mỗi 3 tháng, sau 15 tháng là 5 chu kỳ: 1.500 × 2<sup>5</sup> = 48.000. Hai lỗi hay gặp là dùng số mũ 15 hoặc 3, và cộng mức tăng thay vì nhân.</p>
+<h3>5.2. Kỳ đầu tiên vượt mốc</h3>
+<e>n > {ln("Mốc" / V_0) // ln(1 + g)}</e>
+<div class="ex"><b class="t">Ví dụ 5.1</b><p>60.000 khách hàng, tăng 10 % mỗi quý, hỏi quý đầu tiên vượt 100.000. Bội số cần đạt là 1,667.</p>
+<e>1,1^5 = 1,611 &lt; 1,667;; 1,1^6 = 1,772 > 1,667;; n = 6 "quý"</e><p>Không có máy tính thì nhân dồn: 1,1<sup>2</sup> = 1,21; bình phương ra 1,464; nhân 1,1 ra 1,611. Lấy mốc là phần tăng thêm 0,667 thay cho bội số 1,667 là lỗi thường gặp.</p></div>
+<p><b>Quy tắc 72 (RULE OF 72):</b> thời gian gấp đôi xấp xỉ 72 chia cho tốc độ tăng tính bằng phần trăm. Sai số nhỏ khi tốc độ từ 5 % đến 12 %. Chỉ dùng để định vị, sau đó nhân kiểm tra hai kỳ kề nhau.</p>
+<h3>5.3. Hai đại lượng thay đổi ngược chiều</h3>
+<p>Lập <b>tỷ số</b> của hai đại lượng. Hệ số của tỷ số là thương hai hệ số, không phải hiệu hai tốc độ.</p>
+<div class="ex"><b class="t">Ví dụ 5.2</b><p>Chi phí công nghệ mới là 900, giảm 10 % mỗi năm. Chi phí công nghệ cũ là 500, tăng 4 % mỗi năm. Hỏi sau mấy năm công nghệ mới không đắt hơn.</p>
+<e>{({0,90 // 1,04})}^n ≤ {500 // 900} = 0,5556;; n ≥ 4,07</e>
+<table class="small"><tr><th>Năm</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr><tr><td>Công nghệ mới</td><td class="n">656,1</td><td class="n">590,5</td><td class="n"><b>531,4</b></td></tr><tr><td>Công nghệ cũ</td><td class="n">562,4</td><td class="n">584,9</td><td class="n"><b>608,3</b></td></tr></table>
+<p>Đáp án là 5 năm. Ở năm 4 hai chi phí chỉ lệch 5,6 nên làm tròn 4,07 xuống 4 dẫn tới kết quả sai.</p></div>
+<h3>5.4. Dãy truy hồi: rời bỏ và gia nhập</h3>
+<e>S_{n + 1} = (1 - c) * S_n + G;; S^"*" = {G // c};; S_n = S^"*" - (S^"*" - S_0) * {(1 - c)}^n</e>
+<p class="vars"><i>c</i>: tỷ lệ rời bỏ mỗi kỳ (CHURN RATE); <i>G</i>: lượng gia nhập cố định mỗi kỳ; <i>S</i>*: mức cân bằng (STEADY STATE).</p>
+<p>Khoảng cách đến mức cân bằng giảm theo hệ số (1 − <i>c</i>) mỗi kỳ. Kiểm tra đầu tiên: mốc cao hơn <i>S</i>* thì <b>không bao giờ</b> đạt được.</p>
+<figure data-xy='[{"t":"Số người dùng theo tháng","x":"n, tháng (0 đến 40)","y":"S","l":[[0,50,12.5,56.8,""],[12.5,56.8,25,62,""],[25,62,37.5,66.1,""],[37.5,66.1,50,69.2,""],[50,69.2,62.5,71.7,""],[62.5,71.7,75,73.6,""],[0,80,92,80,"16.000",2],[0,65,92,65,"13.000",2]],"p":[[35,65.4,""]]}]'><figcaption>Hình 5.1. Số liệu của Ví dụ 5.3. S tăng chậm dần và tiến tới 16.000. Điểm đánh dấu là tháng 14.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 5.3</b><p>10.000 người dùng, rời bỏ 5 % mỗi tháng, gia nhập 800. Hỏi tháng đầu tiên vượt 13.000.</p>
+<e>S^"*" = {800 // 0,05} = 16.000;; 6.000 * 0,95^n &lt; 3.000;; n > 13,51;; n = 14 "tháng"</e><p>Bỏ qua rời bỏ cho 4 tháng. Giữ mức tăng ròng ban đầu 300 mỗi tháng cho 11 tháng. Cả hai đều quá thấp vì số người rời đi tăng theo quy mô.</p></div>
+
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Hàm bậc hai và giá tối ưu</h2>
+<h3>6.1. Dựng hàm cầu từ hai quan sát</h3>
+<e>"Độ dốc" = {Q_2 - Q_1 // P_2 - P_1};; Q = Q_1 + "Độ dốc" * (P - P_1)</e>
+<p>Giá 80 bán 480, giá 90 bán 440 (nghìn đồng, sản phẩm). Độ dốc −4 nên <i>Q</i> = 800 − 4<i>P</i>. Giá chặn trên (CHOKE PRICE) là 200, tại đó lượng bán bằng 0.</p>
+<h3>6.2. Trung điểm của hai nghiệm</h3>
+<e>π = (P - V) * (a - b * P) - "Định phí";; P^"*" = {V + "Giá chặn trên" // 2} = {V + a / b // 2}</e>
+<p class="vars"><i>V</i>: chi phí biến đổi đơn vị; <i>a</i>, <i>b</i>: hệ số của hàm cầu <i>Q</i> = <i>a</i> − <i>bP</i>, với <i>b</i> &gt; 0.</p>
+<p>Lợi nhuận góp bằng 0 khi <i>P</i> = <i>V</i> hoặc <i>P</i> = <i>a</i>/<i>b</i>. Đỉnh của đường cong nằm giữa hai điểm này. Định phí chỉ dịch đường cong xuống, không làm đổi giá tối ưu.</p>
+
+<table class="small"><tr><th>Mục tiêu</th><th>Giá</th><th>Phương án nhiễu</th></tr>
+<tr><td>Tối đa hóa <b>doanh thu</b></td><td>Một nửa giá chặn trên: 100</td><td>Dùng nhầm khi đề hỏi lợi nhuận</td></tr>
+<tr><td>Tối đa hóa <b>lợi nhuận</b></td><td>Giữa chi phí biến đổi và giá chặn trên: 125</td><td>Cộng thêm định phí đơn vị vào <i>V</i></td></tr></table>
+<figure data-xy='[{"t":"Lợi nhuận góp theo giá, V = 50","x":"P (0 đến 200)","y":"π","l":[[25,0,32.5,32.4,""],[32.5,32.4,40,57.6,""],[40,57.6,47.5,75.6,""],[47.5,75.6,55,86.4,""],[55,86.4,62.5,90,""],[62.5,90,70,86.4,""],[70,86.4,77.5,75.6,""],[77.5,75.6,85,57.6,""],[85,57.6,92.5,32.4,""],[92.5,32.4,100,0,""],[62.5,0,62.5,90,"",2],[50,0,50,80,"",2],[63,40,63,40,"P* = 125",2],[50,40,50,40,"P = 100",2]],"p":[[62.5,90,""],[50,80,""]]}]'><figcaption>Hình 6.1. π là lợi nhuận góp. Tại 125: 75 × 300 = 22.500. Tại 100, giá tối đa hóa doanh thu: 50 × 400 = 20.000.</figcaption></figure>
+<p>Chi phí biến đổi tăng 10 thì giá tối ưu chỉ tăng 5: với cầu tuyến tính, doanh nghiệp chuyển một nửa mức tăng chi phí sang khách hàng. Kết quả này chỉ đúng khi cầu tuyến tính, và giá tối ưu nên nằm gần vùng đã quan sát. Giá ngoài xa hai điểm quan sát chỉ là ngoại suy.</p>
+</section>
+
+<section id="cc">
+<h2>Master Case. Nền tảng học trực tuyến Vàm Cỏ</h2>
+<p class="lead">Công ty và số liệu là giả định. Ban điều hành đặt mục tiêu 36.000 thuê bao và cần quyết định giá gói Nâng cao, gói máy chủ, ngân sách tiếp thị.</p>
+<table class="small"><tr><th>Dữ kiện đầu kỳ</th><th class="n">Số liệu</th><th>Dữ kiện đầu kỳ</th><th class="n">Số liệu</th></tr>
+<tr><td>Tổng thuê bao</td><td class="n">24.000</td><td>Doanh thu tháng, triệu đồng</td><td class="n">3.520</td></tr>
+<tr><td>Giá gói Cơ bản, nghìn đồng</td><td class="n">120</td><td>Giá gói Nâng cao, nghìn đồng</td><td class="n">200</td></tr>
+<tr><td>Rời bỏ mỗi tháng</td><td class="n">4 %</td><td>Thuê bao mới mỗi tháng</td><td class="n">1.800</td></tr></table>
+<h3>C.1. Cơ cấu thuê bao</h3>
+<e>"Nâng cao" = {3.520 - 24.000 * 0,12 // 0,20 - 0,12} = {640 // 0,08} = 8.000;; "Cơ bản" = 16.000</e>
+<h3>C.2. Bao lâu đạt 36.000 thuê bao</h3>
+<e>S^"*" = {1.800 // 0,04} = 45.000;; 21.000 * 0,96^n &lt; 9.000;; n > 20,76;; n = 21 "tháng"</e>
+<p>Mức tăng ròng tháng đầu là 1.800 − 960 = 840. Giữ nguyên mức này sẽ dự báo 15 tháng, lạc quan hơn thực tế 6 tháng.</p>
+<h3>C.3. Giá gói Nâng cao</h3>
+<p>Thử nghiệm cho thấy tăng giá từ 200 lên 220 nghìn làm số thuê bao Nâng cao giảm từ 8.000 xuống 7.500. Chi phí phục vụ 60 nghìn mỗi thuê bao.</p>
+<e>Q = 13.000 - 25 * P;; "Giá chặn trên" = 520;; P^"*" = {60 + 520 // 2} = 290 "nghìn đồng"</e>
+<table class="small"><tr><th>Giá, nghìn đồng</th><th class="n">Thuê bao Nâng cao</th><th class="n">Doanh thu, triệu đồng</th><th class="n">Lợi nhuận góp, triệu đồng</th></tr>
+<tr><td>200 (hiện nay)</td><td class="n">8.000</td><td class="n">1.600,0</td><td class="n">1.120,0</td></tr>
+<tr><td>220 (đã thử nghiệm)</td><td class="n">7.500</td><td class="n">1.650,0</td><td class="n">1.200,0</td></tr>
+<tr><td>260 (tối đa doanh thu)</td><td class="n">6.500</td><td class="n">1.690,0</td><td class="n">1.300,0</td></tr>
+<tr><td>290 (tối đa lợi nhuận góp)</td><td class="n">5.750</td><td class="n">1.667,5</td><td class="n"><b>1.322,5</b></td></tr></table>
+<p>Từ 260 lên 290, lợi nhuận góp chỉ tăng 1,7 % nhưng mất thêm 750 thuê bao. Hàm cầu mới được quan sát trong khoảng 200 đến 220.</p>
+<h3>C.4. Gói máy chủ</h3>
+<p>Gói A: 30 triệu đồng/tháng cộng 1,8 nghìn mỗi thuê bao. Gói B: 54 triệu đồng/tháng cộng 0,8 nghìn mỗi thuê bao.</p>
+<e>"Điểm hòa" = {54.000 - 30.000 // 1,8 - 0,8} = 24.000 "thuê bao"</e>
+<p>Hiện nay hai gói bằng nhau. Gói B rẻ hơn hẳn từ thuê bao thứ 24.001, và ở 36.000 thuê bao tiết kiệm 12 triệu đồng mỗi tháng.</p>
+<h3>C.5. Kịch bản bất lợi: rời bỏ tăng lên 6 %</h3>
+<figure data-bars="Đầu kỳ=24,0/24,0;Tháng 6=28,6/25,9;Tháng 12=32,1/27,1;Tháng 18=34,9/28,0;Tháng 24=37,1/28,6" data-legend="Rời bỏ 4 %/Rời bỏ 6 %" data-unit="nghìn thuê bao" data-ref="36:"><figcaption>Hình C.1. Số thuê bao theo hai mức rời bỏ. Đường đỏ là mục tiêu 36.000.</figcaption></figure>
+<p>Mức cân bằng còn 1.800 / 0,06 = 30.000, thấp hơn mục tiêu, nên không bao giờ đạt 36.000 dù chờ bao lâu. Để có mức cân bằng cao hơn 36.000 cần hơn 2.160 thuê bao mới mỗi tháng. Để vẫn đạt mục tiêu sau 21 tháng cần 2.430 thuê bao mới, tăng 35 % so với 1.800.</p>
+<div class="box"><b class="t">Quyết định đề xuất</b><ol><li>Nâng giá gói Nâng cao lên 260 nghìn trước, đo lại lượng cầu rồi mới xét 290.</li><li>Chuyển sang gói máy chủ B ngay khi vượt 24.000 thuê bao.</li><li>Theo dõi tỷ lệ rời bỏ như chỉ tiêu chính: tăng 2 điểm làm mục tiêu 36.000 không còn khả thi với ngân sách hiện nay.</li><li>Không lập kế hoạch bằng mức tăng ròng của tháng đầu, vì mức này giảm dần theo quy mô.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Hai loại, tổng số cố định</td><td>(Tổng thực tế − tổng nếu tất cả loại thấp) / chênh lệch mức</td></tr>
+<tr><td>Có vé tặng, hàng miễn phí</td><td>Dùng giá hiệu dụng = giá × tỷ lệ trả tiền</td></tr>
+<tr><td>Ba ẩn từ bảng</td><td>Trừ hai dòng có một cột không đổi</td></tr>
+<tr><td>Điểm hòa hai biểu giá</td><td>Chênh phí cố định / chênh đơn giá; "strictly" thì lấy số nguyên kế tiếp</td></tr>
+<tr><td>Đường chéo</td><td>Thấp : cao = (cao − đích) : (đích − thấp)</td></tr>
+<tr><td>Thay thế lặp lại</td><td>Lượng đầu × (1 − rút / dung tích)<sup><i>n</i></sup></td></tr>
+<tr><td>Bổ sung nguyên chất</td><td>(Đích × dung tích − lượng hiện có) / (1 − đích)</td></tr>
+<tr><td>Lệch thời gian</td><td>Tổng (<i>T</i> − thời gian vắng) / thời gian làm một mình = 1</td></tr>
+<tr><td>Vượt mốc</td><td>ln(mốc / đầu) / ln(1 + <i>g</i>), làm tròn lên</td></tr>
+<tr><td>Hai đại lượng ngược chiều</td><td>Hệ số tỷ số = (1 + <i>g</i><sub>1</sub>) / (1 + <i>g</i><sub>2</sub>)</td></tr>
+<tr><td>Truy hồi</td><td><i>S</i>* = <i>G</i> / <i>c</i>; khoảng cách nhân (1 − <i>c</i>) mỗi kỳ</td></tr>
+<tr><td>Giá tối ưu, cầu tuyến tính</td><td>(<i>V</i> + giá chặn trên) / 2; doanh thu: giá chặn trên / 2</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề. Thời gian gợi ý: 18 phút.</p>
+<ol class="small">
+<li>300 tickets at 200 or 350 thousand; revenue 75 million. Number of 350-thousand tickets: A. 200 · B. 100 · C. 150 · D. 75.</li>
+<li>Phí = <i>F</i> × số lệnh + <i>r</i> × giá trị. 10 lệnh, giá trị 400: phí 1,30. 20 lệnh, giá trị 600: phí 2,20. Phí của 15 lệnh, giá trị 1.000: A. 2,75 · B. 3,25 · C. 1,95 · D. 2,50.</li>
+<li>X : Y = 3 : 5. After 4 join X and 2 leave Y, the ratio is 2 : 3. Y now has: A. 80 · B. 52 · C. 78 · D. 48.</li>
+<li>Plan A: 500 + 12 per unit. Plan B: 920 + 8,5 per unit. Smallest whole number of units for which B is strictly cheaper: A. 120 · B. 121 · C. 35 · D. 45.</li>
+<li>Trộn loại 15 % và loại 40 % được 20 tấn loại 25 %. Lượng loại 40 %: A. 12 · B. 10 · C. 5 · D. 8.</li>
+<li>A 500-litre tank is 60 % acid. Three times, 100 litres are drawn off and replaced with water. Acid left, litres: A. 120,0 · B. 153,6 · C. 192,0 · D. 240,0.</li>
+<li>Bồn 800 lít chứa 160 lít chất X nguyên chất. Lượng X nguyên chất cần thêm để đạt 36 %: A. 128 · B. 160 · C. 200 · D. 288.</li>
+<li>Users double every 5 months; 3.000 today. In 20 months: A. 48.000 · B. 12.000 · C. 24.000 · D. 96.000.</li>
+<li>50.000 khách hàng, tăng 12 % mỗi năm. Số năm trọn vẹn để lần đầu vượt 90.000: A. 5 · B. 6 · C. 7 · D. 8.</li>
+<li>Demand Q = 900 − 3P, variable cost 60 per unit. Profit-maximising price: A. 150 · B. 160 · C. 240 · D. 180.</li>
+<li>Giá 80 bán 1.000, giá 90 bán 900, cầu tuyến tính, chi phí biến đổi 40. Giá tối đa hóa lợi nhuận góp: A. 90 · B. 100 · C. 110 · D. 140.</li>
+<li>2.000 members; each month 10 % leave and 600 join. Months until membership first exceeds 4.000: A. 4 · B. 5 · C. 6 · D. 7.</li></ol>
+<table class="small"><tr><th style="width:8%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>(75.000 − 60.000) / 150</td></tr><tr><td>2</td><td>A</td><td><i>F</i> = 0,05, <i>r</i> = 0,2 %; 0,75 + 2,00</td></tr>
+<tr><td>3</td><td>C</td><td><i>k</i> = 16; 48 : 80 thành 52 : 78</td></tr><tr><td>4</td><td>B</td><td>420 / 3,5 = 120, tại đó hai gói bằng nhau</td></tr>
+<tr><td>5</td><td>D</td><td>Tỷ lệ 15 : 10 = 3 : 2; 20 × 2/5</td></tr><tr><td>6</td><td>B</td><td>300 × 0,8³</td></tr>
+<tr><td>7</td><td>C</td><td>(288 − 160) / 0,64</td></tr><tr><td>8</td><td>A</td><td>3.000 × 2⁴</td></tr>
+<tr><td>9</td><td>B</td><td>1,12⁵ = 1,762 &lt; 1,8 &lt; 1,12⁶ = 1,974</td></tr><tr><td>10</td><td>D</td><td>(60 + 300) / 2</td></tr>
+<tr><td>11</td><td>C</td><td><i>Q</i> = 1.800 − 10<i>P</i>; (40 + 180) / 2</td></tr><tr><td>12</td><td>D</td><td><i>S</i>* = 6.000; 4.000 × 0,9<sup><i>n</i></sup> &lt; 2.000, <i>n</i> &gt; 6,58</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Đại số ứng dụng|ẩn đúng câu hỏi · đường tắt · kiểm tra;Hệ bậc nhất|giả định tất cả một loại|trừ hai dòng có cột không đổi;Biểu giá, tỷ lệ|điểm hòa, chú ý strictly|4k : 7k với cùng một k;Pha trộn|đường chéo, đảo khoảng cách|thay thế: nhân (1 − rút / dung tích);Lệch thời gian|T trừ thời gian vắng|cận dưới: làm chung suốt;Hàm mũ, truy hồi|vượt mốc: làm tròn lên|cân bằng = gia nhập / rời bỏ;Bậc hai|trung điểm hai nghiệm|định phí không đổi giá tối ưu"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

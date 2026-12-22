@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Suy luận quy trình</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>body{line-height:1.36}table{font-size:10pt;line-height:1.28;margin:4pt 0 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{margin:5pt 0}td.c,th.c{text-align:center}ol.quiz{columns:2;column-gap:20pt;font-size:10pt;line-height:1.32}ol.quiz>li{break-inside:avoid;margin:0 0 5pt}.opt{margin:1pt 0 0 2pt}.opt li{margin:0}.run h2{margin-top:12pt}h2{margin-bottom:7pt}h3{margin-top:8pt!important}#cc figure[data-bars] svg{width:72%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY LOGIC</div>
+<h1>Suy luận quy trình</h1>
+<div class="en">PROCESS REASONING</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách chạy tay một quy trình mà không bỏ sót điều kiện: Bảng quy tắc, chấm điểm, vòng lặp, máy trạng thái, định tuyến phê duyệt, cửa sổ thời gian và điểm nghẽn. Master Case đưa mười hóa đơn qua toàn bộ một quy trình tự động có AI và con người.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Giá trị biên · Bảng quy tắc và chấm điểm · Kiểm tra dữ liệu và lấy mẫu · Vòng lặp · Máy trạng thái · Phê duyệt và thời gian · Điểm nghẽn và hàng đợi · Máy sắp xếp và vị trí kiểm soát.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi hạn mức, biểu phí, ngưỡng điểm và tên công ty do handbook tự đặt, không phải quy định thực tế.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Xử lý đúng giá trị nằm đúng ngưỡng trong mọi cách viết tiếng Anh.</li>
+<li>Phân biệt bảng "First match" với bảng "All that apply" trước khi tính.</li>
+<li>Lập bảng chạy tay cho vòng lặp và máy trạng thái, dừng đúng lượt.</li>
+<li>Tính công suất từng bước khi có tỷ lệ chuyển người và hồ sơ làm lại.</li>
+<li>Chỉ ra bước cần đặt kiểm soát và lỗi thứ tự quy tắc.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Đọc điều kiện và giá trị biên</a></li>
+<li class="c"><a href="#c2">Chương 2. Bảng quy tắc và chấm điểm</a></li>
+<li class="c"><a href="#c3">Chương 3. Kiểm tra dữ liệu và lấy mẫu</a></li>
+<li class="c"><a href="#c4">Chương 4. Vòng lặp</a></li>
+<li class="c"><a href="#c5">Chương 5. Máy trạng thái</a></li>
+<li class="c"><a href="#c6">Chương 6. Định tuyến phê duyệt và thời gian</a></li>
+<li class="c"><a href="#c7">Chương 7. Điểm nghẽn và hàng đợi</a></li>
+<li class="c"><a href="#c8">Chương 8. Máy sắp xếp, mã hóa, thứ tự kiểm soát</a></li>
+<li class="c"><a href="#cc">Master Case. Mười hóa đơn của An Phú</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Chọn cách làm theo dấu hiệu</h4>
+<table class="small"><tr><th style="width:44%">Dấu hiệu trong đề</th><th>Cách làm</th><th style="width:13%">Mục</th></tr>
+<tr><td>"The first rule that matches decides"</td><td>Đi từ quy tắc 1, dừng ở quy tắc đầu tiên khớp</td><td>2.1</td></tr>
+<tr><td>"All rules that apply are added"</td><td>Cộng hết, sau đó áp trần hoặc sàn</td><td>2.3</td></tr>
+<tr><td>"Repeat", "Go back to step 2", "While"</td><td>Bảng chạy tay, mỗi dòng một lượt</td><td>4.1 – 4.3</td></tr>
+<tr><td>"Which input gives output …"</td><td>Đi ngược hoặc thử bốn phương án</td><td>4.5</td></tr>
+<tr><td>"Any other event is ignored"</td><td>Bảng trạng thái, đếm sự kiện bị bỏ qua</td><td>5.1</td></tr>
+<tr><td>"Bottleneck", "Per hour", "Maximum throughput"</td><td>Đổi mọi bước ra hồ sơ/giờ của toàn luồng</td><td>7.1</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Đọc điều kiện và giá trị biên</h2>
+<h3>1.1. Từ chỉ ngưỡng</h3>
+<table class="small"><tr><th style="width:47%">Tiếng Anh</th><th>Tiếng Việt</th><th class="c" style="width:12%">Ký hiệu</th><th class="c" style="width:18%">Có gồm ngưỡng</th></tr>
+<tr><td>at least · no less than · 50 or more · from 50</td><td>từ 50 trở lên, tối thiểu 50</td><td class="c">≥</td><td class="c">Có</td></tr>
+<tr><td>at most · up to · no more than · not exceeding</td><td>đến 50, tối đa 50</td><td class="c">≤</td><td class="c">Có</td></tr>
+<tr><td>more than · above · over · exceeds</td><td>trên 50, vượt 50</td><td class="c">&gt;</td><td class="c">Không</td></tr>
+<tr><td>less than · below · under</td><td>dưới 50</td><td class="c">&lt;</td><td class="c">Không</td></tr>
+<tr><td>within 7 days</td><td>trong vòng 7 ngày</td><td class="c">≤ 7</td><td class="c">Có</td></tr>
+<tr><td>positive · non-negative</td><td>dương · không âm</td><td class="c">&gt; 0 · ≥ 0</td><td class="c">0 không dương</td></tr></table>
+<figure><svg viewBox="0 0 640 92" width="90%"><g font-size="10.5" text-anchor="middle"><line x1="30" y1="52" x2="610" y2="52" stroke="#444" stroke-width="1.2"/>
+<g stroke-width="6"><line x1="32" y1="52" x2="196" y2="52" stroke="#7fa7c9"/><line x1="206" y1="52" x2="404" y2="52" stroke="#1e5a86"/><line x1="414" y1="52" x2="608" y2="52" stroke="#e3a54a"/></g>
+<circle cx="200" cy="52" r="6" fill="#7fa7c9" stroke="#0f3f63"/><circle cx="408" cy="52" r="6" fill="#1e5a86" stroke="#0f3f63"/>
+<text x="200" y="78" font-weight="700">50</text><text x="408" y="78" font-weight="700">200</text><text x="114" y="32">đến 50: Trưởng nhóm</text><text x="306" y="32">trên 50 đến 200: Trưởng phòng</text><text x="510" y="32">trên 200: Giám đốc</text></g></svg><figcaption>Hình 1.1. Điểm ngưỡng mang màu của khoảng chứa nó. Khoản đúng 200 triệu đồng thuộc Trưởng phòng.</figcaption></figure>
+<h3>1.2. "Và", "Hoặc", "Không"</h3>
+<ul><li>"ALL of the following": Mọi điều kiện cùng đúng. Trượt một điều kiện là loại.</li><li>"ANY of the following": Có một điều kiện đúng là đủ.</li><li>(P và Q) hoặc (R và S): Tính từng ngoặc trước. Một đối tượng trượt ngoặc đầu vẫn có thể đạt ngoặc sau.</li><li>Phủ định của "Dưới 0,90" là "Từ 0,90 trở lên", không phải "Trên 0,90".</li></ul>
+<h3>1.3. Quy trình đọc đề</h3>
+<figure data-flow="Loại bảng|dừng sớm hay cộng dồn > Ngoại lệ|ghi đè, bỏ qua, tiếp tục > Khoanh ngưỡng|có gồm biên không > Chạy tay|một dòng mỗi bước > Đọc câu hỏi lại|đếm, tìm mã hay tìm bước"><figcaption>Hình 1.2. Ngoại lệ được đọc trước quy tắc chính, vì ngoại lệ thường quyết định đáp án.</figcaption></figure>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Bảng dữ liệu cố ý đặt giá trị bằng đúng ngưỡng: 40,0 %, 12 tháng, 0,90. Kiểm các giá trị này trước.</li><li>Ba điều kiện trong cùng một câu có thể dùng ba kiểu ngưỡng khác nhau.</li><li>Đơn vị trong bảng khác đơn vị trong quy tắc, ví dụ triệu đồng và tỷ đồng.</li></ul></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Bảng quy tắc và chấm điểm</h2>
+<h3>2.1. Quy tắc khớp đầu tiên (FIRST MATCH)</h3>
+<div class="ex"><b class="t">Ví dụ 2.1. Hạn mức thấu chi</b><p>Quy tắc 1: Có nợ quá hạn thì từ chối. Quy tắc 2: Đề nghị trên 500 thì chuyển hội đồng. Quy tắc 3: Điểm dưới 650 thì thẩm định thêm. Quy tắc 4: Thu nhập từ 40 trở lên thì duyệt tự động. Quy tắc 5: Còn lại thì thẩm định thêm. Đơn vị: triệu đồng.</p>
+<table class="small"><tr><th>Hồ sơ</th><th>Quá hạn</th><th class="n">Đề nghị</th><th class="n">Điểm</th><th class="n">Thu nhập</th><th>Quy tắc dừng và kết quả</th></tr>
+<tr><td>H1</td><td>Không</td><td class="n">500</td><td class="n">650</td><td class="n">40</td><td>4: Duyệt tự động. Ba giá trị đều đúng ngưỡng</td></tr>
+<tr><td>H2</td><td>Có</td><td class="n">800</td><td class="n">720</td><td class="n">90</td><td>1: Từ chối</td></tr>
+<tr><td>H3</td><td>Không</td><td class="n">620</td><td class="n">600</td><td class="n">70</td><td>2: Chuyển hội đồng, không xét điểm nữa</td></tr>
+<tr><td>H4</td><td>Không</td><td class="n">300</td><td class="n">649</td><td class="n">55</td><td>3: Thẩm định thêm</td></tr>
+<tr><td>H5</td><td>Không</td><td class="n">450</td><td class="n">700</td><td class="n">39</td><td>5: Thẩm định thêm</td></tr></table></div>
+<h4>Đổi thứ tự hai quy tắc</h4>
+<p>Đổi chỗ hai quy tắc liền kề chỉ làm thay đổi hồ sơ <b>khớp cả hai</b>, chưa bị quy tắc trước bắt, và hai kết quả khác nhau. Đổi quy tắc 2 và 3: Chỉ H3 thay đổi, từ "Chuyển hội đồng" thành "Thẩm định thêm".</p>
+<h4>Tìm đầu vào theo kết quả</h4>
+<p>Đề hỏi hồ sơ nào ra "Xem xét thủ công": Hồ sơ phải khớp quy tắc cho kết quả đó và <b>trượt mọi quy tắc đứng trên</b>. Loại hồ sơ theo quy tắc 1 trước, rồi quy tắc 2.</p>
+<h3>2.2. Ghi đè, bỏ qua, tiếp tục</h3>
+<table class="small"><tr><th style="width:25%">Loại dòng</th><th style="width:33%">Dấu hiệu</th><th>Xử lý</th></tr>
+<tr><td>Quy tắc dừng</td><td>Hold, Reject, Approve</td><td>Ghi kết quả, không đọc tiếp</td></tr>
+<tr><td>Quy tắc tiếp tục (CONTINUE)</td><td>"Add a flag and continue"</td><td>Ghi thêm nhãn, đọc quy tắc sau</td></tr>
+<tr><td>Quy tắc ghi đè (OVERRIDE)</td><td>"Regardless of", "Overrides all"</td><td>Kiểm trước mọi quy tắc, kể cả khi nằm cuối bảng</td></tr>
+<tr><td>Bỏ qua quy tắc (SKIP)</td><td>"Utility bills skip Rule 2"</td><td>Xóa dòng đó cho nhóm được miễn, giữ các dòng còn lại</td></tr>
+<tr><td>Áp dụng thêm</td><td>"R1 and R5 apply in addition"</td><td>Lấy đúng một quy tắc chính, sau đó cộng các yêu cầu thêm theo thời điểm</td></tr></table>
+<h3>2.3. Cộng dồn điểm và phí (ALL THAT APPLY)</h3>
+<e>"Kết quả" = min("Trần", max("Sàn", Σ"Khoản áp dụng"))</e>
+<div class="ex"><b class="t">Ví dụ 2.2. Phí chuyển tiền có trần</b><p>Phí cơ bản 15.000 đồng. Thêm 0,05 % số tiền nếu trên 100 triệu đồng. Thêm 30.000 đồng nếu ra nước ngoài. Trần 120.000 đồng. Lệnh 200 triệu đồng ra nước ngoài:</p>
+<e>15.000 + 0,05% * 200.000.000 + 30.000 = 145.000 "đồng, vượt trần";; "Phí" = 120.000 "đồng"</e></div>
+<p>Bảng chấm điểm có dòng điểm âm, ví dụ "Có người rà soát −2": Đọc hết bảng rồi mới cộng. Bỏ sót dòng âm thường đẩy kết quả lên đúng một hạng, trùng với phương án gây nhiễu.</p>
+<h3>2.4. Lũy tiến từng phần và toàn phần</h3>
+<div class="ex"><b class="t">Ví dụ 2.3. Phí môi giới lũy tiến từng phần (MARGINAL TIERS)</b><p>0,25 % cho 200 triệu đồng đầu, 0,15 % cho phần từ 200 đến 1.000 triệu đồng, 0,08 % cho phần trên 1.000. Phí tối thiểu mỗi lệnh 60.000 đồng. Lệnh 1.200 triệu đồng:</p>
+<e>"Phí" = 200 * 0,25% + 800 * 0,15% + 200 * 0,08%;; = 0,50 + 1,20 + 0,16 = 1,86 "triệu đồng"</e>
+<p>Lệnh 20 triệu đồng: 0,25 % là 50.000 đồng, thấp hơn mức tối thiểu, nên phí là 60.000 đồng. Mức tối thiểu áp cho <b>từng lệnh</b>, không áp cho tổng hai lệnh.</p></div>
+<p>Biểu toàn phần (FLAT BY TIER) nhân cả số tiền với một tỷ lệ. Cùng lệnh trên sẽ là 1.200 × 0,08 % = 0,96 triệu đồng. Từ khóa của lũy tiến từng phần là "On the first", "On the portion between".</p>
+<h3>2.5. Hai điều kiện chồng lấn</h3>
+<e>N("P hoặc Q") = N(P) + N(Q) - N("P và Q")</e>
+<div class="ex"><b class="t">Ví dụ 2.4. Bot hoàn tiền</b><p>400 yêu cầu. Chuyển người nếu số tiền trên 10 triệu đồng hoặc độ tin cậy dưới 0,90. Có 70 yêu cầu trên 10 triệu, 52 yêu cầu dưới 0,90, 18 yêu cầu thuộc cả hai.</p><e>"Chuyển người" = 70 + 52 - 18 = 104;; "Tự động" = 400 - 104 = 296</e></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Kiểm tra dữ liệu và lấy mẫu</h2>
+<h3>3.1. Dừng ở lỗi đầu tiên</h3>
+<p>Quy trình kiểm tra dữ liệu (DATA VALIDATION) xét các bước theo thứ tự. Câu hỏi "Bản ghi bị loại ở bước nào" cần bước <b>sớm nhất</b> bị trượt, dù bản ghi còn lỗi rõ hơn ở bước sau.</p>
+<ul><li>Ngày có thật: Tháng 2 có 29 ngày khi năm chia hết cho 4. Năm chia hết cho 100 phải chia hết cho 400. Năm 2026 không nhuận, năm 2028 nhuận.</li><li>Số tiền "Dương": Giá trị 0 bị loại.</li><li>Số kiểm tra (CHECK DIGIT): Mã 482138 có 4 + 8 + 2 + 1 + 3 = 18, chữ số cuối là 8, hợp lệ. Kiểm độ dài và loại ký tự trước, vì nhanh hơn phép cộng.</li></ul>
+<h3>3.2. Khử trùng trước hay kiểm tra trước</h3>
+<div class="ex"><b class="t">Ví dụ 3.1. Cùng dữ liệu, hai thứ tự</b><p>Khử trùng (DEDUPLICATION) giữ bản ghi đầu tiên của mỗi mã. Hợp lệ khi KYC là OK và số tiền lớn hơn 0, tối đa 300.</p>
+<table class="small"><tr><th>Dòng</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th></tr>
+<tr><td>Mã</td><td class="c">K01</td><td class="c">K02</td><td class="c">K01</td><td class="c">K02</td><td class="c">K03</td><td class="c">K04</td><td class="c">K05</td></tr>
+<tr><td>Số tiền</td><td class="c">40</td><td class="c">−5</td><td class="c">60</td><td class="c">25</td><td class="c">90</td><td class="c">0</td><td class="c">300</td></tr>
+<tr><td>KYC</td><td class="c">OK</td><td class="c">OK</td><td class="c">OK</td><td class="c">OK</td><td class="c">Thiếu</td><td class="c">OK</td><td class="c">OK</td></tr></table>
+<ul><li>Khử trùng trước: Giữ dòng 1, 2, 5, 6, 7. Hợp lệ còn dòng 1, 7: <b>2 bản ghi</b>.</li><li>Kiểm tra trước: Hợp lệ dòng 1, 3, 4, 7. Khử trùng còn dòng 1, 4, 7: <b>3 bản ghi</b>.</li></ul><p>K02 có bản ghi đúng ở dòng 4, nhưng bị bản ghi lỗi ở dòng 2 loại mất khi khử trùng trước.</p></div>
+<h3>3.3. Lấy mẫu chất lượng theo bộ đếm (QA SAMPLING)</h3>
+<e>"Người xem" = "Bị chuyển theo điểm" + ⌊{"Tự động duyệt" // k}⌋</e>
+<p class="vars"><i>k</i>: cứ hồ sơ tự động thứ <i>k</i> thì lấy một mẫu; ⌊ ⌋: làm tròn xuống.</p>
+<div class="ex"><b class="t">Ví dụ 3.2</b><p>64 tài liệu, 19 tài liệu bị chuyển theo điểm, cứ tài liệu tự động thứ 8 thì lấy mẫu. Tự động duyệt 45, mẫu ⌊45 / 8⌋ = 5. Con người xem 19 + 5 = 24 tài liệu. Chia 64 cho 8 là sai, vì bộ đếm chỉ tăng với tài liệu tự động duyệt.</p></div>
+<p>Khi đề hỏi <b>mã</b> hồ sơ được lấy mẫu: Đánh số 1, 2, 3 chỉ cho hồ sơ tự động duyệt, theo thứ tự nhận. Hồ sơ bị lấy mẫu vẫn được tính vào bộ đếm nếu đề không nói khác.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Vòng lặp</h2>
+<h3>4.1. Bảng chạy tay (TRACE TABLE)</h3>
+<ol><li>Mỗi biến một cột, mỗi lượt một dòng, cập nhật đúng thứ tự các bước.</li><li>Ghi rõ điều kiện dừng được kiểm ở đầu hay ở cuối lượt.</li><li>Khi dừng, đọc lại đề xuất biến nào. Biến đếm thường đã tăng thêm một lần sau lượt cuối.</li></ol>
+<div class="ex"><b class="t">Ví dụ 4.1. Làm tròn xuống mỗi năm</b><p>B = 80. Mỗi năm B nhân 1,07 rồi làm tròn xuống số nguyên. Dừng khi B từ 104 trở lên.</p>
+<table class="small"><tr><th>Năm</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr><tr><td>Trước làm tròn</td><td class="n">85,60</td><td class="n">90,95</td><td class="n">96,30</td><td class="n">102,72</td><td class="n">109,14</td></tr><tr><td>B</td><td class="n">85</td><td class="n">90</td><td class="n">96</td><td class="n">102</td><td class="n">109</td></tr></table>
+<p>Kết quả: 5 năm. Công thức lãi kép 80 × 1,07<sup>4</sup> = 104,86 cho 4 năm, sai vì bỏ qua phần bị cắt mỗi năm.</p></div>
+<h3>4.2. Tiếp tục, thoát vòng, vòng lồng nhau</h3>
+<table class="small"><tr><th style="width:31%">Lệnh</th><th>Tác dụng</th></tr><tr><td>Skip to the next j · continue</td><td>Bỏ phần còn lại của lượt này, vòng trong chạy tiếp</td></tr><tr><td>Exit the inner loop · break</td><td>Kết thúc vòng trong, chuyển sang i kế tiếp</td></tr><tr><td>Stop · exit the procedure</td><td>Kết thúc toàn bộ</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.2</b><p>C = 0. Với i = 1 đến 4: Nếu i = 2 thì sang i tiếp theo. Với j = i đến 5: Nếu i + j chia hết cho 4 thì thoát vòng j; nếu i + j chẵn thì tăng C thêm 1.</p>
+<table class="small"><tr><th style="width:12%">i</th><th>Diễn biến theo j</th><th class="n" style="width:12%">C</th></tr><tr><td>1</td><td>j = 1: Tổng 2, đếm. j = 2: Tổng 3. j = 3: Tổng 4, thoát</td><td class="n">1</td></tr><tr><td>2</td><td>Bỏ qua</td><td class="n">1</td></tr><tr><td>3</td><td>j = 3: Tổng 6, đếm. j = 4: Tổng 7. j = 5: Tổng 8, thoát</td><td class="n">2</td></tr><tr><td>4</td><td>j = 4: Tổng 8, thoát</td><td class="n">2</td></tr></table>
+<p>Kết quả 2. Hiểu "Thoát" thành "Bỏ qua j này" sẽ đếm thêm cặp (1, 5) và ra 3.</p></div>
+<h3>4.3. Vòng lặp có nhiều bộ đếm</h3>
+<ul><li>Hai điều kiện dừng: Kiểm theo đúng thứ tự trong đề. Lượt cuối đạt ngưỡng chất lượng và cũng đạt số lượt tối đa thì điều kiện viết trước quyết định.</li>
+<li>Bộ đếm phong tỏa: Tháng đang phong tỏa bỏ qua cả việc tăng <b>và</b> việc giảm hạn mức.</li>
+<li>Bộ đếm theo bội số: "Nếu M là bội của 3 thì tăng tiền gửi" xảy ra trước hay sau bước cộng phải lấy theo số bước.</li>
+<li>Ngân sách: Trước mỗi lần gọi, so phần còn lại với chi phí của <b>lần gọi đó</b>. Lần gọi lỗi vẫn tốn chi phí nếu đề không miễn.</li>
+<li>Lỗi định dạng và lần thất bại là hai bộ đếm riêng khi đề tách rõ.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.3. Thử lại với độ trễ tăng dần (EXPONENTIAL BACKOFF)</b><p>Mỗi lần gọi 2 giây. Sau lần thất bại thứ <i>k</i> chờ min(3 × 2<sup>k − 1</sup>; 10) giây. Bốn lần đầu thất bại, lần 5 thành công.</p>
+<e>"Chờ" = 3 + 6 + 10 + 10 = 29 "giây";; "Tổng" = 29 + 5 * 2 = 39 "giây"</e><p>Sau lần 3, 3 × 4 = 12 vượt trần nên lấy 10. Số lần chờ ít hơn số lần gọi một lần.</p></div>
+<h3>4.4. Mô phỏng tồn kho, trả nợ</h3>
+<p>Thứ tự sự kiện trong kỳ quyết định kết quả: Nhận hàng, bán, kiểm tồn, đặt hàng. Dùng một cột cho mỗi sự kiện. Nhu cầu không đáp ứng bị mất thì tồn cuối kỳ bằng 0, không mang số âm sang kỳ sau. Vòng trả nợ: Cộng lãi trước, kiểm điều kiện trả hết, sau đó mới trừ khoản trả. Lần trả cuối thường nhỏ hơn mức cố định.</p>
+<h3>4.5. Tìm đầu vào từ đầu ra (REVERSE INPUT)</h3>
+<div class="ex"><b class="t">Ví dụ 4.4. Đi ngược hai lượt</b><p>Mỗi lượt: X chẵn thì X / 2 + 3; X lẻ thì 2X + 1. Sau hai lượt được 17.</p>
+<table class="small"><tr><th>Từ</th><th>Giả sử trước đó chẵn</th><th>Giả sử trước đó lẻ</th></tr><tr><td>17</td><td>(17 − 3) × 2 = 28, chẵn, nhận</td><td>(17 − 1) / 2 = 8, không lẻ, loại</td></tr><tr><td>28</td><td>(28 − 3) × 2 = <b>50</b>, chẵn, nhận</td><td>(28 − 1) / 2 = 13,5, loại</td></tr></table><p>Kiểm xuôi: 50 → 28 → 17.</p></div>
+<p>Có bốn phương án và quy trình dưới năm lượt: Thử xuôi từng phương án thường nhanh hơn. Đi ngược có lợi khi đầu ra lớn hoặc mỗi lượt đảo được duy nhất. Tổng chữ số không đảo được, nên phải thử xuôi.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Máy trạng thái</h2>
+<h3>5.1. Trạng thái, sự kiện, sự kiện bị bỏ qua</h3>
+<figure><svg viewBox="0 0 640 128" width="94%"><defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g font-size="11" text-anchor="middle"><g fill="#e7eff6" stroke="#1e5a86"><rect x="10" y="24" width="112" height="34" rx="7"/><rect x="216" y="24" width="112" height="34" rx="7"/><rect x="420" y="24" width="112" height="34" rx="7"/><rect x="320" y="92" width="112" height="32" rx="7" fill="#fff6e8" stroke="#b98a35"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="66" y="45">Mới phát hành</text><text x="272" y="45">Hoạt động</text><text x="476" y="45">Tạm khóa</text><text x="376" y="112">Đã hủy</text></g>
+<g stroke="#555" stroke-width="1.4" fill="none"><path d="M122 41 H214" marker-end="url(#m5)"/><path d="M328 33 H418" marker-end="url(#m5)"/><path d="M420 50 H330" marker-end="url(#m5)"/><path d="M280 58 L330 91" marker-end="url(#m5)"/><path d="M468 58 L420 91" marker-end="url(#m5)"/></g>
+<text x="168" y="34">Kích hoạt</text><text x="374" y="27">Khóa</text><text x="374" y="64">Mở</text><text x="284" y="82">Hủy</text><text x="468" y="82">Hủy</text></g></svg><figcaption>Hình 5.1. Vòng đời thẻ. Sự kiện không có mũi tên từ trạng thái hiện tại thì bị bỏ qua.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 5.1. Thẻ đang ở trạng thái Mới phát hành</b><table class="small"><tr><th>Sự kiện</th><th class="c">Mở</th><th class="c">Kích hoạt</th><th class="c">Khóa</th><th class="c">Kích hoạt</th><th class="c">Mở</th><th class="c">Hủy</th><th class="c">Khóa</th></tr><tr><td>Sau đó</td><td class="c">Mới</td><td class="c">Hoạt động</td><td class="c">Tạm khóa</td><td class="c">Tạm khóa</td><td class="c">Hoạt động</td><td class="c">Đã hủy</td><td class="c">Đã hủy</td></tr><tr><td>Bị bỏ qua</td><td class="c">×</td><td class="c"></td><td class="c"></td><td class="c">×</td><td class="c"></td><td class="c"></td><td class="c">×</td></tr></table><p>Kết quả: Đã hủy, 3 sự kiện bị bỏ qua.</p></div>
+<p>Trạng thái cuối (TERMINAL STATE) không có mũi tên đi ra. Mọi sự kiện sau đó đều bị bỏ qua, kể cả sự kiện hợp lý trong thực tế.</p>
+<h3>5.2. Hạn chót, thời gian chờ, khóa tạm</h3>
+<table class="small"><tr><th style="width:33%">Quy tắc</th><th>Cách tính</th></tr>
+<tr><td>Hạn 7 ngày, tính cả ngày cuối</td><td>Yêu cầu ngày 4, hạn cuối ngày 11, tự hủy đầu ngày 12</td></tr>
+<tr><td>Khóa 30 phút từ lần sai thứ ba</td><td>Sai lúc 14:10 thì khóa đến 14:40. Đề ghi "Đúng 30 phút được chấp nhận" thì 14:40 hợp lệ</td></tr>
+<tr><td>Thao tác khi đang khóa</td><td>Bị từ chối, không đổi bộ đếm, kể cả khi nhập đúng</td></tr>
+<tr><td>Cooldown bỏ qua 2 nhịp</td><td>Hai nhịp kế tiếp không được xét, nhịp thứ ba mới xét theo trạng thái mới</td></tr>
+<tr><td>Đăng nhập đúng</td><td>Bộ đếm lỗi về 0</td></tr></table>
+<h3>5.3. Thùng token (TOKEN BUCKET)</h3>
+<p>Token đầu giây = min(Sức chứa; còn lại + nạp thêm). Phục vụ = min(token; yêu cầu). Phần thiếu bị từ chối.</p>
+<div class="ex"><b class="t">Ví dụ 5.2. Sức chứa 6, đầy lúc đầu, nạp 2 mỗi giây</b><table class="small"><tr><th>Giây</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr><tr><td>Yêu cầu</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">0</td><td class="n">1</td><td class="n">8</td></tr><tr><td>Token có</td><td class="n">6</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n">5</td></tr><tr><td>Từ chối</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">3</td></tr><tr><td>Còn lại</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">3</td><td class="n">0</td></tr></table><p>Tổng từ chối: 5 yêu cầu.</p></div>
+<h3>5.4. Tài khoản ký quỹ nhiều ngày</h3>
+<e>R = {V - L // V};; P_{"ngưỡng"} = {L // n * (1 - R_{"ngưỡng"})}</e>
+<p class="vars"><i>R</i>: tỷ lệ ký quỹ; <i>V</i>: giá trị thị trường; <i>L</i>: dư nợ; <i>n</i>: số cổ phiếu; <i>P</i>: giá làm tỷ lệ chạm ngưỡng.</p>
+<div class="ex"><b class="t">Ví dụ 5.3. Tính giá ngưỡng trước</b><p>8.000 cổ phiếu, nợ 240 triệu đồng. Dưới 35 %: Mở lệnh gọi ký quỹ; nếu lệnh gọi đang mở thì bán 40 % cổ phiếu và đóng lệnh gọi. Giá ngày 1: 44.000 đồng, ngày 2: 43.000 đồng.</p>
+<ul><li>Giá ngưỡng 240 / (8.000 × 0,65) là 46.154 đồng. Cả hai ngày đều dưới ngưỡng, không cần tính tỷ lệ.</li><li>Ngày 1 mở lệnh gọi. Ngày 2 bán 3.200 cổ phiếu, thu 137,6 triệu đồng, nợ còn 102,4 triệu đồng.</li><li>Tỷ lệ mới (206,4 − 102,4) / 206,4 = 50,4 %. Giá ngưỡng phải tính lại vì <i>n</i> và <i>L</i> đã đổi.</li></ul></div>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Định tuyến phê duyệt và thời gian</h2>
+<h3>6.1. Hạn mức, ủy quyền, chữ ký kép</h3>
+<ol><li>Tìm cấp thấp nhất đủ hạn mức theo số tiền.</li><li>Kiểm hai ngoại lệ: Người duyệt vắng mặt, người duyệt là người đề nghị. Mỗi lần gặp thì lên một cấp.</li><li>Lặp lại bước 2 ở cấp mới. Hai ngoại lệ liên tiếp đẩy lên hai cấp.</li></ol>
+<p>Quy tắc "Bên liên quan do Hội đồng quản trị duyệt" đứng trước quy tắc số tiền. Quy tắc "Tổng Giám đốc ký thay khi Giám đốc Tài chính là người đề nghị" chỉ đổi <b>người ký</b>, không đổi số chữ ký.</p>
+<h3>6.2. Hạn mức mỗi lệnh và hạn mức ngày</h3>
+<div class="ex"><b class="t">Ví dụ 6.1</b><p>Chuyên viên: Mỗi lệnh đến 100, ngày 200. Quản lý: Mỗi lệnh đến 400, ngày 600. Giám đốc: Không giới hạn. Duyệt theo thứ tự nhận, cấp thấp nhất còn đủ cả hai hạn mức. Đơn vị: triệu đồng.</p>
+<table class="small"><tr><th>Lệnh</th><th class="n">80</th><th class="n">100</th><th class="n">50</th><th class="n">20</th><th class="n">350</th><th class="n">150</th><th class="n">120</th></tr><tr><td>Người duyệt</td><td class="n">CV</td><td class="n">CV</td><td class="n">QL</td><td class="n">CV</td><td class="n">QL</td><td class="n">QL</td><td class="n">GĐ</td></tr><tr><td>Chuyên viên còn</td><td class="n">120</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td>Quản lý còn</td><td class="n">600</td><td class="n">600</td><td class="n">550</td><td class="n">550</td><td class="n">200</td><td class="n">50</td><td class="n">50</td></tr></table>
+<p>Lệnh 50 vượt phần còn lại của Chuyên viên nhưng lệnh 20 sau đó vẫn vừa. Hết chỗ cho một lệnh không có nghĩa là cấp đó dừng làm việc.</p></div>
+<h3>6.3. Ngày làm việc và giờ làm việc</h3>
+<ul><li>T + 2: Đếm hai ngày làm việc sau ngày giao dịch, bỏ thứ Bảy, Chủ nhật, ngày lễ. Ngày giao dịch là T, không tính là 1.</li><li>Thất bại vào ngày đến hạn: Chuyển sang ngày làm việc kế tiếp.</li></ul>
+<div class="ex"><b class="t">Ví dụ 6.2. Leo thang theo cam kết dịch vụ (SLA – SERVICE LEVEL AGREEMENT)</b><p>Giờ làm việc 08:30 – 17:30, thứ Hai đến thứ Sáu. Phiếu mở 16:00 thứ Sáu, lên cấp 2 sau 5 giờ làm việc, lên cấp 3 sau thêm 6 giờ làm việc.</p>
+<ul><li>Thứ Sáu dùng 1,5 giờ. Còn 3,5 giờ từ 08:30 thứ Hai: Cấp 2 lúc <b>12:00 thứ Hai</b>.</li><li>Từ 12:00 đến 17:30 dùng 5,5 giờ. Còn 0,5 giờ: Cấp 3 lúc <b>09:00 thứ Ba</b>.</li></ul></div>
+<h3>6.4. Cửa sổ trượt (ROLLING WINDOW)</h3>
+<p>Tại mỗi sự kiện mới, chỉ đếm sự kiện nằm trong cửa sổ tính ngược từ sự kiện đó.</p>
+<div class="ex"><b class="t">Ví dụ 6.3. Khóa thẻ khi có 3 cảnh báo cách nhau không quá 24 giờ</b><table class="small"><tr><th>Cảnh báo mới</th><th>Cửa sổ bắt đầu</th><th>Cảnh báo được đếm</th><th class="n">Số</th></tr><tr><td>Thứ Hai 07:00</td><td>Chủ nhật 07:00</td><td>1</td><td class="n">1</td></tr><tr><td>Thứ Hai 10:00</td><td>Chủ nhật 10:00</td><td>1, 2</td><td class="n">2</td></tr><tr><td>Thứ Ba 09:00</td><td>Thứ Hai 09:00</td><td>2, 3. Cảnh báo 1 đã hết hạn</td><td class="n">2</td></tr><tr><td>Thứ Ba 10:00</td><td>Thứ Hai 10:00</td><td>2, 3, 4. Đúng 24 giờ vẫn tính</td><td class="n"><b>3</b></td></tr></table></div>
+<p>Cửa sổ 12 tháng kết thúc ở tháng <i>m</i> gồm tháng <i>m</i> − 11 đến <i>m</i>. Lỗi ở tháng 3 còn được tính ở tháng 14, hết hiệu lực từ tháng 15.</p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Điểm nghẽn và hàng đợi</h2>
+<h3>7.1. Công suất quy đổi về toàn luồng</h3>
+<e>C_i = {60 * n_i // t_i * w_i};; "Sản lượng tối đa" = min(C_1, C_2, …)</e>
+<p class="vars"><i>n<sub>i</sub></i>: số người ở bước <i>i</i>; <i>t<sub>i</sub></i>: phút mỗi lượt; <i>w<sub>i</sub></i>: số lượt trung bình trên một hồ sơ của toàn luồng. Bước có <i>C<sub>i</sub></i> nhỏ nhất là điểm nghẽn (BOTTLENECK).</p>
+<div class="ex"><b class="t">Ví dụ 7.1. Quy trình có AI, người rà soát và làm lại</b><p>Tiếp nhận: 2 người, 4 phút. AI: 300 hồ sơ/giờ. Rà soát: 3 người, 20 phút, nhận 35 % hồ sơ do AI chuyển. Phê duyệt: 1 người, 2 phút, trả 10 % hồ sơ về Rà soát một lần rồi hoàn tất. Hồ sơ đến 24 mỗi giờ.</p>
+
+<e>w = 0,35 + 0,10 = 0,45;; C = {60 * 3 // 20 * 0,45} = 20 "hồ sơ/giờ"</e>
+<p>Điểm nghẽn là Rà soát. Tồn đọng tăng 24 − 20 = 4 hồ sơ mỗi giờ nếu tính theo hồ sơ của toàn luồng. Tính theo lượt tại bàn Rà soát: 24 × 0,45 − 9 = 1,8 lượt mỗi giờ. Đọc kỹ đơn vị đề hỏi.</p></div>
+
+<ul><li>Bước lâu nhất chưa chắc là điểm nghẽn, vì bước đó có thể có nhiều người.</li><li>Hồ sơ bị từ chối ở bước trước không vào bước sau. Tính số hồ sơ còn lại trước khi nhân tỷ lệ.</li><li>Thêm người ở bước không nghẽn không tăng sản lượng.</li></ul>
+<figure data-bars="Tiếp nhận=30;Rà soát, chưa kể làm lại=25,7;Rà soát, có làm lại=20;Phê duyệt=30" data-ref="24:Đến 24" data-unit="hồ sơ/giờ"><figcaption>Hình 7.1. Bỏ qua phần làm lại sẽ kết luận sai rằng quy trình đủ công suất.</figcaption></figure>
+<h3>7.2. Dây chuyền nối tiếp</h3>
+<e>"Xong"_{i, k} = max("Xong"_{i - 1, k}, "Xong"_{i, k - 1}) + t_{i, k}</e>
+<p class="vars"><i>i</i>: hồ sơ; <i>k</i>: bước. Hồ sơ chỉ bắt đầu khi đã xong bước trước và bước hiện tại đã rảnh.</p>
+<figure><svg viewBox="0 0 640 122" width="88%"><g font-size="11" text-anchor="middle"><text x="44" y="24" font-weight="700">B&#432;&#7899;c 1</text><text x="44" y="56" font-weight="700">B&#432;&#7899;c 2</text><text x="44" y="88" font-weight="700">B&#432;&#7899;c 3</text><line x1="90" y1="4" x2="90" y2="102" stroke="#bbb" stroke-dasharray="3 3"/><text x="90" y="116" font-size="10">0</text><line x1="225" y1="4" x2="225" y2="102" stroke="#bbb" stroke-dasharray="3 3"/><text x="225" y="116" font-size="10">5</text><line x1="360" y1="4" x2="360" y2="102" stroke="#bbb" stroke-dasharray="3 3"/><text x="360" y="116" font-size="10">10</text><line x1="495" y1="4" x2="495" y2="102" stroke="#bbb" stroke-dasharray="3 3"/><text x="495" y="116" font-size="10">15</text><line x1="603" y1="4" x2="603" y2="102" stroke="#bbb" stroke-dasharray="3 3"/><text x="603" y="116" font-size="10">19</text><rect x="91" y="8" width="79" height="24" rx="3" fill="#7fa7c9"/><text x="130.5" y="24" fill="#17302b">1</text><rect x="172" y="40" width="106" height="24" rx="3" fill="#7fa7c9"/><text x="225" y="56" fill="#17302b">1</text><rect x="280" y="72" width="52" height="24" rx="3" fill="#7fa7c9"/><text x="306" y="88" fill="#17302b">1</text><rect x="172" y="8" width="52" height="24" rx="3" fill="#1e5a86"/><text x="198" y="24" fill="#fff">2</text><rect x="280" y="40" width="133" height="24" rx="3" fill="#1e5a86"/><text x="346.5" y="56" fill="#fff">2</text><rect x="415" y="72" width="25" height="24" rx="3" fill="#1e5a86"/><text x="427.5" y="88" fill="#fff">2</text><rect x="226" y="8" width="106" height="24" rx="3" fill="#e3a54a"/><text x="279" y="24" fill="#17302b">3</text><rect x="415" y="40" width="52" height="24" rx="3" fill="#e3a54a"/><text x="441" y="56" fill="#17302b">3</text><rect x="469" y="72" width="79" height="24" rx="3" fill="#e3a54a"/><text x="508.5" y="88" fill="#17302b">3</text><rect x="334" y="8" width="25" height="24" rx="3" fill="#b9cde0"/><text x="346.5" y="24" fill="#17302b">4</text><rect x="469" y="40" width="79" height="24" rx="3" fill="#b9cde0"/><text x="508.5" y="56" fill="#17302b">4</text><rect x="550" y="72" width="52" height="24" rx="3" fill="#b9cde0"/><text x="576" y="88" fill="#17302b">4</text></g></svg><figcaption>Hình 7.2. Bốn hồ sơ, thời gian ba bước: (3, 4, 2), (2, 5, 1), (4, 2, 3), (1, 3, 2). Hồ sơ 4 hoàn tất ở phút 19.</figcaption></figure>
+<h3>7.3. Hàng đợi có ưu tiên</h3>
+<p>Không ngắt việc (NON-PREEMPTIVE): Khi rảnh mới chọn việc kế tiếp, trong số việc <b>đã đến</b>. Việc khẩn đến giữa chừng phải chờ việc đang làm xong.</p>
+<div class="ex"><b class="t">Ví dụ 7.2. Một người xử lý</b><table class="small"><tr><th>Việc</th><th class="n">Đến phút</th><th class="n">Thời gian</th><th>Loại</th><th class="n">Bắt đầu</th><th class="n">Xong</th><th class="n">Chờ</th></tr><tr><td>J1</td><td class="n">0</td><td class="n">6</td><td>Thường</td><td class="n">0</td><td class="n">6</td><td class="n">0</td></tr><tr><td>J2</td><td class="n">2</td><td class="n">3</td><td>Thường</td><td class="n">13</td><td class="n">16</td><td class="n"><b>11</b></td></tr><tr><td>J3</td><td class="n">4</td><td class="n">5</td><td>Khẩn</td><td class="n">6</td><td class="n">11</td><td class="n">2</td></tr><tr><td>J4</td><td class="n">10</td><td class="n">2</td><td>Khẩn</td><td class="n">11</td><td class="n">13</td><td class="n">1</td></tr></table></div>
+<h4>Hai biến thể</h4>
+<ul><li><b>Giới hạn theo giờ đồng hồ:</b> Mỗi giờ tối đa 3 hồ sơ thì đầu giờ mới xử lý hồ sơ tồn trước, phần suất còn lại mới dành cho hồ sơ vừa đến.</li>
+<li><b>Quay vòng và hạ ưu tiên:</b> Mỗi lượt tối đa 2 bước, chưa xong thì xuống cuối hàng và hạ một mức. Với A (mức 1, 3 bước), B (mức 2, 2 bước), C (mức 1, 4 bước): A làm 2, C làm 2, B xong ở bước 6, A xong ở bước 7, C xong ở bước 9. Ghi lại cả hàng đợi sau mỗi lượt.</li></ul>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Máy sắp xếp, mã hóa, thứ tự kiểm soát</h2>
+<h3>8.1. Máy sắp xếp từ và số (MACHINE INPUT–OUTPUT)</h3>
+<p>Ví dụ quy tắc: Bước lẻ đưa số nhỏ nhất còn lại về đầu trái, sau các số đã xếp. Bước chẵn đưa từ đứng đầu bảng chữ cái còn lại về cuối phải, sau các từ đã xếp.</p>
+<div class="ex"><b class="t">Ví dụ 8.1. Đầu vào: river 52 apple 18 month 75 cloud 33. Tìm bước 5</b><ol><li>Sau 5 bước có 3 bước lẻ, 2 bước chẵn: Ba số nhỏ nhất 18, 33, 52 ở trái, hai từ apple, cloud ở phải.</li><li>Phần chưa xếp giữ <b>thứ tự ban đầu</b>: river, month, 75.</li></ol><p>Bước 5: 18 33 52 river month 75 apple cloud. Không cần viết bốn bước trước.</p></div>
+<p>Bốn số và bốn từ cần tối đa 8 bước. Phần tử tình cờ đã đúng chỗ thì số bước có thể ít hơn, tùy đề có tính bước "Không di chuyển" hay không. Kiểm đề trước khi dùng công thức số bước.</p>
+<h3>8.2. Mã hóa và giải mã</h3>
+<p>Giải mã làm ngược <b>cả thứ tự bước và chiều của từng bước</b>. Mã hóa: Đảo chữ, sau đó cộng vị trí 1, 2, 3, 4. Giải mã: Trừ vị trí 1, 2, 3, 4, sau đó đảo chữ.</p>
+<table class="small"><tr><th>Mã hóa BOND</th><td>Đảo: D N O B</td><td>Cộng 1, 2, 3, 4: E P R F</td></tr><tr><th>Giải mã EPRF</th><td>Trừ 1, 2, 3, 4: D N O B</td><td>Đảo: B O N D</td></tr></table>
+<h3>8.3. Thứ tự các bước trong quy trình tự động</h3>
+<figure data-flow="Lấy dữ liệu|sao kê, sổ kế toán > Kiểm đủ|số dòng, tổng tiền > Chuẩn hóa|ngày, mã, đơn vị > Đối chiếu|theo mã và số tiền > Ngoại lệ|hàng chờ có lý do > Người xử lý|giải trình, ký duyệt"  data-per="6"><figcaption>Hình 8.1. Đối chiếu trước khi chuẩn hóa tạo ra ngoại lệ giả. Kiểm đủ dữ liệu phải đứng ngay sau bước lấy dữ liệu.</figcaption></figure>
+<table class="small"><tr><th style="width:33%">Nguyên tắc</th><th>Ứng dụng</th></tr>
+<tr><td>Phòng ngừa (PREVENTIVE) đứng trước bước không đảo ngược</td><td>Xác nhận đổi tài khoản nhận tiền trước khi robot cập nhật hệ thống. Rà soát cuối tháng chỉ là phát hiện (DETECTIVE)</td></tr>
+<tr><td>Kênh độc lập</td><td>Gọi số điện thoại đã lưu trong hồ sơ, không gọi số ghi trong chính yêu cầu đang nghi ngờ</td></tr>
+<tr><td>Quy tắc bắt buộc đứng trước quy tắc tự động đóng</td><td>Tự động đóng cảnh báo điểm thấp nằm ở dòng 1 sẽ bỏ sót khách hàng thuộc diện bắt buộc xem xét. Sửa bằng cách đổi thứ tự, không phải đổi ngưỡng</td></tr>
+<tr><td>Kiểm soát đúng rủi ro</td><td>Tăng ngưỡng nhận dạng chữ xử lý lỗi đọc, không xử lý yêu cầu giả mạo</td></tr></table>
+</section>
+
+<section id="cc">
+<h2>Master Case. Mười hóa đơn của An Phú</h2>
+<p class="lead">Công ty An Phú và mọi số liệu là giả định. Đơn vị: triệu đồng, trừ khi ghi khác.</p>
+<h3>C.1. Dữ liệu và quy trình</h3>
+<table class="small"><tr><th>Mã</th><th>NCC · Số hóa đơn</th><th class="n">Số tiền</th><th class="n">Độ tin cậy AI</th><th class="c">Có đơn hàng (PO)</th><th class="c">NCC mới</th><th>Kết quả</th></tr>
+<tr><td>H1</td><td>VT01 · 101</td><td class="n">180</td><td class="n">0,96</td><td class="c">Có</td><td class="c"></td><td>Hạch toán tự động</td></tr>
+<tr><td>H2</td><td>VT02 · 220</td><td class="n">45</td><td class="n">0,91</td><td class="c">Có</td><td class="c"></td><td>Hạch toán tự động</td></tr>
+<tr><td>H3</td><td>VT01 · 101</td><td class="n">180</td><td class="n">0,97</td><td class="c">Có</td><td class="c"></td><td>Loại, trùng H1</td></tr>
+<tr><td>H4</td><td>VT03 · 310</td><td class="n">620</td><td class="n">0,95</td><td class="c">Có</td><td class="c"></td><td>Kiểm tra hợp đồng</td></tr>
+<tr><td>H5</td><td>VT04 · 415</td><td class="n">95</td><td class="n">0,84</td><td class="c">Có</td><td class="c"></td><td>Nhập lại thủ công</td></tr>
+<tr><td>H6</td><td>VT05 · 502</td><td class="n">0</td><td class="n">0,98</td><td class="c">Có</td><td class="c"></td><td>Loại, số tiền không dương</td></tr>
+<tr><td>H7</td><td>VT06 · 618</td><td class="n">240</td><td class="n">0,93</td><td class="c">Không</td><td class="c"></td><td>Trả nhà cung cấp</td></tr>
+<tr><td>H8</td><td>VT07 · 701</td><td class="n">88</td><td class="n">0,97</td><td class="c">Có</td><td class="c">Mới</td><td>Gọi xác nhận</td></tr>
+<tr><td>H9</td><td>VT02 · 221</td><td class="n">500</td><td class="n">0,92</td><td class="c">Có</td><td class="c"></td><td>Hạch toán tự động</td></tr>
+<tr><td>H10</td><td>VT08 · 809</td><td class="n">60</td><td class="n">0,99</td><td class="c">Có</td><td class="c"></td><td>Hạch toán tự động</td></tr></table>
+<figure data-flow="Khử trùng|cùng NCC, cùng số > Hợp lệ|số tiền dương > Bảng quy tắc|khớp đầu tiên > Lấy mẫu|tự động thứ 3, 6, 9 > Duyệt chi|hạn mức lệnh, ngày"><figcaption>Hình C.1. Mỗi hóa đơn đi từ trái sang phải và rời luồng ở điểm bị giữ lại đầu tiên.</figcaption></figure>
+<h3>C.2. Bảng quy tắc</h3>
+<p>(1) Nhà cung cấp mới: Kiểm soát nội bộ gọi xác nhận. (2) Độ tin cậy dưới 0,90: Nhập lại thủ công. (3) Thiếu PO: Trả nhà cung cấp. (4) Số tiền trên 500: Quản lý kiểm tra hợp đồng. (5) Còn lại: Hạch toán tự động.</p>
+<ul><li>Mười hóa đơn, loại H3 và H6, còn tám. Bốn hóa đơn tự động: H1, H2, H9, H10.</li><li>H9 đúng 500 không "Trên 500", nên không vào quy tắc 4.</li><li>H8 dừng ở quy tắc 1 dù độ tin cậy 0,97.</li></ul>
+<h3>C.3. Lấy mẫu và duyệt chi</h3>
+<p>Cứ hóa đơn tự động thứ 3 được lấy mẫu trước khi chi: Thứ tự H1, H2, <b>H9</b>, H10, nên mẫu là H9. Mẫu đạt.</p>
+<p>Chuyên viên: Mỗi lệnh đến 200, ngày 230. Quản lý: Mỗi lệnh đến 700, ngày 1.100. Giám đốc: Không giới hạn. H4 đã qua kiểm tra hợp đồng.</p>
+<table class="small"><tr><th>Lệnh theo thứ tự</th><th class="n">H1: 180</th><th class="n">H2: 45</th><th class="n">H4: 620</th><th class="n">H9: 500</th><th class="n">H10: 60</th></tr><tr><td>Người duyệt</td><td class="n">Chuyên viên</td><td class="n">Chuyên viên</td><td class="n">Quản lý</td><td class="n">Giám đốc</td><td class="n">Quản lý</td></tr><tr><td>Chuyên viên còn</td><td class="n">50</td><td class="n">5</td><td class="n">5</td><td class="n">5</td><td class="n">5</td></tr><tr><td>Quản lý còn</td><td class="n">1.100</td><td class="n">1.100</td><td class="n">480</td><td class="n">480</td><td class="n">420</td></tr></table>
+<p>H9 nằm trong hạn mức mỗi lệnh của Quản lý nhưng vượt phần còn lại trong ngày là 480.</p>
+<h3>C.4. Thời hạn của H5 và H7</h3>
+<ul><li>H5 vào hàng nhập lại lúc 16:00 thứ Năm. Cam kết 6 giờ làm việc, 08:00 – 17:00, không trừ giờ nghỉ trưa. Thứ Năm dùng 1 giờ, thứ Sáu dùng 5 giờ: Hạn 13:00 thứ Sáu.</li><li>H7 trả nhà cung cấp ngày 3, hạn bổ sung 5 ngày tính cả ngày cuối. Bổ sung ngày 8 còn hợp lệ. Đầu ngày 9 hồ sơ tự đóng, tài liệu đến sau bị bỏ qua.</li></ul>
+<h3>C.5. Công suất và tình huống bất lợi</h3>
+<p>Bình thường có 45 hóa đơn mỗi giờ. Nhập lại: 1 người, 10 phút, nhận 12 % hóa đơn. Gọi xác nhận: 1 người, 15 phút, nhận 10 % hóa đơn. Hạch toán: 60 hóa đơn/giờ. Tình huống bất lợi: Công ty nâng ngưỡng tin cậy từ 0,90 lên 0,93, tỷ lệ nhập lại tăng lên 20 %.</p>
+<figure data-bars="Nhập lại=50/30;Gọi xác nhận=40/40;Hạch toán=60/60" data-legend="Ngưỡng 0,90/Ngưỡng 0,93" data-ref="45:Đến 45" data-unit="hóa đơn/giờ"><figcaption>Hình C.2. Công suất quy đổi: 6 / 0,12 = 50; 6 / 0,20 = 30; 4 / 0,10 = 40.</figcaption></figure>
+<ul><li>Hiện tại điểm nghẽn là Gọi xác nhận: 40 thấp hơn 45. Hàng chờ gọi tăng 45 × 10 % − 4 = 0,5 cuộc mỗi giờ.</li><li>Khi nâng ngưỡng, H2 (0,91) và H9 (0,92) chuyển sang nhập lại. Chỉ còn H1, H10 tự động, nên không có mẫu nào. Điểm nghẽn chuyển sang Nhập lại, mức 30.</li></ul>
+<h3>C.6. Đề xuất đổi thứ tự quy tắc</h3>
+<p>Phòng Công nghệ đề nghị đưa lên đầu quy tắc "Độ tin cậy từ 0,95 và số tiền đến 500 thì hạch toán tự động". H1 và H10 không đổi kết quả. <b>H8 đổi</b>: Nhà cung cấp mới được hạch toán mà chưa gọi xác nhận.</p>
+<div class="box"><b class="t">Kết luận trình Ban Giám đốc</b><ol><li>Không đưa quy tắc tự động lên trước quy tắc nhà cung cấp mới. Độ tin cậy đo khả năng đọc đúng chữ, không đo rủi ro giả mạo.</li><li>Thêm một người gọi xác nhận: Công suất bước này lên 80, sản lượng toàn luồng lên 50, đủ cho 45 hóa đơn mỗi giờ.</li><li>Chỉ nâng ngưỡng lên 0,93 khi có thêm một người nhập lại: 12 / 0,20 = 60 hóa đơn/giờ.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Bảng tra nhanh</h3>
+<table class="small"><tr><th style="width:31%">Nội dung</th><th>Quy tắc hoặc công thức</th></tr>
+<tr><td>at least, up to, within</td><td>Có gồm ngưỡng. above, below, more than, less than: Không gồm</td></tr>
+<tr><td>First match</td><td>Dừng ở quy tắc đầu tiên khớp. Đọc quy tắc ghi đè trước</td></tr>
+<tr><td>All that apply</td><td>Cộng hết, sau đó áp trần, sàn</td></tr>
+<tr><td>Đổi chỗ hai quy tắc liền kề</td><td>Chỉ đổi hồ sơ khớp cả hai và có kết quả khác nhau</td></tr>
+<tr><td>P hoặc Q</td><td>N(P) + N(Q) − N(P và Q)</td></tr>
+<tr><td>Lấy mẫu</td><td>⌊Số tự động / k⌋, bộ đếm chỉ tính hồ sơ tự động</td></tr>
+<tr><td>Vòng lặp</td><td>Một dòng mỗi lượt. Làm tròn ở từng lượt, không làm tròn ở cuối</td></tr>
+<tr><td>Thử lại</td><td>Chờ min(a × 2<sup>k − 1</sup>; trần). Số lần chờ = số lần gọi − 1</td></tr>
+<tr><td>Ký quỹ</td><td>R = (V − L) / V; giá ngưỡng = L / [n × (1 − R)]</td></tr>
+<tr><td>Cửa sổ 12 tháng</td><td>Từ tháng m − 11 đến tháng m</td></tr>
+<tr><td>Công suất</td><td>60 × số người / (số phút × số lượt trên một hồ sơ)</td></tr>
+<tr><td>Dây chuyền</td><td>Xong = max(xong bước trước; bước này rảnh) + thời gian xử lý</td></tr>
+</table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small" style="break-after:avoid">Câu do handbook tự soạn. Thời gian gợi ý 18 phút.</p>
+<ol class="quiz">
+<li>Payments up to 300 go to the Officer, above 300 to 900 to the Manager, above 900 to the Director. Who approves exactly 300? A. Officer · B. Manager · C. Director · D. Officer and Manager.</li>
+<li>First match applies. Rule 1: Amount of 1,000 or more → Review. Rule 2: New customer → Hold. Rule 3: Otherwise → Pass. A new customer pays exactly 1,000. A. Hold · B. Pass · C. Review · D. Review, then Hold.</li>
+<li>Mọi dòng khớp đều cộng: Cửa hàng ở nước ngoài +3; số tiền trên 20 triệu đồng +2; thiết bị mới +2; đã báo trước đi nước ngoài −2. Giao dịch đúng 20 triệu đồng ở nước ngoài, thiết bị mới, đã báo trước có điểm: A. 5 · B. 3 · C. 7 · D. 1.</li>
+<li>K = 0, S = 0. Lặp: Tăng K thêm 1, sau đó cộng 3 × K vào S. Dừng khi S lớn hơn 40. K khi dừng là: A. 3 · B. 4 · C. 6 · D. 5.</li>
+<li>Mỗi lượt: X chẵn thì X / 2 + 4, X lẻ thì 3X − 1. Đầu vào nào cho kết quả 9 sau hai lượt? A. 12 · B. 9 · C. 14 · D. 20.</li>
+<li>Open –Assign→ In progress –Resolve→ Resolved –Reopen→ In progress. Other events are ignored. An Open ticket receives Resolve, Assign, Reopen, Resolve. Final state and ignored events: A. In progress, 1 · B. Resolved, 1 · C. Resolved, 2 · D. Open, 3.</li>
+<li>AI: 500 chứng từ/giờ. Người xác minh: 25 % chứng từ, 2 người, mỗi người 6 lượt/giờ. Tuân thủ: Mọi chứng từ, 1 người, 1,5 phút. Sản lượng tối đa mỗi giờ: A. 12 · B. 40 · C. 48 · D. 500.</li>
+<li>A card is frozen when 3 alerts fall within 24 hours. Alerts: Mon 08:00, Mon 22:00, Tue 09:00, Tue 21:00. Which alert triggers the freeze? A. None · B. The 2nd · C. The 3rd · D. The 4th.</li>
+<li>Giao dịch khớp thứ Tư, thanh toán T + 2 theo ngày làm việc. Thứ Năm là ngày lễ. Ngày thanh toán: A. Thứ Hai · B. Thứ Sáu · C. Thứ Bảy · D. Thứ Ba.</li>
+<li>58 tài liệu, 13 tài liệu chuyển người theo điểm. Cứ tài liệu tự động duyệt thứ 9 cũng chuyển người. Con người xem: A. 13 · B. 19 · C. 18 · D. 14.</li>
+<li>Bước lẻ đưa số nhỏ nhất về trái, bước chẵn đưa từ đầu bảng chữ cái về cuối phải. Đầu vào: tax 40 loan 15 bond 28. Bước 3 là: A. 15 28 40 tax loan bond · B. 15 28 tax 40 loan bond · C. 15 28 loan tax 40 bond · D. 15 tax 40 loan 28 bond.</li>
+<li>Khách gửi thư điện tử đổi tài khoản nhận tiền, robot cập nhật, tiền được chi vào kỳ sau. Kiểm soát ngăn gian lận tốt nhất: A. Rà soát tài khoản đã đổi vào cuối tháng · B. Tăng độ nét bản quét · C. Gửi xác nhận về địa chỉ đã gửi yêu cầu · D. Gọi số điện thoại đã lưu trước khi robot cập nhật.</li></ol>
+<div class="keep"><table class="small"><tr><th style="width:8%">Câu</th><th style="width:10%">Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>A</td><td>"Up to 300" gồm 300</td></tr>
+<tr><td>2</td><td>C</td><td>1.000 thỏa "or more". Dừng ở quy tắc 1</td></tr>
+<tr><td>3</td><td>B</td><td>3 + 0 + 2 − 2. Đúng 20 triệu không "Trên 20 triệu"</td></tr>
+<tr><td>4</td><td>D</td><td>S: 3, 9, 18, 30, 45</td></tr>
+<tr><td>5</td><td>A</td><td>12 → 10 → 9. Ba đầu vào còn lại ra 17, 32, 11</td></tr>
+<tr><td>6</td><td>C</td><td>Bỏ qua Resolve khi Open và Reopen khi In progress</td></tr>
+<tr><td>7</td><td>B</td><td>Xác minh 12 / 0,25 = 48. Tuân thủ 60 / 1,5 = 40</td></tr>
+<tr><td>8</td><td>D</td><td>Lúc Tue 09:00, cảnh báo đầu đã cách 25 giờ. Lúc Tue 21:00 còn đủ ba</td></tr>
+<tr><td>9</td><td>A</td><td>T + 1 là thứ Sáu, T + 2 là thứ Hai</td></tr>
+<tr><td>10</td><td>C</td><td>⌊45 / 9⌋ = 5, cộng 13</td></tr>
+<tr><td>11</td><td>B</td><td>Đã xếp 15, 28 và bond. Phần giữa giữ thứ tự tax, 40, loan</td></tr>
+<tr><td>12</td><td>D</td><td>Phòng ngừa, kênh độc lập, trước bước cập nhật</td></tr></table></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Suy luận quy trình|loại bảng · ngoại lệ · ngưỡng;Giá trị biên|at least, up to: gồm|above, below: không gồm;Bảng quy tắc|first match dừng sớm|all that apply cộng hết;Dữ liệu|lỗi đầu tiên quyết định|bộ đếm mẫu chỉ tính tự động;Vòng lặp|bảng chạy tay từng lượt|thoát vòng khác bỏ qua;Trạng thái|sự kiện lạ bị bỏ qua|hạn chót, khóa tạm;Phê duyệt, thời gian|hạn mức lệnh và ngày|cửa sổ trượt, giờ làm việc;Điểm nghẽn|chia cho số lượt mỗi hồ sơ|làm lại làm giảm công suất;Kiểm soát|trước bước không đảo ngược|qua kênh độc lập"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script>document.querySelectorAll('ol.quiz li').forEach(function(l){var h=l.innerHTML.split(/\s·\s(?=[B-D]\. )/),i=h[0].lastIndexOf(' A. ');h.splice(0,1,h[0].slice(0,i),h[0].slice(i+1));l.innerHTML=h[0]+'<ul class="opt">'+h.slice(1).map(function(x){return '<li>'+x.replace(/\.\s*$/,'')+'</li>'}).join('')+'</ul>'});</script><script src="hb.js"></script></body></html>

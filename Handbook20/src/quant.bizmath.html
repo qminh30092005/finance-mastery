@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Toán kinh doanh và quyết định quản trị</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-xy] svg{width:84%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Toán kinh doanh và quyết định quản trị</h1>
+<div class="en">BUSINESS MATHEMATICS FOR DECISIONS</div>
+<p style="margin-top:18pt;max-width:122mm">Hầu hết câu toán kinh doanh quy về một đại lượng: số dư đảm phí, tức phần giá bán còn lại sau biến phí. Sách dùng đại lượng này để giải hòa vốn, đòn bẩy, thay đổi giá, đơn hàng đặc biệt, tự làm hay thuê ngoài, nguồn lực giới hạn và kinh tế đơn vị. Master Case dùng một bộ số liệu của Cà phê đóng chai Lang Biang.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> biên lợi nhuận và markup, hòa vốn, lợi nhuận mục tiêu, đòn bẩy hoạt động, nhạy giá – sản lượng, chi phí thích hợp, vốn lưu động, EOQ, CAC, LTV, CLV.</p>
+<p><b>Ví dụ:</b> mọi doanh nghiệp, số liệu và câu luyện do handbook tự đặt để học.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Đổi qua lại giữa biên lợi nhuận gộp và markup, kể cả khi có chiết khấu.</li>
+<li>Tính sản lượng hòa vốn và sản lượng mục tiêu sau thuế cho một hoặc nhiều sản phẩm.</li>
+<li>Suy ra cấu trúc chi phí từ hai năm số liệu và dự báo EBIT khi doanh thu đổi.</li>
+<li>Tính mức thay đổi sản lượng tối thiểu để một quyết định giá không làm giảm lợi nhuận.</li>
+<li>Tách chi phí thích hợp khỏi chi phí phân bổ, xếp hạng sản phẩm theo nguồn lực khan hiếm.</li>
+<li>Tính lượng tiền giải phóng từ vốn lưu động, chi phí tại EOQ, thời gian thu hồi CAC, LTV/CAC và CLV.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Biên lợi nhuận và markup</a></li>
+<li class="c"><a href="#c2">Chương 2. Hòa vốn và lợi nhuận mục tiêu</a><ol><li>2.1. Số dư đảm phí · 2.2. Lợi nhuận mục tiêu · 2.3. Công suất cần thiết · 2.4. Nhiều sản phẩm</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Cấu trúc chi phí và đòn bẩy hoạt động</a><ol><li>3.1. DOL · 3.2. Suy ra cấu trúc chi phí · 3.3. Thay đổi cơ cấu doanh thu</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Độ nhạy giá và sản lượng</a></li>
+<li class="c"><a href="#c5">Chương 5. Chi phí thích hợp</a><ol><li>5.1. Đơn hàng đặc biệt · 5.2. Tự làm hay thuê ngoài · 5.3. Phân bổ chi phí chung · 5.4. Nguồn lực giới hạn</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Vốn lưu động và tồn kho</a></li>
+<li class="c"><a href="#c7">Chương 7. Kinh tế đơn vị khách hàng</a></li>
+<li class="c"><a href="#c8">Chương 8. Từ khóa tiếng Anh</a></li>
+<li class="c"><a href="#cc">Master Case. Cà phê đóng chai Lang Biang</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Biên lợi nhuận và markup</h2>
+<e>"Biên gộp" = {"Giá bán" - "Giá vốn" // "Giá bán"};; "Markup" = {"Giá bán" - "Giá vốn" // "Giá vốn"};; "Biên gộp" = {"Markup" // 1 + "Markup"}</e>
+<p>Biên lợi nhuận gộp (GROSS MARGIN) chia cho giá bán, tỷ lệ cộng thêm (MARKUP) chia cho giá vốn. Khi có lãi, biên gộp luôn nhỏ hơn markup và không bao giờ đạt 100 %.</p>
+<table class="small"><tr><th>Biên gộp</th><th class="n">20 %</th><th class="n">25 %</th><th class="n">30 %</th><th class="n">33,3 %</th><th class="n">40 %</th><th class="n">50 %</th></tr>
+<tr><td>Markup tương ứng</td><td class="n">25 %</td><td class="n">33,3 %</td><td class="n">42,9 %</td><td class="n">50 %</td><td class="n">66,7 %</td><td class="n">100 %</td></tr></table>
+<h4>Giá bán theo biên mục tiêu</h4>
+<e>"Giá bán" = {"Giá vốn" // 1 - "Biên gộp mục tiêu"}</e>
+<div class="ex"><b class="t">Ví dụ 1.1</b><p>Giá vốn 455 nghìn đồng, biên gộp yêu cầu 35 %: giá bán 455 / 0,65 = 700 nghìn đồng. Lấy 455 × 1,35 = 614 chỉ cho biên gộp 25,9 %.</p></div>
+<h4>Markup rồi chiết khấu</h4>
+<p>Đặt giá vốn bằng 1 và nhân hệ số. Markup 60 %, giảm 20 %: giá bán thực tế 1,6 × 0,8 = 1,28, biên gộp 0,28 / 1,28 = 21,9 %. Lấy 60 − 20 = 40 % là sai vì hai tỷ lệ có gốc khác nhau. Mức giảm giá tối đa để biên gộp không dưới 20 %: giá bán thấp nhất là 1 / 0,8 = 1,25, tức giảm 1 − 1,25 / 1,6 = 21,9 %.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Hòa vốn và lợi nhuận mục tiêu</h2>
+<h3>2.1. Số dư đảm phí</h3>
+<e>"CM" = P - V;; "CMR" = {"CM" // P};; Q_"hòa vốn" = {F // "CM"}</e>
+<p class="vars"><i>P</i>: giá bán; <i>V</i>: biến phí đơn vị; <i>F</i>: tổng định phí trong kỳ; CM: số dư đảm phí đơn vị (CONTRIBUTION MARGIN); CMR: tỷ lệ số dư đảm phí.</p>
+<p>Khoản tính theo phần trăm giá bán, như phí thanh toán, hoa hồng, phí sàn, là <b>biến phí</b> dù đề không ghi thành số tiền. Lương cố định, thuê mặt bằng là định phí. Sản lượng lẻ phải làm tròn lên.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Có phí theo phần trăm giá bán</b><p>Giá 50 nghìn, nguyên liệu 28 nghìn, phí thanh toán 4 % giá bán, định phí 340 triệu đồng/tháng.</p>
+<e>"CM" = 50 - 28 - 2 = 20 "nghìn đồng";; Q = {340.000 // 20} = 17.000 "sản phẩm"</e><p>Bỏ sót phí thanh toán cho 15.455. Lấy định phí chia giá bán cho 6.800.</p></div>
+<figure data-xy='[{"t":"Doanh thu và tổng chi phí","x":"Q, nghìn sản phẩm (0 đến 34)","y":"D","l":[[0,0,94,94,"Doanh thu"],[0,20,94,76.4,"Tổng chi phí",1],[0,20,94,20,"Định phí",2],[50,0,50,50,"",2]],"p":[[50,50,""]]}]'><figcaption>Hình 2.1. D là tỷ đồng (0 đến 1,7). Hai đường cắt nhau tại 17 nghìn sản phẩm, doanh thu 0,85 tỷ đồng. Mỗi sản phẩm bán thêm sau điểm này tạo 20 nghìn đồng lợi nhuận trước thuế.</figcaption></figure>
+<h3>2.2. Lợi nhuận mục tiêu trước và sau thuế</h3>
+<e>Q = {F + {"LNST mục tiêu" // 1 - t} // "CM"}</e>
+<div class="ex"><b class="t">Ví dụ 2.2</b><p>Tiếp Ví dụ 2.1, cần lợi nhuận sau thuế 96 triệu, thuế suất <i>t</i> = 20 %.</p><e>"LNTT" = {96 // 0,8} = 120;; Q = {340 + 120 // 0,02} = 23.000 "sản phẩm"</e><p>Hai lỗi thường gặp: cộng thẳng 96 (21.800) và nhân 1,2 thay vì chia 0,8 (22.760).</p></div>
+<h3>2.3. Công suất cần thiết</h3>
+<e>"Tỷ lệ công suất" = {F + "Lợi nhuận mục tiêu" // "CM" * "Số đơn vị sẵn có trong kỳ"}</e>
+<div class="ex"><b class="t">Ví dụ 2.3. Khách sạn 80 phòng, mở 360 đêm</b><p>Giá phòng 1,5 triệu, biến phí 0,3 triệu mỗi đêm có khách, định phí 19.008 triệu, lợi nhuận mục tiêu 3.456 triệu.</p><e>"Đêm phòng" = {22.464 // 1,2} = 18.720;; "Công suất" = {18.720 // 80 * 360} = 65%</e></div>
+<h3>2.4. Nhiều sản phẩm theo cơ cấu cố định</h3>
+<p>Tạo một <b>gói bán hàng</b> theo đúng tỷ lệ, tính số dư đảm phí của gói. Đề hỏi tổng sản phẩm thì nhân số gói với số sản phẩm mỗi gói.</p>
+<div class="ex"><b class="t">Ví dụ 2.4</b><p>Cứ 5 sản phẩm X (CM 40 nghìn) thì bán 3 sản phẩm Y (CM 120 nghìn). Định phí 2.100 triệu đồng.</p><e>"CM bình quân" = {5 * 40 + 3 * 120 // 8} = 70;; Q = {2.100.000 // 70} = 30.000 "sản phẩm"</e><p>Gồm 18.750 X và 11.250 Y. Trung bình cộng hai CM là 80 cho 26.250, sai.</p></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Cấu trúc chi phí và đòn bẩy hoạt động</h2>
+<h3>3.1. Độ lớn đòn bẩy hoạt động (DOL – DEGREE OF OPERATING LEVERAGE)</h3>
+<e>"DOL" = {"Tổng số dư đảm phí" // "EBIT"};; %Δ"EBIT" = "DOL" * %Δ"Doanh thu"</e>
+<p>Doanh thu 600, biến phí 360, định phí 180: CM 240, EBIT 60, DOL 4,0. Sản lượng giảm 8 % thì EBIT giảm 32 %. DOL gắn với <b>một mức doanh thu</b>. Doanh thu đổi thì DOL đổi, càng gần hòa vốn càng lớn. Công thức yêu cầu giá bán, biến phí đơn vị và định phí không đổi.</p>
+<h3>3.2. Suy ra cấu trúc chi phí từ hai năm</h3>
+<e>"CMR" = {Δ"EBIT" // Δ"Doanh thu"};; F = "CMR" * "Doanh thu" - "EBIT"</e>
+<div class="ex"><b class="t">Ví dụ 3.1</b><p>Năm 1: doanh thu 500, EBIT 40. Năm 2: doanh thu 580, EBIT 72. Năm 3 doanh thu giảm 10 %.</p>
+<e>"CMR" = {32 // 80} = 40%;; Δ"EBIT" = 40% * (-58) = -23,2;; "EBIT"_3 = 72 - 23,2 = 48,8</e>
+<p>Dùng DOL của năm 1, bằng 200 / 40 = 5, cho 72 × (1 − 50 %) = 36,0. DOL của năm 2 chỉ là 232 / 72 = 3,2.</p></div>
+<h3>3.3. Thay đổi cơ cấu doanh thu</h3>
+<p>Tổng doanh thu giữ nguyên nhưng chuyển sang nhóm có CMR cao hơn thì số dư đảm phí tăng, toàn bộ phần tăng vào EBIT.</p>
+<e>Δ"EBIT" = "Doanh thu chuyển nhóm" * ("CMR"_"nơi đến" - "CMR"_"nơi đi")</e>
+<div class="ex"><b class="t">Ví dụ 3.2</b><p>Doanh thu 800: 70 % có CMR 30 %, 30 % có CMR 55 %, định phí 240. EBIT = 168 + 132 − 240 = 60. Chuyển 10 điểm tỷ trọng sang nhóm CMR cao.</p><e>Δ"EBIT" = 80 * 25% = 20;; {20 // 60} = 33,3%</e><p>Số dư đảm phí chỉ tăng 6,7 %. Trả lời 6,7 % là dừng trước khi trừ định phí.</p></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Độ nhạy giá và sản lượng</h2>
+<p>Khi định phí không đổi, chỉ so <b>tổng số dư đảm phí</b> trước và sau. Sản lượng tại đó hai tổng bằng nhau là ngưỡng của quyết định.</p>
+<e>{Q_"mới" // Q_"cũ"} = {"CM"_"cũ" // "CM"_"mới"};; "Giảm giá": %Δ Q_"tối thiểu" = {d // "CMR" - d};; "Tăng giá": %Δ Q_"tối đa" = {p // "CMR" + p}</e>
+<p class="vars"><i>d</i>, <i>p</i>: tỷ lệ giảm giá, tăng giá trên giá cũ. Hai công thức rút gọn chỉ đúng khi biến phí đơn vị không đổi.</p>
+<figure data-bars="CMR 20 %=33,3/20,0;CMR 30 %=20,0/14,3;CMR 40 %=14,3/11,1;CMR 60 %=9,1/7,7" data-legend="Giảm giá 5 %: phải tăng/Tăng giá 5 %: được giảm" data-unit="% sản lượng"><figcaption>Hình 4.1. Biên càng mỏng, giảm giá càng đắt.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 4.1. Chi phí cũng thay đổi</b><p>Giá 120, biến phí 75. Biến phí tăng 8 % thành 81, giá tăng 10 % thành 132.</p><e>"CM": 45 → 51;; "Giảm tối đa" = 1 - {45 // 51} = 11,8%</e><p>Áp công thức rút gọn với <i>p</i> = 10 % và CMR 37,5 % cho 21,1 %, sai vì bỏ qua chi phí tăng.</p></div>
+<h4>So nhiều kịch bản giá có định phí tăng thêm</h4>
+<e>"Lợi ích" = (P - V) * Q - "Định phí tăng thêm"</e>
+<table class="small"><tr><th>Biến phí 300 nghìn</th><th class="n">Giá, nghìn</th><th class="n">Sản lượng</th><th class="n">Doanh thu, triệu</th><th class="n">Định phí thêm, triệu</th><th class="n">Lợi ích, triệu</th></tr>
+<tr><td>Kịch bản 1</td><td class="n">460</td><td class="n">26.000</td><td class="n">11.960</td><td class="n">300</td><td class="n">3.860</td></tr>
+<tr><td>Kịch bản 2</td><td class="n">500</td><td class="n">20.000</td><td class="n">10.000</td><td class="n">0</td><td class="n">4.000</td></tr>
+<tr><td>Kịch bản 3</td><td class="n">540</td><td class="n">17.200</td><td class="n">9.288</td><td class="n">0</td><td class="n"><b>4.128</b></td></tr></table>
+<p>Kịch bản có doanh thu lớn nhất lại cho lợi ích thấp nhất. Trước khi trừ định phí thêm, kịch bản 1 đạt 4.160 và cũng dẫn tới chọn sai.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Chi phí thích hợp</h2>
+<p>Chi phí thích hợp (RELEVANT COST) là khoản <b>thay đổi giữa hai phương án</b>. Định phí phân bổ và chi phí đã chi không thay đổi nên bị loại.</p>
+<figure data-flow="Khoản chi phí|xuất hiện trong đề > Có đổi theo quyết định|không đổi: loại > Còn công suất|thiếu: cộng số dư đảm phí bị mất > So chênh lệch|thu thêm trừ chi thêm > Kết luận|dương: chấp nhận"><figcaption>Hình 5.1. Lọc chi phí trước khi tính.</figcaption></figure>
+<h3>5.1. Đơn hàng đặc biệt</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Công suất quyết định đáp án</b><p>Giá thường 150, biến phí 90, định phí phân bổ 35 (nghìn đồng). Khách đặt 4.000 sản phẩm giá 110, chi phí thiết lập 45 triệu.</p>
+<table class="small"><tr><th>Tình huống</th><th>Cách tính, triệu đồng</th><th class="n">Thay đổi lợi nhuận</th></tr>
+<tr><td>Còn đủ công suất nhàn rỗi</td><td>4.000 × 20 nghìn − 45</td><td class="n">+35</td></tr>
+<tr><td>Thiếu công suất cho 1.000 sản phẩm, phải bớt hàng thường</td><td>35 − 1.000 × 60 nghìn</td><td class="n">−25</td></tr></table>
+<p>Trừ thêm định phí phân bổ 35 cho −105, sai vì tổng định phí không đổi.</p></div>
+<h3>5.2. Tự làm hay thuê ngoài</h3>
+<e>"Sản lượng hòa" = {"Định phí tránh được" // "Giá thuê ngoài" - "Biến phí tự làm"}</e>
+<p>Biến phí tự làm 32 nghìn, giá thuê ngoài 44 nghìn, định phí 700 triệu, trong đó 420 triệu cắt được nếu thuê ngoài. Sản lượng hòa: 420.000 / 12 = 35.000. Trên mức này tự làm rẻ hơn. Dùng cả 700 triệu cho 58.333, phóng đại ngưỡng.</p>
+<h3>5.3. Phân bổ chi phí chung</h3>
+<e>"Chi phí chung mỗi đơn vị" = {"Tổng chi phí chung" * "Tỷ trọng tiêu thức của sản phẩm" // "Sản lượng của sản phẩm"}</e>
+<p>Tổng chi phí chung 1.200 triệu. Sản phẩm X chiếm 60 % giờ công nhưng 25 % giờ máy, sản lượng 20.000. Đổi tiêu thức từ giờ công sang giờ máy làm chi phí đơn vị giảm từ 36.000 xuống 15.000 đồng. Tính thẳng: −35 % × 1.200 triệu / 20.000 = −21.000 đồng. Đổi tiêu thức chỉ chuyển chi phí giữa các sản phẩm, tổng không đổi.</p>
+<h3>5.4. Nguồn lực giới hạn</h3>
+<p>Xếp hạng theo <b>số dư đảm phí trên một đơn vị nguồn lực khan hiếm</b>, không theo số dư đảm phí mỗi sản phẩm. Lấp đầy nhu cầu từ hạng cao xuống.</p>
+<table class="small"><tr><th>600 giờ máy</th><th class="n">CM, triệu</th><th class="n">Giờ</th><th class="n">CM mỗi giờ</th><th class="n">Nhu cầu tối đa</th><th class="n">Số lượng chọn</th><th class="n">Giờ dùng</th><th class="n">CM thu được</th></tr>
+<tr><td>R</td><td class="n">6</td><td class="n">2,4</td><td class="n">2,5 (hạng 1)</td><td class="n">100</td><td class="n">100</td><td class="n">240</td><td class="n">600</td></tr>
+<tr><td>P</td><td class="n">8</td><td class="n">4</td><td class="n">2,0 (hạng 2)</td><td class="n">80</td><td class="n">80</td><td class="n">320</td><td class="n">640</td></tr>
+<tr><td>Q</td><td class="n">12</td><td class="n">8</td><td class="n">1,5 (hạng 3)</td><td class="n">50</td><td class="n">5</td><td class="n">40</td><td class="n">60</td></tr>
+<tr><td><b>Tổng</b></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">600</td><td class="n"><b>1.300</b></td></tr></table>
+<p>Ưu tiên Q vì có CM mỗi sản phẩm cao nhất chỉ thu được 600 + 400 = 1.000. Phương pháp này đúng khi có <b>một</b> nguồn lực khan hiếm. Có hai nguồn lực cùng khan hiếm thì phải so các tổ hợp.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Vốn lưu động và tồn kho</h2>
+<h3>6.1. Số ngày và lượng tiền giải phóng</h3>
+<e>"DIO" = {"Tồn kho" // "Giá vốn"} * 365;; "Tiền giải phóng" = "Số ngày cải thiện" * {"Cơ sở năm" // 365}</e>
+<p>Tồn kho và phải trả quy đổi bằng <b>giá vốn</b> mỗi ngày, phải thu quy đổi bằng <b>doanh thu</b> mỗi ngày. Đề ghi "average inventory" thì lấy bình quân đầu và cuối kỳ.</p>
+<div class="ex"><b class="t">Ví dụ 6.1</b><p>Doanh thu 2.920, giá vốn 2.190 tỷ đồng, tồn kho bình quân 360. Doanh thu mỗi ngày 8, giá vốn mỗi ngày 6, DIO = 360 / 6 = 60 ngày.</p>
+<table class="small"><tr><th>Biện pháp</th><th>Cách tính</th><th class="n">Tiền giải phóng</th></tr><tr><td>Giảm tồn kho 8 ngày</td><td>8 × 6</td><td class="n">48</td></tr><tr><td>Kéo dài phải trả 4 ngày</td><td>4 × 6</td><td class="n">24</td></tr><tr><td>Thu nợ nhanh hơn 3 ngày</td><td>3 × 8</td><td class="n">24</td></tr></table>
+<p>Kỳ phải trả dài hơn làm <b>giảm</b> nhu cầu vốn, ngược chiều với hai chỉ tiêu kia.</p></div>
+<h3>6.2. Lượng đặt hàng kinh tế (EOQ – ECONOMIC ORDER QUANTITY)</h3>
+<div class="eq"><math display="block"><mrow><mtext>EOQ</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mo>×</mo><mi>D</mi><mo>×</mo><mi>S</mi></mrow><mi>H</mi></mfrac></msqrt></mrow></math><math display="block"><mrow><mtext>Chi phí tối thiểu</mtext><mo>=</mo><msqrt><mrow><mn>2</mn><mo>×</mo><mi>D</mi><mo>×</mo><mi>S</mi><mo>×</mo><mi>H</mi></mrow></msqrt><mo>=</mo><mtext>EOQ</mtext><mo>×</mo><mi>H</mi></mrow></math></div>
+<p class="vars"><i>D</i>: nhu cầu năm; <i>S</i>: chi phí mỗi lần đặt hàng; <i>H</i>: chi phí lưu kho một đơn vị trong một năm. Tồn kho bình quân là EOQ / 2.</p>
+<div class="ex"><b class="t">Ví dụ 6.2</b><p><i>D</i> = 24.000, <i>S</i> = 1,5 triệu, <i>H</i> = 50.000 đồng. EOQ = 1.200 đơn vị. Đặt 20 lần × 1,5 = 30 triệu, lưu kho 600 × 50.000 = 30 triệu, tổng <b>60 triệu đồng</b>.</p><p>Tại EOQ hai loại chi phí luôn bằng nhau, đây là phép kiểm tra nhanh. Nhu cầu tăng 4 lần thì EOQ chỉ tăng 2 lần.</p></div>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Kinh tế đơn vị khách hàng</h2>
+<e>"CAC" = {"Chi phí tiếp thị" // "Khách hàng mới"} + "Chi phí tiếp nhận mỗi khách";; "Thời gian thu hồi" = {"CAC" // "Đóng góp mỗi tháng"};; "LTV" = {"Đóng góp mỗi tháng" // "Tỷ lệ rời bỏ mỗi tháng"}</e>
+<p class="vars">CAC: chi phí thu hút một khách hàng (CUSTOMER ACQUISITION COST); LTV: giá trị vòng đời không chiết khấu (LIFETIME VALUE); đóng góp mỗi tháng = doanh thu mỗi khách × biên sau chi phí biến đổi.</p>
+<div class="ex"><b class="t">Ví dụ 7.1</b><p>Tiếp thị 900 triệu, 3.000 khách mới, tiếp nhận 50 nghìn mỗi khách. Doanh thu 100 nghìn/tháng, chi phí biến đổi 30 %, rời bỏ 5 %/tháng.</p>
+<e>"CAC" = 300 + 50 = 350 "nghìn đồng";; "Thu hồi" = {350 // 70} = 5,0 "tháng";; "LTV" / "CAC" = {70 / 0,05 // 350} = 4,0</e>
+<p>Nếu CAC tăng lên 420 và cần LTV/CAC bằng 3, tỷ lệ rời bỏ phải không vượt 70 / (3 × 420) = 5,6 %.</p></div>
+<p>Nhân theo tỷ lệ cho kết quả nhanh: tỷ lệ rời bỏ mới = tỷ lệ cũ × (LTV/CAC hiện tại theo CAC mới) / (LTV/CAC mục tiêu).</p>
+<h4>Giá trị vòng đời có chiết khấu (CLV – CUSTOMER LIFETIME VALUE)</h4>
+<e>"CLV" = {m // 1 + r - k}</e>
+<p class="vars"><i>m</i>: lợi nhuận mỗi năm; <i>k</i>: tỷ lệ giữ chân; <i>r</i>: suất chiết khấu. Đây là công thức Gordon với <i>g</i> = <i>k</i> − 1.</p>
+<table class="small"><tr><th><i>m</i> = 2,0 triệu, <i>k</i> = 75 %, <i>r</i> = 10 %</th><th>Công thức</th><th class="n">CLV, triệu đồng</th></tr>
+<tr><td>Cuối năm 1 chắc chắn có lợi nhuận</td><td><i>m</i> / (1 + <i>r</i> − <i>k</i>)</td><td class="n">5,71</td></tr>
+<tr><td>Tỷ lệ giữ chân áp dụng ngay từ năm 1</td><td><i>mk</i> / (1 + <i>r</i> − <i>k</i>)</td><td class="n">4,29</td></tr>
+<tr><td>Lợi nhuận thu đầu mỗi năm, bắt đầu ngay</td><td><i>m</i>(1 + <i>r</i>) / (1 + <i>r</i> − <i>k</i>)</td><td class="n">6,29</td></tr></table>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Từ khóa tiếng Anh</h2>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Nghĩa và hệ quả</th></tr>
+<tr><td>as a percentage of the selling price · of cost</td><td>Biên gộp · markup</td></tr>
+<tr><td>landed cost</td><td>Giá vốn nhập kho, gồm vận chuyển và thuế nhập khẩu</td></tr>
+<tr><td>5 % of selling price, commission, platform fee</td><td>Biến phí</td></tr>
+<tr><td>net profit, after-tax profit of …</td><td>Chia (1 − thuế suất) trước khi cộng định phí</td></tr>
+<tr><td>constant sales mix of 3 : 2</td><td>Tạo gói 5 sản phẩm</td></tr>
+<tr><td>spare capacity · operating at full capacity</td><td>Không mất hàng thường · Phải cộng chi phí cơ hội</td></tr>
+<tr><td>allocated fixed overhead</td><td>Định phí phân bổ, thường không thích hợp</td></tr>
+<tr><td>can be eliminated, avoidable</td><td>Tránh được, là chi phí thích hợp</td></tr>
+<tr><td>total contribution no lower than today</td><td>So số dư đảm phí, không so doanh thu</td></tr>
+<tr><td>ignoring churn and discounting</td><td>Chỉ chia CAC cho đóng góp mỗi tháng</td></tr>
+<tr><td>how does … change</td><td>Hỏi mức thay đổi, không hỏi mức trước hoặc sau</td></tr></table>
+</section>
+
+<section id="cc">
+<h2>Master Case. Cà phê đóng chai Lang Biang</h2>
+<p class="lead">Công ty và số liệu là giả định. Số liệu theo tháng, thuế suất thu nhập doanh nghiệp 20 %.</p>
+<table class="small"><tr><th>Mỗi chai, nghìn đồng</th><th class="n">Số liệu</th><th>Toàn công ty</th><th class="n">Số liệu</th></tr>
+<tr><td>Giá bán</td><td class="n">40</td><td>Sản lượng hiện nay</td><td class="n">200.000 chai</td></tr>
+<tr><td>Nguyên liệu</td><td class="n">18</td><td>Định phí</td><td class="n">2.400 triệu đồng</td></tr>
+<tr><td>Bao bì</td><td class="n">4</td><td>Tồn kho</td><td class="n">2.200 triệu đồng</td></tr>
+<tr><td>Phí sàn 5 % giá bán</td><td class="n">2</td><td>Công suất tối đa</td><td class="n">250.000 chai</td></tr></table>
+<h3>C.1. Vị trí hiện tại</h3>
+<e>"CM" = 40 - 24 = 16;; Q_"hòa vốn" = {2.400.000 // 16} = 150.000 "chai";; "EBIT" = 3.200 - 2.400 = 800;; "DOL" = {3.200 // 800} = 4,0</e>
+<p>Công ty bán cao hơn hòa vốn 50.000 chai, biên an toàn 25 %. Để có lợi nhuận sau thuế 960 triệu đồng cần (2.400 + 1.200) / 0,016 = 225.000 chai, vẫn trong công suất.</p>
+<h3>C.2. Hai đề xuất về giá</h3>
+<p>Phí sàn tính theo giá nên thay đổi cùng giá. Vì vậy phải tính lại CM, không dùng công thức rút gọn.</p>
+<table class="small"><tr><th></th><th class="n">Giảm giá 5 %</th><th class="n">Hiện nay</th><th class="n">Tăng giá 5 %</th></tr>
+<tr><td>Giá bán · phí sàn, nghìn đồng</td><td class="n">38 · 1,9</td><td class="n">40 · 2,0</td><td class="n">42 · 2,1</td></tr>
+<tr><td>CM mỗi chai, nghìn đồng</td><td class="n">14,1</td><td class="n">16,0</td><td class="n">17,9</td></tr>
+<tr><td>Sản lượng giữ nguyên lợi nhuận</td><td class="n">226.951</td><td class="n">200.000</td><td class="n">178.771</td></tr>
+<tr><td>Ngưỡng thay đổi sản lượng</td><td class="n">phải tăng 13,5 %</td><td class="n"></td><td class="n">được giảm 10,6 %</td></tr></table>
+<p>Giảm giá chỉ hợp lý nếu có căn cứ rằng sản lượng tăng hơn 13,5 %.</p>
+<h3>C.3. Đơn hàng khách sạn 30.000 chai</h3>
+<p>Khách trả 27 nghìn đồng mỗi chai, không qua sàn, cần nhãn riêng tốn 60 triệu đồng. Biến phí của đơn là 22 nghìn.</p>
+<e>"Còn công suất" = 30.000 * (27 - 22) - 60.000 = 90.000 "nghìn" = 90 "triệu đồng"</e>
+<p>Nếu máy hỏng làm công suất còn 220.000 chai, đơn hàng chiếm chỗ 10.000 chai bán thường: 90 − 10.000 × 16 nghìn = −70 triệu đồng. Quyết định đảo chiều dù giá đơn hàng không đổi.</p>
+<h3>C.4. Tiền trong kho và kênh giao định kỳ</h3>
+<ul><li><b>Tồn kho:</b> giá vốn mỗi ngày 22 nghìn × 200.000 / 30 = 146,7 triệu đồng, tồn kho 15 ngày. Giảm 4 ngày giải phóng 587 triệu đồng.</li>
+<li><b>Khách giao định kỳ:</b> mỗi tháng 5 chai, đóng góp 80 nghìn. CAC 240 nghìn, thu hồi trong 3,0 tháng. Rời bỏ 10 %/tháng cho LTV 800 nghìn, LTV/CAC 3,3. Rời bỏ 15 % thì LTV/CAC còn 2,2.</li></ul>
+<h3>C.5. Kịch bản bất lợi: sản lượng giảm 15 %</h3>
+<figure data-bars="Doanh thu=8.000/6.800;Biến phí=4.800/4.080;Số dư đảm phí=3.200/2.720;Định phí=2.400/2.400;EBIT=800/320" data-legend="Hiện nay/Giảm 15 %" data-unit="triệu đồng"><figcaption>Hình C.1. Định phí không giảm theo sản lượng nên EBIT giảm 60 %, đúng bằng DOL 4,0 × 15 %.</figcaption></figure>
+<div class="box"><b class="t">Quyết định đề xuất</b><ol><li>Không giảm giá 5 % khi chưa có thử nghiệm cho thấy sản lượng tăng trên 13,5 %.</li><li>Nhận đơn khách sạn khi công suất còn ít nhất 230.000 chai trong tháng giao hàng.</li><li>Giảm tồn kho 4 ngày trước khi vay thêm vốn lưu động.</li><li>Ưu tiên giữ chân khách định kỳ: rời bỏ 10 % là mức cần giữ để LTV/CAC trên 3.</li></ol></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Biên gộp · markup</td><td>Lãi gộp / giá bán · lãi gộp / giá vốn; biên = markup / (1 + markup)</td></tr>
+<tr><td>Giá theo biên mục tiêu</td><td>Giá vốn / (1 − biên)</td></tr>
+<tr><td>Hòa vốn, mục tiêu sau thuế</td><td><i>F</i> / CM · [<i>F</i> + LNST / (1 − <i>t</i>)] / CM; làm tròn lên</td></tr>
+<tr><td>Nhiều sản phẩm</td><td>CM bình quân theo cơ cấu sản lượng</td></tr>
+<tr><td>DOL</td><td>Tổng CM / EBIT, tại đúng mức doanh thu gốc</td></tr>
+<tr><td>Cấu trúc chi phí</td><td>CMR = ΔEBIT / ΔDoanh thu; <i>F</i> = CMR × doanh thu − EBIT</td></tr>
+<tr><td>Ngưỡng sản lượng khi đổi giá</td><td>CM cũ / CM mới − 1; rút gọn <i>d</i> / (CMR − <i>d</i>), <i>p</i> / (CMR + <i>p</i>)</td></tr>
+<tr><td>Đơn đặc biệt</td><td>Số lượng × (giá − biến phí) − chi phí riêng − CM hàng thường bị mất</td></tr>
+<tr><td>Tự làm hay thuê ngoài</td><td>Định phí tránh được / (giá thuê − biến phí tự làm)</td></tr>
+<tr><td>Nguồn lực giới hạn</td><td>Xếp theo CM / đơn vị nguồn lực</td></tr>
+<tr><td>Tiền giải phóng</td><td>Số ngày × giá vốn (hoặc doanh thu) / 365</td></tr>
+<tr><td>EOQ</td><td>(2<i>DS</i> / <i>H</i>)<sup>1/2</sup>; tổng chi phí = EOQ × <i>H</i></td></tr>
+<tr><td>Thu hồi CAC · LTV</td><td>CAC / đóng góp tháng · đóng góp tháng / tỷ lệ rời bỏ</td></tr>
+<tr><td>CLV</td><td><i>m</i> / (1 + <i>r</i> − <i>k</i>), khi năm đầu chắc chắn</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề. Thời gian gợi ý: 18 phút.</p>
+<ol class="small">
+<li>Cost is 84. Selling price for a 30 % gross margin: A. 109,2 · B. 120,0 · C. 114,0 · D. 126,0.</li>
+<li>Markup 50 %, sau đó giảm giá 20 %. Biên gộp trên giá bán: A. 30,0 % · B. 20,0 % · C. 16,7 % · D. 25,0 %.</li>
+<li>Giá 90, biến phí 54, hoa hồng 10 % giá bán (nghìn đồng), định phí 810 triệu. Hòa vốn: A. 30.000 · B. 22.500 · C. 9.000 · D. 15.000.</li>
+<li>Fixed costs 500 million, contribution 50 thousand per unit, tax 20 %. Units for an after-tax profit of 120 million: A. 12.400 · B. 10.000 · C. 12.880 · D. 13.000.</li>
+<li>Cơ cấu bán 4 X : 1 Y, CM lần lượt 30 và 80 nghìn, định phí 6.000 triệu. Tổng sản phẩm hòa vốn: A. 109.091 · B. 150.000 · C. 30.000 · D. 85.714.</li>
+<li>Revenue 1.000 then 1.100; EBIT 80 then 120; cost structure unchanged. EBIT if revenue then falls 10 %: A. 108 · B. 60 · C. 76 · D. 80.</li>
+<li>CMR 25 %, giảm giá 5 %, biến phí không đổi. Sản lượng phải tăng tối thiểu: A. 25,0 % · B. 20,0 % · C. 5,3 % · D. 5,0 %.</li>
+<li>Spare capacity exists. Order: 5.000 units at 70; variable cost 52, allocated overhead 25 (thousand); set-up 30 million. Profit changes by, million: A. −155 · B. +90 · C. −65 · D. +60.</li>
+<li>Tự làm biến phí 45, thuê ngoài 57 (nghìn đồng), định phí 900 triệu, tránh được 600 triệu. Tự làm rẻ hơn khi sản lượng trên: A. 75.000 · B. 50.000 · C. 25.000 · D. 10.526.</li>
+<li>CM and machine hours per unit: P 12 and 3 h, Q 10 and 2 h, R 18 and 6 h. Priority when hours are scarce: A. R, P, Q · B. P, Q, R · C. Q, P, R · D. Q, R, P.</li>
+<li>Doanh thu 2.190, giá vốn 1.460 tỷ đồng, năm 365 ngày. Giảm tồn kho từ 40 xuống 30 ngày giải phóng, tỷ đồng: A. 60 · B. 10 · C. 160 · D. 40.</li>
+<li>Monthly revenue per user 100, gross margin 60 %, churn 4 %, CAC 500. LTV/CAC: A. 3,0 · B. 5,0 · C. 2,5 · D. 0,2.</li></ol>
+<table class="small"><tr><th style="width:8%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>84 / 0,70</td></tr><tr><td>2</td><td>C</td><td>1,5 × 0,8 = 1,2; 0,2 / 1,2</td></tr>
+<tr><td>3</td><td>A</td><td>CM = 90 − 54 − 9 = 27; 810.000 / 27</td></tr><tr><td>4</td><td>D</td><td>(500 + 150) / 0,05</td></tr>
+<tr><td>5</td><td>B</td><td>CM bình quân (120 + 80) / 5 = 40</td></tr><tr><td>6</td><td>C</td><td>CMR 40 %; 120 − 110 × 40 %</td></tr>
+<tr><td>7</td><td>A</td><td>5 / (25 − 5)</td></tr><tr><td>8</td><td>D</td><td>5.000 × 18 nghìn = 90; trừ 30</td></tr>
+<tr><td>9</td><td>B</td><td>600.000 / 12</td></tr><tr><td>10</td><td>C</td><td>CM mỗi giờ: Q 5, P 4, R 3</td></tr>
+<tr><td>11</td><td>D</td><td>1.460 / 365 = 4; 10 × 4</td></tr><tr><td>12</td><td>A</td><td>60 / 4 % = 1.500; chia 500</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Toán kinh doanh|số dư đảm phí là trung tâm;Giá và biên|biên chia giá bán, markup chia giá vốn|giá = giá vốn / (1 − biên);Hòa vốn|F / CM, làm tròn lên|LNST chia (1 − t) trước;Đòn bẩy|DOL = CM / EBIT|CMR = ΔEBIT / ΔDoanh thu;Quyết định giá|CM cũ / CM mới − 1|không tối đa hóa doanh thu;Chi phí thích hợp|chỉ lấy khoản thay đổi|CM trên nguồn lực khan hiếm;Tiền và khách hàng|số ngày × giá vốn mỗi ngày|LTV = đóng góp / rời bỏ"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

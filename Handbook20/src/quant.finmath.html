@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Toán tài chính</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>body{font-size:11.2pt;line-height:1.4}.eq{margin:4pt 0;padding:3pt 8pt}math[display=block]{margin:5pt auto}math[display=block]:has(mfrac){margin:8pt auto}h3{margin:12pt 0 4pt}.fig{margin:6pt 0}td,th{padding:2pt 6pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}sup,sub{line-height:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · TƯ DUY ĐỊNH LƯỢNG</div>
+<h1>Toán tài chính</h1>
+<div class="en">FINANCIAL MATHEMATICS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách gom mọi bài lãi suất, dòng tiền đều, khoản vay, dự án và trái phiếu về một thao tác duy nhất: đặt dòng tiền lên trục thời gian rồi quy về cùng một thời điểm. Mỗi mục có công thức, cách tính nhanh, giới hạn của cách tính nhanh và bẫy thường gặp.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> lãi đơn và lãi kép, lãi suất hiệu dụng, niên kim, khoản vay trả góp, chi phí vay thực, NPV, IRR, trái phiếu, thời lượng.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi ví dụ, doanh nghiệp và số liệu do handbook tự đặt để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Đọc đề tiếng Anh và xác định đúng số kỳ, lãi suất mỗi kỳ, thời điểm trả đầu tiên.</li>
+<li>So sánh các phương án gửi tiền và vay tiền bằng lãi suất hiệu dụng, kể cả khi có phí và số dư bắt buộc.</li>
+<li>Tính khoản trả góp, phần lãi, phần gốc và dư nợ tại một kỳ bất kỳ mà không lập cả bảng.</li>
+<li>Chọn dự án khi NPV và IRR trái chiều, khi có nhiều IRR, khi tuổi thọ khác nhau.</li>
+<li>Ước tính thay đổi giá trái phiếu và thặng dư khi lãi suất thị trường thay đổi.</li></ol>
+<h4>Mục lục</h4>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Quy trình giải và bộ hệ số cần thuộc</a></li>
+<li class="c"><a href="#c2">Chương 2. Lãi suất và lợi suất</a></li>
+<li class="c"><a href="#c3">Chương 3. Giá trị hiện tại và dòng tiền đều</a></li>
+<li class="c"><a href="#c4">Chương 4. Khoản vay và chi phí thực của vốn</a></li>
+<li class="c"><a href="#c5">Chương 5. Quyết định đầu tư</a></li>
+<li class="c"><a href="#c6">Chương 6. Trái phiếu và rủi ro lãi suất</a></li>
+<li class="c"><a href="#cc">Master Case. An Khê đầu tư dây chuyền</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Quy trình giải và bộ hệ số cần thuộc</h2>
+<h3>1.1. Bốn bước cho mọi câu</h3>
+<figure data-flow="Vẽ trục|Ghi từng khoản tiền vào đúng kỳ > Đổi lãi suất|Lãi suất năm / số kỳ mỗi năm > Chọn công thức|Một khoản, dòng đều hay dòng lẻ > Kiểm tra|Dấu, đơn vị, khoảng hợp lý"><figcaption>Hình 1.1. Sai số kỳ và sai thời điểm trả đầu tiên gây lỗi nhiều hơn sai phép tính.</figcaption></figure>
+<h3>1.2. Từ khóa tiếng Anh quyết định công thức</h3>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Cách hiểu</th></tr>
+<tr><td>compounded monthly / quarterly</td><td>Lãi nhập gốc 12 / 4 lần mỗi năm; chia lãi suất, nhân số kỳ</td></tr>
+<tr><td>rolled over with principal and interest</td><td>Tái tục cả gốc và lãi, tức là lãi kép</td></tr>
+<tr><td>equal instalments, at the end of each month</td><td>Niên kim cuối kỳ</td></tr>
+<tr><td>first payment today / at signing / in advance</td><td>Niên kim đầu kỳ</td></tr>
+<tr><td>first payment at the end of year <i>k</i></td><td>Niên kim trả chậm; công thức cho giá trị tại năm <i>k</i> − 1</td></tr>
+<tr><td>indefinitely, forever, in perpetuity</td><td>Dòng tiền vĩnh viễn</td></tr>
+<tr><td>face value, par</td><td>Mệnh giá; khác số tiền thực nhận (PROCEEDS)</td></tr>
+<tr><td>effective annual rate / cost</td><td>Lãi suất hiệu dụng năm, có ghép lãi</td></tr>
+<tr><td>mutually exclusive</td><td>Loại trừ nhau, chọn NPV cao nhất</td></tr>
+<tr><td>basis point (bp)</td><td>0,01 điểm phần trăm; 75 bp = 0,0075</td></tr></table>
+<h3>1.3. Hệ số cần thuộc</h3>
+<e>a(r,n) = {1 - (1 + r)^{-n} // r}</e>
+<p class="vars"><i>a</i>(<i>r</i>, <i>n</i>): hệ số hiện giá niên kim cuối kỳ (ANNUITY FACTOR); <i>r</i>: lãi suất mỗi kỳ; <i>n</i>: số kỳ.</p>
+<table class="small"><tr><th rowspan="2"><i>r</i></th><th colspan="4">(1 + <i>r</i>)<sup><i>n</i></sup></th><th colspan="4"><i>a</i>(<i>r</i>, <i>n</i>)</th></tr>
+<tr><th class="n">n = 2</th><th class="n">n = 3</th><th class="n">n = 4</th><th class="n">n = 5</th><th class="n">n = 3</th><th class="n">n = 4</th><th class="n">n = 5</th><th class="n">n = 10</th></tr>
+<tr><td>6 %</td><td class="n">1,1236</td><td class="n">1,1910</td><td class="n">1,2625</td><td class="n">1,3382</td><td class="n">2,6730</td><td class="n">3,4651</td><td class="n">4,2124</td><td class="n">7,3601</td></tr>
+<tr><td>8 %</td><td class="n">1,1664</td><td class="n">1,2597</td><td class="n">1,3605</td><td class="n">1,4693</td><td class="n">2,5771</td><td class="n">3,3121</td><td class="n">3,9927</td><td class="n">6,7101</td></tr>
+<tr><td>9 %</td><td class="n">1,1881</td><td class="n">1,2950</td><td class="n">1,4116</td><td class="n">1,5386</td><td class="n">2,5313</td><td class="n">3,2397</td><td class="n">3,8897</td><td class="n">6,4177</td></tr>
+<tr><td>10 %</td><td class="n">1,2100</td><td class="n">1,3310</td><td class="n">1,4641</td><td class="n">1,6105</td><td class="n">2,4869</td><td class="n">3,1699</td><td class="n">3,7908</td><td class="n">6,1446</td></tr>
+<tr><td>12 %</td><td class="n">1,2544</td><td class="n">1,4049</td><td class="n">1,5735</td><td class="n">1,7623</td><td class="n">2,4018</td><td class="n">3,0373</td><td class="n">3,6048</td><td class="n">5,6502</td></tr></table>
+<div class="box"><b class="t">Tính nhanh lũy thừa khi lãi suất kỳ nhỏ</b>
+<e>(1 + x)^n ≈ 1 + n * x + {n * (n - 1) // 2} * x^2</e>
+<p>Với 1,006<sup>12</sup>: 1 + 0,072 + 66 × 0,000036 = 1,07438, số đúng 1,07442. Dùng tốt khi <i>n</i> × <i>x</i> không quá 0,15. Với 1,08<sup>10</sup>, cách này cho 2,088 trong khi số đúng là 2,159, nên phải bấm máy hoặc nhân dần.</p></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Lãi suất và lợi suất</h2>
+<h3>2.1. Lãi đơn và lãi kép</h3>
+<e>"FV"_"đơn" = P * (1 + n * r);; "FV"_"kép" = P * (1 + r)^n</e>
+<p>Phần chênh lệch chính là lãi sinh ra từ lãi. Với hai và ba năm, tính thẳng phần chênh mà không cần tính hai giá trị cuối:</p>
+<e>"Chênh 2 năm" = P * r^2;; "Chênh 3 năm" = P * r^2 * (3 + r)</e>
+<div class="ex"><b class="t">Ví dụ 2.1. Chênh lệch lãi</b><p>Gửi 400 triệu đồng, 3 năm, 6 %/năm.</p>
+<e>"Chênh lệch" = 400 * 0,0036 * 3,06 = 4,41 "triệu đồng"</e><p>Đối chiếu: lãi kép 76,41, lãi đơn 72,00.</p></div>
+<h3>2.2. Kỳ hạn ngắn tái tục so với kỳ hạn dài</h3>
+<p>Kỳ hạn <i>m</i> tháng tái tục cả gốc lãi được ghép lãi 12/<i>m</i> lần mỗi năm. Kỳ hạn 12 tháng không ghép. Đổi kỳ ngắn sang lãi suất hiệu dụng rồi mới so.</p>
+<e>"Tái tục 6 tháng" = (1 + {r // 2})^2 - 1 = r + {r^2 // 4}</e>
+<div class="ex"><b class="t">Ví dụ 2.2. Gửi 2 tỷ đồng trong một năm</b><p>Phương án A: 6 tháng, 5,4 %/năm, tái tục một lần. Phương án B: 12 tháng, 5,5 %/năm.</p>
+<e>"A" = 5,4"%" + {5,4"%" * 5,4"%" // 4} = 5,473"%";; "B" - "A" = 2.000 * (5,5"%" - 5,473"%") = 0,54 "triệu đồng"</e>
+<p>B lợi hơn. Ghép lãi chỉ bù được khoảng 0,07 điểm phần trăm, ít hơn mức chênh 0,1 điểm.</p></div>
+<p>Kỳ hạn 1 tháng, 4,8 %/năm, 300 triệu đồng, tái tục 12 lần: 300 × 1,004<sup>12</sup> = 314,72 triệu đồng. Nhân 4,8 % × 300 = 14,40 là bỏ sót phần lãi nhập gốc 0,32.</p>
+<h3>2.3. Lãi suất hiệu dụng (EAR – EFFECTIVE ANNUAL RATE)</h3>
+<e>"EAR" = (1 + {j // m})^m - 1</e>
+<p class="vars"><i>j</i>: lãi suất danh nghĩa năm; <i>m</i>: số lần ghép lãi mỗi năm.</p>
+<figure data-bars="Năm=0,00;Nửa năm=0,36;Quý=0,55;Tháng=0,68;Ngày=0,75" data-unit="EAR trừ lãi suất danh nghĩa 12 %, điểm phần trăm"><figcaption>Hình 2.1. Ghép lãi dày hơn làm EAR tăng nhưng mức tăng thêm nhỏ dần, EAR không vượt quá 12,75 %.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 2.3. Khoản vay nào rẻ nhất</b>
+<table class="small"><tr><th>Chào vay</th><th class="n">Danh nghĩa</th><th>Ghép lãi</th><th class="n">EAR</th></tr>
+<tr><td>X</td><td class="n">9,00 %</td><td>Tháng: 1,0075<sup>12</sup></td><td class="n"><b>9,38 %</b></td></tr>
+<tr><td>Y</td><td class="n">9,20 %</td><td>Quý: 1,023<sup>4</sup></td><td class="n">9,52 %</td></tr>
+<tr><td>Z</td><td class="n">9,45 %</td><td>Năm</td><td class="n">9,45 %</td></tr></table>
+<p>Người vay chọn X. Người gửi tiền thì chọn ngược lại: EAR cao nhất là Y.</p></div>
+<h3>2.4. Lãi đơn tương đương và thời gian nhân đôi</h3>
+<e>r_"đơn" = {(1 + r)^n - 1 // n};; "Số năm nhân đôi" ≈ {72 // r"(%)"}</e>
+<p>Gửi kép 7 % trong 4 năm: (1,3108 − 1) / 4 = 7,77 %. Lãi đơn phải trả ít nhất mức này thì số tiền cuối mới bằng nhau.</p>
+<table class="small"><tr><th>Lãi suất</th><th class="n">6 %</th><th class="n">8 %</th><th class="n">9 %</th><th class="n">10 %</th><th class="n">12 %</th></tr>
+<tr><td>Quy tắc 72</td><td class="n">12,00</td><td class="n">9,00</td><td class="n">8,00</td><td class="n">7,20</td><td class="n">6,00</td></tr>
+<tr><td>Chính xác, ln 2 / ln(1 + <i>r</i>)</td><td class="n">11,90</td><td class="n">9,01</td><td class="n">8,04</td><td class="n">7,27</td><td class="n">6,12</td></tr></table>
+<div class="box warn"><b class="t">Khi quy tắc 72 cho đáp án sai</b><p>Đề hỏi "sau bao nhiêu năm tròn thì số dư lần đầu <b>vượt</b> gấp đôi". Ở 8 %, 1,08<sup>9</sup> = 1,9990, chưa đủ, nên đáp án là 10 năm chứ không phải 9. Khi 72/<i>r</i> gần số nguyên, bắt buộc kiểm tra lại bằng lũy thừa.</p></div>
+<h3>2.5. Lợi suất thực sau thuế (REAL AFTER-TAX RETURN)</h3>
+<e>r_"thực" = {1 + r * (1 - t) // 1 + π} - 1</e>
+<p class="vars"><i>t</i>: thuế suất trên tiền lãi; <i>π</i>: lạm phát. Thứ tự bắt buộc: trừ thuế trước, khử lạm phát sau, vì thuế đánh trên lãi danh nghĩa.</p>
+<p>Lãi 8 %, thuế 10 %, lạm phát 4 %: 1,072 / 1,04 − 1 = 3,08 %. Phép trừ 7,2 % − 4 % = 3,2 % luôn cao hơn số đúng; đề ghi "exact" hoặc "Fisher" thì không được dùng.</p>
+<h3>2.6. Lợi suất nắm giữ (HPR – HOLDING PERIOD RETURN)</h3>
+<e>"HPR" = {"Giá bán" - "Giá mua" + "Thu nhập" // "Giá mua"}</e>
+<p>Mua 25.000 đồng, nhận cổ tức 1.000, bán 27.500: HPR = 3.500 / 25.000 = 14,0 %. Mẫu số là giá mua, không phải giá bán. HPR chưa quy về năm; giữ 18 tháng thì lợi suất năm là 1,14<sup>1/1,5</sup> − 1 = 9,1 %.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Giá trị hiện tại và dòng tiền đều</h2>
+<h3>3.1. Một khoản tiền</h3>
+<e>"PV" = {"FV" // (1 + j / m)^{m * n}}</e>
+<p>Cần 1.500 triệu đồng sau 4 năm, lãi 6 %/năm ghép nửa năm: mỗi kỳ 3 %, 8 kỳ, PV = 1.500 / 1,2668 = 1.184,1 triệu đồng. Chiết khấu 6 % trong 4 kỳ cho 1.188,1, cao hơn vì bỏ qua ghép lãi giữa năm.</p>
+<h3>3.2. Ba loại niên kim</h3>
+<figure><svg viewBox="0 0 680 172" width="97%"><g font-size="11" fill="#17302b">
+<g text-anchor="middle" fill="#506a64"><text x="165" y="14">0</text><text x="233" y="14">1</text><text x="301" y="14">2</text><text x="369" y="14">3</text><text x="437" y="14">4</text><text x="505" y="14">5</text><text x="573" y="14">6</text><text x="641" y="14">7</text></g>
+<g stroke="#8aa" stroke-width="1.3"><path d="M165 45H655M165 95H655M165 145H655"/><path stroke-dasharray="3 3" stroke="#c6d3dc" d="M165 20V160M233 20V160M301 20V160M369 20V160M437 20V160M505 20V160M573 20V160M641 20V160"/></g>
+<text x="4" y="42" font-weight="700" fill="#0f3f63">Cuối kỳ</text><text x="4" y="56" font-size="9.5">PV = 379,1</text>
+<text x="4" y="92" font-weight="700" fill="#0f3f63">Đầu kỳ</text><text x="4" y="106" font-size="9.5">PV = 379,1 × 1,1 = 417,0</text>
+<text x="4" y="142" font-weight="700" fill="#0f3f63">Trả chậm 2 năm</text><text x="4" y="156" font-size="9.5">PV = 379,1 / 1,21 = 313,3</text>
+<g fill="#1e5a86"><circle cx="233" cy="45" r="7"/><circle cx="301" cy="45" r="7"/><circle cx="369" cy="45" r="7"/><circle cx="437" cy="45" r="7"/><circle cx="505" cy="45" r="7"/></g>
+<g fill="#e3a54a"><circle cx="165" cy="95" r="7"/><circle cx="233" cy="95" r="7"/><circle cx="301" cy="95" r="7"/><circle cx="369" cy="95" r="7"/><circle cx="437" cy="95" r="7"/></g>
+<g fill="#7fa7c9"><circle cx="369" cy="145" r="7"/><circle cx="437" cy="145" r="7"/><circle cx="505" cy="145" r="7"/><circle cx="573" cy="145" r="7"/><circle cx="641" cy="145" r="7"/></g></g></svg>
+<figcaption>Hình 3.1. Cùng năm khoản 100, lãi suất 10 %. Chỉ thời điểm trả đầu tiên khác nhau.</figcaption></figure>
+<e>"PV"_"cuối kỳ" = C * a(r,n);; "PV"_"đầu kỳ" = C * a(r,n) * (1 + r);; "PV"_"trả chậm" = {C * a(r,n) // (1 + r)^{k - 1}}</e>
+<p class="vars"><i>C</i>: khoản tiền mỗi kỳ; <i>k</i>: năm nhận khoản đầu tiên, tính cuối năm.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Khoản đầu ở cuối năm 3 chỉ chiết khấu thêm <b>2</b> năm, vì hệ số niên kim đã lùi sẵn một kỳ.</li><li>Có thể viết niên kim đầu kỳ thành <i>C</i> + <i>C</i> × <i>a</i>(<i>r</i>, <i>n</i> − 1). Dạng này tiện nhất khi phải tìm lãi suất.</li></ul></div>
+<h3>3.3. Dòng tiền vĩnh viễn tăng trưởng đều (GROWING PERPETUITY)</h3>
+<e>V_0 = {C_1 // r - g}, r &gt; g</e>
+<p>Đề ghi "next year", "expected one year from now" cho <i>C</i><sub>1</sub>, dùng ngay. Đề ghi "just paid" cho <i>C</i><sub>0</sub>, phải nhân (1 + <i>g</i>). Cổ tức năm tới 1.200 đồng, <i>g</i> = 5 %, <i>r</i> = 11 %: giá trị 20.000 đồng.</p>
+<p>Khi chỉ lãi suất yêu cầu thay đổi, tỷ lệ thay đổi giá trị không phụ thuộc <i>C</i><sub>1</sub>:</p>
+<e>{V_"mới" // V_"cũ"} = {r_"cũ" - g // r_"mới" - g}</e>
+<figure data-bars="10 %=166,7;9 %=200,0;8 %=250,0;7 %=333,3;6 %=500,0" data-unit="Giá trị khi C₁ = 10 và g = 4 %"><figcaption>Hình 3.2. Lãi suất yêu cầu giảm đều 1 điểm nhưng giá trị tăng ngày càng nhanh khi <i>r</i> tiến gần <i>g</i>.</figcaption></figure>
+<p>Từ 10 % xuống 9 %, giá trị tăng 6/5 − 1 = 20 %. Từ 7 % xuống 6 %, tăng 3/2 − 1 = 50 %. Lấy 10/9 − 1 = 11,1 % là bỏ quên <i>g</i>.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Khoản vay và chi phí thực của vốn</h2>
+<h3>4.1. Khoản trả góp đều (EQUAL INSTALMENT)</h3>
+<e>"PMT" = {L // a(i,n)} = {L * i // 1 - (1 + i)^{-n}}</e>
+<p class="vars"><i>L</i>: số tiền vay; <i>i</i>: lãi suất mỗi kỳ trả; <i>n</i>: tổng số kỳ trả.</p>
+<div class="box"><b class="t">Ước lượng để loại đáp án</b>
+<e>"PMT" ≈ {L // n} + L * i * {n + 1 // 2 * n}</e>
+<p>Vay 300 triệu đồng, 36 tháng, 1 %/tháng: 8,33 + 1,54 = 9,87; số đúng 9,96. Ước lượng luôn thấp hơn số đúng, sai lệch lớn dần khi <i>n</i> × <i>i</i> tăng. Giới hạn chắc chắn: PMT nằm giữa <i>L</i>/<i>n</i> và <i>L</i>/<i>n</i> + <i>L</i> × <i>i</i>.</p></div>
+<h3>4.2. Tách lãi và gốc</h3>
+<p>Vay 200 triệu đồng, 10 %/năm, trả đều 4 năm. PMT = 200 / 3,1699 = 63,09.</p>
+<table class="small"><tr><th>Năm</th><th class="n">Dư nợ đầu năm</th><th class="n">Lãi = 10 % × dư nợ</th><th class="n">Gốc = 63,09 − lãi</th><th class="n">Dư nợ cuối năm</th></tr>
+<tr><td>1</td><td class="n">200,00</td><td class="n">20,00</td><td class="n">43,09</td><td class="n">156,91</td></tr>
+<tr><td>2</td><td class="n">156,91</td><td class="n">15,69</td><td class="n">47,40</td><td class="n">109,50</td></tr>
+<tr><td>3</td><td class="n">109,50</td><td class="n">10,95</td><td class="n">52,14</td><td class="n">57,36</td></tr>
+<tr><td>4</td><td class="n">57,36</td><td class="n">5,74</td><td class="n">57,36</td><td class="n">0,00</td></tr></table>
+<figure data-bars="Năm 1=20,0/43,1;Năm 2=15,7/47,4;Năm 3=11,0/52,1;Năm 4=5,7/57,4" data-legend="Lãi/Gốc" data-unit="triệu đồng"><figcaption>Hình 4.1. Tổng hai phần không đổi. Gốc mỗi kỳ bằng gốc kỳ trước nhân (1 + <i>i</i>).</figcaption></figure>
+<e>"Gốc"_k = ("PMT" - L * i) * (1 + i)^{k - 1};; "Lãi"_k = "PMT" - "Gốc"_k</e>
+<h3>4.3. Dư nợ còn lại (OUTSTANDING BALANCE)</h3>
+<e>"Dư nợ sau kỳ " k = "PMT" * a(i,n - k)</e>
+<p>Dư nợ là hiện giá của các khoản <b>chưa trả</b>. Sau kỳ 2: 63,09 × <i>a</i>(10 %, 2) = 63,09 × 1,7355 = 109,50. Lấy <i>L</i> × (<i>n</i> − <i>k</i>)/<i>n</i> = 100 là sai, vì các kỳ đầu trả gốc ít hơn.</p>
+<h3>4.4. Phí và số dư bắt buộc (COMPENSATING BALANCE)</h3>
+<e>"Chi phí thực" = {"Lãi + Phí" // "Mệnh giá" - "Phí trừ trước" - "Số dư bắt buộc"}</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Khoản vay một năm</b><p>Mệnh giá 5.000 triệu đồng, lãi 8 % trả cuối kỳ, phí 1,5 % trừ khi giải ngân, giữ 10 % trong tài khoản không lãi.</p>
+<e>"Chi phí thực" = {8 + 1,5 // 100 - 1,5 - 10} = {9,5 // 88,5} = 10,73"%"</e>
+<p>Làm trực tiếp bằng phần trăm của mệnh giá, không cần đổi ra tiền. Chỉ đúng cho khoản vay một kỳ; vay nhiều kỳ phải tìm IRR của dòng tiền thực nhận và thực trả.</p></div>
+<h3>4.5. Thương phiếu chiết khấu (COMMERCIAL PAPER)</h3>
+<p>Lãi suất chiết khấu tính trên mệnh giá và năm 360 ngày; chi phí hiệu dụng tính trên tiền thực nhận và năm 365 ngày.</p>
+<div class="ex"><b class="t">Ví dụ 4.2. Kỳ hạn 90 ngày</b><p>Mệnh giá 100 tỷ đồng, chiết khấu 6 %, phí 0,25 % mệnh giá trả khi phát hành.</p>
+<e>"Thực nhận" = 100 - 100 * 6"%" * {90 // 360} - 0,25 = 98,25;; "Chi phí một kỳ" = {100 // 98,25} - 1 = 1,781"%";; "EAR" = 1,01781^{365/90} - 1 = 7,42"%"</e>
+<p>Bỏ phí thì còn 6,32 %. Phí trả một lần nhưng lặp lại mỗi 90 ngày nên tác động lên chi phí năm lớn gấp hơn bốn lần mức phí.</p></div>
+<h3>4.6. Lãi suất ngầm định của hợp đồng thuê (IMPLIED LEASE RATE)</h3>
+<p>Tài sản giá 40, thuê 6 khoản 8 mỗi năm, khoản đầu trả khi ký. Trả ngay 8 nên bên thuê thực chất chỉ vay 32.</p>
+<e>32 = 8 * a(r,5);; a(r,5) = 4,000</e>
+<p>Tra bảng: <i>a</i>(8 %, 5) = 3,993, hơi thấp hơn 4,000, nên <i>r</i> hơi thấp hơn 8 %, bằng 7,93 %. Coi 6 khoản là trả cuối kỳ cho <i>a</i>(<i>r</i>, 6) = 5,0 và <i>r</i> chỉ 5,5 %, thấp hơn thực tế nhiều.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Quyết định đầu tư</h2>
+<h3>5.1. NPV và vốn lưu động</h3>
+<e>"NPV" = Σ_{t=1}^n {"CF"_t // (1 + r)^t} - I_0</e>
+<div class="ex"><b class="t">Ví dụ 5.1. Thu hồi vốn lưu động</b><p>Vốn 12 tỷ đồng, trong đó 1,5 tỷ vốn lưu động thu hồi cuối năm 4. Dòng tiền hoạt động 4,0; 4,5; 4,5; 3,0. Chi phí vốn 10 %.</p>
+<e>"NPV" = {4,0 // 1,1} + {4,5 // 1,1^2} + {4,5 // 1,1^3} + {3,0 + 1,5 // 1,1^4} - 12 = 1,81 "tỷ đồng"</e>
+<p>Quên 1,5 ở năm 4 thì NPV chỉ còn 0,79.</p></div>
+<h3>5.2. Hoàn vốn có chiết khấu (DISCOUNTED PAYBACK)</h3>
+<e>"DPP" = k + {"Phần vốn chưa thu hồi sau năm " k // "PV dòng tiền năm " k + 1}</e>
+<p>Vốn 800; dòng tiền 250, 350, 400, 300; chi phí vốn 10 %. Hiện giá: 227,3; 289,3; 300,5. Sau năm 2 còn thiếu 283,5. DPP = 2 + 283,5 / 300,5 = 2,94 năm. Hoàn vốn không chiết khấu là 2,50 năm. Tử số và mẫu số đều phải là hiện giá.</p>
+<h3>5.3. NPV và IRR trái chiều</h3>
+<p>Hai dự án loại trừ nhau, vốn 100. P thu 80 rồi 35, IRR 11,4 %. Q thu 0 rồi 123, IRR 10,9 %.</p>
+<figure data-bars="0 %=15,0/23,0;4 %=9,3/13,7;8 %=4,1/5,5;10 %=1,7/1,7;12 %=−0,7/−1,9" data-legend="Dự án P/Dự án Q" data-unit="NPV, tỷ đồng"><figcaption>Hình 5.1. Hai dự án có NPV bằng nhau ở 10 %. Dưới mức này Q hơn, trên mức này P hơn.</figcaption></figure>
+<p>Lãi suất giao điểm (CROSSOVER RATE) là IRR của dòng chênh lệch: Q − P = −80 ở năm 1, +88 ở năm 2, nên <i>r</i> = 88/80 − 1 = 10 %. Chi phí vốn 8 % thấp hơn 10 %, chọn Q dù IRR thấp hơn.</p>
+<h3>5.4. Nhiều IRR (MULTIPLE IRR)</h3>
+<p>Dòng tiền đổi dấu hai lần, ví dụ mỏ phải chi hoàn nguyên cuối đời, có thể có hai IRR. Dòng −100, +225, −126 có IRR 5 % và 20 %.</p>
+<figure data-bars="0 %=−1,00;3 %=−0,32;5 %=0,00;10 %=0,41;15 %=0,38;20 %=0,00;25 %=−0,64" data-unit="NPV, tỷ đồng"><figcaption>Hình 5.2. NPV chỉ dương trong khoảng giữa hai IRR.</figcaption></figure>
+<p>Chi phí vốn 3 % thấp hơn cả hai IRR nhưng NPV âm, phải loại. Quy tắc "IRR lớn hơn chi phí vốn thì nhận" chỉ dùng khi dòng tiền đổi dấu một lần, âm trước dương sau.</p>
+<h3>5.5. Chi phí tương đương hằng năm (EAC – EQUIVALENT ANNUAL COST)</h3>
+<e>"EAC" = {"Giá mua" // a(r,n)} + "Chi phí vận hành mỗi năm"</e>
+<table class="small"><tr><th>Lãi suất 10 %</th><th class="n">Giá mua</th><th class="n">Tuổi thọ</th><th class="n">Vận hành</th><th class="n">EAC</th></tr>
+<tr><td>Máy M</td><td class="n">500</td><td class="n">4 năm</td><td class="n">60</td><td class="n">500 / 3,1699 + 60 = 217,7</td></tr>
+<tr><td>Máy N</td><td class="n">800</td><td class="n">7 năm</td><td class="n">45</td><td class="n">800 / 4,8684 + 45 = <b>209,3</b></td></tr></table>
+<p>N rẻ hơn 8,4 triệu đồng mỗi năm. Điều kiện: máy được thay lặp lại mãi và hai máy làm cùng khối lượng việc. So tổng hiện giá của 4 năm với 7 năm là sai, vì N phục vụ lâu hơn.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Trái phiếu và rủi ro lãi suất</h2>
+<h3>6.1. Giá và lợi suất</h3>
+<e>P = F + F * (c - y) * a(y,n)</e>
+<p class="vars"><i>F</i>: mệnh giá; <i>c</i>: lãi suất coupon; <i>y</i>: lợi suất thị trường mỗi kỳ; <i>n</i>: số kỳ còn lại.</p>
+<p>Dạng này nhanh hơn chiết khấu từng coupon và cho ngay hướng: <i>y</i> &gt; <i>c</i> thì giá dưới mệnh giá (DISCOUNT), <i>y</i> &lt; <i>c</i> thì giá trên mệnh giá (PREMIUM).</p>
+<div class="ex"><b class="t">Ví dụ 6.1</b><p>Mệnh giá 100.000 đồng, coupon 7 %, 4 năm, lợi suất 8 %.</p><e>P = 100.000 - 100.000 * 1"%" * 3,3121 = 96.688 "đồng"</e></div>
+<figure data-bars="5 %=7,09;6 %=3,47;7 %=0,00;8 %=−3,31;9 %=−6,48" data-unit="Thay đổi giá so với mệnh giá, %"><figcaption>Hình 6.1. Trái phiếu coupon 7 %, 4 năm. Lợi suất giảm 2 điểm làm giá tăng 7,09 %, tăng 2 điểm chỉ làm giá giảm 6,48 %. Độ lệch này là độ lồi.</figcaption></figure>
+<h3>6.2. Định giá bằng lãi suất giao ngay (SPOT RATE)</h3>
+<p>Mỗi dòng tiền chiết khấu bằng lãi suất giao ngay của đúng kỳ hạn đó, không dùng trung bình. Lãi suất 1 năm 4 %, 2 năm 6 %, coupon 7 %:</p>
+<e>P = {7.000 // 1,04} + {107.000 // 1,06^2} = 6.731 + 95.230 = 101.960 "đồng"</e>
+<p>Lỗi thường gặp là chiết khấu năm 2 bằng 1,04 × 1,06. Lãi suất giao ngay 2 năm đã áp cho cả hai năm.</p>
+<h3>6.3. Thời lượng và độ lồi (DURATION, CONVEXITY)</h3>
+<e>{ΔP // P} ≈ -D * Δy + {1 // 2} * K * (Δy)^2</e>
+<p class="vars"><i>D</i>: thời lượng điều chỉnh (MODIFIED DURATION); <i>K</i>: độ lồi năm; Δ<i>y</i>: thay đổi lợi suất ở dạng số thập phân.</p>
+<table class="small"><tr><th><i>D</i> = 5,5; <i>K</i> = 40</th><th class="n">Phần thời lượng</th><th class="n">Phần độ lồi</th><th class="n">Tổng</th></tr>
+<tr><td>Lợi suất tăng 60 bp</td><td class="n">−3,30 %</td><td class="n">+0,07 %</td><td class="n">−3,23 %</td></tr>
+<tr><td>Lợi suất giảm 60 bp</td><td class="n">+3,30 %</td><td class="n">+0,07 %</td><td class="n">+3,37 %</td></tr></table>
+<p>Phần độ lồi luôn cộng với trái phiếu thường, dù lợi suất tăng hay giảm. Phương án nhiễu thường trừ phần này hoặc quên hệ số 1/2.</p>
+<h3>6.4. Chênh lệch thời lượng giữa tài sản và nghĩa vụ (DURATION GAP)</h3>
+<e>Δ"Thặng dư" ≈ -(A * D_A - L * D_L) * Δy</e>
+<div class="ex"><b class="t">Ví dụ 6.2. Quỹ có nghĩa vụ dài hạn</b><p>Tài sản 300 tỷ đồng, <i>D<sub>A</sub></i> = 5. Nghĩa vụ 260 tỷ đồng, <i>D<sub>L</sub></i> = 9. Lợi suất tăng 40 bp.</p>
+<e>Δ"Tài sản" = -300 * 5 * 0,004 = -6,00;; Δ"Nghĩa vụ" = -260 * 9 * 0,004 = -9,36;; Δ"Thặng dư" = -6,00 + 9,36 = +3,36 "tỷ đồng"</e></div>
+<p>Nghĩa vụ dài hơn tài sản: lợi suất <b>giảm</b> mới gây hại, dù giá trái phiếu đang nắm tăng. Ngân hàng cho vay dài, huy động ngắn thì ngược lại.</p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. An Khê đầu tư dây chuyền</h2>
+<p class="lead">Công ty Nội thất An Khê (giả định). Đơn vị: tỷ đồng, trừ khi ghi khác. Chi phí vốn 11 %.</p>
+<table class="small"><tr><th style="width:30%">Dữ kiện</th><th>Số liệu</th></tr>
+<tr><td>Tiền nhàn rỗi</td><td>3,0 trong một năm. Kỳ hạn 6 tháng 5,0 %, tái tục gốc lãi; kỳ hạn 12 tháng 5,1 %</td></tr>
+<tr><td>Dây chuyền</td><td>Máy 10,0 và vốn lưu động 1,0, thu hồi vốn lưu động cuối năm 5</td></tr>
+<tr><td>Dòng tiền hoạt động</td><td>2,6; 3,2; 3,6; 3,4; 3,0 từ năm 1 đến năm 5, sau thuế, trước lãi vay</td></tr>
+<tr><td>Khoản vay</td><td>6,0; 5 năm; 10 %/năm; trả đều cuối năm; phí thu xếp 1 % trừ khi giải ngân</td></tr>
+<tr><td>Chào thuê</td><td>5 khoản 2,5 mỗi năm, khoản đầu trả khi ký, thay cho việc mua máy 10,0</td></tr></table>
+<h3>C.1. Tiền nhàn rỗi</h3>
+<p>Tái tục 6 tháng: 0,05 + 0,05² / 4 = 5,0625 %. Kỳ hạn 12 tháng 5,1 % cao hơn, lợi thêm 3.000 × 0,0375 % = 1,1 triệu đồng. Chênh lệch không đáng kể, nên yếu tố quyết định là khả năng cần tiền giữa kỳ để đặt cọc máy.</p>
+<h3>C.2. Dự án có tạo giá trị</h3>
+<table class="small"><tr><th>Năm</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr>
+<tr><td>Dòng tiền</td><td class="n">−11,0</td><td class="n">2,6</td><td class="n">3,2</td><td class="n">3,6</td><td class="n">3,4</td><td class="n">3,0 + 1,0</td></tr>
+<tr><td>Hiện giá, 11 %</td><td class="n">−11,00</td><td class="n">2,34</td><td class="n">2,60</td><td class="n">2,63</td><td class="n">2,24</td><td class="n">2,37</td></tr>
+<tr><td>Lũy kế</td><td class="n">−11,00</td><td class="n">−8,66</td><td class="n">−6,06</td><td class="n">−3,43</td><td class="n">−1,19</td><td class="n">1,19</td></tr></table>
+<p>NPV = 1,19. IRR = 14,9 %. Hoàn vốn có chiết khấu 4 + 1,19 / 2,37 = 4,50 năm, nghĩa là gần như toàn bộ giá trị nằm ở năm cuối.</p>
+<h3>C.3. Khoản vay</h3>
+<table class="small"><tr><th>Năm</th><th class="n">Lãi</th><th class="n">Gốc</th><th class="n">Dư nợ cuối năm</th><th class="n">Dòng tiền / khoản trả</th></tr>
+<tr><td>1</td><td class="n">0,600</td><td class="n">0,983</td><td class="n">5,017</td><td class="n">1,64</td></tr>
+<tr><td>2</td><td class="n">0,502</td><td class="n">1,081</td><td class="n">3,936</td><td class="n">2,02</td></tr>
+<tr><td>3</td><td class="n">0,394</td><td class="n">1,189</td><td class="n">2,747</td><td class="n">2,27</td></tr>
+<tr><td>4</td><td class="n">0,275</td><td class="n">1,308</td><td class="n">1,439</td><td class="n">2,15</td></tr>
+<tr><td>5</td><td class="n">0,144</td><td class="n">1,439</td><td class="n">0,000</td><td class="n">1,90</td></tr></table>
+<p>PMT = 6,0 / 3,7908 = 1,583. Phí 1 % làm số thực nhận còn 5,94; giải 5,94 = 1,583 × <i>a</i>(<i>r</i>, 5) cho <i>r</i> = 10,40 %. Phí 1 % phân bổ trong 5 năm chỉ làm chi phí tăng 0,4 điểm, vì khoản vay được giữ lâu.</p>
+<h3>C.4. Vay mua hay thuê</h3>
+<e>10,0 - 2,5 = 7,5 = 2,5 * a(r,4);; a(r,4) = 3,000;; r = 12,6"%"</e>
+<p>Lãi suất ngầm định 12,6 % cao hơn chi phí vay 10,4 %. Vay mua rẻ hơn, chưa kể máy thuộc sở hữu của An Khê sau năm 5.</p>
+<h3>C.5. Kịch bản bất lợi</h3>
+<figure data-bars="Cơ sở=1,19;Giảm 5 %=0,61;Giảm 10 %=0,03;Giảm 15 %=−0,55;Giảm 20 %=−1,13" data-unit="NPV, tỷ đồng"><figcaption>Hình C.1. NPV khi dòng tiền hoạt động của mọi năm giảm cùng tỷ lệ.</figcaption></figure>
+<e>"Mức giảm hòa vốn" = {"NPV" // "PV dòng tiền hoạt động"} = {1,19 // 11,59} = 10,2"%"</e>
+<p>NPV cũng giảm về 0,56 khi chi phí vốn lên 13 %. Dự án nhạy với doanh thu hơn với lãi suất. Khả năng trả nợ vẫn an toàn: dòng tiền năm 1 giảm 20 % còn 2,08, gấp 1,31 lần khoản trả.</p>
+<div class="box"><b class="t">Đề xuất</b><ol><li>Vay 6,0 mua máy, không thuê.</li><li>Đầu tư nếu có hợp đồng bán hàng bảo đảm ít nhất 90 % dòng tiền dự kiến, vì vùng an toàn chỉ 10,2 %.</li><li>Đàm phán phí thu xếp trước lãi suất chỉ khi dự định trả nợ sớm: phí chia cho thời gian vay càng ngắn thì chi phí thực càng cao.</li></ol></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức và lưu ý</th></tr>
+<tr><td>Lãi kép · chênh so với lãi đơn</td><td>P(1 + r)<sup>n</sup> · 2 năm: Pr² · 3 năm: Pr²(3 + r)</td></tr>
+<tr><td>EAR · tái tục 6 tháng</td><td>(1 + j/m)<sup>m</sup> − 1 · r + r²/4</td></tr>
+<tr><td>Lãi đơn tương đương</td><td>[(1 + r)<sup>n</sup> − 1] / n</td></tr>
+<tr><td>Nhân đôi vốn</td><td>72 / r; kiểm tra lũy thừa khi gần số nguyên</td></tr>
+<tr><td>Lợi suất thực sau thuế</td><td>[1 + r(1 − t)] / (1 + π) − 1</td></tr>
+<tr><td>HPR</td><td>(Giá bán − Giá mua + Thu nhập) / Giá mua</td></tr>
+<tr><td>Hệ số niên kim</td><td>a(r, n) = [1 − (1 + r)<sup>−n</sup>] / r</td></tr>
+<tr><td>Đầu kỳ · trả chậm</td><td>× (1 + r) · chia (1 + r)<sup>k−1</sup> với khoản đầu ở cuối năm k</td></tr>
+<tr><td>Vĩnh viễn tăng trưởng</td><td>C<sub>1</sub> / (r − g), r &gt; g · tỷ lệ đổi (r<sub>cũ</sub> − g) / (r<sub>mới</sub> − g)</td></tr>
+<tr><td>Trả góp · dư nợ</td><td>L / a(i, n) · PMT × a(i, n − k)</td></tr>
+<tr><td>Gốc kỳ k</td><td>(PMT − L × i)(1 + i)<sup>k−1</sup></td></tr>
+<tr><td>Chi phí vay một kỳ</td><td>(Lãi + Phí) / (Mệnh giá − Phí − Số dư bắt buộc)</td></tr>
+<tr><td>Thương phiếu</td><td>Thực nhận = F − F × d × ngày/360 − phí; EAR = (F / Thực nhận)<sup>365/ngày</sup> − 1</td></tr>
+<tr><td>Thuê trả đầu kỳ</td><td>Giá − C = C × a(r, n − 1), giải r</td></tr>
+<tr><td>NPV · DPP · EAC</td><td>ΣCF/(1 + r)<sup>t</sup> − I · k + thiếu / PV năm k + 1 · Giá / a(r, n) + vận hành</td></tr>
+<tr><td>Giá trái phiếu</td><td>F + F(c − y) × a(y, n)</td></tr>
+<tr><td>Thời lượng, độ lồi</td><td>−D × Δy + ½ × K × (Δy)²</td></tr>
+<tr><td>Thặng dư</td><td>−(A × D<sub>A</sub> − L × D<sub>L</sub>) × Δy</td></tr></table>
+<h3>D.2. Luyện đề 12 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề. Thời gian gợi ý 14 phút.</p>
+<ol class="small">
+<li>VND 250 million is deposited for 3 years at 8 % a year. Compound interest exceeds simple interest by (VND million): A. 1,60 · B. 4,80 · C. 4,93 · D. 64,93.</li>
+<li>Cheapest loan for the borrower: A. 10,2 % monthly · B. 10,4 % semi-annually · C. 10,65 % annually · D. A and B are equal.</li>
+<li>Vay 240 triệu đồng, 24 tháng, 12 %/năm ghép tháng, trả đều cuối tháng. Mỗi tháng (triệu đồng): A. 10,00 · B. 10,71 · C. 11,30 · D. 12,40.</li>
+<li>Four annual payments of 50, the first at the end of year 4, discount rate 9 %. Value today: A. 114,8 · B. 125,1 · C. 136,3 · D. 162,0.</li>
+<li>Growing perpetuity, <i>g</i> = 5 %. Required return falls from 11 % to 10 %. Value rises by: A. 9,1 % · B. 10,0 % · C. 16,7 % · D. 20,0 %.</li>
+<li>Lãi 9 %, thuế 20 % trên lãi, lạm phát 4 %. Lợi suất thực sau thuế theo Fisher: A. 3,08 % · B. 3,20 % · C. 4,81 % · D. 5,00 %.</li>
+<li>One-year loan, 10 % interest at maturity, 2 % fee deducted upfront, 8 % compensating balance. Effective cost: A. 12,00 % · B. 12,24 % · C. 13,33 % · D. 10,00 %.</li>
+<li>Trái phiếu 3 năm, mệnh giá 100.000 đồng, coupon 6 %, lợi suất 7 %. Giá: A. 97.000 · B. 97.376 · C. 98.131 · D. 102.723.</li>
+<li>Modified duration 7, convexity 60. Yield falls 100 bp. Price change: A. +6,70 % · B. +7,00 % · C. +7,30 % · D. +7,60 %.</li>
+<li>Loại trừ nhau, chi phí vốn 11 %. X: NPV 5,2, IRR 18 %. Y: NPV 6,9, IRR 15 %. Chọn: A. X · B. Y · C. Cả hai · D. Không dự án nào.</li>
+<li>Khoản vay trả đều hằng năm, lãi 10 %. Gốc trong kỳ 1 là 20. Gốc trong kỳ 3: A. 20,0 · B. 22,0 · C. 24,2 · D. 26,6.</li>
+<li>Machine price 30. Lease: five annual payments of 7, first at signing. Implied rate is closest to: A. 4,1 % · B. 5,4 % · C. 8,4 % · D. 16,7 %.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>250 × 0,0064 × 3,08 = 4,93</td></tr>
+<tr><td>2</td><td>C</td><td>EAR lần lượt 10,69 %; 10,67 %; 10,65 %</td></tr>
+<tr><td>3</td><td>C</td><td>240 / a(1 %, 24) = 240 / 21,243 = 11,30</td></tr>
+<tr><td>4</td><td>B</td><td>50 × 3,2397 / 1,09³ = 125,1; lùi 3 năm, không phải 4</td></tr>
+<tr><td>5</td><td>D</td><td>6/5 − 1</td></tr>
+<tr><td>6</td><td>A</td><td>1,072 / 1,04 − 1</td></tr>
+<tr><td>7</td><td>C</td><td>12 / 90</td></tr>
+<tr><td>8</td><td>B</td><td>100.000 − 1.000 × 2,6243</td></tr>
+<tr><td>9</td><td>C</td><td>7,00 % + 0,5 × 60 × 0,0001 = 7,30 %</td></tr>
+<tr><td>10</td><td>B</td><td>Loại trừ nhau: NPV lớn hơn</td></tr>
+<tr><td>11</td><td>C</td><td>20 × 1,1²</td></tr>
+<tr><td>12</td><td>C</td><td>23 = 7 × a(r, 4), a = 3,286; a(8 %, 4) = 3,312 nên r hơi trên 8 %</td></tr></table>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Toán tài chính|trục thời gian · lãi suất kỳ;Lãi suất|EAR để so sánh|trừ thuế trước, lạm phát sau;Dòng tiền đều|cuối kỳ, đầu kỳ, trả chậm|vĩnh viễn: r lớn hơn g;Khoản vay|dư nợ = PV khoản chưa trả|gốc tăng theo (1 + i);Chi phí thực|chia cho tiền dùng được|thuê đầu kỳ: trừ khoản đầu;Dự án|loại trừ nhau: NPV|khác tuổi thọ: EAC;Trái phiếu|lợi suất tăng, giá giảm|độ lồi luôn cộng"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc: ngoac cung chieu cao voi noi dung, dau am mot ngoi */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('math mo').forEach(m=>{const n=m.nextElementSibling;if(tx(m)==='\u221A'&&n){const s=mk('msqrt');m.replaceWith(s);s.append(n)}});
+document.querySelectorAll('msup,msub,msubsup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;
+ const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}else if(/^ms/.test(p.localName)&&tx(p.firstElementChild)===')')d++;L.unshift(p);p=p.previousElementSibling}
+ L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){if(p.localName==='mo'&&tx(p)==='(')d++;if(p.localName==='mo'&&tx(p)===')'&&--d===0)break;if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(tx(m)==='\u0394')m.setAttribute('mathvariant','normal')});
+document.querySelectorAll('#cd ol.small>li').forEach(l=>{const m=/^([\s\S]*?)\s*A\. ([\s\S]*?) \u00B7 B\. ([\s\S]*?) \u00B7 C\. ([\s\S]*?) \u00B7 D\. ([\s\S]*?)\.?\s*$/.exec(l.innerHTML);if(!m)return;
+ const o=m.slice(2),k=Math.max(...o.map(x=>x.replace(/<[^>]+>/g,'').length));l.style.breakInside='avoid';
+ l.innerHTML=m[1]+'<div style="display:grid;grid-template-columns:repeat('+(k<20?4:k<46?2:1)+',1fr);column-gap:8pt">'+o.map((x,i)=>'<span>'+'ABCD'[i]+'. '+x+'</span>').join('')+'</div>'});
+})();
+</script></body></html>
