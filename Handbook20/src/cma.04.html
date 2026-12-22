@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Phân tích và dự báo</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-bars] svg{width:70%}th,td{padding:1.7pt 5pt}p{orphans:2;widows:2}body{font-size:10.9pt;line-height:1.33}h2{font-size:17pt;margin-bottom:7pt}h3{margin:9pt 0 3pt;font-size:13pt}h4{margin:7pt 0 2pt}p{margin:3pt 0}li{margin:1pt 0}table{margin:4pt 0 5pt}table.small{font-size:9.8pt;line-height:1.27}.fig figcaption{font-size:9.3pt}figure.fig{margin:6pt 0}.run h2{margin-top:14pt}.box,.ex{margin:6pt 0;padding:4pt 8pt}.ex b.t{break-after:avoid}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24pt;padding:2pt 8pt;margin:4pt 0}.eq math[display=block]{margin:3pt 0;width:auto}table.ans{break-inside:auto!important}sup,sub{line-height:0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CMA / FP&amp;A</div>
+<h1>Phân tích và dự báo</h1>
+<div class="en">ANALYSIS AND PROJECTIONS</div>
+<p style="margin-top:18pt;max-width:122mm">Ngân sách biến giả định hoạt động thành sản lượng, chi phí và tiền. Phân tích chênh lệch chỉ ra giả định nào không xảy ra. Dự báo thay giả định cũ bằng ước tính mới và đo sai số của chính nó. Sách nối ba việc này thành một chu trình, từ yếu tố chi phối đến quyết định trong kỳ.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> ngân sách hoạt động, ngân sách tiền, ngân sách linh hoạt, chênh lệch nguyên liệu, nhân công, sản xuất chung, phương pháp dự báo, hồi quy, thước đo sai số, dự báo cuốn chiếu; Master Case.</p>
+<p><b>Ví dụ:</b> mọi số liệu do handbook tự đặt để học. Công ty Cổ phần Đồ uống Mộc Lam và các doanh nghiệp khác trong sách là hư cấu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Lập chuỗi ngân sách từ sản lượng bán đến sản xuất, mua hàng, chi phí và tiền, có phép kiểm tra tồn kho và công nợ.</li>
+<li>Tách biến động lợi nhuận thành phần do quy mô và phần do thực hiện bằng ngân sách linh hoạt.</li>
+<li>Tính đủ các chênh lệch chuẩn của nguyên liệu, nhân công, sản xuất chung và chỉ ra người có thể giải trình.</li>
+<li>Chọn phương pháp dự báo theo dạng dữ liệu, đọc kết quả hồi quy và nhận ra khi mô hình không dùng được.</li>
+<li>Đo độ chính xác và thiên lệch, kiểm định theo mốc thời gian, đánh giá điều chỉnh của chuyên gia.</li>
+<li>Viết khuyến nghị ngân sách có ngưỡng kích hoạt và điều kiện đảo chiều.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Vị trí trong đề thi và lựa chọn kiểu ngân sách</a><ol><li>1.1. Bản đồ đề thi · 1.2. Kiểu ngân sách · 1.3. Hành vi · 1.4. Từ khóa tiếng Anh</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Ngân sách hoạt động và ngân sách tiền</a><ol><li>2.1. Yếu tố chi phối · 2.2. Sản xuất và mua hàng · 2.3. Nhân công, sản xuất chung, giá vốn · 2.4. Tiền</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Ngân sách linh hoạt và chênh lệch doanh thu</a><ol><li>3.1. Hai tầng chênh lệch · 3.2. Lượng, cơ cấu, thị trường</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Chênh lệch so với chi phí chuẩn</a><ol><li>4.1. Quy ước · 4.2. Nguyên liệu · 4.3. Nhân công · 4.4. Sản xuất chung · 4.5. Giải trình và điều tra</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Phương pháp dự báo</a><ol><li>5.1. Chọn theo dạng dữ liệu · 5.2. San bằng và xu hướng · 5.3. Mùa vụ · 5.4. Đường cong học tập · 5.5. Giá trị kỳ vọng</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Hồi quy trong lập ngân sách chi phí</a></li>
+<li class="c"><a href="#c7">Chương 7. Đo sai số và dự báo cuốn chiếu</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam và ngân sách năm 2027</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Vị trí trong đề thi và lựa chọn kiểu ngân sách</h2>
+<h3>1.1. Bản đồ đề thi</h3>
+<table class="small"><tr><th style="width:23%">Kỳ thi</th><th>Phần liên quan và tỷ trọng</th><th>Nội dung ứng với sách này</th></tr>
+<tr><td>CMA Phần 1, mục B</td><td>Lập kế hoạch, ngân sách và dự báo, 20 %, mức C</td><td>Kiểu ngân sách, hồi quy, đường cong học tập, giá trị kỳ vọng, ngân sách tổng thể, báo cáo dự phóng (Chương 1, 2, 5, 6)</td></tr>
+<tr><td>CMA Phần 1, mục C</td><td>Quản trị hiệu quả, 20 %, mức C</td><td>Ngân sách linh hoạt, quản trị theo ngoại lệ, chênh lệch chuẩn (Chương 3, 4)</td></tr>
+<tr><td>CMA Phần 1, mục F</td><td>Công nghệ và phân tích dữ liệu, 15 %, mức C</td><td>Cách kiểm định mô hình dự báo (Chương 6, 7)</td></tr>
+<tr><td>FPAC Phần II, mục A</td><td>Phân tích và dự phóng, 40–50 % của Phần II</td><td>Dự phóng doanh thu, chi phí, nhân sự, báo cáo tài chính; phân tích chênh lệch (toàn sách)</td></tr></table>
+<p><b>Dạng bài.</b> Mức C cho phép hỏi đến tổng hợp và đánh giá. Đề cương CMA hiệu lực từ 01/9/2024 mô tả mỗi phần thi 4 giờ gồm 100 câu trắc nghiệm và 2 câu tự luận. Từ kỳ tháng 9–10/2026, bài thi tiếng Anh thay câu tự luận bằng câu hỏi tình huống (CASE-BASED QUESTIONS); Trung Quốc, Đài Loan và Nhật Bản vẫn dùng bài luận. FPAC Phần II có 55 câu, làm trong 245 phút.</p>
+<span class="src">Nguồn: IMA, Content Specification Outlines 2024, tr. 2, 5–9; AFP, FPAC Specifications và Testing time; Gleim, CMA Exam Changes. Truy cập 22/12/2026.</span>
+<h3>1.2. Chọn kiểu ngân sách</h3>
+<table class="small"><tr><th style="width:27%">Kiểu ngân sách</th><th>Dùng khi</th><th>Rủi ro chính</th></tr>
+<tr><td>Tăng thêm (INCREMENTAL)</td><td>Hoạt động ổn định, chi phí nhỏ, cần làm nhanh</td><td>Giữ lại chi tiêu kém hiệu quả của năm trước</td></tr>
+<tr><td>Từ số không (ZERO-BASED)</td><td>Chi phí tùy ý lớn: tiếp thị, tư vấn, hành chính</td><td>Tốn thời gian; nên luân phiên bộ phận theo năm</td></tr>
+<tr><td>Theo hoạt động (ACTIVITY-BASED)</td><td>Chi phí chung lớn, sản phẩm dùng nguồn lực khác nhau</td><td>Cần đơn giá hoạt động đáng tin cậy</td></tr>
+<tr><td>Theo dự án (PROJECT)</td><td>Công việc có điểm đầu và điểm cuối, kéo dài qua nhiều năm</td><td>Bỏ sót chi phí vận hành sau khi bàn giao</td></tr>
+<tr><td>Linh hoạt (FLEXIBLE)</td><td>Đánh giá thực hiện khi sản lượng khác kế hoạch</td><td>Coi mọi chi phí hỗn hợp là biến phí</td></tr>
+<tr><td>Cuốn chiếu (ROLLING)</td><td>Môi trường thay đổi nhanh; luôn nhìn trước 4–6 quý</td><td>Mệt mỏi quy trình, cập nhật hình thức</td></tr></table>
+<p>Các kiểu trên không loại trừ nhau. Một nhà máy có thể lập ngân sách năm theo hoạt động, đánh giá bằng ngân sách linh hoạt và quản lý tiền bằng dự báo cuốn chiếu.</p>
+<h3>1.3. Hành vi trong lập ngân sách</h3>
+<p><b>Khoảng đệm ngân sách (BUDGETARY SLACK)</b> xuất hiện khi người lập ngân sách đồng thời được thưởng theo ngân sách: doanh thu báo thấp, chi phí báo cao. Lập từ trên xuống tránh được khoảng đệm nhưng thiếu thông tin hiện trường. Lập có tham gia (PARTICIPATIVE) cho giả định tốt hơn nhưng cần phản biện độc lập.</p>
+<table class="small"><tr><th style="width:30%">Con số</th><th>Câu hỏi được trả lời</th><th>Người chịu trách nhiệm</th></tr>
+<tr><td>Mục tiêu (TARGET)</td><td>Muốn đạt mức nào</td><td>Ban điều hành</td></tr>
+<tr><td>Ngân sách (BUDGET)</td><td>Nguồn lực được duyệt và cam kết kèm theo</td><td>Chủ ngân sách từng bộ phận</td></tr>
+<tr><td>Dự báo (FORECAST)</td><td>Khả năng xảy ra cao nhất theo thông tin hiện có</td><td>FP&amp;A cùng chủ ngân sách</td></tr></table>
+<p>Ghép ba con số thành một làm dự báo mất giá trị cảnh báo. Khi dự báo tháng nào cũng đúng bằng ngân sách, thông tin xấu chỉ xuất hiện ở tháng cuối. Bộ Tài chính Anh coi việc dự báo giữa năm (tháng thứ 6) lệch quá 1 % so với số quyết toán là một dấu hiệu dự báo kém của bộ, ngành.</p>
+<h3>1.4. Từ khóa tiếng Anh</h3>
+<table class="small"><tr><th style="width:42%">Cụm từ trong đề</th><th>Cách hiểu</th></tr>
+<tr><td>static / master budget · flexed to actual volume</td><td>Ngân sách tĩnh theo lượng kế hoạch · đã điều chỉnh về lượng thực tế</td></tr>
+<tr><td>standard allowed for actual output</td><td>Định mức cho sản lượng <b>thực tế</b>, không phải sản lượng kế hoạch</td></tr>
+<tr><td>price variance isolated at time of purchase</td><td>Chênh lệch giá tính trên lượng <b>mua</b></td></tr>
+<tr><td>denominator activity, normal capacity</td><td>Mức hoạt động làm mẫu số của đơn giá định phí sản xuất chung</td></tr>
+<tr><td>applied overhead · over-/underapplied</td><td>Chi phí chung đã phân bổ · phân bổ thừa, thiếu</td></tr>
+<tr><td>collected in the month following sale</td><td>Thu ở tháng sau tháng bán, tách theo lứa</td></tr>
+<tr><td>minimum cash balance, line of credit</td><td>Số dư sàn; vay khi số dư trước tài trợ thấp hơn sàn</td></tr>
+<tr><td>cumulative average time per unit</td><td>Thời gian bình quân <b>lũy kế</b> trong đường cong học tập</td></tr>
+<tr><td>forecast bias · forecast horizon</td><td>Thiên lệch dự báo · chân trời dự báo</td></tr></table>
+<span class="src">Nguồn tham khảo: HM Treasury, Budget Holder Forecasting Handbook (2023); Managerial Accounting, Saylor Foundation, tr. 543–547.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Ngân sách hoạt động và ngân sách tiền</h2>
+<figure data-flow="1. Bán hàng|lượng × giá, giới hạn cung > 2. Sản xuất|bán + tồn cuối − tồn đầu > 3. Nguồn lực|nguyên liệu, giờ công, sản xuất chung > 4. Kết quả|giá vốn, bán hàng, quản lý > 5. Tiền|thu, chi, đầu tư, vay trả"><figcaption>Hình 2.1. Ngân sách tổng thể (MASTER BUDGET). Bước 3 vượt công suất thì quay lại sửa bước 1 hoặc bước 2.</figcaption></figure>
+<h3>2.1. Dự phóng doanh thu theo yếu tố chi phối (DRIVER)</h3>
+<e>"Lượng bán" = "min"("Cầu", "Năng lực cung ứng")</e>
+<div class="ex"><b class="t">Ví dụ 2.1. Chuỗi cửa hàng, một quý 90 ngày</b>
+<p>40 cửa hàng cũ, mỗi ngày 120 lượt khách, tỷ lệ mua 25 %, giá trị đơn 80.000 đồng. Sáu cửa hàng mở đầu quý, ba tháng đầu đạt 40 %, 60 % và 80 % doanh thu của cửa hàng cũ.</p>
+<e>"Cửa hàng cũ" = 40 * 90 * 120 * 25"%" * 80.000 = 8,64 "tỷ đồng";; "Cửa hàng mới" = 6 * 60"%" = 3,6 "cửa hàng quy đổi";; "Tổng" = 8,64 * {43,6 // 40} = 9,42 "tỷ đồng"</e></div>
+<div class="box warn"><b class="t">Bẫy</b><ul><li>Cộng thêm tốc độ tăng trưởng toàn chuỗi sau khi đã đưa cửa hàng mới, lượt khách và giá vào từng yếu tố là tính tăng trưởng hai lần.</li>
+<li>Doanh số quá khứ đã bị chặn bởi hết hàng nên thấp hơn cầu. Dự báo từ số này sẽ lặp lại việc thiếu hàng.</li></ul></div>
+<h3>2.2. Ngân sách sản xuất và mua nguyên liệu</h3>
+<e>"Sản xuất" = "Bán" + "Tồn thành phẩm cuối" - "Tồn thành phẩm đầu";; "Mua" = "Sản xuất" * "Định mức" + "Tồn nguyên liệu cuối" - "Tồn nguyên liệu đầu"</e>
+<div class="ex"><b class="t">Ví dụ 2.2. Bốn quý có tồn kho mục tiêu</b>
+<p>Tồn thành phẩm cuối quý bằng 20 % lượng bán quý sau, đầu năm có 2.000 chiếc, quý I năm sau bán 10.500. Mỗi chiếc cần 2,5 kg; tồn nguyên liệu cuối quý bằng 10 % nhu cầu quý sau, đầu năm có 2.600 kg; nhu cầu quý I năm sau là 27.000 kg. Giá 40 nghìn đồng/kg.</p>
+<table class="small"><tr><th>Chỉ tiêu</th><th class="n">Quý I</th><th class="n">Quý II</th><th class="n">Quý III</th><th class="n">Quý IV</th><th class="n">Cả năm</th></tr>
+<tr><td>Lượng bán, chiếc</td><td class="n">10.000</td><td class="n">12.000</td><td class="n">15.000</td><td class="n">11.000</td><td class="n">48.000</td></tr>
+<tr><td>+ Tồn thành phẩm cuối</td><td class="n">2.400</td><td class="n">3.000</td><td class="n">2.200</td><td class="n">2.100</td><td class="n">2.100</td></tr>
+<tr><td>− Tồn thành phẩm đầu</td><td class="n">2.000</td><td class="n">2.400</td><td class="n">3.000</td><td class="n">2.200</td><td class="n">2.000</td></tr>
+<tr><td><b>Sản xuất, chiếc</b></td><td class="n"><b>10.400</b></td><td class="n"><b>12.600</b></td><td class="n"><b>14.200</b></td><td class="n"><b>10.900</b></td><td class="n"><b>48.100</b></td></tr>
+<tr><td>Nhu cầu nguyên liệu, kg</td><td class="n">26.000</td><td class="n">31.500</td><td class="n">35.500</td><td class="n">27.250</td><td class="n">120.250</td></tr>
+<tr><td>+ Tồn nguyên liệu cuối</td><td class="n">3.150</td><td class="n">3.550</td><td class="n">2.725</td><td class="n">2.700</td><td class="n">2.700</td></tr>
+<tr><td>− Tồn nguyên liệu đầu</td><td class="n">2.600</td><td class="n">3.150</td><td class="n">3.550</td><td class="n">2.725</td><td class="n">2.600</td></tr>
+<tr><td><b>Mua, kg</b></td><td class="n"><b>26.550</b></td><td class="n"><b>31.900</b></td><td class="n"><b>34.675</b></td><td class="n"><b>27.225</b></td><td class="n"><b>120.350</b></td></tr>
+<tr><td>Giá trị mua, triệu đồng</td><td class="n">1.062</td><td class="n">1.276</td><td class="n">1.387</td><td class="n">1.089</td><td class="n">4.814</td></tr></table></div>
+<p>Kiểm tra cột cả năm: 48.000 + 2.100 − 2.000 = 48.100. Tồn kho cả năm lấy <b>đầu quý I và cuối quý IV</b>, không cộng tồn kho bốn quý.</p>
+<p><b>Hao hụt.</b> Định mức 2,5 kg có thể đã gồm hao hụt bình thường: 2,4 kg vào sản phẩm chia (1 − 4 %) bằng 2,5. Khi đó không nhân thêm tỷ lệ hao hụt. Chia cho (1 − 4 %) đúng khi hao hụt tính trên đầu vào; nhân (1 + 4 %) chỉ đúng khi hao hụt tính trên phần vào sản phẩm.</p>
+<h3>2.3. Nhân công, sản xuất chung và giá vốn dự toán</h3>
+<p>Tiếp Ví dụ 2.2, mỗi chiếc cần 0,5 giờ công. Giờ cần theo quý: 5.200; 6.300; 7.100; 5.450. Đội hiện tại cung cấp 6.500 giờ mỗi quý nên quý III thiếu 600 giờ, tương đương 1.200 chiếc.</p>
+<table class="small"><tr><th style="width:26%">Cách xử lý</th><th>Kiểm tra bằng số</th><th>Chọn khi</th></tr>
+<tr><td>Sản xuất trước</td><td>Quý II dư 200 giờ, quý I dư 1.300 giờ, đủ 600 giờ</td><td>Chi phí giữ hàng thấp hơn phụ trội làm thêm giờ, hàng không nhanh hỏng</td></tr>
+<tr><td>Làm thêm giờ</td><td>600 giờ × phụ trội mỗi giờ</td><td>Đỉnh cầu ngắn, còn trong giới hạn giờ làm thêm theo luật</td></tr>
+<tr><td>Thuê ngoài</td><td>1.200 chiếc × (giá thuê − biến phí tự làm)</td><td>Bên ngoài đạt chất lượng, cầu quý III chưa chắc chắn</td></tr></table>
+<p>Định phí sản xuất chung cả năm 1.924 triệu đồng chia 48.100 chiếc bằng 40 nghìn đồng mỗi chiếc. Với nguyên liệu 100, nhân công 30 (0,5 giờ × 60) và biến phí sản xuất chung 20, giá thành chuẩn là 190 nghìn đồng. Giá vốn dự toán bằng lượng <b>bán</b> × 190 nếu tồn đầu kỳ cùng giá thành. Khấu hao nằm trong giá thành nhưng phải loại khỏi ngân sách tiền.</p>
+<h3>2.4. Ngân sách tiền (CASH BUDGET)</h3>
+<e>"Thu"_t = c_0 * S_t + c_1 * S_{t-1} + c_2 * S_{t-2}</e>
+<p class="vars"><i>S</i>: doanh thu bán chịu; <i>c</i><sub>0</sub>, <i>c</i><sub>1</sub>, <i>c</i><sub>2</sub>: tỷ lệ thu trong tháng bán, sau một tháng, sau hai tháng. Tổng các tỷ lệ nhỏ hơn 100 % khi có nợ không thu được.</p>
+<div class="ex"><b class="t">Ví dụ 2.3. Tháng bán cao nhất lại là tháng thiếu tiền</b>
+<p>Bán chịu tháng 11, 12, 1, 2, 3: 380, 400, 500, 700, 600 triệu đồng. Thu 60 % trong tháng, 35 % tháng sau, 5 % sau hai tháng. Mua hàng tháng 12, 1, 2, 3: 300, 420, 360, 330; trả 50 % ngay, 50 % tháng sau. Tiền đầu kỳ 60, sàn 50. Vay theo bội số 10, lãi 1 % mỗi tháng trên dư nợ đầu tháng.</p>
+<table class="small"><tr><th>Triệu đồng</th><th class="n">Tháng 1</th><th class="n">Tháng 2</th><th class="n">Tháng 3</th></tr>
+<tr><td>Thu tiền bán hàng</td><td class="n">300 + 140 + 19 = 459</td><td class="n">420 + 175 + 20 = 615</td><td class="n">360 + 245 + 25 = 630</td></tr>
+<tr><td>Trả nhà cung cấp</td><td class="n">−360</td><td class="n">−390</td><td class="n">−345</td></tr>
+<tr><td>Lương và chi phí bằng tiền</td><td class="n">−130</td><td class="n">−140</td><td class="n">−135</td></tr>
+<tr><td>Mua thiết bị · nộp thuế</td><td class="n">0</td><td class="n">−120</td><td class="n">−40</td></tr>
+<tr><td>Lãi vay</td><td class="n">0</td><td class="n">−0,3</td><td class="n">−0,6</td></tr>
+<tr><td>Số dư trước tài trợ</td><td class="n">29,0</td><td class="n">23,7</td><td class="n">163,1</td></tr>
+<tr><td>Vay thêm (+) · trả nợ (−)</td><td class="n">+30</td><td class="n">+30</td><td class="n">−60</td></tr>
+<tr><td><b>Tiền cuối tháng</b></td><td class="n"><b>59,0</b></td><td class="n"><b>53,7</b></td><td class="n"><b>103,1</b></td></tr></table>
+<p>Kiểm tra phải thu: đầu kỳ 40 % × 400 + 5 % × 380 = 179; cộng bán 1.800, trừ thu 1.704, còn 275 = 40 % × 600 + 5 % × 700.</p></div>
+<ul><li>Khấu hao, trích lập dự phòng và chi phí phân bổ không có trong bảng tiền. Trả gốc vay, mua tài sản và cổ tức không có trong lợi nhuận nhưng có trong bảng tiền.</li>
+<li>Số dư cuối tháng đạt sàn không bảo đảm số dư giữa tháng. Nếu lương trả ngày 5 còn khách trả ngày 25 thì cần lịch tiền theo tuần.</li>
+<li>Đối chiếu số dư phải thu và phải trả cuối kỳ để phát hiện lứa bán hàng bị bỏ sót.</li></ul>
+<span class="src">Nguồn tham khảo: Principles of Managerial Accounting, University of North Georgia, tr. 88–105; Managerial Accounting, Saylor Foundation, tr. 548–570.</span>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Ngân sách linh hoạt và chênh lệch doanh thu</h2>
+<h3>3.1. Hai tầng chênh lệch</h3>
+<e>"Lợi nhuận ngân sách linh hoạt" = Q_"thực tế" * (P_"kế hoạch" - V_"kế hoạch") - F_"kế hoạch"</e>
+<p class="vars"><i>Q</i>: sản lượng bán; <i>P</i>: giá bán; <i>V</i>: biến phí đơn vị; <i>F</i>: định phí. Trong chương này dấu + là làm tăng lợi nhuận. Công thức chỉ đúng khi sản lượng thực tế còn trong phạm vi phù hợp (RELEVANT RANGE) của định phí.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Bán vượt kế hoạch 10 %, lợi nhuận hụt 39 %</b>
+<table class="small"><tr><th style="width:29%">Nghìn đồng</th><th class="n">Tĩnh<br>1.000 chiếc</th><th class="n">Linh hoạt<br>1.100 chiếc</th><th class="n">Thực tế<br>1.100 chiếc</th><th class="n">Chênh lệch<br>thực hiện</th></tr>
+<tr><td>Doanh thu, giá 100 và 95</td><td class="n">100.000</td><td class="n">110.000</td><td class="n">104.500</td><td class="n">−5.500</td></tr>
+<tr><td>Biến phí, 60 và 63</td><td class="n">60.000</td><td class="n">66.000</td><td class="n">69.300</td><td class="n">−3.300</td></tr>
+<tr><td>Định phí</td><td class="n">25.000</td><td class="n">25.000</td><td class="n">26.000</td><td class="n">−1.000</td></tr>
+<tr><td><b>Lợi nhuận</b></td><td class="n"><b>15.000</b></td><td class="n"><b>19.000</b></td><td class="n"><b>9.200</b></td><td class="n"><b>−9.800</b></td></tr></table>
+<figure><svg viewBox="0 0 640 204" width="78%"><g font-size="10.5" text-anchor="middle" fill="#17302b"><line x1="20" y1="180" x2="635" y2="180" stroke="#888"/>
+<rect x="30" y="67.5" width="56" height="112.5" fill="#0f3f63"/><text x="58" y="62">15.000</text><text x="58" y="195">Tĩnh</text>
+<rect x="118" y="37.5" width="56" height="30" fill="#5b9a6b"/><text x="146" y="32">+4.000</text><text x="146" y="195">Lượng</text>
+<rect x="206" y="37.5" width="56" height="142.5" fill="#1e5a86"/><text x="234" y="32">19.000</text><text x="234" y="195">Linh hoạt</text>
+<rect x="294" y="37.5" width="56" height="41.25" fill="#c0564a"/><text x="322" y="92">−5.500</text><text x="322" y="195">Giá bán</text>
+<rect x="382" y="78.75" width="56" height="24.75" fill="#c0564a"/><text x="410" y="117">−3.300</text><text x="410" y="195">Biến phí</text>
+<rect x="470" y="103.5" width="56" height="7.5" fill="#c0564a"/><text x="498" y="124">−1.000</text><text x="498" y="195">Định phí</text>
+<rect x="558" y="111" width="56" height="69" fill="#0f3f63"/><text x="586" y="106">9.200</text><text x="586" y="195">Thực tế</text>
+<g stroke="#999" stroke-dasharray="3 3"><path d="M86 67.5H118M174 37.5H206M262 37.5H294M350 78.75H382M438 103.5H470M526 111H558"/></g>
+<text x="635" y="12" text-anchor="end" fill="#506a64" font-size="9.5">Đơn vị: nghìn đồng</text></g></svg><figcaption>Hình 3.1. So thẳng thực tế với ngân sách tĩnh chỉ thấy −5.800, che mất phần thực hiện −9.800.</figcaption></figure></div>
+<p>Biến phí thực tế 69.300 cao hơn ngân sách tĩnh 9.300, nhưng 6.000 trong đó chỉ do bán nhiều hơn. Kết luận "bộ phận sản xuất vượt chi 9.300" là sai; phần thuộc thực hiện là 3.300. Dữ liệu này cũng chưa chứng minh giảm giá đã tạo ra 100 chiếc bán thêm.</p>
+<h3>3.2. Tách tiếp chênh lệch lượng bán</h3>
+<e>"Lượng thuần" = (Q_1 - Q_0) * c_0;; "Cơ cấu" = Σ Q_"1i" * "CM"_"0i" - Q_1 * c_0</e>
+<e>"Quy mô thị trường" = (M_1 - M_0) * s_0 * c_0;; "Thị phần" = (s_1 - s_0) * M_1 * c_0</e>
+<p class="vars">Chỉ số 0: ngân sách, 1: thực tế; CM: số dư đảm phí đơn vị; <i>c</i><sub>0</sub>: số dư đảm phí bình quân ngân sách; <i>M</i>: quy mô thị trường; <i>s</i>: thị phần theo lượng.</p>
+<div class="ex"><b class="t">Ví dụ 3.2. Tăng nhờ thị trường, không nhờ thị phần</b>
+<p>Ngân sách: A 600 chiếc lãi góp 40, B 400 chiếc lãi góp 70, thị trường 10.000, thị phần 10 %. Thực tế: A 700, B 350, thị trường 11.000. Bình quân <i>c</i><sub>0</sub> = 52.000 / 1.000 = 52.</p>
+<table class="small"><tr><th>Chênh lệch</th><th>Cách tính</th><th class="n">Nghìn đồng</th></tr>
+<tr><td>Quy mô thị trường</td><td>1.000 × 10 % × 52</td><td class="n">+5.200</td></tr>
+<tr><td>Thị phần, 10 % xuống 9,55 %</td><td>(1.050 − 1.100) × 52</td><td class="n">−2.600</td></tr>
+<tr><td><i>Cộng: lượng thuần</i></td><td>50 × 52</td><td class="n">+2.600</td></tr>
+<tr><td>Cơ cấu</td><td>(700 × 40 + 350 × 70) − 1.050 × 52</td><td class="n">−2.100</td></tr>
+<tr><td><b>Tổng chênh lệch lượng bán</b></td><td>52.500 − 52.000</td><td class="n"><b>+500</b></td></tr></table></div>
+<p>Phần quy mô thị trường thường ngoài tầm kiểm soát của bộ phận bán hàng, phần thị phần và cơ cấu thì có. Tách này cần số liệu thị trường cùng định nghĩa sản phẩm và cùng kỳ. Cách lập cầu nối giữa hai năm có trong sách Tài chính và kinh doanh.</p>
+<span class="src">Nguồn tham khảo: Principles of Managerial Accounting, University of North Georgia, tr. 89–90, 106–107.</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Chênh lệch so với chi phí chuẩn</h2>
+<h3>4.1. Quy ước và khung chung</h3>
+<p>Từ đây chênh lệch chi phí = thực tế − chuẩn. Số dương là <b>bất lợi (U – UNFAVORABLE)</b>, số âm là <b>thuận lợi (F – FAVORABLE)</b>. Đề thi ghi U hoặc F thay cho dấu, vì vậy luôn viết chữ cái bên cạnh số.</p>
+<e>"Chênh lệch giá" = "AQ" * ("AP" - "SP");; "Chênh lệch lượng" = "SP" * ("AQ" - "SQ");; "SQ" = "Định mức một đơn vị" * "Sản lượng thực tế"</e>
+<p class="vars">AQ, AP: lượng và giá thực tế; SQ, SP: lượng và giá chuẩn. Giá nhân với lượng <b>thực tế</b>, lượng nhân với giá <b>chuẩn</b>. Nhờ vậy hai phần cộng đúng tổng và người phụ trách sử dụng không chịu ảnh hưởng của giá mua.</p>
+<h4>Bộ số liệu dùng cho các mục 4.2 đến 4.4</h4>
+<table class="small"><tr><th style="width:25%">Khoản mục</th><th>Chuẩn cho một chiếc</th><th class="n">Chuẩn cho 500 chiếc</th><th>Thực tế, 500 chiếc</th><th class="n">Chi phí thực tế</th></tr>
+<tr><td>Nguyên liệu trực tiếp</td><td>2 kg × 30</td><td class="n">30.000</td><td>1.080 kg × 32</td><td class="n">34.560</td></tr>
+<tr><td>Nhân công trực tiếp</td><td>0,5 giờ × 80</td><td class="n">20.000</td><td>265 giờ × 78</td><td class="n">20.670</td></tr>
+<tr><td>Biến phí sản xuất chung</td><td>0,5 giờ × 40</td><td class="n">10.000</td><td>265 giờ × 42</td><td class="n">11.130</td></tr>
+<tr><td>Định phí sản xuất chung</td><td>0,5 giờ × 60</td><td class="n">15.000</td><td>Ngân sách 18.000 ở 300 giờ</td><td class="n">18.700</td></tr>
+<tr><td><b>Tổng, nghìn đồng</b></td><td>150</td><td class="n"><b>75.000</b></td><td></td><td class="n"><b>85.060</b></td></tr></table>
+<h3>4.2. Nguyên liệu trực tiếp</h3>
+<e>"Giá" = 1.080 * (32 - 30) = 2.160 "U";; "Lượng" = 30 * (1.080 - 1.000) = 2.400 "U";; "Tổng" = 4.560 "U"</e>
+<h4>Khi lượng mua khác lượng dùng</h4>
+<p>Giả sử mua 1.200 kg, dùng 1.080 kg. Nếu ghi nhận chênh lệch giá khi <b>mua</b>, số này là 1.200 × 2 = 2.400 U, trong đó 240 thuộc 120 kg còn trong kho. Không cộng 2.400 (mua) với 2.400 (sử dụng) rồi gọi là chênh lệch giá vốn của kỳ. Ghi nhận khi mua cho phản hồi sớm nhất đến bộ phận mua hàng nên được ưu tiên trong quản trị.</p>
+<h4>Tách lượng thành cơ cấu và hiệu suất (MIX, YIELD)</h4>
+<e>"Cơ cấu" = Σ "AQ"_i * "SP"_i - "AQ"_"tổng" * "SP"_"bq";; "Hiệu suất" = ("AQ"_"tổng" - "SQ"_"tổng") * "SP"_"bq"</e>
+<p class="vars">SP<sub>bq</sub>: giá chuẩn bình quân của một kg hỗn hợp theo cơ cấu chuẩn. Chỉ áp dụng khi các nguyên liệu thay thế được cho nhau.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Hỗn hợp X và Y</b><p>Chuẩn: 60 % X giá 30, 40 % Y giá 20, bình quân 26; 100 kg đầu vào cho 90 kg thành phẩm. Thực tế dùng 650 X và 350 Y, thu 882 kg, nên lượng chuẩn là 882 / 0,9 = 980 kg.</p>
+<e>"Cơ cấu" = 26.500 - 1.000 * 26 = 500 "U";; "Hiệu suất" = (1.000 - 980) * 26 = 520 "U";; "Tổng lượng" = 26.500 - 25.480 = 1.020 "U"</e></div>
+<h3>4.3. Nhân công trực tiếp</h3>
+<e>"Đơn giá" = 265 * (78 - 80) = -530 "(F)";; "Hiệu suất" = 80 * (265 - 250) = 1.200 "U";; "Tổng" = 670 "U"</e>
+<p>Giờ trả lương nhưng không làm việc do dừng máy phải tách riêng: chênh lệch giờ chết = giờ chết × đơn giá chuẩn. Để chung, giờ chết do hết nguyên liệu sẽ bị tính vào năng suất của tổ sản xuất.</p>
+<h3>4.4. Sản xuất chung</h3>
+<e>"Chi tiêu biến phí" = "AH" * ("AR" - "SR") = 265 * (42 - 40) = 530 "U";; "Hiệu suất biến phí" = "SR" * ("AH" - "SH") = 40 * 15 = 600 "U"</e>
+<e>"Chi tiêu định phí" = "Thực tế" - "Ngân sách" = 18.700 - 18.000 = 700 "U";; "Khối lượng" = "Ngân sách" - "SH" * "SR"_"định phí" = 18.000 - 250 * 60 = 3.000 "U"</e>
+<p class="vars">AH: giờ thực tế; SH: giờ chuẩn cho sản lượng thực tế; AR, SR: đơn giá thực tế và chuẩn mỗi giờ. Đơn giá định phí chuẩn = 18.000 / 300 giờ mẫu số = 60.</p>
+<table class="small"><tr><th style="width:21%">Cách trình bày</th><th class="n">Chi tiêu</th><th class="n">Hiệu suất</th><th class="n">Khối lượng</th><th class="n">Tổng</th></tr>
+<tr><td>Bốn chênh lệch</td><td class="n">530 U biến phí; 700 U định phí</td><td class="n">600 U</td><td class="n">3.000 U</td><td class="n">4.830 U</td></tr>
+<tr><td>Ba chênh lệch</td><td class="n">1.230 U</td><td class="n">600 U</td><td class="n">3.000 U</td><td class="n">4.830 U</td></tr>
+<tr><td>Hai chênh lệch</td><td class="n" colspan="2" style="text-align:center">Kiểm soát được (CONTROLLABLE) 1.830 U</td><td class="n">3.000 U</td><td class="n">4.830 U</td></tr></table>
+<p>Kiểm tra toàn bộ: 4.560 + 670 + 4.830 = 10.060 = 85.060 − 75.000. Tổng 4.830 U cũng chính là phần sản xuất chung phân bổ thiếu (UNDERAPPLIED).</p>
+<div class="box warn"><b class="t">Ba điểm hay sai của sản xuất chung</b><ul>
+<li><b>Hiệu suất biến phí</b> không đo việc dùng điện hay vật tư tiết kiệm. Nó phản ánh hiệu suất của <b>tiêu thức phân bổ</b>, ở đây là giờ công.</li>
+<li><b>Chênh lệch khối lượng</b> bất lợi nghĩa là sản xuất dưới mức mẫu số, không phải chi vượt. Số tiền 3.000 không mất thêm. Sản xuất dư để xóa chênh lệch này chỉ chuyển định phí vào tồn kho.</li>
+<li>Không có chênh lệch hiệu suất cho định phí khi so với ngân sách, vì tổng định phí không thay đổi theo giờ công.</li></ul></div>
+<h3>4.5. Từ chênh lệch đến giải trình và điều tra</h3>
+<table class="small"><tr><th style="width:21%">Chênh lệch</th><th>Nguyên nhân có thể kiểm tra</th><th style="width:22%">Đầu mối giải trình</th></tr>
+<tr><td>Giá nguyên liệu</td><td>Giá thị trường, quy cách, cỡ lô, vận chuyển gấp do kế hoạch đổi</td><td>Mua hàng; Kế hoạch nếu mua gấp</td></tr>
+<tr><td>Lượng nguyên liệu</td><td>Phế phẩm, lỗi máy, nguyên liệu kém chất lượng, tay nghề</td><td>Sản xuất; Mua hàng nếu do chất lượng</td></tr>
+<tr><td>Đơn giá nhân công</td><td>Cơ cấu bậc thợ, phụ trội làm thêm giờ, điều chỉnh lương</td><td>Nhân sự, Sản xuất</td></tr>
+<tr><td>Hiệu suất nhân công</td><td>Đào tạo, dừng máy, đổi mẫu mã, định mức lạc hậu</td><td>Sản xuất, Bảo trì</td></tr>
+<tr><td>Khối lượng định phí</td><td>Cầu giảm, thiếu nguyên liệu, chủ động giảm tồn kho</td><td>Bán hàng, Kế hoạch</td></tr></table>
+<p><b>Đọc theo cặp.</b> Đơn giá nhân công 530 F đi cùng hiệu suất 1.200 U gợi ý dùng thợ bậc thấp. Hiệu ứng ròng gồm cả 600 U hiệu suất biến phí sản xuất chung nên là 1.270 U, chưa kể phần nguyên liệu hỏng. Giá nguyên liệu F đi cùng lượng U cũng phải xét tương tự.</p>
+<p><b>Quản trị theo ngoại lệ (MANAGEMENT BY EXCEPTION).</b> Đặt đồng thời ngưỡng tiền và ngưỡng phần trăm, ví dụ lớn hơn 1.000 và lớn hơn 5 % định mức. Bổ sung điều kiện lặp lại: ba kỳ liên tiếp cùng dấu, kể cả khi mỗi kỳ dưới ngưỡng. Chênh lệch thuận lợi lớn cũng phải xem xét.</p>
+<e>"Điều tra khi " p > {I // L - C}</e>
+<p class="vars"><i>p</i>: xác suất quy trình đang lỗi; <i>I</i>: chi phí điều tra; <i>C</i>: chi phí sửa; <i>L</i>: tổn thất nếu để lỗi kéo dài. Điều kiện: <i>L</i> &gt; <i>C</i> và điều tra luôn tìm ra lỗi.</p>
+<p>Với <i>I</i> = 3, <i>C</i> = 5, <i>L</i> = 40 triệu đồng, ngưỡng là 3 / 35 = 8,6 %. Khi <i>p</i> = 20 %: điều tra tốn 3 + 1 = 4, không điều tra tốn kỳ vọng 8, nên điều tra.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, Saylor Foundation, tr. 619–672; Principles of Managerial Accounting, University of North Georgia, tr. 106–112.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Phương pháp dự báo</h2>
+<h3>5.1. Chọn theo dạng dữ liệu</h3>
+<table class="small"><tr><th style="width:27%">Dạng dữ liệu</th><th>Phương pháp khởi đầu</th><th>Khi nào sai</th></tr>
+<tr><td>Mức nền ổn định, nhiễu</td><td>Bình quân trượt, san bằng mũ đơn</td><td>Có xu hướng: luôn trễ một phía</td></tr>
+<tr><td>Có xu hướng</td><td>Đường xu hướng, san bằng mũ có xu hướng</td><td>Kéo dài đà tăng qua điểm bão hòa</td></tr>
+<tr><td>Có mùa vụ</td><td>Cùng kỳ năm trước, chỉ số mùa vụ</td><td>Dịp lễ di chuyển giữa hai kỳ, ví dụ Tết âm lịch</td></tr>
+<tr><td>Có biến giải thích</td><td>Hồi quy, mô hình yếu tố chi phối</td><td>Biến giải thích cũng phải dự báo</td></tr>
+<tr><td>Thao tác lặp, sản phẩm mới</td><td>Đường cong học tập</td><td>Quy trình đã ổn định hoặc do máy quyết định</td></tr>
+<tr><td>Ít dữ liệu, sự kiện một lần</td><td>Đánh giá chuyên gia có ghi căn cứ, kịch bản</td><td>Thiên lệch lạc quan, ý kiến người có chức vụ cao</td></tr></table>
+<p><b>Mốc so sánh (NAIVE BENCHMARK).</b> Mọi phương pháp phải thắng dự báo đơn giản nhất: kỳ gần nhất hoặc cùng mùa năm trước. Không thắng thì độ phức tạp thêm vào không có giá trị. Trước khi chọn phương pháp, loại sự kiện một lần (hợp đồng đơn lẻ, đóng cửa do bão) và ghi rõ đã loại gì.</p>
+<h3>5.2. Bình quân trượt, san bằng mũ và xu hướng</h3>
+<e>F_{t+1} = F_t + α * (A_t - F_t) = α * A_t + (1 - α) * F_t</e>
+<p class="vars"><i>F</i>: dự báo; <i>A</i>: thực tế; <i>α</i>: hệ số san bằng từ 0 đến 1; hệ số lớn phản ứng nhanh nhưng giữ nhiều nhiễu.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Cùng dữ liệu, bốn dự báo khác nhau cho tháng 7</b>
+<p>Thực tế sáu tháng: 100, 104, 98, 110, 115, 121. Dự báo ban đầu của tháng 1 là 100.</p>
+<table class="small"><tr><th>Phương pháp</th><th>Cách tính tháng 7</th><th class="n">Kết quả</th></tr>
+<tr><td>Bình quân trượt 3 tháng</td><td>(110 + 115 + 121) / 3</td><td class="n">115,3</td></tr>
+<tr><td>San bằng mũ, <i>α</i> = 0,3</td><td>106,72 + 0,3 × (121 − 106,72)</td><td class="n">111,0</td></tr>
+<tr><td>San bằng mũ, <i>α</i> = 0,7</td><td>112,55 + 0,7 × (121 − 112,55)</td><td class="n">118,5</td></tr>
+<tr><td>Đường xu hướng</td><td>93,0 + 4,286 × 7</td><td class="n">123,0</td></tr></table>
+<p>Chuỗi đang tăng nên ba phương pháp đầu đều thấp hơn tháng gần nhất 121. Trễ không phải lỗi tính toán mà là đặc tính của phương pháp không có thành phần xu hướng.</p></div>
+<h3>5.3. Chỉ số mùa vụ (SEASONAL INDEX)</h3>
+<e>"Chỉ số quý" = "bình quân các năm của " {"Doanh số quý" // "Doanh số bình quân quý trong năm"};; Σ "chỉ số" = 4</e>
+<table class="small"><tr><th>Doanh số</th><th class="n">Quý I</th><th class="n">Quý II</th><th class="n">Quý III</th><th class="n">Quý IV</th><th class="n">Năm</th></tr>
+<tr><td>Năm 1</td><td class="n">84</td><td class="n">96</td><td class="n">120</td><td class="n">100</td><td class="n">400</td></tr>
+<tr><td>Năm 2</td><td class="n">88</td><td class="n">106</td><td class="n">134</td><td class="n">112</td><td class="n">440</td></tr>
+<tr><td>Chỉ số bình quân</td><td class="n">0,820</td><td class="n">0,962</td><td class="n">1,209</td><td class="n">1,009</td><td class="n">4,000</td></tr>
+<tr><td><b>Năm 3, dự báo năm 484</b></td><td class="n"><b>99,2</b></td><td class="n"><b>116,4</b></td><td class="n"><b>146,3</b></td><td class="n"><b>122,1</b></td><td class="n"><b>484</b></td></tr></table>
+<p>Quý III năm 2 sang quý IV giảm 16 %, nhưng sau khi khử mùa vụ là 134 / 1,209 = 110,8 và 112 / 1,009 = 111,0, tức là không giảm. So quý liền kề chỉ có nghĩa trên số đã khử mùa vụ; nếu không thì so cùng kỳ.</p>
+<h3>5.4. Đường cong học tập (LEARNING CURVE)</h3>
+<e>Y = a * X^b;; b = {"ln"("tỷ lệ học tập") // "ln"(2)};; "Tổng giờ" = X * Y</e>
+<p class="vars"><i>Y</i>: giờ bình quân lũy kế mỗi lô; <i>a</i>: giờ của lô đầu; <i>X</i>: số lô lũy kế. Mỗi khi <i>X</i> gấp đôi, <i>Y</i> nhân với tỷ lệ học tập.</p>
+<table class="small"><tr><th>Tỷ lệ 80 %, lô đầu 500 giờ</th><th class="n">1 lô</th><th class="n">2 lô</th><th class="n">4 lô</th><th class="n">8 lô</th></tr>
+<tr><td>Bình quân lũy kế mỗi lô</td><td class="n">500</td><td class="n">400</td><td class="n">320</td><td class="n">256</td></tr>
+<tr><td>Tổng giờ lũy kế</td><td class="n">500</td><td class="n">800</td><td class="n">1.280</td><td class="n">2.048</td></tr></table>
+<p>Đơn hàng thêm 4 lô sau khi đã làm 4 lô cần 2.048 − 1.280 = <b>768 giờ</b>, bình quân 192 giờ mỗi lô. Lấy 4 × 256 = 1.024 là nhầm bình quân lũy kế với phần tăng thêm. Lập định mức hiệu suất từ giai đoạn học tập sẽ tạo chênh lệch thuận lợi giả ở các kỳ sau. Mô hình thứ hai (INCREMENTAL UNIT-TIME) áp tỷ lệ cho giờ của lô cuối cùng, vì vậy phải đọc kỹ đề dùng mô hình nào.</p>
+<h3>5.5. Giá trị kỳ vọng (EXPECTED VALUE)</h3>
+<p>Chọn cỡ lô khi cầu cao, vừa, thấp có xác suất 30 %, 50 %, 20 %. Lợi nhuận tính bằng triệu đồng.</p>
+<table class="small"><tr><th>Phương án</th><th class="n">Cao, 30 %</th><th class="n">Vừa, 50 %</th><th class="n">Thấp, 20 %</th><th class="n">Kỳ vọng</th></tr>
+<tr><td>Lô lớn</td><td class="n">90</td><td class="n">50</td><td class="n">−30</td><td class="n"><b>46,0</b></td></tr>
+<tr><td>Lô nhỏ</td><td class="n">40</td><td class="n">35</td><td class="n">20</td><td class="n">33,5</td></tr>
+<tr><td>Biết trước cầu</td><td class="n">90</td><td class="n">50</td><td class="n">20</td><td class="n">56,0</td></tr></table>
+<p>Giá trị của thông tin hoàn hảo (EVPI – EXPECTED VALUE OF PERFECT INFORMATION) = 56,0 − 46,0 = 10,0 triệu đồng, là mức trần để trả cho một cuộc khảo sát. Giá trị kỳ vọng phù hợp với quyết định lặp lại. Với quyết định một lần, khoản lỗ 30 có thể vi phạm sàn tiền dù kỳ vọng cao hơn, nên phải báo cả phân bố.</p>
+<span class="src">Nguồn tham khảo: IMA, Content Specification Outlines 2024, mục B.3; Hyndman &amp; Athanasopoulos, Forecasting: Principles and Practice, 3e.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Hồi quy trong lập ngân sách chi phí</h2>
+<h3>6.1. Ước lượng và đọc kết quả</h3>
+<e>y = a + b * x;; b = {Σ (x_i - "x̄") * (y_i - "ȳ") // Σ (x_i - "x̄")^2};; a = "ȳ" - b * "x̄"</e>
+<div class="ex"><b class="t">Ví dụ 6.1. Chi phí sản xuất chung theo giờ máy, tám tháng</b>
+<table class="small"><tr><th>Giờ máy, nghìn</th><th class="n">20</th><th class="n">24</th><th class="n">28</th><th class="n">30</th><th class="n">34</th><th class="n">36</th><th class="n">40</th><th class="n">44</th></tr>
+<tr><td>Chi phí, triệu đồng</td><td class="n">152</td><td class="n">163</td><td class="n">185</td><td class="n">186</td><td class="n">209</td><td class="n">211</td><td class="n">228</td><td class="n">250</td></tr></table>
+<figure><svg viewBox="0 0 640 224" width="84%"><g font-size="10.5" fill="#17302b"><path d="M60 14V190H590" fill="none" stroke="#444" stroke-width="1.2"/>
+<g text-anchor="end" font-size="9.5"><text x="55" y="179">150</text><text x="55" y="112">200</text><text x="55" y="45">250</text></g><g stroke="#dde6ec"><path d="M60 176.5H590M60 109H590M60 41.5H590"/></g>
+<g text-anchor="middle" font-size="9.5"><text x="96" y="204">20</text><text x="186" y="204">25</text><text x="276" y="204">30</text><text x="366" y="204">35</text><text x="456" y="204">40</text><text x="546" y="204">45</text></g>
+<text x="590" y="219" text-anchor="end" font-style="italic">Giờ máy, nghìn giờ</text><text x="66" y="12" font-style="italic">Chi phí, triệu đồng</text>
+<path d="M96 177.3L528 46.1" stroke="#1e5a86" stroke-width="1.8"/><path d="M60 188.2L96 177.3M528 46.1L582 29.7" stroke="#1e5a86" stroke-width="1.4" stroke-dasharray="4 3"/>
+<g fill="#e3a54a" stroke="#8a5a00"><circle cx="96" cy="173.8" r="4"/><circle cx="168" cy="159" r="4"/><circle cx="240" cy="129.3" r="4"/><circle cx="276" cy="127.9" r="4"/><circle cx="348" cy="96.9" r="4"/><circle cx="384" cy="94.2" r="4"/><circle cx="456" cy="71.2" r="4"/><circle cx="528" cy="41.5" r="4"/></g>
+<text x="330" y="160" fill="#1e5a86" font-weight="700">y = 68,46 + 4,048x</text></g></svg><figcaption>Hình 6.1. Đường liền nằm trong khoảng dữ liệu 20 đến 44 nghìn giờ. Phần nét đứt là ngoại suy.</figcaption></figure>
+<table class="small"><tr><th style="width:36%">Chỉ tiêu</th><th class="n">Giá trị</th><th>Ý nghĩa quản trị</th></tr>
+<tr><td>Hệ số chặn <i>a</i></td><td class="n">68,46</td><td>Phần cố định <b>trong khoảng quan sát</b>, không phải chi phí khi đóng nhà máy</td></tr>
+<tr><td>Độ dốc <i>b</i></td><td class="n">4,048</td><td>Mỗi nghìn giờ máy tăng thêm đi cùng 4,05 triệu đồng</td></tr>
+<tr><td><i>R</i>² · <i>R</i>² hiệu chỉnh</td><td class="n">0,990 · 0,988</td><td>Giờ máy giải thích 99 % biến động chi phí trong mẫu</td></tr>
+<tr><td>Sai số chuẩn ước lượng <i>s</i></td><td class="n">3,53</td><td>Độ lệch thường gặp quanh đường, triệu đồng</td></tr>
+<tr><td>Sai số chuẩn của <i>b</i> · trị số <i>t</i></td><td class="n">0,166 · 24,5</td><td>Vượt xa trị tới hạn 2,447 (6 bậc tự do, 5 %)</td></tr></table></div>
+<h3>6.2. Dự báo có khoảng</h3>
+<p>Ở 38 nghìn giờ, dự báo điểm là 68,46 + 4,048 × 38 = 222,3 triệu đồng.</p>
+<e>"Khoảng dự báo" = ŷ ± t * s * √{1 + {1 // n} + {(x_0 - "x̄")^2 // Σ (x_i - "x̄")^2}} = 222,3 ± 2,447 * 3,88 = 222,3 ± 9,5</e>
+<p>Khoảng 212,8 đến 231,8 áp dụng cho <b>một tháng</b> cụ thể. Khoảng cho chi phí <b>bình quân</b> ở mức 38 nghìn giờ hẹp hơn, 218,4 đến 226,2. Ngân sách một tháng phải dùng khoảng rộng hơn.</p>
+<p><b>So với phương pháp cực đại – cực tiểu (HIGH-LOW).</b> Độ dốc (250 − 152) / 24 = 4,083, hệ số chặn 70,3, dự báo 225,5. Phương pháp này chỉ dùng hai điểm nên bị chi phối nếu một trong hai là tháng bất thường. Chọn hai điểm theo <b>mức hoạt động</b> cao nhất và thấp nhất, không theo chi phí.</p>
+<h3>6.3. Kiểm tra trước khi dùng</h3>
+<table class="small"><tr><th style="width:26%">Kiểm tra</th><th>Dấu hiệu vi phạm</th><th>Xử lý</th></tr>
+<tr><td>Dấu hệ số hợp lý</td><td>Sản lượng tăng mà chi phí giảm</td><td>Tìm biến bị bỏ sót, lỗi dữ liệu</td></tr>
+<tr><td>Phần dư ngẫu nhiên</td><td>Phần dư cong, loe dần hoặc cùng dấu nhiều kỳ liền</td><td>Đổi dạng hàm, thêm xu hướng hoặc mùa vụ</td></tr>
+<tr><td>Ngoại lệ</td><td>Bỏ một điểm làm độ dốc đổi mạnh</td><td>Tra nguyên nhân; chỉ loại khi có căn cứ, có ghi lại</td></tr>
+<tr><td>Đa cộng tuyến</td><td>Hai biến giải thích đi cùng nhau, hệ số đảo dấu khi thêm biến</td><td>Bỏ bớt biến; dự báo tổng có thể vẫn tốt nhưng không diễn giải từng hệ số</td></tr>
+<tr><td>Dữ liệu có sẵn</td><td>Dùng giờ máy thực tế của tháng cần dự báo</td><td>Chỉ dùng số đã biết tại ngày dự báo (tránh DATA LEAKAGE)</td></tr>
+<tr><td>Phạm vi áp dụng</td><td><i>x</i> ngoài khoảng mẫu, định phí nhảy bậc</td><td>Lập mô hình riêng cho mức công suất mới</td></tr></table>
+<p><b>Nhiều biến.</b> <i>R</i>² không giảm khi thêm biến, kể cả biến vô ích, nên so các mô hình khác số biến bằng <i>R</i>² hiệu chỉnh hoặc sai số trên dữ liệu kiểm định. Mùa vụ bốn quý đưa vào bằng <b>ba</b> biến giả (DUMMY); đưa đủ bốn cùng hệ số chặn làm mô hình không ước lượng được.</p>
+<e>R^2_"hiệu chỉnh" = 1 - (1 - R^2) * {n - 1 // n - k - 1}</e>
+<p class="vars"><i>n</i>: số quan sát; <i>k</i>: số biến giải thích. <i>R</i>² cao chỉ cho biết hai đại lượng cùng biến động, không chứng minh quan hệ nhân quả.</p>
+<span class="src">Nguồn tham khảo: OpenIntro Statistics, 4e, tr. 305–334, 343–361; Managerial Accounting, Saylor Foundation, tr. 259–312.</span>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Đo sai số và dự báo cuốn chiếu</h2>
+<h3>7.1. Thước đo và quy ước dấu</h3>
+<e>e_t = A_t - F_t;; "MAE" = {Σ |e_t| // n};; "RMSE" = √{Σ e_t^2 // n};; "WAPE" = {Σ |e_t| // Σ |A_t|};; "Thiên lệch" = {Σ e_t // n}</e>
+<p class="vars">MAE: sai số tuyệt đối bình quân (MEAN ABSOLUTE ERROR); RMSE: căn bậc hai sai số bình phương bình quân (ROOT MEAN SQUARED ERROR); WAPE: tổng sai số tuyệt đối chia tổng thực tế (WEIGHTED ABSOLUTE PERCENTAGE ERROR); MAPE: bình quân sai số phần trăm từng kỳ (MEAN ABSOLUTE PERCENTAGE ERROR). Với quy ước thực tế − dự báo, thiên lệch dương nghĩa là <b>dự báo thấp</b>. Một số tài liệu dùng dấu ngược lại, phải ghi quy ước ngay dưới bảng.</p>
+<table class="small"><tr><th style="width:14%">Thước đo</th><th>Ưu tiên khi</th><th>Hạn chế</th></tr>
+<tr><td>MAE</td><td>Chi phí tỷ lệ với độ lệch, cùng đơn vị</td><td>Không so được giữa sản phẩm có quy mô khác nhau</td></tr>
+<tr><td>RMSE</td><td>Sai số lớn gây hại nhiều hơn tỷ lệ</td><td>Bị một ngoại lệ chi phối</td></tr>
+<tr><td>MAPE</td><td>Mọi giá trị thực đều lớn và dương</td><td>Không xác định khi thực tế bằng 0, phóng đại mặt hàng bán ít, thiên vị dự báo thấp</td></tr>
+<tr><td>WAPE</td><td>Danh mục nhiều sản phẩm</td><td>Mặt hàng lớn che mặt hàng nhỏ; không xác định khi tổng thực tế bằng 0</td></tr>
+<tr><td>Thiên lệch</td><td>Phát hiện lạc quan hoặc dè dặt có hệ thống</td><td>Sai số trái dấu triệt tiêu; luôn đọc cùng MAE</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.1. Chính xác hơn nhưng có thiên lệch</b>
+<table class="small"><tr><th>Kỳ</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">WAPE</th><th class="n">Thiên lệch</th></tr>
+<tr><td>Thực tế</td><td class="n">100</td><td class="n">120</td><td class="n">80</td><td class="n">100</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
+<tr><td>Phương pháp A</td><td class="n">90</td><td class="n">130</td><td class="n">90</td><td class="n">90</td><td class="n">10</td><td class="n">10</td><td class="n">10 %</td><td class="n">0</td></tr>
+<tr><td>Phương pháp B</td><td class="n">95</td><td class="n">115</td><td class="n">75</td><td class="n">95</td><td class="n"><b>5</b></td><td class="n"><b>5</b></td><td class="n"><b>5 %</b></td><td class="n">+5</td></tr></table>
+<p>Theo MAE chọn B. Sai số của B luôn là +5, nên cộng 5 vào B sẽ khớp hoàn toàn bốn kỳ này. Trước khi hiệu chỉnh phải kiểm tra thiên lệch trên kỳ chưa dùng để chọn phương pháp, vì bốn kỳ là quá ít.</p></div>
+<h3>7.2. Kiểm định theo mốc thời gian (ROLLING ORIGIN)</h3>
+<figure><svg viewBox="0 0 640 128" width="86%"><g font-size="10" text-anchor="middle" fill="#17302b">
+<g fill="#7fa7c9"><rect x="110" y="22" width="156" height="16"/><rect x="110" y="44" width="208" height="16"/><rect x="110" y="66" width="260" height="16"/><rect x="110" y="88" width="312" height="16"/></g>
+<g fill="#e3a54a"><rect x="318" y="22" width="50" height="16"/><rect x="370" y="44" width="50" height="16"/><rect x="422" y="66" width="50" height="16"/><rect x="474" y="88" width="50" height="16"/></g>
+<g text-anchor="end"><text x="102" y="34">Mốc 1</text><text x="102" y="56">Mốc 2</text><text x="102" y="78">Mốc 3</text><text x="102" y="100">Mốc 4</text></g>
+<g stroke="#c6d3dc"><path d="M162 18V108M214 18V108M266 18V108M318 18V108M370 18V108M422 18V108M474 18V108M526 18V108"/></g>
+<g font-size="9.5"><text x="136" y="13">T1</text><text x="188" y="13">T2</text><text x="240" y="13">T3</text><text x="292" y="13">T4</text><text x="344" y="13">T5</text><text x="396" y="13">T6</text><text x="448" y="13">T7</text><text x="500" y="13">T8</text></g>
+<g text-anchor="start"><rect x="110" y="114" width="10" height="10" fill="#7fa7c9"/><text x="125" y="123">Dữ liệu đã biết tại mốc dự báo</text><rect x="318" y="114" width="10" height="10" fill="#e3a54a"/><text x="333" y="123">Kỳ được chấm điểm, chân trời 2 tháng</text></g></g></svg><figcaption>Hình 7.1. Mỗi mốc chỉ dùng số liệu có trước mốc đó. Sai số lấy trung bình qua bốn mốc.</figcaption></figure>
+<ul><li>So các phương pháp trên <b>cùng chân trời và cùng cửa sổ</b>. Sai số thường tăng khi chân trời dài hơn, nên MAE một tháng không so được với MAE sáu tháng.</li>
+<li>Sai số trên dữ liệu dùng để ước lượng luôn đẹp hơn sai số dự báo thật.</li>
+<li>Chọn chân trời theo thời gian phản ứng: nếu đặt nguyên liệu trước 2 tháng thì chấm điểm dự báo 2 tháng.</li></ul>
+<h3>7.3. Giá trị tăng thêm của điều chỉnh chuyên gia (FORECAST VALUE ADDED)</h3>
+<table class="small"><tr><th>Mặt hàng</th><th class="n">Thực tế</th><th class="n">Dự báo gốc</th><th class="n">Sai số</th><th class="n">Sau điều chỉnh</th><th class="n">Sai số</th></tr>
+<tr><td>P1</td><td class="n">100</td><td class="n">92</td><td class="n">+8</td><td class="n">110</td><td class="n">−10</td></tr>
+<tr><td>P2</td><td class="n">50</td><td class="n">55</td><td class="n">−5</td><td class="n">60</td><td class="n">−10</td></tr>
+<tr><td>P3</td><td class="n">200</td><td class="n">190</td><td class="n">+10</td><td class="n">205</td><td class="n">−5</td></tr>
+<tr><td>P4</td><td class="n">80</td><td class="n">84</td><td class="n">−4</td><td class="n">90</td><td class="n">−10</td></tr>
+<tr><td><b>WAPE · tổng sai số</b></td><td class="n">430</td><td class="n"></td><td class="n"><b>6,3 % · +9</b></td><td class="n"></td><td class="n"><b>8,1 % · −35</b></td></tr></table>
+<p>Điều chỉnh chỉ giúp P3, làm xấu ba mặt hàng còn lại và luôn theo hướng tăng. Quy tắc: lưu dự báo gốc, số điều chỉnh, lý do, người điều chỉnh và kết quả; chỉ giữ quyền điều chỉnh cho loại lý do đã từng làm giảm sai số, ví dụ khuyến mãi đã ký.</p>
+<h3>7.4. Dự báo cuốn chiếu (ROLLING FORECAST)</h3>
+<figure data-flow="Khóa số thực tế|đối chiếu sổ cái, ghi phiên bản > Cập nhật yếu tố chi phối|lượng, giá, định mức, tỷ lệ thu > Thêm một kỳ|giữ đủ 4–6 quý phía trước > So ba mốc|ngân sách, dự báo trước, năm trước > Quyết định|hành động, người làm, hạn"><figcaption>Hình 7.2. Một vòng cập nhật. Nếu bước cuối không làm thay đổi quyết định nào, cần giảm tần suất hoặc giảm chi tiết.</figcaption></figure>
+<ul><li><b>Không sửa ngân sách gốc</b> để khớp dự báo mới. Giữ cả hai: ngân sách để đánh giá cam kết, dự báo để điều hành.</li>
+<li><b>Chi tiết giảm theo chân trời:</b> quý tới theo sản phẩm và tuần thu tiền, các quý sau chỉ theo nhóm sản phẩm.</li>
+<li><b>Trình bày khoảng</b> kèm nguyên nhân làm số nghiêng về cận trên hoặc cận dưới. Một con số đơn lẻ không cho biết cần dự phòng bao nhiêu tiền.</li>
+<li><b>Tách rủi ro và cơ hội</b> chưa đưa vào số chính, có xác suất, giá trị và ngày sẽ biết kết quả.</li></ul>
+<table class="small"><tr><th style="width:30%">Bẫy quy trình</th><th>Dấu hiệu</th><th>Cách sửa</th></tr>
+<tr><td>Dồn mức hụt về cuối năm</td><td>Ba quý đầu hụt nhưng tổng năm không đổi</td><td>Yêu cầu yếu tố chi phối của phần tăng bù</td></tr>
+<tr><td>Dự báo chậm</td><td>Số dự báo ra sau khi hạn đặt hàng đã qua</td><td>Đặt lịch theo hạn quyết định, chấp nhận ít chi tiết hơn</td></tr>
+<tr><td>Kế hoạch tuyển dụng lạc quan</td><td>Quỹ lương luôn thấp hơn dự báo</td><td>Dùng ngày nhận việc thực tế bình quân, đối chiếu với Nhân sự</td></tr></table>
+<span class="src">Nguồn tham khảo: Hyndman &amp; Athanasopoulos, Forecasting: Principles and Practice, 3e, mục 5.10, truy cập 22/12/2026; HM Treasury, Budget Holder Forecasting Handbook (2023).</span>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Mộc Lam và ngân sách năm 2027</h2>
+<p class="lead">Đề bài: EBIT năm 2026 đạt 120, thấp hơn ngân sách 150,3. Ngân sách 2027 đặt EBIT 136,2. Hội đồng quản trị cần biết vì sao năm 2026 hụt, ngân sách 2027 có thực hiện được theo từng quý không và phải sửa gì trước khi duyệt. Đơn vị: tỷ đồng, trừ khi ghi khác.</p>
+<table class="small"><tr><th>Lượng (triệu chai) / giá / biến phí (đồng)</th><th class="n">Ngân sách 2026</th><th class="n">Thực tế 2026</th><th class="n">Ngân sách 2027</th></tr>
+<tr><td>Trà đóng chai</td><td class="n">78 / 8.000 / 4.700</td><td class="n">75 / 8.000 / 4.800</td><td class="n">78 / 8.000 / 4.850</td></tr>
+<tr><td>Cà phê lon</td><td class="n">38 / 10.200 / 5.500</td><td class="n">40 / 10.000 / 5.500</td><td class="n">45 / 10.000 / 5.500</td></tr>
+<tr><td>Nước trái cây</td><td class="n">17 / 12.500 / 8.600</td><td class="n">16 / 12.500 / 8.750</td><td class="n">16 / 12.500 / 8.750</td></tr>
+<tr><td>Doanh thu · số dư đảm phí</td><td class="n">1.224,1 · 502,3</td><td class="n">1.200 · 480</td><td class="n">1.274 · 508,2</td></tr>
+<tr><td>Định phí (nhà máy, bán hàng, quản lý)</td><td class="n">352 (128, 146, 78)</td><td class="n">360 (130, 150, 80)</td><td class="n">372 (134, 156, 82)</td></tr>
+<tr><td><b>EBIT</b></td><td class="n"><b>150,3</b></td><td class="n"><b>120</b></td><td class="n"><b>136,2</b></td></tr></table>
+<h3>C.1. Nguyên nhân EBIT năm 2026 hụt 30,3</h3>
+<e>c_0 = {502,3 // 133} = 3,777;; "Lượng" = -2 * 3,777 = -7,6;; "Cơ cấu" = 497,9 - 131 * 3,777 = +3,2;; "Giá" = 40 * (-0,2) = -8,0;; "Biến phí" = -(75 * 0,1 + 16 * 0,15) = -9,9;; "Định phí" = 352 - 360 = -8,0</e>
+<figure><svg viewBox="0 0 640 214" width="74%"><g font-size="10.5" text-anchor="middle" fill="#17302b"><line x1="20" y1="190" x2="635" y2="190" stroke="#888"/>
+<rect x="30" y="39.7" width="56" height="150.3" fill="#0f3f63"/><text x="58" y="34">150,3</text><text x="58" y="205">Ngân sách</text>
+<rect x="118" y="39.7" width="56" height="7.6" fill="#c0564a"/><text x="146" y="61">−7,6</text><text x="146" y="205">Lượng</text>
+<rect x="206" y="44.1" width="56" height="3.2" fill="#5b9a6b"/><text x="234" y="38">+3,2</text><text x="234" y="205">Cơ cấu</text>
+<rect x="294" y="44.1" width="56" height="8" fill="#c0564a"/><text x="322" y="66">−8,0</text><text x="322" y="205">Giá</text>
+<rect x="382" y="52.1" width="56" height="9.9" fill="#c0564a"/><text x="410" y="76">−9,9</text><text x="410" y="205">Biến phí</text>
+<rect x="470" y="62" width="56" height="8" fill="#c0564a"/><text x="498" y="84">−8,0</text><text x="498" y="205">Định phí</text>
+<rect x="558" y="70" width="56" height="120" fill="#0f3f63"/><text x="586" y="64">120,0</text><text x="586" y="205">Thực tế</text>
+<g stroke="#999" stroke-dasharray="3 3"><path d="M86 39.7H118M174 47.3H206M262 44.1H294M350 52.1H382M438 62H470M526 70H558"/></g>
+<text x="635" y="12" text-anchor="end" fill="#506a64" font-size="9.5">Đơn vị: tỷ đồng</text></g></svg><figcaption>Hình C.1. Lượng và cơ cấu cộng lại −4,4. Ngân sách linh hoạt ở lượng thực tế cho EBIT 145,9.</figcaption></figure>
+<p>Phần thực hiện là 120 − 145,9 = −25,9, chiếm 85 % mức hụt. Nguyên nhân trải đều ở giá cà phê, biến phí và định phí, vì vậy sửa riêng doanh số không khôi phục được ngân sách.</p>
+<h3>C.2. Đào sâu biến phí trà <span class="small">(Giả định bổ sung về định mức)</span></h3>
+<p>Định mức một chai: nguyên liệu 0,030 kg × 90.000 đồng = 2.700; bao bì 1.200; năng lượng và nhân công biến đổi 800. Thực tế 75 triệu chai dùng 2,28 triệu kg giá 91.500 đồng; bao bì 1.212 đồng; năng lượng và nhân công 806,4 đồng.</p>
+<table class="small"><tr><th>Chênh lệch</th><th>Cách tính</th><th class="n">Tỷ đồng</th><th>Đầu mối</th></tr>
+<tr><td>Giá nguyên liệu</td><td>2,28 × 1.500 đồng</td><td class="n">3,42 U</td><td>Mua hàng</td></tr>
+<tr><td>Lượng nguyên liệu</td><td>(2,28 − 2,25) × 90.000 đồng</td><td class="n">2,70 U</td><td>Nhà máy</td></tr>
+<tr><td>Bao bì</td><td>75 × 12 đồng</td><td class="n">0,90 U</td><td>Mua hàng</td></tr>
+<tr><td>Năng lượng, nhân công</td><td>75 × 6,4 đồng</td><td class="n">0,48 U</td><td>Nhà máy</td></tr>
+<tr><td><b>Tổng</b></td><td>75 × 100 đồng</td><td class="n"><b>7,50 U</b></td><td></td></tr></table>
+<p>Lượng nguyên liệu vượt 1,3 % định mức, đáng ưu tiên vì nhà máy tự kiểm soát được. Về định phí nhà máy: chi tiêu 2,0 U (130 so với 128); khối lượng 128 − 131 × 128 / 133 = 1,9 U nếu lấy 133 triệu chai làm mẫu số. Khoản 1,9 <b>không cộng</b> vào cầu nối EBIT, vì tác động của 2 triệu chai đã nằm trong nhánh lượng tính theo số dư đảm phí.</p>
+<h3>C.3. Độ tin cậy của ngân sách lượng</h3>
+<table class="small"><tr><th>Năm 2026, triệu chai</th><th class="n">Thực tế</th><th class="n">Ngân sách</th><th class="n">Sai số</th><th class="n">Lấy số 2025</th><th class="n">Sai số</th></tr>
+<tr><td>Trà</td><td class="n">75</td><td class="n">78</td><td class="n">−3</td><td class="n">76</td><td class="n">−1</td></tr>
+<tr><td>Cà phê</td><td class="n">40</td><td class="n">38</td><td class="n">+2</td><td class="n">35</td><td class="n">+5</td></tr>
+<tr><td>Nước trái cây</td><td class="n">16</td><td class="n">17</td><td class="n">−1</td><td class="n">16</td><td class="n">0</td></tr>
+<tr><td><b>WAPE</b></td><td class="n">131</td><td class="n"></td><td class="n"><b>4,6 %</b></td><td class="n"></td><td class="n"><b>4,6 %</b></td></tr></table>
+<p>Ngân sách không chính xác hơn việc chép lại số năm 2025. Riêng trà, ngân sách 2027 lặp lại đúng con số 78 đã hụt năm 2026, trong khi sản lượng thực tế giảm từ 76 xuống 75. Một năm chưa đủ để kết luận về phương pháp, nhưng đủ để yêu cầu bằng chứng cho 3 triệu chai tăng thêm.</p>
+<h3>C.4. Ngân sách sản xuất theo quý <span class="small">(Giả định bổ sung về mùa vụ và tồn kho)</span></h3>
+<p>Tỷ trọng quý I đến IV: trà 20, 27, 31, 22 %; cà phê 25, 24, 24, 27 %; nước trái cây 22, 27, 29, 22 %. Tồn thành phẩm cuối quý bằng 10 % lượng bán quý sau; đầu năm 3,0 triệu chai; quý I năm 2028 bán 31,5. Công suất 150 triệu chai mỗi năm, tức 37,5 mỗi quý.</p>
+<table class="small"><tr><th>Triệu chai</th><th class="n">Quý I</th><th class="n">Quý II</th><th class="n">Quý III</th><th class="n">Quý IV</th><th class="n">Năm</th></tr>
+<tr><td>Lượng bán</td><td class="n">30,37</td><td class="n">36,18</td><td class="n">39,62</td><td class="n">32,83</td><td class="n">139,00</td></tr>
+<tr><td>+ Tồn cuối − tồn đầu</td><td class="n">+0,62</td><td class="n">+0,34</td><td class="n">−0,68</td><td class="n">−0,13</td><td class="n">+0,15</td></tr>
+<tr><td><b>Nhu cầu sản xuất</b></td><td class="n"><b>30,99</b></td><td class="n"><b>36,52</b></td><td class="n"><b>38,94</b></td><td class="n"><b>32,70</b></td><td class="n"><b>139,15</b></td></tr>
+<tr><td>Kế hoạch đã điều chỉnh</td><td class="n">31,45</td><td class="n">37,50</td><td class="n">37,50</td><td class="n">32,70</td><td class="n">139,15</td></tr></table>
+<figure><svg viewBox="0 0 640 172" width="84%"><g font-size="10" text-anchor="middle" fill="#17302b"><g fill="#1e5a86"><rect x="50" y="57" width="56" height="93"/><rect x="200" y="40.4" width="56" height="109.6"/><rect x="350" y="33.2" width="56" height="116.8"/><rect x="500" y="51.9" width="56" height="98.1"/></g>
+<g fill="#e3a54a"><rect x="108" y="55.6" width="56" height="94.4"/><rect x="258" y="37.5" width="56" height="112.5"/><rect x="408" y="37.5" width="56" height="112.5"/><rect x="558" y="51.9" width="56" height="98.1"/></g>
+<g fill="#fff" font-weight="700"><text x="78" y="75">30,99</text><text x="228" y="75">36,52</text><text x="378" y="75">38,94</text><text x="528" y="75">32,70</text></g><g font-weight="700"><text x="136" y="75">31,45</text><text x="286" y="75">37,50</text><text x="436" y="75">37,50</text><text x="586" y="75">32,70</text></g>
+<path d="M20 150H630" stroke="#888"/><path d="M20 37.5H630" stroke="#c0392b" stroke-dasharray="4 3"/><text x="24" y="33" text-anchor="start" fill="#c0392b">Công suất 37,5</text>
+<text x="107" y="165">Quý I</text><text x="257" y="165">Quý II</text><text x="407" y="165">Quý III</text><text x="557" y="165">Quý IV</text>
+<g text-anchor="start"><rect x="20" y="3" width="10" height="10" fill="#1e5a86"/><text x="34" y="12">Nhu cầu sản xuất</text><rect x="150" y="3" width="10" height="10" fill="#e3a54a"/><text x="164" y="12">Kế hoạch điều chỉnh</text></g><text x="630" y="12" text-anchor="end" fill="#506a64" font-size="9.5">Đơn vị: triệu chai</text></g></svg><figcaption>Hình C.2. Cả năm chỉ dùng 92,8 % công suất nhưng quý III thiếu 1,44 triệu chai.</figcaption></figure>
+<p>Sản xuất trước 0,98 triệu chai ở quý II và 0,46 triệu chai ở quý I. Biến phí bình quân 765,8 / 139 = 5.509 đồng mỗi chai, hàng thêm trong kho trị giá 7,9 tỷ đồng, chi phí vốn 12 % mỗi năm khoảng 0,3 tỷ đồng. Nếu không chuẩn bị và hết hàng trà thì có thể mất tới 1,44 × 3.150 đồng = 4,5 tỷ đồng số dư đảm phí. Phương án thay thế là hạ tồn cuối quý III từ 3,28 xuống 1,84 triệu chai, không tốn vốn nhưng tồn kho chỉ còn khoảng 5 ngày bán.</p>
+<h3>C.5. Ngân sách tiền theo quý <span class="small">(Giả định bổ sung về thu, chi và thời điểm)</span></h3>
+<p>Thu 50 % trong quý bán, 50 % quý sau; 150 phải thu cuối 2026 thu hết trong quý I. Biến phí theo sản lượng sản xuất, trả 30 % trong quý, 70 % quý sau; 130 phải trả đầu năm trả trong quý I. Định phí bằng tiền 372 − 54 = 318, lãi vay 22, thuế 22,84, đều chia bốn quý. Đầu tư 90 (20, 45, 15, 10). Cổ tức 45 trong quý II. Vay hiện có được gia hạn. Sàn tiền 50.</p>
+<table class="small"><tr><th>Tỷ đồng</th><th class="n">Quý I</th><th class="n">Quý II</th><th class="n">Quý III</th><th class="n">Quý IV</th><th class="n">Năm</th></tr>
+<tr><td>EBIT</td><td class="n">20,0</td><td class="n">38,1</td><td class="n">49,2</td><td class="n">28,9</td><td class="n">136,2</td></tr>
+<tr><td>Thu tiền bán hàng</td><td class="n">290,7</td><td class="n">305,9</td><td class="n">345,0</td><td class="n">331,1</td><td class="n">1.272,6</td></tr>
+<tr><td>Trả biến phí</td><td class="n">−182,0</td><td class="n">−183,3</td><td class="n">−206,6</td><td class="n">−198,7</td><td class="n">−770,5</td></tr>
+<tr><td>Định phí, lãi, thuế</td><td class="n">−90,7</td><td class="n">−90,7</td><td class="n">−90,7</td><td class="n">−90,7</td><td class="n">−362,8</td></tr>
+<tr><td>Đầu tư và cổ tức</td><td class="n">−20,0</td><td class="n">−90,0</td><td class="n">−15,0</td><td class="n">−10,0</td><td class="n">−135,0</td></tr>
+<tr><td><b>Tiền cuối quý, chưa vay thêm</b></td><td class="n"><b>58,0</b></td><td class="n"><b>−0,1</b></td><td class="n"><b>32,5</b></td><td class="n"><b>64,2</b></td><td class="n"><b>64,2</b></td></tr></table>
+<p>Đối chiếu dòng tiền kinh doanh cả năm: lợi nhuận ròng 91,36 + khấu hao 54 − tăng phải thu 1,39 − tăng tồn kho 0,83 − giảm phải trả 3,90 = 139,24. Tiền cuối năm 60 + 139,24 − 135 = 64,24. Ngân sách năm nhìn an toàn nhưng cuối quý II thiếu 50,1 so với sàn, dù EBIT quý II dương.</p>
+<figure data-bars="Quý I=58,0/58,0;Quý II=−0,1/50,9;Quý III=32,5/77,5;Quý IV=64,2/64,2" data-legend="Ngân sách trình duyệt/Khuyến nghị" data-unit="tỷ đồng, tiền cuối quý" data-ref="50:Sàn 50"><figcaption>Hình C.3. Khuyến nghị trả cổ tức ở quý IV và dời 6 tỷ đồng đầu tư từ quý II sang quý III.</figcaption></figure>
+<h3>C.6. Kịch bản bất lợi</h3>
+<table class="small"><tr><th style="width:42%">Kịch bản</th><th class="n">EBIT 2027</th><th class="n">Xác suất giả định</th><th>Nhận xét</th></tr>
+<tr><td>Đạt ngân sách</td><td class="n">136,2</td><td class="n">50 %</td><td>Tăng 16,2 so với 2026</td></tr>
+<tr><td>Trà giữ 75 triệu chai</td><td class="n">126,75</td><td class="n">30 %</td><td>Mất 3 × 3.150 đồng = 9,45</td></tr>
+<tr><td>Trà 75, cà phê 42 triệu lon</td><td class="n">113,25</td><td class="n">20 %</td><td>Mất thêm 3 × 4.500 đồng = 13,5; thấp hơn 2026</td></tr>
+<tr><td><b>Kỳ vọng</b></td><td class="n"><b>128,8</b></td><td class="n"></td><td>Dùng cho dự báo tiền; 136,2 giữ làm mục tiêu</td></tr></table>
+<p>Nếu tỷ lệ thu trong quý chỉ đạt 45 % thay vì 50 %, tiền cuối quý II là −16,7 theo ngân sách trình duyệt và 34,3 theo lịch khuyến nghị. Lịch khuyến nghị vẫn thiếu 15,7 so với sàn. Nếu trà chỉ bán 75, cà phê 42 và sản xuất giảm theo, tiền cuối quý II là 41,1, thiếu 8,9. Hai kịch bản xảy ra cùng lúc thì tiền còn 25,3, thiếu 24,7. Mức thiếu này xác định quy mô hạn mức vay dự phòng.</p>
+<div class="box"><b class="t">Khuyến nghị</b><ol><li><b>Duyệt ngân sách 2027 có điều kiện</b>: giữ mục tiêu EBIT 136,2, dùng dự báo 128,8 để điều hành tiền và tuyển dụng.</li>
+<li>Xét trả cổ tức 45 ở quý IV theo tiền thực có, dời 6 đầu tư sang quý III và mở <b>hạn mức dự phòng 25</b>. Tiền cuối quý II khi đó là 50,9.</li>
+<li>Sản xuất trước 1,44 triệu chai trong quý I và quý II.</li>
+<li>Bán hàng nộp căn cứ cho 3 triệu chai trà và 5 triệu lon cà phê tăng thêm; Mua hàng và Nhà máy lập kế hoạch thu hồi 6,1 chênh lệch nguyên liệu trà.</li></ol></div>
+<div class="box warn"><b class="t">Rủi ro và điều kiện đảo chiều</b><ul><li><b>Không duyệt</b> mức định phí 372 nếu dự báo cà phê dưới <b>41,4 triệu lon</b> khi các dòng khác đạt kế hoạch: EBIT khi đó không cao hơn 120 của năm 2026.</li>
+<li>Bỏ sản xuất trước nếu dự báo cuối quý I cho thấy lượng bán quý III thấp hơn kế hoạch từ <b>1,44 triệu chai</b>, tức 3,6 %.</li>
+<li>Rút hạn mức dự phòng khi tỷ lệ thu trong quý dưới <b>49,7 %</b>; biên an toàn của quý II chỉ còn 0,9.</li>
+<li>Được trả cổ tức ở quý II nếu có sẵn hạn mức vay ít nhất 67 cho kịch bản thu 45 % và Hội đồng quản trị chấp nhận lãi vay tăng thêm.</li></ul></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:29%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Sản xuất · mua</td><td>Bán + tồn cuối − tồn đầu · nhu cầu sản xuất + tồn cuối − tồn đầu</td></tr>
+<tr><td>Hao hụt trên đầu vào</td><td>Lượng vào sản phẩm / (1 − tỷ lệ hao hụt); không tính lại nếu định mức đã gồm</td></tr>
+<tr><td>Thu tiền</td><td>Σ tỷ lệ thu × doanh thu của từng lứa; kiểm tra bằng số dư phải thu</td></tr>
+<tr><td>Ngân sách linh hoạt</td><td>Lượng thực tế × (giá − biến phí) kế hoạch − định phí kế hoạch</td></tr>
+<tr><td>Lượng thuần · cơ cấu</td><td>Δ tổng lượng × <i>c</i><sub>0</sub> · Σ <i>Q</i><sub>1</sub> × CM<sub>0</sub> − tổng <i>Q</i><sub>1</sub> × <i>c</i><sub>0</sub></td></tr>
+<tr><td>Quy mô · thị phần</td><td>Δ<i>M</i> × <i>s</i><sub>0</sub> × <i>c</i><sub>0</sub> · Δ<i>s</i> × <i>M</i><sub>1</sub> × <i>c</i><sub>0</sub></td></tr>
+<tr><td>Giá · lượng nguyên liệu</td><td>AQ × (AP − SP) · SP × (AQ − SQ); dương là U</td></tr>
+<tr><td>Đơn giá · hiệu suất nhân công</td><td>AH × (AR − SR) · SR × (AH − SH)</td></tr>
+<tr><td>Biến phí sản xuất chung</td><td>Chi tiêu AH × (AR − SR) · hiệu suất SR × (AH − SH)</td></tr>
+<tr><td>Định phí sản xuất chung</td><td>Chi tiêu: thực tế − ngân sách · khối lượng: ngân sách − SH × đơn giá chuẩn</td></tr>
+<tr><td>Điều tra</td><td><i>p</i> &gt; <i>I</i> / (<i>L</i> − <i>C</i>)</td></tr>
+<tr><td>San bằng mũ</td><td>Dự báo cũ + <i>α</i> × (thực tế − dự báo cũ)</td></tr>
+<tr><td>Đường cong học tập</td><td>Lượng gấp đôi: bình quân lũy kế × tỷ lệ; phần tăng thêm = hiệu hai tổng</td></tr>
+<tr><td>EVPI</td><td>Kỳ vọng khi biết trước − kỳ vọng của phương án tốt nhất</td></tr>
+<tr><td>Hồi quy</td><td><i>b</i> = Σ(<i>x</i> − x̄)(<i>y</i> − ȳ) / Σ(<i>x</i> − x̄)²; chỉ dùng trong khoảng mẫu</td></tr>
+<tr><td>Sai số</td><td>MAE = Σ|<i>e</i>| / <i>n</i> · WAPE = Σ|<i>e</i>| / Σ|<i>A</i>| · thiên lệch = Σ<i>e</i> / <i>n</i>, <i>e</i> = <i>A</i> − <i>F</i></td></tr></table>
+<h3>D.2. Luyện tập 12 câu</h3>
+<p class="small">Câu 1 đến 10 trả lời ngắn, câu 11 và 12 là câu mở. Thời gian gợi ý: 55 phút.</p>
+<ol class="small">
+<li>Sales are forecast at 1,200 units; opening finished goods 180, target closing 220. Each unit uses 3 kg. Opening raw material 500 kg, target closing 650 kg. Compute production and purchases.</li>
+<li>Bán chịu tháng 4, 5, 6: 800, 900, 1.000. Thu 50 % trong tháng, 40 % tháng sau, 8 % sau hai tháng, 2 % không thu được. Tiền thu tháng 6.</li>
+<li>Forecast for March is 80, actual is 100, <i>α</i> = 0.3. April actual is 90. Forecast for May.</li>
+<li>Ngân sách tĩnh 10.000 chiếc, biến phí 12 mỗi chiếc, định phí 50.000. Thực tế 9.200 chiếc, tổng chi phí 165.000. Chi phí được kiểm soát tốt hay kém.</li>
+<li>Mua 5.000 kg giá 21, chuẩn 20. Dùng 4.600 kg, định mức cho sản lượng thực tế 4.500 kg. Chênh lệch giá khi mua và chênh lệch lượng.</li>
+<li>Budgeted fixed overhead is 240,000 at 12,000 standard hours. Standard hours allowed for actual output are 11,000. Actual fixed overhead is 246,000. Spending and volume variances.</li>
+<li>First unit takes 200 hours, 90 % cumulative average learning curve. Hours needed for units 3 and 4 together.</li>
+<li>Chi phí = 45 + 3,2 × giờ máy, <i>R</i>² = 0,91, mẫu từ 10 đến 40 nghìn giờ. Có nên dùng để lập ngân sách ở 60 nghìn giờ.</li>
+<li>Thực tế 50, 80, 70; dự báo 60, 90, 75. Tính MAE, WAPE, thiên lệch và cho biết hướng lệch.</li>
+<li>Chi phí điều tra 4, chi phí sửa 6, tổn thất nếu bỏ qua 46 (triệu đồng). Xác suất lỗi 15 %. Có điều tra không.</li>
+<li><b>Câu mở.</b> Trong tháng, giá nguyên liệu 600 F, lượng nguyên liệu 900 U, hiệu suất nhân công 400 U (triệu đồng). Giám đốc mua hàng đề nghị được thưởng vì tiết kiệm 600. Viết nhận xét và đề xuất.</li>
+<li><b>Câu mở.</b> Dự toán quý II: tiền đầu kỳ 40, thu 210, trả nhà cung cấp 150, lương 45, mua máy 50, EBIT 25 (tỷ đồng). Sàn tiền 30, chưa có hạn mức vay. Đề xuất phương án, có thử kịch bản thu tiền giảm 10 %.</li></ol>
+<table style="break-before:page" class="small ans"><tr><th style="width:7%">Câu</th><th>Đáp án và lời giải</th></tr>
+<tr><td>1</td><td>Sản xuất 1.200 + 220 − 180 = <b>1.240</b>; mua 3.720 + 650 − 500 = <b>3.870 kg</b></td></tr>
+<tr><td>2</td><td>500 + 360 + 64 = <b>924</b>. Phần 2 % không bao giờ vào ngân sách tiền</td></tr>
+<tr><td>3</td><td>Tháng 4: 80 + 0,3 × 20 = 86; tháng 5: 86 + 0,3 × 4 = <b>87,2</b></td></tr>
+<tr><td>4</td><td>Linh hoạt 9.200 × 12 + 50.000 = 160.400; thực tế cao hơn <b>4.600 U</b>, kiểm soát kém. So với ngân sách tĩnh 170.000 thì thấy 5.000 F, là kết luận sai</td></tr>
+<tr><td>5</td><td>Giá 5.000 × 1 = <b>5.000 U</b>; lượng 20 × 100 = <b>2.000 U</b>. Có 400 thuộc 400 kg còn trong kho</td></tr>
+<tr><td>6</td><td>Chi tiêu <b>6.000 U</b>; khối lượng 240.000 − 11.000 × 20 = <b>20.000 U</b></td></tr>
+<tr><td>7</td><td>Tổng 4 chiếc 4 × 200 × 0,81 = 648; 2 chiếc 2 × 180 = 360; hiệu <b>288 giờ</b></td></tr>
+<tr><td>8</td><td><b>Không</b>. 60 nằm ngoài khoảng mẫu, định phí có thể nhảy bậc. <i>R</i>² cao không bảo vệ được ngoại suy</td></tr>
+<tr><td>9</td><td>MAE = 25 / 3 = <b>8,3</b>; WAPE = 25 / 200 = <b>12,5 %</b>; thiên lệch <b>−8,3</b>, dự báo cao có hệ thống</td></tr>
+<tr><td>10</td><td>Ngưỡng 4 / 40 = 10 %, thấp hơn 15 %: <b>điều tra</b>. Chi phí kỳ vọng 4 + 0,9 = 4,9 so với 6,9</td></tr>
+<tr><td>11</td><td>Hiệu ứng ròng −600 + 900 + 400 = <b>700 U</b>. Giả thuyết: nguyên liệu rẻ kém chất lượng làm tăng phế phẩm và giờ công. Kiểm tra theo lô: tỷ lệ phế phẩm của nhà cung cấp mới so với cũ, giờ dừng máy, thay đổi tay nghề. Tạm hoãn thưởng; đo mua hàng bằng tổng chi phí trên một đơn vị đạt chuẩn. Đảo chiều nếu dữ liệu lô cho thấy phế phẩm tăng ở cả nguyên liệu cũ</td></tr>
+<tr><td>12</td><td>Tiền cuối kỳ 40 + 210 − 150 − 45 − 50 = <b>5</b>, thiếu 25 dù EBIT dương. Dời ít nhất 25 tiền mua máy hoặc trả góp theo tiến độ. Thu giảm 10 %: tiền cuối −16, thiếu 46, dời trọn 50 vẫn đủ sàn (34). Khuyến nghị: dời việc mua máy cho đến khi có hạn mức vay; mua ngay chỉ khi được tài trợ ít nhất 46 hoặc khoản thu đã được bảo đảm</td></tr></table>
+<p class="small"><b>Thang điểm câu 11 và 12 (10 điểm mỗi câu):</b> số liệu và dấu đúng 3; nguyên nhân hoặc phương án có phép kiểm tra 3; khuyến nghị rõ người làm và thời điểm 2; điều kiện đảo chiều 2. Quy lỗi cho một bộ phận khi chưa có bằng chứng, hoặc dùng EBIT thay cho tiền, thì tối đa 5 điểm.</p>
+<div class="keep"><h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Phân tích và dự báo|giả định, kết quả, cập nhật;Ngân sách hoạt động|bán, sản xuất, mua, nhân công|kiểm tra công suất từng quý;Ngân sách tiền|thu theo lứa, chi theo kỳ hạn|đáy trong năm, không chỉ cuối năm;Ngân sách linh hoạt|tách quy mô khỏi thực hiện|lượng, cơ cấu, thị phần;Chênh lệch chuẩn|giá × lượng thực, lượng × giá chuẩn|khối lượng không phải chi vượt;Phương pháp dự báo|theo mức nền, xu hướng, mùa vụ|phải thắng mốc đơn giản;Hồi quy|dấu, phần dư, khoảng dự báo|không ngoại suy;Đo sai số|MAE, WAPE, thiên lệch|kiểm định theo mốc thời gian;Cuốn chiếu|giữ ngân sách gốc|khoảng, ngưỡng, hành động"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure></div>
+</section>
+<script src="hb.js"></script>
+<script>
+/* Can chinh cong thuc: can bac hai, ngoac, dau am mot ngoi */
+(function(){
+const M='http://www.w3.org/1998/Math/MathML',mk=t=>document.createElementNS(M,t),tx=e=>e?e.textContent:'';
+document.querySelectorAll('math mo').forEach(m=>{const n=m.nextElementSibling;if(tx(m)==='\u221A'&&n){const s=mk('msqrt');m.replaceWith(s);s.append(n)}});
+document.querySelectorAll('msup').forEach(s=>{const c=s.firstElementChild;if(c.localName!=='mo'||tx(c)!==')')return;const r=mk('mrow');let d=1,p=s.previousElementSibling;const L=[];while(p&&d){if(p.localName==='mo'){if(tx(p)===')')d++;if(tx(p)==='(')d--}L.unshift(p);p=p.previousElementSibling}L.forEach(x=>r.append(x));r.append(c);s.prepend(r)});
+document.querySelectorAll('math mo').forEach(m=>{const t=tx(m);
+ if(t==='|'){m.setAttribute('stretchy','false');m.setAttribute('lspace','0');m.setAttribute('rspace','0')}
+ if(t==='('){let d=1,p=m.nextElementSibling,f=false;while(p){const c=p.localName==='mo'?p:(/^ms(ub|up)/.test(p.localName)?p.firstElementChild:null);if(p.localName==='mo'&&tx(p)==='(')d++;if(c&&tx(c)===')'&&--d===0){p=c;break}if(p.localName==='mfrac'||p.querySelector('mfrac'))f=true;p=p.nextElementSibling}
+  if(!f){m.setAttribute('stretchy','false');if(p)p.setAttribute('stretchy','false')}}
+ if(t==='+'||t==='\u2212'){const q=m.previousElementSibling;const un=!q||(q.localName==='mo'&&/^[=\u2248(\u00D7<>;]$/.test(tx(q)));m.setAttribute('form',un?'prefix':'infix');const w=un?'0':'0.24em';m.setAttribute('lspace',w);m.setAttribute('rspace',w)}
+ if(t==='\u00D7'){m.setAttribute('lspace','0.22em');m.setAttribute('rspace','0.22em')}});
+document.querySelectorAll('math mi').forEach(m=>{if(tx(m)==='\u0394')m.setAttribute('mathvariant','normal')});
+})();
+</script></body></html>

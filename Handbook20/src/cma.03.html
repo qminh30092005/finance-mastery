@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Công nghệ và hệ thống</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.6pt}body{font-size:10.9pt;line-height:1.37}p{orphans:2;widows:2}h3{margin:11pt 0 4pt}h4{margin:8pt 0 3pt}table{font-size:10pt;margin:5pt 0 6pt}td,th{padding:2.1pt 6pt}.run h2{margin-top:16pt}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 22pt;margin:5pt 0;padding:3pt 8pt}.eq math[display=block]{margin:4pt 0;width:auto}.src{display:block;margin-top:5pt}.box,.ex{margin:7pt 0;padding:6pt 9pt}.ex.l{break-inside:auto}figure[data-bars] svg{width:62%}pre{font-family:Consolas,"Courier New",monospace;font-size:8.9pt;line-height:1.35;background:#f4f6f8;border:1px solid #d5dde3;border-radius:5pt;padding:5pt 8pt;margin:5pt 0;white-space:pre-wrap;break-inside:avoid}td.c,th.c{text-align:center}td.x{text-align:center;color:#b03a2e;font-weight:700}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CMA / FP&amp;A</div>
+<h1>Công nghệ và hệ thống</h1>
+<div class="en">SYSTEMS AND TECHNOLOGY</div>
+<p style="margin-top:18pt;max-width:124mm">Tổng số khớp chưa chứng minh báo cáo đúng. Sách theo một giao dịch từ đơn hàng tới sổ cái và báo cáo quản trị, chỉ ra điểm phát sinh sai lệch, kiểm soát phù hợp, cách nối bảng không nhân dòng và điều kiện để tự động hóa.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> hệ thống thông tin kế toán, ERP, EPM, chu trình bán hàng thu tiền, mua hàng thanh toán, ghi sổ và khóa kỳ, kiểm soát nội bộ, phân tách nhiệm vụ, nối bảng và đối chiếu, quản trị dữ liệu, tự động hóa.</p>
+<p><b>Ví dụ:</b> Công ty Cổ phần Đồ uống Mộc Lam và mọi doanh nghiệp khác trong sách là hư cấu, số liệu do handbook tự đặt. Nguồn và ngày kiểm tra nằm cạnh các thông tin về kỳ thi và khung kiểm soát.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Phân biệt AIS, ERP, EPM theo chức năng và chọn đúng nguồn số cho từng báo cáo.</li>
+<li>Chỉ ra kiểm soát còn thiếu trong chu trình bán hàng, mua hàng và khóa sổ.</li>
+<li>Chọn hướng kiểm tra phù hợp với rủi ro ghi thiếu hoặc ghi khống.</li>
+<li>Lập ma trận phân tách nhiệm vụ và kiểm soát bù khi thiếu người.</li>
+<li>Phát hiện lỗi nhân dòng khi nối bảng và viết lại phép nối đúng.</li>
+<li>Đối chiếu ERP với EPM theo nhiều cấp, lập cầu nối có nguyên nhân.</li>
+<li>Đánh giá dự án tự động hóa theo lợi ích tiền thật và kế hoạch kiểm thử.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Ba lớp hệ thống và vị trí trong kỳ thi</a><ol><li>1.1. Bản đồ kỳ thi · 1.2. AIS, ERP, EPM · 1.3. Một đơn hàng, bốn con số</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Từ đơn hàng đến thu tiền</a><ol><li>2.1. Luồng và kiểm soát · 2.2. Hai hướng kiểm tra</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Từ mua hàng đến thanh toán</a><ol><li>3.1. Đối chiếu ba bên · 3.2. Hồ sơ nhà cung cấp</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Ghi sổ, khóa kỳ và chuyển sang EPM</a><ol><li>4.1. Đối chiếu số dư · 4.2. Lịch khóa sổ · 4.3. Ánh xạ sang EPM</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Kiểm soát nội bộ</a><ol><li>5.1. Khung COSO · 5.2. Loại kiểm soát · 5.3. Phân tách nhiệm vụ · 5.4. Kiểm tra và xử lý yếu kém</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Nối bảng và quản trị dữ liệu</a><ol><li>6.1. Mức chi tiết và khóa · 6.2. Nhân dòng · 6.3. Quản trị dữ liệu · 6.4. Phiên bản và an toàn</li></ol></li>
+<li class="c"><a href="#c7">Chương 7. Tự động hóa và phân tích</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam và báo cáo kênh bán không khớp</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Ba lớp hệ thống và vị trí trong kỳ thi</h2>
+<h3>1.1. Bản đồ kỳ thi</h3>
+<table class="small"><tr><th style="width:30%">Kỳ thi và phần</th><th class="n">Tỷ trọng</th><th>Nội dung liên quan trong sách này</th></tr>
+<tr><td>CMA Part 1, F. Công nghệ và phân tích</td><td class="n">15 %</td><td>F.1 AIS, ERP, EPM; F.2 quản trị dữ liệu; F.3 chuyển đổi tài chính, vòng đời hệ thống, tự động hóa; F.4 phân tích dữ liệu</td></tr>
+<tr><td>CMA Part 1, E. Kiểm soát nội bộ</td><td class="n">15 %</td><td>Khung kiểm soát, rủi ro, kiểm tra và khắc phục yếu kém, kiểm soát hệ thống, sao lưu, kinh doanh liên tục</td></tr>
+<tr><td>FPAC Part I, B. Hệ thống và công nghệ</td><td class="n">15–20 %</td><td>Kiểm thử chấp nhận của người dùng, cấu trúc bảng tính và cơ sở dữ liệu, kiểm soát phiên bản, chọn quy trình để tự động hóa, mẫu thu thập dữ liệu</td></tr></table>
+<p>Hai phần E và F của CMA giao nhau ở kiểm soát hệ thống: hệ thống mới tạo rủi ro nào và kiểm soát nào xử lý rủi ro đó. Khung nội dung không có mục lập trình. Trọng tâm là xác định dữ liệu sai ở bước nào và ai chịu trách nhiệm.</p>
+<span class="src">Nguồn: IMA, Content Specification Outlines, hiệu lực 01/9/2024, trang 5 và 8–9. AFP, FPAC exam specifications 2025B–2031A. Truy cập 22/12/2026.</span>
+<h3>1.2. AIS, ERP và EPM</h3>
+<table class="small"><tr><th style="width:13%"></th><th>AIS, hệ thống thông tin kế toán (ACCOUNTING INFORMATION SYSTEM)</th><th>ERP, hoạch định nguồn lực (ENTERPRISE RESOURCE PLANNING)</th><th>EPM, quản trị hiệu quả (ENTERPRISE PERFORMANCE MANAGEMENT)</th></tr>
+<tr><td>Mục đích</td><td>Ghi nhận, xử lý, đối chiếu, báo cáo nghiệp vụ kế toán</td><td>Tích hợp bán hàng, mua hàng, kho, nhân sự, tài chính trên danh mục dùng chung</td><td>Kế hoạch, dự báo, hợp nhất, phân tích thực tế so với kế hoạch</td></tr>
+<tr><td>Mức chi tiết</td><td>Chứng từ, bút toán</td><td>Giao dịch, dòng hàng</td><td>Kỳ, đơn vị, tài khoản, kịch bản, phiên bản</td></tr>
+<tr><td>Câu hỏi</td><td>Bút toán này có chứng từ không</td><td>Đơn hàng đang ở bước nào</td><td>Vì sao quý này lệch ngân sách</td></tr>
+<tr><td>Rủi ro chính</td><td>Ghi thiếu, ghi khống, sai kỳ</td><td>Dữ liệu gốc sai lan sang mọi phân hệ</td><td>Ánh xạ sai, trộn phiên bản</td></tr></table>
+<p><b>Quy tắc phân loại.</b> Xét chức năng đang được hỏi, không xét tên phần mềm. Cùng một bộ phần mềm có thể vừa là ERP vừa có phân hệ EPM. AIS là khái niệm rộng, gồm cả con người, quy trình, dữ liệu và kiểm soát, vì vậy sổ sách thủ công có kiểm soát vẫn là AIS.</p>
+<p><b>Đánh đổi khi triển khai ERP.</b> Quy trình chuẩn giúp nâng cấp dễ và dữ liệu nhất quán. Tùy chỉnh nhiều giữ được thói quen cũ nhưng mỗi lần nâng cấp phải kiểm thử lại phần tùy chỉnh. Chỉ tùy chỉnh quy trình tạo lợi thế cạnh tranh.</p>
+<h3>1.3. Một đơn hàng, bốn con số</h3>
+<figure data-flow="Khách đặt 100|đơn hàng đã duyệt > Kho giao 80|phiếu giao, thiếu 20 > Hóa đơn 80|dòng hóa đơn nối với lần giao > Khách trả 50|bảng phân bổ thanh toán"><figcaption>Hình 1.1. Một đơn hàng Gạch Hải Vân, đơn vị là sản phẩm, tiền thu quy đổi tương ứng 50 sản phẩm.</figcaption></figure>
+<table class="small"><tr><th style="width:36%">Báo cáo</th><th class="n">Số dùng</th><th>Lý do</th></tr>
+<tr><td>Nhu cầu khách hàng</td><td class="n">100</td><td>Phản ánh nhu cầu, kể cả phần thiếu hàng</td></tr>
+<tr><td>Tỷ lệ đáp ứng đơn (FILL RATE)</td><td class="n">80 / 100</td><td>Phần chưa giao 20 là đơn tồn (BACKLOG)</td></tr>
+<tr><td>Doanh thu</td><td class="n">80, có điều kiện</td><td>Chỉ khi quyền kiểm soát hàng đã chuyển giao theo hợp đồng</td></tr>
+<tr><td>Thu ngân · Phải thu</td><td class="n">50 · 30</td><td>Số phải thu dựa trên hóa đơn trừ tiền đã phân bổ, không dựa trên đơn đặt</td></tr></table>
+<p>Hệ thống phải lưu khóa nối giữa đơn, từng lần giao, từng dòng hóa đơn và từng khoản thu. Giả định mỗi hóa đơn có đúng một lần thu là nguồn lỗi phổ biến nhất trong báo cáo công nợ.</p>
+<span class="src">Nguồn đọc: Bourgeois và cộng sự, Information Systems for Business and Beyond, trang PDF 182–192.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Từ đơn hàng đến thu tiền</h2>
+<h3>2.1. Luồng nghiệp vụ và kiểm soát</h3>
+<figure data-flow="1. Đơn hàng|kinh doanh nhập, hệ thống kiểm hạn mức > 2. Duyệt bán chịu|bộ phận tín dụng, độc lập với kinh doanh > 3. Giao hàng|kho xuất, khách ký nhận > 4. Hóa đơn|lập từ phiếu giao, giá từ bảng giá > 5. Thu và khớp|ngân quỹ nhận tiền, kế toán phân bổ"><figcaption>Hình 2.1. Chu trình bán hàng thu tiền (ORDER-TO-CASH). Đơn vượt hạn mức dừng ở bước 2 cho tới khi có phê duyệt.</figcaption></figure>
+<table class="small"><tr><th style="width:15%">Bước</th><th style="width:29%">Rủi ro</th><th style="width:34%">Kiểm soát phòng ngừa</th><th>Kiểm soát phát hiện</th></tr>
+<tr><td>Đơn hàng</td><td>Bán quá hạn mức, sai giá</td><td>Khóa đơn khi vượt hạn mức; giá lấy từ danh mục</td><td>Báo cáo đơn sửa giá thủ công</td></tr>
+<tr><td>Giao hàng</td><td>Xuất kho không có đơn</td><td>Chỉ in phiếu giao từ đơn đã duyệt</td><td>Kiểm kê, so số phiếu liên tục</td></tr>
+<tr><td>Hóa đơn</td><td>Giao nhưng chưa lập, lập nhưng chưa giao</td><td>Tạo tự động từ phiếu giao</td><td>Danh sách giao chưa lập hóa đơn mỗi ngày</td></tr>
+<tr><td>Thu tiền</td><td>Chiếm dụng, khớp nhầm khách</td><td>Khách trả vào tài khoản định danh; tách thu tiền và ghi sổ</td><td>Đối chiếu ngân hàng, gửi xác nhận công nợ</td></tr>
+<tr><td>Ghi giảm nợ</td><td>Xóa nợ để che tiền bị lấy</td><td>Người duyệt không xử lý tiền thu</td><td>Rà soát toàn bộ phiếu giảm trừ và xóa nợ</td></tr></table>
+<h3>2.2. Hai hướng kiểm tra phát hiện hai nhóm lỗi</h3>
+<figure><svg viewBox="0 0 640 108" width="92%"><defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs><g font-size="11" text-anchor="middle"><rect x="10" y="30" width="150" height="46" rx="6" fill="#e7eff6" stroke="#1e5a86"/><text x="85" y="50" font-weight="700" fill="#0f3f63">Phiếu giao hàng</text><text x="85" y="66" font-size="9.8">bằng chứng gốc</text><rect x="480" y="30" width="150" height="46" rx="6" fill="#e7eff6" stroke="#1e5a86"/><text x="555" y="50" font-weight="700" fill="#0f3f63">Hóa đơn, sổ cái</text><text x="555" y="66" font-size="9.8">số đã ghi</text><path d="M164 42H474" stroke="#1e5a86" stroke-width="1.8" marker-end="url(#mk)"/><path d="M476 66H166" stroke="#d08a1d" stroke-width="1.8" marker-end="url(#mk)"/><text x="320" y="34" fill="#1e5a86">Đi xuôi: phát hiện ghi thiếu (COMPLETENESS)</text><text x="320" y="86" fill="#a9690b">Đi ngược: phát hiện ghi khống (OCCURRENCE)</text></g></svg><figcaption>Hình 2.2. Hướng kiểm tra do rủi ro quyết định. Điểm xuất phát là tập hợp được coi là đầy đủ.</figcaption></figure>
+<p>Khi rủi ro là thổi phồng doanh thu, chọn mẫu từ <b>sổ cái</b> rồi tìm phiếu giao. Chọn mẫu từ phiếu giao không bao giờ gặp hóa đơn khống, vì hóa đơn khống không có phiếu giao.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Bốn hệ thống, bốn số đơn hàng</b><p>Cơ khí An Phát có 100 đơn trên hệ thống bán hàng, kho xác nhận giao 80, kế toán ghi doanh thu 75, đã thu đủ tiền 60. Các tập lồng nhau, cùng kỳ, mỗi đơn chỉ có một trạng thái.</p>
+<table class="small"><tr><th style="width:22%">Khoảng chênh</th><th class="n">Số đơn</th><th>Nhóm kiểm tra</th></tr>
+<tr><td>Đặt – giao</td><td class="n">20</td><td>Đơn mở, thiếu hàng, đơn đã hủy chưa đóng</td></tr>
+<tr><td>Giao – ghi doanh thu</td><td class="n">5</td><td>Sót hóa đơn, hoặc quyền kiểm soát chưa chuyển giao</td></tr>
+<tr><td>Ghi doanh thu – thu tiền</td><td class="n">15</td><td>Chưa đến hạn, quá hạn, tiền về chưa khớp</td></tr></table>
+<p>Nếu không có điều kiện lồng nhau, phép trừ tổng số không đủ. Phải đối chiếu danh sách theo mã đơn, vì có thể có đơn ghi doanh thu nhưng chưa giao bị che bởi đơn giao nhưng chưa ghi. Số đơn cũng không cho biết giá trị tiền.</p></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Từ mua hàng đến thanh toán</h2>
+<h3>3.1. Đối chiếu ba bên</h3>
+<figure data-flow="1. Đề nghị mua|bộ phận dùng, kiểm ngân sách > 2. Đơn mua|mua hàng, nhà cung cấp đã duyệt > 3. Biên nhận|kho đếm, không thấy số đặt > 4. Hóa đơn|kế toán khớp ba chứng từ > 5. Thanh toán|ngân quỹ, hai người duyệt"><figcaption>Hình 3.1. Chu trình mua hàng thanh toán (PROCURE-TO-PAY). Hóa đơn lệch quá dung sai chuyển sang danh sách ngoại lệ, không được trả.</figcaption></figure>
+<e>"Số tiền được trả" = min("Lượng nhận", "Lượng trên hóa đơn") * "Đơn giá được chấp nhận"</e>
+<p class="vars">Đơn giá được chấp nhận: đơn giá hóa đơn nếu lệch đơn mua trong dung sai; nếu vượt, giữ lại tới khi có phê duyệt.</p>
+<div class="ex l"><b class="t">Ví dụ 3.1. Dệt Phương Nam, đợt thanh toán ngày 25</b><p>Dung sai (TOLERANCE) đơn giá ±1 %, lượng trên hóa đơn không vượt lượng nhận. Đơn giá nghìn đồng, tiền triệu đồng.</p>
+<table class="small"><tr><th>Hồ sơ</th><th class="n">Đơn mua</th><th class="n">Nhận</th><th class="n">Hóa đơn</th><th>Kết luận</th></tr>
+<tr><td>P1</td><td class="n">1.000 × 52</td><td class="n">1.000</td><td class="n">1.000 × 52</td><td>Trả 52,0</td></tr>
+<tr><td>P2</td><td class="n">500 × 80</td><td class="n">460</td><td class="n">500 × 80</td><td>Chấp nhận 36,8. Yêu cầu giảm trừ 3,2 cho 40 chiếc thiếu</td></tr>
+<tr><td>P3</td><td class="n">2.000 × 15</td><td class="n">2.000</td><td class="n">2.000 × 15,12</td><td>Lệch 0,8 %, trả 30,24. Theo dõi nếu lặp lại</td></tr>
+<tr><td>P4</td><td class="n">800 × 40</td><td class="n">800</td><td class="n">800 × 42</td><td>Lệch 5 %, giữ lại. Phần tranh chấp 1,6</td></tr>
+<tr><td>P5</td><td class="n">Dịch vụ 120</td><td class="n">Không có</td><td class="n">120</td><td>Giữ lại tới khi có biên bản nghiệm thu</td></tr>
+<tr><td>P6</td><td class="n">1.000 × 52</td><td class="n">1.000</td><td class="n">1.000 × 52</td><td>Số hóa đơn trùng P1, chỉ khác dấu gạch. Chặn 52,0</td></tr></table>
+<p>P6 qua được đối chiếu ba bên nếu hệ thống không đánh dấu biên nhận đã dùng. Kiểm tra trùng phải so nhà cung cấp, số tiền, ngày và số hóa đơn sau khi bỏ ký tự đặc biệt.</p></div>
+<div class="box warn"><b class="t">Bẫy dung sai</b>Dung sai quá rộng cho phép nhà cung cấp tăng giá đều đặn ngay dưới ngưỡng. Báo cáo hằng tháng cần có tổng chênh lệch đã chấp nhận theo từng nhà cung cấp. Dung sai theo phần trăm phải đi kèm trần số tiền tuyệt đối.</div>
+<h3>3.2. Hồ sơ nhà cung cấp và lệnh chuyển tiền</h3>
+<p>Đổi tài khoản nhận tiền là điểm rủi ro cao nhất, vì mọi chứng từ mua hàng vẫn hợp lệ trong khi tiền đi nhầm nơi.</p>
+<table class="small"><tr><th style="width:18%">Loại</th><th>Kiểm soát khi một người vừa sửa tài khoản nhà cung cấp vừa duyệt chi</th></tr>
+<tr><td>Phòng ngừa</td><td>Tách quyền sửa và quyền duyệt. Người thứ hai xác nhận thay đổi qua số điện thoại đã có trong hồ sơ cũ, không dùng số ghi trong thư đề nghị. Khóa thanh toán vài ngày sau khi đổi tài khoản.</td></tr>
+<tr><td>Phát hiện</td><td>Rà soát nhật ký thay đổi sát ngày trả tiền. So tài khoản đã chuyển với hồ sơ trước thay đổi. So tài khoản nhà cung cấp với tài khoản nhân viên.</td></tr>
+<tr><td>Khắc phục</td><td>Mỗi ngoại lệ có người xử lý, hạn xử lý, bằng chứng đóng việc. Liên hệ ngân hàng để thu hồi nếu đã chuyển sai.</td></tr></table>
+<p><b>Dấu hiệu tách đơn.</b> Nhiều đơn mua cùng nhà cung cấp, cùng tuần, giá trị ngay dưới hạn mức phê duyệt. Phép kiểm tra là cộng dồn theo nhà cung cấp trong khoảng 7–10 ngày rồi so với hạn mức.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Ghi sổ, khóa kỳ và chuyển sang EPM</h2>
+<h3>4.1. Từ sổ phụ đến sổ cái</h3>
+<p>Chu trình ghi sổ báo cáo (RECORD-TO-REPORT) tổng hợp sổ phụ vào sổ cái, đối chiếu số dư, ghi bút toán điều chỉnh rồi khóa kỳ. Mỗi số dư trọng yếu cần một nguồn độc lập để đối chiếu.</p>
+<table class="small"><tr><th style="width:24%">Số dư</th><th style="width:33%">Nguồn đối chiếu</th><th>Sai lệch thường gặp</th></tr>
+<tr><td>Tiền</td><td>Sao kê ngân hàng</td><td>Tiền đang chuyển, séc chưa thanh toán, phí chưa ghi</td></tr>
+<tr><td>Phải thu, phải trả</td><td>Sổ phụ theo khách, xác nhận công nợ</td><td>Bút toán ghi thẳng vào sổ cái</td></tr>
+<tr><td>Tồn kho</td><td>Kiểm kê, thẻ kho</td><td>Hàng đi đường, hàng gửi bán</td></tr>
+<tr><td>Tài khoản trung gian</td><td>Danh sách khoản treo theo tuổi</td><td>Khoản treo lâu không có người xử lý</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 4.1. Đối chiếu ngân hàng, Sơn Hòa</b><p>Sổ kế toán 820 triệu đồng, sao kê 865. Tiền gửi cuối ngày chưa lên sao kê 40, ủy nhiệm chi chưa thanh toán 110, phí 5 và khoản thu bị ngân hàng trả lại 20 chưa ghi sổ.</p>
+<e>"Phía ngân hàng" = 865 + 40 - 110 = 795;; "Phía sổ" = 820 - 5 - 20 = 795</e>
+<p>Chỉ các khoản ở phía sổ (−5 và −20) cần bút toán. Khoản 40 và 110 là chênh lệch thời gian, phải biến mất ở kỳ sau. Khoản nào còn lại sang tháng thứ hai chuyển thành ngoại lệ cần điều tra.</p></div>
+<h4>Bút toán thủ công có rủi ro cao</h4>
+<ul><li>Ghi sau khi khóa sổ phụ, ngoài giờ làm việc, hoặc bởi người không thường ghi sổ.</li>
+<li>Số tròn, diễn giải trống, ghi tăng doanh thu đối ứng với tài khoản lạ.</li>
+<li>Đảo ngược ngay đầu kỳ sau. Bút toán đảo dồn tích là bình thường, bút toán đảo doanh thu cần chứng từ.</li></ul>
+<h3>4.2. Lịch khóa sổ và đường găng</h3>
+<figure><svg viewBox="0 0 640 206" width="95%"><g font-size="10.5" fill="#17302b"><g stroke="#d5dde3" stroke-width="1"><path d="M200 22V186M252 22V186M304 22V186M356 22V186M408 22V186M460 22V186M512 22V186M564 22V186M616 22V186"/></g><g text-anchor="middle" font-size="9.8" fill="#506a64"><text x="226" y="16">Ngày 1</text><text x="278" y="16">2</text><text x="330" y="16">3</text><text x="382" y="16">4</text><text x="434" y="16">5</text><text x="486" y="16">6</text><text x="538" y="16">7</text><text x="590" y="16">8</text></g><g><text x="4" y="40">A. Khóa bán hàng, phải thu</text><text x="4" y="63">B. Khóa mua hàng, dồn tích</text><text x="4" y="86">C. Kiểm kê, tính giá thành</text><text x="4" y="109">D. Đối chiếu ngân hàng</text><text x="4" y="132">E. Đối chiếu nội bộ</text><text x="4" y="155">F. Hợp nhất trên EPM</text><text x="4" y="178">G. Phân tích biến động</text></g><g fill="#7fa7c9"><rect x="200" y="29" width="52" height="15" rx="2"/><rect x="200" y="98" width="52" height="15" rx="2"/><rect x="304" y="121" width="52" height="15" rx="2"/></g><g fill="#d08a1d"><rect x="200" y="52" width="104" height="15" rx="2"/><rect x="304" y="75" width="156" height="15" rx="2"/><rect x="460" y="144" width="52" height="15" rx="2"/><rect x="512" y="167" width="104" height="15" rx="2"/></g><rect x="200" y="193" width="10" height="9" fill="#d08a1d"/><text x="214" y="202" font-size="9.8">Đường găng B – C – F – G</text><rect x="370" y="193" width="10" height="9" fill="#7fa7c9"/><text x="384" y="202" font-size="9.8">Có thời gian dự trữ</text></g></svg><figcaption>Hình 4.1. Lịch khóa sổ 8 ngày. C cần B, E cần A và B, F cần C, D, E, G cần F.</figcaption></figure>
+<p>Tổng thời gian là 2 + 3 + 1 + 2 = 8 ngày. Tự động hóa đối chiếu ngân hàng (D) không rút ngắn lịch, vì D có 4 ngày dự trữ. Rút C từ 3 xuống 1 ngày bằng kiểm kê luân phiên làm lịch còn 6 ngày. Khi đó E cũng nằm trên đường găng, nên rút C thêm nữa không có tác dụng.</p>
+<h3>4.3. Ánh xạ sang EPM và đối chiếu nhiều cấp</h3>
+<p>Mỗi lần nạp dữ liệu phải lưu: kỳ, pháp nhân, tiền tệ, kịch bản, phiên bản, mã ánh xạ (MAPPING), thời điểm nạp và người chạy. Thiếu một trường, số không tái lập được.</p>
+<div class="ex"><b class="t">Ví dụ 4.2. Tổng khớp, vùng sai</b>
+<table class="small"><tr><th>Doanh thu, tỷ đồng</th><th class="n">ERP</th><th class="n">EPM</th><th class="n">EPM − ERP</th></tr>
+<tr><td>Miền Bắc</td><td class="n">400</td><td class="n">550</td><td class="n">+150</td></tr>
+<tr><td>Miền Nam</td><td class="n">600</td><td class="n">450</td><td class="n">−150</td></tr>
+<tr><td><b>Tổng</b></td><td class="n"><b>1.000</b></td><td class="n"><b>1.000</b></td><td class="n"><b>0</b></td></tr></table>
+<p>Hai sai lệch triệt tiêu. Trình tự điều tra: so theo kỳ, pháp nhân, mã chi nhánh; tìm mã có tổng đúng 150; kiểm tra phiên bản bảng ánh xạ, mã có hiệu lực chồng lấn, bút toán phân bổ. Chưa đủ cơ sở để kết luận gian lận, vì đổi vùng quản lý hợp lệ cũng tạo ra mẫu này.</p></div>
+<table class="small"><tr><th style="width:23%">Cấp đối chiếu</th><th style="width:33%">Phát hiện</th><th>Không phát hiện</th></tr>
+<tr><td>Tổng số tiền</td><td>Thiếu tệp, nạp hai lần</td><td>Sai vùng, sai sản phẩm</td></tr>
+<tr><td>Số dòng, tổng mã kiểm</td><td>Mất dòng, trùng dòng</td><td>Sai nội dung trong dòng</td></tr>
+<tr><td>Từng chiều phân tích</td><td>Ánh xạ sai</td><td>Sai ở nguồn</td></tr>
+<tr><td>Mẫu giao dịch gốc</td><td>Sai ở nguồn, ghi khống</td><td>Lỗi hiếm ngoài mẫu</td></tr></table>
+<span class="src">Nguồn đọc: UK Government, GovS 006 Finance, trang PDF 22–29.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Kiểm soát nội bộ</h2>
+<h3>5.1. Khung COSO</h3>
+<p>Khung kiểm soát nội bộ tích hợp của COSO ban hành năm 1992, cập nhật năm 2013. Khung có ba nhóm mục tiêu là hoạt động, báo cáo, tuân thủ, với năm cấu phần và 17 nguyên tắc. Hệ thống hữu hiệu khi cả năm cấu phần vận hành và phối hợp với nhau.</p>
+<table class="small"><tr><th style="width:27%">Cấu phần</th><th class="c" style="width:12%">Nguyên tắc</th><th>Dấu hiệu nhận ra trong đề</th></tr>
+<tr><td>Môi trường kiểm soát (CONTROL ENVIRONMENT)</td><td class="c">1–5</td><td>Tấm gương của lãnh đạo (TONE AT THE TOP), cơ cấu, năng lực, trách nhiệm giải trình</td></tr>
+<tr><td>Đánh giá rủi ro (RISK ASSESSMENT)</td><td class="c">6–9</td><td>Xác định mục tiêu, nhận diện rủi ro, xét gian lận, xét thay đổi như hệ thống mới</td></tr>
+<tr><td>Hoạt động kiểm soát (CONTROL ACTIVITIES)</td><td class="c">10–12</td><td>Phê duyệt, đối chiếu, phân tách nhiệm vụ, kiểm soát chung về công nghệ</td></tr>
+<tr><td>Thông tin và truyền thông (INFORMATION AND COMMUNICATION)</td><td class="c">13–15</td><td>Thông tin có chất lượng, kênh nội bộ, kênh bên ngoài</td></tr>
+<tr><td>Giám sát (MONITORING)</td><td class="c">16–17</td><td>Đánh giá thường xuyên và định kỳ, khắc phục yếu kém</td></tr></table>
+<p><b>Giới hạn.</b> Kiểm soát chỉ cho sự bảo đảm hợp lý. Thông đồng, lãnh đạo vô hiệu hóa kiểm soát và sai sót xét đoán vẫn có thể xảy ra. Khung COSO dùng để đánh giá thiết kế, không thay cho pháp luật kế toán tại từng quốc gia.</p>
+<h3>5.2. Phân loại kiểm soát</h3>
+<table class="small"><tr><th style="width:22%">Cách phân loại</th><th style="width:36%">Nhóm</th><th>Ví dụ</th></tr>
+<tr><td rowspan="3">Thời điểm</td><td>Phòng ngừa (PREVENTIVE)</td><td>Phân quyền, khóa hạn mức, hai người duyệt</td></tr>
+<tr><td>Phát hiện (DETECTIVE)</td><td>Đối chiếu ngân hàng, kiểm kê, báo cáo ngoại lệ</td></tr>
+<tr><td>Khắc phục (CORRECTIVE)</td><td>Khôi phục từ bản sao lưu, sửa ánh xạ và nạp lại</td></tr>
+<tr><td rowspan="2">Phạm vi công nghệ</td><td>Kiểm soát chung (IT GENERAL CONTROLS)</td><td>Quyền truy cập, quản lý thay đổi, sao lưu, vận hành</td></tr>
+<tr><td>Kiểm soát ứng dụng (APPLICATION CONTROLS)</td><td>Kiểm tra định dạng, giới hạn, số thứ tự, đối chiếu ba bên</td></tr>
+<tr><td rowspan="3">Mục tiêu xử lý thông tin</td><td>Đầy đủ (COMPLETENESS)</td><td>Số liên tục, tổng kiểm soát lô</td></tr>
+<tr><td>Chính xác (ACCURACY)</td><td>Tính lại, đối chiếu bảng giá</td></tr>
+<tr><td>Hợp lệ (VALIDITY)</td><td>Phê duyệt, khớp với chứng từ gốc</td></tr></table>
+<p><b>Quan hệ phụ thuộc.</b> Kiểm soát ứng dụng chỉ đáng tin khi kiểm soát chung tốt. Nếu lập trình viên tự sửa được chương trình đang chạy, phép đối chiếu ba bên tự động không còn là bằng chứng.</p>
+<h3>5.3. Phân tách nhiệm vụ</h3>
+<p>Phân tách nhiệm vụ (SEGREGATION OF DUTIES) tách ba chức năng: <b>phê duyệt</b>, <b>giữ tài sản</b>, <b>ghi sổ</b>. Đối chiếu là chức năng thứ tư, phải độc lập với người giữ tài sản và người ghi chính khoản đó. Nguyên tắc kiểm tra: một người không được vừa gây ra sai phạm vừa che giấu được sai phạm.</p>
+<table class="small"><tr><th style="width:19%">Người đã có quyền</th><th class="c">Tạo nhà cung cấp</th><th class="c">Duyệt đơn mua</th><th class="c">Nhận hàng</th><th class="c">Ghi hóa đơn</th><th class="c">Duyệt chi</th><th class="c">Đối chiếu ngân hàng</th></tr>
+<tr><td>Tạo nhà cung cấp</td><td class="c">–</td><td class="x">Xung đột</td><td class="c">Cân nhắc</td><td class="x">Xung đột</td><td class="x">Xung đột</td><td class="c">Được</td></tr>
+<tr><td>Duyệt đơn mua</td><td class="x">Xung đột</td><td class="c">–</td><td class="x">Xung đột</td><td class="x">Xung đột</td><td class="c">Cân nhắc</td><td class="c">Được</td></tr>
+<tr><td>Ghi hóa đơn</td><td class="x">Xung đột</td><td class="x">Xung đột</td><td class="x">Xung đột</td><td class="c">–</td><td class="x">Xung đột</td><td class="c">Cân nhắc</td></tr>
+<tr><td>Duyệt chi</td><td class="x">Xung đột</td><td class="c">Cân nhắc</td><td class="c">Cân nhắc</td><td class="x">Xung đột</td><td class="c">–</td><td class="x">Xung đột</td></tr></table>
+<p class="small">“Cân nhắc” nghĩa là chấp nhận được khi có hạn mức và người thứ hai rà soát. “Được” giả định người đó không giữ thêm quyền khác. Ma trận do handbook lập theo nguyên tắc ba chức năng.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Phòng kế toán ba người, Phòng khám Tâm An</b>
+<table class="small"><tr><th style="width:18%">Người</th><th style="width:41%">Nhiệm vụ được giao</th><th>Không được làm</th></tr>
+<tr><td>Kế toán 1</td><td>Ghi hóa đơn mua, lập lệnh chi</td><td>Tạo hoặc sửa nhà cung cấp, đối chiếu ngân hàng</td></tr>
+<tr><td>Kế toán 2</td><td>Ghi thu, tạo nhà cung cấp theo phiếu đã duyệt</td><td>Giữ tiền mặt, lập lệnh chi</td></tr>
+<tr><td>Kế toán trưởng</td><td>Đối chiếu ngân hàng, rà soát nhật ký thay đổi</td><td>Ghi hóa đơn, duyệt chi</td></tr>
+<tr><td>Chủ phòng khám</td><td>Duyệt chi, duyệt nhà cung cấp mới, xem trực tiếp sao kê</td><td>Giao mật khẩu duyệt chi cho kế toán</td></tr></table>
+<p>Khi không đủ người, dùng kiểm soát bù (COMPENSATING CONTROL): chủ sở hữu rà soát trực tiếp. Kiểm soát bù thường là phát hiện, nên phải làm sớm và để lại bằng chứng.</p></div>
+<h3>5.4. Kiểm tra và xử lý yếu kém</h3>
+<table class="small"><tr><th style="width:27%">Phương pháp kiểm tra</th><th style="width:22%">Độ mạnh bằng chứng</th><th>Lưu ý</th></tr>
+<tr><td>Phỏng vấn (INQUIRY)</td><td>Yếu nhất, không đủ khi dùng một mình</td><td>Dùng để hiểu quy trình</td></tr>
+<tr><td>Quan sát (OBSERVATION)</td><td>Chỉ tại thời điểm quan sát</td><td>Người thực hiện có thể làm khác thường ngày</td></tr>
+<tr><td>Kiểm tra tài liệu (INSPECTION)</td><td>Khá mạnh</td><td>Chữ ký chưa chứng minh việc rà soát đã được làm</td></tr>
+<tr><td>Thực hiện lại (REPERFORMANCE)</td><td>Mạnh nhất</td><td>Tốn thời gian, dùng cho kiểm soát then chốt</td></tr></table>
+<p><b>Ba câu hỏi khi gặp yếu kém:</b> Thiết kế sai hay vận hành sai, sai sót tối đa có thể lọt qua là bao nhiêu, có kiểm soát khác bắt được không. Mức nghiêm trọng xét theo sai sót <b>có thể</b> xảy ra, không chỉ sai sót đã phát hiện. Mẫu 60 lệnh chi có 3 lệnh thiếu phê duyệt cho tỷ lệ lệch 5 %. Nếu mức chấp nhận là 4 %, kết luận kiểm soát không đủ tin cậy, dù cả ba lệnh đều đúng số tiền.</p>
+<span class="src">Nguồn: COSO, trang Internal Control, truy cập 22/12/2026. US GAO, Standards for Internal Control in the Federal Government 2025, hài hòa với COSO, trang PDF 16–21, 68–88, 104–105. Tiêu chuẩn này bắt buộc với cơ quan liên bang Hoa Kỳ, dùng ở đây để tham khảo.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Nối bảng và quản trị dữ liệu</h2>
+<h3>6.1. Mức chi tiết và khóa</h3>
+<p>Mức chi tiết (GRAIN) trả lời: mỗi dòng đại diện cho điều gì. Khóa chính (PRIMARY KEY) xác định duy nhất một dòng. Khóa ngoại (FOREIGN KEY) trỏ tới bảng khác. Trước mỗi phép nối, kiểm tra khóa nối là duy nhất ở ít nhất một phía.</p>
+<table class="small"><tr><th style="width:20%">Phép nối</th><th style="width:38%">Giữ lại</th><th>Rủi ro trong báo cáo tài chính</th></tr>
+<tr><td>INNER JOIN</td><td>Chỉ dòng khớp hai bên</td><td>Mất đơn chưa thu tiền, công nợ bị thiếu</td></tr>
+<tr><td>LEFT JOIN</td><td>Toàn bộ bảng trái</td><td>Tiền thu không có đơn bị bỏ sót nếu không kiểm tra riêng</td></tr>
+<tr><td>FULL OUTER JOIN</td><td>Cả hai bên</td><td>Phù hợp để đối chiếu; phải xử lý giá trị trống</td></tr></table>
+<h3>6.2. Nhân dòng khi nối hai bảng con</h3>
+<p>Đơn D-08 của Nội thất Lam Sơn có hai dòng hàng 90 và 60 triệu đồng, ba lần thu 30, 40, 50. Nối trực tiếp hai bảng con theo mã đơn tạo 2 × 3 = 6 dòng (FAN-OUT).</p>
+<figure><svg viewBox="0 0 640 176" width="96%"><g font-size="10.5" text-anchor="middle" fill="#17302b"><text x="70" y="14" font-weight="700" fill="#0f3f63">Dòng hàng</text><text x="70" y="172" font-weight="700">Tổng đúng 150</text><g fill="#e7eff6" stroke="#1e5a86"><rect x="15" y="44" width="110" height="26" rx="4"/><rect x="15" y="104" width="110" height="26" rx="4"/></g><text x="70" y="61">H1 · 90</text><text x="70" y="121">H2 · 60</text><text x="240" y="14" font-weight="700" fill="#0f3f63">Lần thu</text><text x="240" y="172" font-weight="700">Tổng đúng 120</text><g fill="#fdf1dc" stroke="#d08a1d"><rect x="185" y="28" width="110" height="26" rx="4"/><rect x="185" y="74" width="110" height="26" rx="4"/><rect x="185" y="120" width="110" height="26" rx="4"/></g><text x="240" y="45">T1 · 30</text><text x="240" y="91">T2 · 40</text><text x="240" y="137">T3 · 50</text><g stroke="#8aa" stroke-width="1.1"><path d="M125 57L185 41M125 57L185 87M125 57L185 133M125 117L185 41M125 117L185 87M125 117L185 133"/></g><text x="490" y="14" font-weight="700" fill="#0f3f63">Kết quả sau khi nối</text><g font-size="10"><text x="400" y="32" font-weight="700">Hàng</text><text x="490" y="32" font-weight="700">Tiền hàng</text><text x="580" y="32" font-weight="700">Tiền thu</text><text x="400" y="50">H1–T1</text><text x="490" y="50">90</text><text x="580" y="50">30</text><text x="400" y="68">H1–T2</text><text x="490" y="68">90</text><text x="580" y="68">40</text><text x="400" y="86">H1–T3</text><text x="490" y="86">90</text><text x="580" y="86">50</text><text x="400" y="104">H2–T1</text><text x="490" y="104">60</text><text x="580" y="104">30</text><text x="400" y="122">H2–T2</text><text x="490" y="122">60</text><text x="580" y="122">40</text><text x="400" y="140">H2–T3</text><text x="490" y="140">60</text><text x="580" y="140">50</text></g><path d="M360 148H625" stroke="#888"/><g fill="#b03a2e" font-weight="700"><text x="400" y="172">Tổng sai</text><text x="490" y="172">450</text><text x="580" y="172">240</text></g></g></svg><figcaption>Hình 6.1. Tiền hàng bị nhân 3, tiền thu bị nhân 2. Công nợ tính từ bảng này là 210 thay vì 30 triệu đồng.</figcaption></figure>
+<e>"Hệ số nhân của bảng này " = " Số dòng khớp ở bảng kia"</e>
+<p><b>Cách sửa.</b> Gom riêng từng bảng về mức đơn, sau đó nối từ danh sách đơn đầy đủ để giữ đơn chưa có tiền thu.</p>
+<pre>SELECT d.ma_don, COALESCE(h.tien_hang, 0) AS tien_hang, COALESCE(t.tien_thu, 0) AS tien_thu
+FROM   don_hang d
+LEFT JOIN (SELECT ma_don, SUM(so_tien) AS tien_hang FROM dong_hang GROUP BY ma_don) h
+       ON h.ma_don = d.ma_don
+LEFT JOIN (SELECT ma_don, SUM(so_tien) AS tien_thu FROM lan_thu GROUP BY ma_don) t
+       ON t.ma_don = d.ma_don;</pre>
+<ul><li><b>SUM(DISTINCT):</b> Không phải cách sửa. Hai dòng hàng cùng giá 60 chỉ được cộng một lần.</li>
+<li><b>Một khoản thu trả nhiều hóa đơn:</b> Cần bảng phân bổ thanh toán, mỗi dòng là một cặp khoản thu và hóa đơn.</li>
+<li><b>Tiền hoàn ghi theo đơn, báo cáo theo mã hàng:</b> Công bố quy tắc phân bổ, hoặc giữ một dòng “Chưa phân bổ”. Không chia ngầm.</li></ul>
+<div class="box"><b class="t">Bốn phép kiểm tra sau khi nối</b>Số dòng sau nối so với bảng gốc. Tổng tiền trước và sau nối. Số khóa không khớp ở mỗi phía. Một đơn cụ thể tính lại bằng tay.</div>
+<h3>6.3. Quản trị dữ liệu</h3>
+<table class="small"><tr><th style="width:30%">Vai trò</th><th>Quyết định thuộc về vai trò này</th></tr>
+<tr><td>Chủ sở hữu dữ liệu (DATA OWNER)</td><td>Định nghĩa chỉ tiêu, quyền truy cập, mức chất lượng chấp nhận. Thường là lãnh đạo nghiệp vụ, không phải bộ phận công nghệ</td></tr>
+<tr><td>Người quản lý chất lượng (DATA STEWARD)</td><td>Theo dõi lỗi, xử lý trùng, duyệt thay đổi mã hằng ngày</td></tr>
+<tr><td>Người lưu giữ kỹ thuật (DATA CUSTODIAN)</td><td>Lưu trữ, sao lưu, thực thi phân quyền</td></tr></table>
+<table class="small"><tr><th style="width:26%">Tình huống</th><th>Quy tắc cần viết trước</th></tr>
+<tr><td>Dữ liệu đến muộn</td><td>Thời điểm chốt, ghi vào kỳ phát sinh hay kỳ hiện tại, ngưỡng mở lại kỳ</td></tr>
+<tr><td>Khóa trùng</td><td>Bản nào thắng, giữ bản bị loại ở khu vực riêng kèm lý do</td></tr>
+<tr><td>Giao dịch đảo</td><td>Giữ cả bút toán gốc và bút toán đảo, không xóa bản gốc</td></tr>
+<tr><td>Thiếu tỷ giá</td><td>Dừng nạp và báo lỗi, không dùng tỷ giá bằng 0 hoặc bằng 1</td></tr>
+<tr><td>Giá trị trống</td><td>Chỉ thay bằng 0 khi quy trình bảo đảm không có sự kiện và kỳ quan sát đã hoàn tất</td></tr></table>
+<p>Ba cửa hàng chưa gửi số ngày cuối tháng: thay trống bằng 0 biến “chưa biết” thành “không bán được”, làm dự báo tháng sau thấp hơn thực tế.</p>
+<p><b>Vòng đời dữ liệu:</b> tạo, lưu, sử dụng, chia sẻ, lưu trữ dài hạn, hủy. Luồng biến đổi (DATA LINEAGE) phải cho phép đi từ một số trên báo cáo về chứng từ gốc. Kho dữ liệu nhận bản sao có dấu thời gian qua trích xuất, biến đổi, nạp (ETL), vì vậy báo cáo cần ghi thời điểm nạp gần nhất.</p>
+<h3>6.4. Kiểm soát phiên bản và an toàn thông tin</h3>
+<table class="small"><tr><th style="width:27%">Nội dung</th><th>Quy tắc áp dụng cho tệp FP&amp;A</th></tr>
+<tr><td>Đặt tên tệp</td><td>Chủ đề_Kỳ_Kịch bản_Phiên bản_Ngày, ví dụ DuBao_2027Q1_CoSo_v03_20270115. Không dùng “final” hoặc “mới nhất”</td></tr>
+<tr><td>Nhật ký thay đổi</td><td>Ngày, người sửa, ô hoặc bảng, lý do, tác động lên kết quả chính</td></tr>
+<tr><td>Quyền truy cập</td><td>Đặc quyền tối thiểu, xác thực đa yếu tố, thu hồi khi chuyển việc hoặc nghỉ việc</td></tr>
+<tr><td>Sao lưu</td><td>Có bản tách khỏi mạng chính, thử khôi phục định kỳ. Bản chưa từng khôi phục thử chưa được coi là kiểm soát</td></tr>
+<tr><td>Kinh doanh liên tục</td><td>RTO (RECOVERY TIME OBJECTIVE): thời gian ngừng tối đa. RPO (RECOVERY POINT OBJECTIVE): lượng dữ liệu chấp nhận mất, tính bằng thời gian. Sao lưu mỗi 24 giờ không đáp ứng RPO 4 giờ</td></tr></table>
+<span class="src">Nguồn đọc: Bourgeois và cộng sự, trang PDF 87–108. Saylor, Business Information Systems, trang PDF 172–192. US GAO, trang PDF 81–92.</span>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Tự động hóa và phân tích</h2>
+<h3>7.1. Chọn quy trình để tự động hóa</h3>
+<table class="small"><tr><th style="width:27%">Tiêu chí</th><th style="width:36%">Phù hợp</th><th>Chưa phù hợp</th></tr>
+<tr><td>Khối lượng, tần suất</td><td>Lớn, lặp lại hằng ngày</td><td>Vài lần mỗi quý</td></tr>
+<tr><td>Quy tắc</td><td>Viết được thành điều kiện rõ</td><td>Cần xét đoán, đàm phán</td></tr>
+<tr><td>Đầu vào</td><td>Có cấu trúc, định dạng ổn định</td><td>Thay đổi theo từng người gửi</td></tr>
+<tr><td>Quy trình hiện tại</td><td>Đã chuẩn hóa, tỷ lệ ngoại lệ thấp</td><td>Mỗi chi nhánh làm một cách</td></tr></table>
+<p>Tự động hóa quy trình sai làm sai nhanh hơn. Thứ tự đúng: bỏ bước thừa, chuẩn hóa, sau đó tự động hóa. Rô bốt phần mềm (RPA – ROBOTIC PROCESS AUTOMATION) thao tác trên giao diện nên dễ hỏng khi màn hình thay đổi. Kết nối trực tiếp giữa hệ thống bền hơn nhưng tốn chi phí ban đầu hơn.</p>
+<div class="ex"><b class="t">Ví dụ 7.1. Tự động nhập hóa đơn, Dệt Phương Nam</b><p>Mỗi tháng 400 hóa đơn, 4 phút mỗi hóa đơn, chi phí nhân công 120.000 đồng mỗi giờ. Sau tự động hóa, 10 % hóa đơn là ngoại lệ cần 15 phút.</p>
+<e>"Giờ hiện tại" = {400 * 12 * 4 // 60} = 320;; "Giờ ngoại lệ" = {400 * 12 * 10% * 15 // 60} = 120;; "Tiết kiệm" = (320 - 120) * 0,12 = 24 "triệu đồng/năm"</e>
+<p>Tính 320 giờ là tiết kiệm sẽ thổi phồng lợi ích 60 %. Khoản 24 triệu chỉ thành tiền khi giảm làm thêm giờ hoặc không phải tuyển thêm. Nếu không, đó là năng lực giải phóng, cần báo cáo riêng.</p></div>
+<h3>7.2. Vòng đời hệ thống và kiểm thử</h3>
+<figure data-flow="1. Khởi đầu|vấn đề, phạm vi, khả thi > 2. Yêu cầu|người dùng xác nhận đầu ra > 3. Thiết kế, xây dựng|tách môi trường phát triển > 4. Kiểm thử|đơn vị, tích hợp, UAT > 5. Triển khai|chuyển dữ liệu, đào tạo, vận hành"><figcaption>Hình 7.1. Vòng đời phát triển hệ thống (SDLC). Người xây dựng không được tự đưa chương trình vào vận hành.</figcaption></figure>
+<table class="small"><tr><th style="width:24%">Cách chuyển đổi</th><th style="width:36%">Ưu điểm</th><th>Rủi ro</th></tr>
+<tr><td>Song song (PARALLEL)</td><td>So được kết quả cũ và mới</td><td>Nhập liệu hai lần, tốn người</td></tr>
+<tr><td>Thí điểm (PILOT)</td><td>Giới hạn thiệt hại ở một đơn vị</td><td>Đơn vị thử không đại diện</td></tr>
+<tr><td>Theo giai đoạn (PHASED)</td><td>Học dần theo phân hệ</td><td>Cần giao diện tạm giữa cũ và mới</td></tr>
+<tr><td>Trực tiếp (DIRECT CUTOVER)</td><td>Nhanh, rẻ nhất</td><td>Không có đường lùi</td></tr></table>
+<p>Phương pháp tuần tự phù hợp khi yêu cầu ổn định và sai sót đắt, như sổ cái. Phương pháp linh hoạt (AGILE) phù hợp khi yêu cầu còn thay đổi, như bảng theo dõi quản trị.</p>
+<p>Kiểm thử chấp nhận của người dùng (UAT – USER ACCEPTANCE TESTING) do người dùng nghiệp vụ thực hiện, kết quả kỳ vọng phải viết <b>trước</b> khi chạy.</p>
+<table class="small"><tr><th style="width:27%">Trường hợp thử</th><th style="width:34%">Dữ liệu vào, triệu đồng</th><th>Kết quả kỳ vọng</th></tr>
+<tr><td>Giao dịch bình thường</td><td>Hóa đơn 100, tháng 11</td><td>Doanh thu tháng 11 là 100, một dòng</td></tr>
+<tr><td>Giao dịch đảo</td><td>Hóa đơn 100 và bút toán đảo −100</td><td>Tổng 0, còn đủ hai dòng</td></tr>
+<tr><td>Chứng từ gửi hai lần</td><td>Cùng số hóa đơn, cùng số tiền</td><td>Ghi 100 một lần, có cảnh báo trùng</td></tr>
+<tr><td>Thay đổi kỳ</td><td>Giao 30/11, tệp đến 02/12</td><td>Ghi vào tháng 11 nếu kỳ còn mở, nếu đã khóa thì vào danh sách chờ</td></tr>
+<tr><td>Dữ liệu sai</td><td>Mã khách không tồn tại</td><td>Từ chối, không tự gán mã mặc định</td></tr></table>
+<h3>7.3. Bốn loại phân tích</h3>
+<table class="small"><tr><th style="width:24%">Loại</th><th style="width:36%">Câu hỏi</th><th>Ví dụ về công nợ</th></tr>
+<tr><td>Mô tả (DESCRIPTIVE)</td><td>Điều gì đã xảy ra</td><td>18 % số dư quá hạn trên 30 ngày</td></tr>
+<tr><td>Chẩn đoán (DIAGNOSTIC)</td><td>Vì sao</td><td>Phần lớn thuộc khách mới được nới hạn mức</td></tr>
+<tr><td>Dự báo (PREDICTIVE)</td><td>Điều gì có khả năng xảy ra</td><td>Xác suất trả muộn của từng hóa đơn</td></tr>
+<tr><td>Đề xuất (PRESCRIPTIVE)</td><td>Nên làm gì</td><td>Nhắc nợ nhóm nào, giảm hạn mức bao nhiêu</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 7.2. Dự đoán đúng chưa chắc tạo lợi ích, Sơn Hòa</b><p>Mô hình chọn 400 khách có nguy cơ trả muộn, chia ngẫu nhiên hai nhóm 200. Nhóm được nhắc trả muộn 30 %, nhóm không nhắc 42 %. Hóa đơn bình quân 150 triệu đồng, trả muộn bình quân 15 ngày, chi phí vốn 12 %. Nhắc mỗi khách tốn 50.000 đồng.</p>
+<e>"Số khách trả đúng hạn thêm" = 200 * (42% - 30%) = 24;; "Lợi ích" = 24 * 150 * 12% * {15 // 365} = 17,8;; "Lợi ích ròng" = 17,8 - 10 = 7,8 "triệu đồng"</e>
+<p>Lợi ích đến từ chênh lệch 12 điểm phần trăm giữa hai nhóm, không đến từ độ chính xác của mô hình. Nhắc một khách vốn vẫn trả muộn, hoặc vốn đã định trả đúng hạn, không tạo giá trị. Hòa vốn khi chênh lệch là 6,8 điểm.</p></div>
+<p><b>Công cụ AI trong tài chính.</b> Áp dụng cùng nguyên tắc: có người chịu trách nhiệm, dữ liệu đầu vào được phép dùng, kết quả đối chiếu được với sổ cái, nhật ký lưu lại. Không đưa dữ liệu khách hàng hoặc số chưa công bố vào công cụ chưa được công ty phê duyệt.</p>
+<span class="src">Nguồn đọc: Bourgeois và cộng sự, trang PDF 222–232. UK Government, GovS 006 Finance, trang PDF 23.</span>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Mộc Lam và báo cáo kênh bán không khớp</h2>
+<p class="lead">Tổng doanh thu 2026 của Mộc Lam trên EPM khớp sổ cái ở mức 1.200 tỷ đồng. Giám đốc kênh truyền thống phản đối vì báo cáo cho thấy kênh của mình hụt 60 tỷ. Cùng lúc, bộ phận công nghệ trình dự án tự động hóa EPM trị giá 4,2 tỷ. Trưởng phòng FP&amp;A phải xác định số đúng và đề xuất đầu tư.</p>
+<h3>C.1. Đối chiếu tổng: từ giao hàng đến sổ cái</h3>
+<p>Số liệu gốc: doanh thu 1.200, phải thu cuối năm 150. <b>Giả định bổ sung của handbook:</b> dữ liệu ba hệ thống dưới đây, bỏ qua thuế GTGT.</p>
+<table class="small"><tr><th>Tỷ đồng</th><th class="n">Doanh thu</th><th class="n">Phải thu</th><th>Bằng chứng</th></tr>
+<tr><td><b>Sổ phụ theo hóa đơn</b></td><td class="n"><b>1.206</b></td><td class="n"><b>156</b></td><td>Danh sách hóa đơn đã phát hành</td></tr>
+<tr><td>Đã lập hóa đơn, chưa giao trước 31/12</td><td class="n">−3</td><td class="n">−3</td><td>Phiếu giao ngày 02–04/01/2027</td></tr>
+<tr><td>Đã giao trước 31/12, chưa lập hóa đơn</td><td class="n">+9</td><td class="n">+9</td><td>Phiếu giao có chữ ký khách</td></tr>
+<tr><td>Dồn tích chiết khấu cuối năm cho nhà phân phối</td><td class="n">−12</td><td class="n">−12</td><td>Hợp đồng, sản lượng thực đạt</td></tr>
+<tr><td><b>Sổ cái</b></td><td class="n"><b>1.200</b></td><td class="n"><b>150</b></td><td>Bảng cân đối số phát sinh</td></tr></table>
+<p>Kiểm tra độc lập từ kho: hàng giao trị giá 1.212, trừ chiết khấu 12, còn 1.200. Hai đường cho cùng kết quả nên <b>tổng doanh thu đáng tin</b>. Phần 9 tỷ giao chưa lập hóa đơn tương ứng 9 / 1.200 × 365 = 2,7 ngày bán hàng, nghĩa là khách nhận hồ sơ đòi nợ chậm từng đó ngày.</p>
+<h3>C.2. Đối chiếu theo kênh</h3>
+<table class="small"><tr><th>Doanh thu, tỷ đồng</th><th class="n">ERP</th><th class="n">EPM</th><th class="n">EPM − ERP</th><th>Nguyên nhân tìm được (giả định)</th></tr>
+<tr><td>Kênh truyền thống</td><td class="n">720</td><td class="n">660</td><td class="n">−60</td><td>Mất 45 và 15 sang hai kênh dưới</td></tr>
+<tr><td>Kênh hiện đại</td><td class="n">300</td><td class="n">345</td><td class="n">+45</td><td>Mã nhóm K-07 bị gán nhầm sau đổi vùng</td></tr>
+<tr><td>Trực tuyến, khách sạn, nhà hàng, quán cà phê</td><td class="n">180</td><td class="n">195</td><td class="n">+15</td><td>14 mã khách có hai dòng hiệu lực chồng nhau</td></tr>
+<tr><td><b>Tổng</b></td><td class="n"><b>1.200</b></td><td class="n"><b>1.200</b></td><td class="n"><b>0</b></td><td></td></tr></table>
+<figure data-bars="Kênh truyền thống=720/660;Kênh hiện đại=300/345;Trực tuyến và nhà hàng=180/195" data-legend="ERP/EPM" data-unit="tỷ đồng"><figcaption>Hình C.1. Tổng bằng nhau, cả ba kênh đều sai. Kiểm tra ở mức tổng không phát hiện được.</figcaption></figure>
+<h4>Tác động tới quyết định</h4>
+<p>Ngân sách hỗ trợ bán hàng được giao theo tỷ lệ doanh thu: 3 % kênh truyền thống, 8 % kênh hiện đại, 5 % nhóm còn lại (giả định bổ sung).</p>
+<e>"Theo số đúng" = 720 * 3% + 300 * 8% + 180 * 5% = 54,6;; "Theo EPM" = 660 * 3% + 345 * 8% + 195 * 5% = 57,15;; "Chi thừa" = 2,55 "tỷ đồng"</e>
+<p>Ngoài 2,55 tỷ chi thừa, kênh truyền thống nhận thiếu 1,8 tỷ. Lỗi phân loại không làm sai lợi nhuận năm 2026 nhưng làm sai phân bổ nguồn lực năm 2027.</p>
+<h3>C.3. Yếu kém kiểm soát</h3>
+<table class="small"><tr><th style="width:27%">Phát hiện</th><th style="width:15%">Loại</th><th style="width:35%">Kiểm soát đề xuất</th><th>Chịu trách nhiệm</th></tr>
+<tr><td>Bảng ánh xạ do một người sửa, không có người duyệt</td><td>Thiết kế, kiểm soát chung</td><td>Hai người, có ngày hiệu lực, chặn khoảng thời gian chồng nhau</td><td>Chủ sở hữu dữ liệu khách hàng</td></tr>
+<tr><td>Chỉ đối chiếu tổng doanh thu</td><td>Thiết kế, phát hiện</td><td>Đối chiếu theo kênh và sản phẩm, ngưỡng 0,5 % từng dòng</td><td>FP&amp;A, hằng tháng</td></tr>
+<tr><td>Giao hàng chưa lập hóa đơn 9 tỷ</td><td>Vận hành</td><td>Hóa đơn tự tạo từ phiếu giao, danh sách ngoại lệ mỗi sáng</td><td>Kế toán bán hàng</td></tr>
+<tr><td>Hóa đơn lập trước khi giao 3 tỷ</td><td>Vận hành, đúng kỳ (CUT-OFF)</td><td>Không cho lập hóa đơn khi chưa có phiếu giao; rà soát giao dịch 5 ngày quanh cuối kỳ</td><td>Kế toán trưởng</td></tr></table>
+<div class="keep"><h3>C.4. Đánh giá đầu tư theo hai giai đoạn</h3>
+<p><b>Giả định bổ sung:</b> dòng tiền sau thuế, thời gian 4 năm, WACC 12 %, hệ số niên kim 3,0373.</p>
+<table class="small"><tr><th style="width:25%">Tỷ đồng</th><th class="n">Giai đoạn 1: nền dữ liệu</th><th class="n">Giai đoạn 2: tự động hóa EPM</th><th class="n">Gộp như đề xuất</th></tr>
+<tr><td>Nội dung</td><td>Danh mục chuẩn, ánh xạ có duyệt, hóa đơn từ phiếu giao, đối chiếu ba bên</td><td>Nạp tự động, dự báo cuốn chiếu, bảng theo dõi</td><td></td></tr>
+<tr><td>Chi đầu tư</td><td class="n">1,2</td><td class="n">3,0</td><td class="n">4,2</td></tr>
+<tr><td>Lợi ích tiền mỗi năm</td><td class="n">1,5</td><td class="n">0,8</td><td class="n">2,3</td></tr>
+<tr><td><b>NPV</b></td><td class="n"><b>+3,36</b></td><td class="n"><b>−0,57</b></td><td class="n"><b>+2,79</b></td></tr>
+<tr><td>Lợi ích tối thiểu để hòa vốn</td><td class="n">0,40</td><td class="n">0,99</td><td class="n">1,38</td></tr></table></div>
+<e>"NPV"_1 = 1,5 * 3,0373 - 1,2 = 3,36;; "NPV"_2 = 0,8 * 3,0373 - 3,0 = - 0,57</e>
+<p>Lợi ích 1,5 của giai đoạn 1 gồm ngăn trả trùng và trả sai giá 0,7, tránh phân bổ hỗ trợ sai 0,5, giảm làm thêm giờ khi khóa sổ 0,3. Gộp hai giai đoạn cho NPV dương che mất việc giai đoạn 2 làm giảm giá trị. Giờ công tiết kiệm nhưng không giảm được chi tiền không đưa vào bảng.</p>
+<p>Lập hóa đơn ngay khi giao còn giải phóng một lần tối đa khoảng 9 tỷ vốn lưu động. Khoản này là lợi ích bổ sung, chưa tính vào NPV vì thời điểm thu phụ thuộc khách hàng.</p>
+<h3>C.5. Khuyến nghị</h3>
+<div class="box"><b class="t">Trình giám đốc tài chính</b><ol><li>Xác nhận tổng doanh thu 1.200. Thay báo cáo kênh bằng số ERP 720, 300, 180 trước khi duyệt ngân sách hỗ trợ 2027, gửi kèm bảng đối chiếu cho ba giám đốc kênh.</li>
+<li>Duyệt giai đoạn 1 với 1,2 tỷ, bắt đầu tháng 01/2027. Chạy song song hai kỳ khóa sổ.</li>
+<li>Chưa duyệt giai đoạn 2. Xem lại sau hai quý, khi có số ngoại lệ và giờ công đo được.</li></ol></div>
+<table class="small"><tr><th style="width:35%">Rủi ro</th><th>Cách kiểm soát</th></tr>
+<tr><td>Đổi vùng trong năm làm ánh xạ sai lại</td><td>Mã có ngày hiệu lực, trình bày cả theo cơ cấu cũ và mới</td></tr>
+<tr><td>Hóa đơn tự động lan lỗi giá</td><td>Khóa bảng giá, thử năm trường hợp ở mục 7.2 trước khi vận hành</td></tr>
+<tr><td>Lợi ích 1,5 tỷ ước lượng cao</td><td>NPV vẫn dương khi lợi ích giảm 73 %, tới mức 0,40</td></tr></table>
+<div class="box warn"><b class="t">Điều kiện đảo khuyến nghị</b>Duyệt giai đoạn 2 khi lợi ích tiền sau thuế đạt ít nhất 0,99 tỷ mỗi năm, ví dụ tránh được một vị trí tuyển mới đã nằm trong ngân sách, hoặc khi chi đầu tư giảm xuống dưới 0,8 × 3,0373 = 2,43 tỷ. Hoãn cả giai đoạn 1 nếu công ty quyết định thay ERP trong 12 tháng tới, vì phần kết nối phải làm lại.</div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Quy tắc cần nhớ</h3>
+<table class="small"><tr><th style="width:31%">Nội dung</th><th>Quy tắc</th></tr>
+<tr><td>AIS · ERP · EPM</td><td>Ghi nhận kế toán · Tích hợp vận hành · Kế hoạch và phân tích</td></tr>
+<tr><td>Kiểm tra ghi thiếu</td><td>Từ chứng từ gốc đến sổ</td></tr>
+<tr><td>Kiểm tra ghi khống</td><td>Từ sổ về chứng từ gốc</td></tr>
+<tr><td>Đối chiếu ba bên</td><td>Đơn mua, biên nhận, hóa đơn; dịch vụ dùng biên bản nghiệm thu</td></tr>
+<tr><td>Số tiền được trả</td><td>min(lượng nhận, lượng hóa đơn) × đơn giá trong dung sai</td></tr>
+<tr><td>Đối chiếu ngân hàng</td><td>Chỉ khoản điều chỉnh phía sổ cần bút toán</td></tr>
+<tr><td>Lịch khóa sổ</td><td>Chỉ rút việc trên đường găng; kiểm tra lại đường găng sau mỗi lần rút</td></tr>
+<tr><td>COSO</td><td>5 cấu phần, 17 nguyên tắc, 3 nhóm mục tiêu</td></tr>
+<tr><td>Phân tách nhiệm vụ</td><td>Phê duyệt, giữ tài sản, ghi sổ; đối chiếu độc lập</td></tr>
+<tr><td>Nối bảng</td><td>Gom về cùng mức chi tiết rồi mới nối; hệ số nhân = số dòng khớp ở bảng kia</td></tr>
+<tr><td>Giá trị trống</td><td>Không thay bằng 0 khi chưa chắc không có sự kiện</td></tr>
+<tr><td>Lợi ích tự động hóa</td><td>(Giờ cũ − giờ ngoại lệ) × đơn giá giờ, chỉ tính khi giảm chi tiền thật</td></tr>
+<tr><td>Lợi ích của mô hình dự báo</td><td>Chênh lệch kết quả giữa nhóm can thiệp và nhóm đối chứng</td></tr></table>
+<h4>Từ khóa tiếng Anh trong đề</h4>
+<table class="small"><tr><th style="width:42%">Cụm từ</th><th>Hành động</th></tr>
+<tr><td>vouching · tracing</td><td>Từ sổ về chứng từ · Từ chứng từ tới sổ</td></tr>
+<tr><td>goods received not invoiced</td><td>Ghi dồn tích phải trả cuối kỳ</td></tr>
+<tr><td>shipped not billed, unbilled revenue</td><td>Kiểm tra điều kiện chuyển giao, ghi dồn tích doanh thu</td></tr>
+<tr><td>override, bypass the approval</td><td>Rủi ro lãnh đạo vô hiệu hóa kiểm soát</td></tr>
+<tr><td>small staff, limited personnel</td><td>Tìm kiểm soát bù của chủ sở hữu</td></tr>
+<tr><td>single source of truth, master data</td><td>Chủ sở hữu dữ liệu, danh mục dùng chung</td></tr>
+<tr><td>audit trail</td><td>Dấu vết: ai, khi nào, trước và sau thay đổi</td></tr></table>
+<h3>D.2. Luyện tập 12 câu</h3>
+<p class="small">Câu do handbook tự soạn. Thời gian gợi ý: 15 phút cho câu 1–10, 30 phút cho câu 11–12.</p>
+<ol class="small">
+<li>An order has three item lines totalling 240 and two receipts totalling 180. A report joins items and receipts on order ID and sums both. Kết quả tiền hàng và tiền thu: A. 240 và 180 · B. 480 và 540 · C. 720 và 360 · D. 480 và 360.</li>
+<li>An auditor selects shipping documents and traces them to sales invoices. Mục đích chính: A. Phát hiện doanh thu khống · B. Kiểm tra đơn giá · C. Xác nhận khách có khả năng trả nợ · D. Phát hiện giao hàng chưa lập hóa đơn.</li>
+<li>Cặp quyền xung đột rõ nhất: A. Tạo nhà cung cấp và duyệt thanh toán · B. Nhận hàng và kiểm tra chất lượng · C. Lập ngân sách và lập dự báo · D. Đối chiếu ngân hàng và lập báo cáo thuế.</li>
+<li>Đơn mua 300 × 100.000 đồng, nhận 280, hóa đơn 300 × 100.500 đồng, dung sai giá 1 %. Số tiền được trả: A. 30,15 triệu · B. 30,00 triệu · C. 28,14 triệu · D. 28,00 triệu.</li>
+<li>Which of the following is an IT general control? A. Three-way match · B. Reasonableness limit on hours worked · C. Approval of program changes before release · D. Check digit on customer number.</li>
+<li>Doanh thu EPM và ERP khớp tổng, lệch +30 và −30 ở hai chi nhánh. Bước đầu tiên: A. Kết luận gian lận · B. Ghi bút toán điều chỉnh vào sổ cái · C. So bảng ánh xạ và ngày hiệu lực của mã chi nhánh · D. Bỏ qua vì tổng khớp.</li>
+<li>Bank balance 500, deposits in transit 60, outstanding payments 90, unrecorded bank fee 4. Số dư sổ trước điều chỉnh: A. 470 · B. 474 · C. 466 · D. 530.</li>
+<li>Management announces that anyone reporting errors will not be punished and applies the policy to itself. Cấu phần COSO: A. Giám sát · B. Đánh giá rủi ro · C. Hoạt động kiểm soát · D. Môi trường kiểm soát.</li>
+<li>Hàng giá bán 240, giá vốn 160, xuất hóa đơn 31/12, khách nhận ngày 02/01 và quyền kiểm soát chuyển giao khi nhận. Nếu đã ghi doanh thu và giá vốn trong tháng 12, lợi nhuận trước thuế năm cũ: A. Cao hơn 80 · B. Cao hơn 240 · C. Thấp hơn 80 · D. Không sai.</li>
+<li>Sao lưu lúc 0 giờ mỗi ngày. Hệ thống hỏng lúc 15 giờ, khôi phục xong lúc 19 giờ. Dữ liệu mất và thời gian ngừng: A. 4 giờ và 15 giờ · B. 15 giờ và 4 giờ · C. 19 giờ và 4 giờ · D. 24 giờ và 19 giờ.</li>
+<li><b>Câu mở.</b> Cửa hàng vật liệu Bình Minh có một thủ quỹ kiêm ghi sổ thu chi và đối chiếu ngân hàng. Chủ cửa hàng chỉ thuê thêm được một người làm nửa ngày. Thiết kế lại phân công, nêu rủi ro còn lại.</li>
+<li><b>Câu mở.</b> Sau khi đổi mã chi nhánh, EPM cho doanh thu Bắc 310, Trung 240, Nam 450. ERP là Bắc 310, Trung 190, Nam 500 (tỷ đồng). Thưởng của giám đốc miền Trung bằng 6 % phần doanh thu vượt 190. Trình bày cách điều tra, tác động và kiểm soát.</li></ol>
+<table class="small" style="break-inside:auto"><tr><th style="width:7%">Câu</th><th style="width:10%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>Tiền hàng × 2 lần thu = 480. Tiền thu × 3 dòng hàng = 540</td></tr>
+<tr><td>2</td><td>D</td><td>Đi xuôi từ chứng từ gốc kiểm tra tính đầy đủ</td></tr>
+<tr><td>3</td><td>A</td><td>Tạo được nhà cung cấp giả rồi tự chuyển tiền</td></tr>
+<tr><td>4</td><td>C</td><td>280 × 100.500 = 28,14 triệu. Giá lệch 0,5 %, trong dung sai</td></tr>
+<tr><td>5</td><td>C</td><td>Quản lý thay đổi là kiểm soát chung. Ba đáp án còn lại nằm trong ứng dụng</td></tr>
+<tr><td>6</td><td>C</td><td>Sai lệch triệt tiêu thường do ánh xạ. Sổ cái chưa có dấu hiệu sai</td></tr>
+<tr><td>7</td><td>B</td><td>Số đúng 500 + 60 − 90 = 470. Sổ chưa trừ phí 4 nên đang là 474</td></tr>
+<tr><td>8</td><td>D</td><td>Tấm gương của lãnh đạo thuộc môi trường kiểm soát</td></tr>
+<tr><td>9</td><td>A</td><td>240 − 160 = 80. Tồn kho cuối năm bị thiếu 160</td></tr>
+<tr><td>10</td><td>B</td><td>Mất dữ liệu từ 0 đến 15 giờ, ngừng từ 15 đến 19 giờ</td></tr></table>
+<h4>Gợi ý trả lời câu 11</h4>
+<p class="small">Thủ quỹ hiện giữ tiền, ghi sổ và đối chiếu, có thể lấy tiền rồi che trên sổ. Phân công mới: thủ quỹ chỉ giữ tiền và lập phiếu; người làm nửa ngày ghi sổ từ phiếu và hóa đơn; chủ cửa hàng duyệt chi, nhận sao kê trực tiếp từ ngân hàng và tự đối chiếu mỗi tuần. Bổ sung: khách chuyển khoản vào tài khoản cửa hàng, phiếu thu đánh số liên tục, kiểm quỹ bất ngờ mỗi tháng. Rủi ro còn lại là hai nhân viên thông đồng và chủ cửa hàng bỏ rà soát khi bận. Dấu hiệu theo dõi: phiếu thu nhảy số, tiền mặt nộp ngân hàng chậm hơn một ngày.</p>
+<h4>Gợi ý trả lời câu 12</h4>
+<p class="small">Tổng hai hệ thống đều là 1.000, Trung +50, Nam −50, Bắc khớp. Lọc mã chi nhánh thuộc Nam có doanh thu 50, so ngày hiệu lực với quyết định đổi vùng. Nếu có quyết định chuyển chi nhánh hợp lệ, ERP mới là phía chưa cập nhật và cần trình bày số theo cả hai cơ cấu. Nếu không có, sửa ánh xạ và nạp lại. Tác động: thưởng tính theo EPM là 6 % × 50 = 3 tỷ, theo ERP là 0. Tạm dừng chi thưởng tới khi đối chiếu xong. Kiểm soát: hai người duyệt ánh xạ, người hưởng thưởng không có quyền sửa, đối chiếu theo chi nhánh hằng tháng. Chưa kết luận gian lận khi chưa xem nhật ký thay đổi.</p>
+<table class="small"><tr><th>Thang chấm, 10 điểm</th><th class="n">Câu 11</th><th class="n">Câu 12</th></tr>
+<tr><td>Chỉ đúng xung đột quyền / tính đúng chênh lệch từng vùng</td><td class="n">3</td><td class="n">2</td></tr>
+<tr><td>Phân công khả thi với hai người / điều tra theo thứ tự, xét cả giả thuyết hợp lệ</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td>Kiểm soát bù có bằng chứng / tác động lên thưởng</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Rủi ro còn lại và cách theo dõi / kiểm soát ngăn lặp lại</td><td class="n">2</td><td class="n">3</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Công nghệ và hệ thống|số đúng ở từng cấp, có dấu vết;Ba lớp|AIS ghi nhận, ERP tích hợp|EPM kế hoạch và phân tích;Bán hàng thu tiền|duyệt tín dụng độc lập|đi xuôi tìm thiếu, đi ngược tìm khống;Mua hàng thanh toán|đối chiếu ba bên, dung sai|xác nhận đổi tài khoản;Khóa sổ|đối chiếu số dư, đường găng|ánh xạ sang EPM theo nhiều cấp;Kiểm soát|COSO 5 cấu phần, 17 nguyên tắc|phê duyệt, giữ tài sản, ghi sổ;Nối bảng|biết mức chi tiết, kiểm tra khóa|gom trước, nối sau;Quản trị dữ liệu|chủ sở hữu, chất lượng, luồng biến đổi|trống không phải là 0;Tự động hóa|chuẩn hóa trước, UAT, chạy song song|chỉ tính lợi ích tiền thật"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

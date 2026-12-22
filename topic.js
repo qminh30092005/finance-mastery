@@ -55,9 +55,9 @@ async function programPage(){
   n++;const q=t.questions[goal]||0,r=fm21Read(t),planned=t.status==='planned',href='#topic?goal='+goal+'&id='+encodeURIComponent(t.id)+'&tab='+tab
   let right=''
   if(tab==='theory')right=(r.pages?r.pages+' trang':'')+'<small>'+r.label+'</small>'
-  else if(tab==='practice')right=q?q+' câu<small>Luyện ngay →</small>':'<small>'+(CASELAB21.includes(t.id)?'Bài có chấm':t.id.startsWith('case.')?'Bài luyện cuối sách':'Chưa có câu')+'</small>'
+  else if(tab==='practice')right=q?q+' câu<small>Luyện ngay →</small>':'<small>'+(CASELAB21.includes(t.id)?'Bài có chấm':isLab21(t)?'Bài luyện cuối sách':'Chưa có câu')+'</small>'
   else if(tab==='solutions')right=q?q+' lời giải<small>Xem →</small>':'<small>Chưa có câu</small>'
-  else{const s=stats.get(t.id);right=s.done?Math.round(100*s.ok/s.done)+'% đúng<small>'+s.done+'/'+q+' câu đã làm</small>':'<small>'+(q?'Chưa làm câu nào':CASELAB21.includes(t.id)?'Bài có chấm':t.id.startsWith('case.')?'Bài luyện cuối sách':'Chưa có câu')+'</small>'}
+  else{const s=stats.get(t.id);right=s.done?Math.round(100*s.ok/s.done)+'% đúng<small>'+s.done+'/'+q+' câu đã làm</small>':'<small>'+(q?'Chưa làm câu nào':CASELAB21.includes(t.id)?'Bài có chấm':isLab21(t)?'Bài luyện cuối sách':'Chưa có câu')+'</small>'}
   const lead=tab==='practice'&&q&&EXAM21.includes(goal)?fm21Drill(goal,t):href
   const name=goal==='mt'&&typeof mtName==='function'&&t.titleEn?mtName(t.id,t.titleEn):t.title
   return '<a class="module20'+(planned?' planned21':'')+'" href="'+lead+'"><i>'+String(n).padStart(2,'0')+'</i><span><strong>'+esc(name)+'</strong><small>'+esc(r.scope||t.titleEn||t.source||'')+'</small></span><span class="state20">'+right+'</span></a>'+(tab==='practice'&&q?'<a class="more21" href="'+href+'">Chi tiết topic</a>':'')
@@ -95,7 +95,7 @@ function topicTheory(box,t,goal,p){
   for(const d of docs){const row=document.createElement('div');row.className='doc17';const b=document.createElement('button');b.innerHTML='<small>'+esc(d.file.name.split('.').pop().toUpperCase())+'</small><span>'+esc(d.title)+'</span>';b.onclick=()=>/\.pdf$/i.test(d.file.name)?readPDF(d.file,d.title,'personal'+d.id):officeView(d.file,d.title);row.append(b);list.append(row)}
  })
 }
-const CASELAB21=['case.11','case.21']
+const CASELAB21=['case.11','case.21','cma.01','cma.02','cma.03','cma.04','cma.05','cma.06','cma.07'],isLab21=t=>/^(case|cma)\./.test(t.id)&&!!t.handbook
 function caseNum(s){
  s=String(s).trim().replace(/[−–]/g,'-').replace(/[\s%]/g,'')
  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.')
@@ -123,7 +123,7 @@ async function caseLab(box,t,goal){
  document.getElementById('labreset21').onclick=()=>{localStorage.removeItem(key);caseLab(box,t,goal)}
 }
 async function topicPractice(box,t,goal){
- if(t.id.startsWith('case.'))return caseLab(box,t,goal)
+ if(isLab21(t))return caseLab(box,t,goal)
  const q=t.questions[goal]||0
  if(!q){box.innerHTML='<section class="card21"><p>Topic này chưa có câu hỏi luyện tập.</p></section>';return}
  if(!EXAM21.includes(goal)){box.innerHTML='<section class="card21"><p>Phòng luyện cho lộ trình này sẽ mở ở giai đoạn sau.</p></section>';return}
@@ -164,7 +164,7 @@ async function topicSolutions(box,t,goal,p){
  box.innerHTML='<p>Đang tải lời giải…</p>'
  const [qs,docs]=await Promise.all([fm21Questions(t.chapters,goal),fm21Docs(t,goal)]);if(!box.isConnected)return;const st=fm21Store(goal),last=new Map()
  for(const a of st.attempts||[])if(a.picked)last.set(a.qid,a.ok)
- if(!qs.length){box.innerHTML='<section class="card21"><p>'+(t.id.startsWith('case.')?'Đáp án của các bài luyện nằm ở phần cuối <a href="'+encodeURI(t.handbook)+'" data-title="'+esc(t.title)+'">handbook</a>.'+(CASELAB21.includes(t.id)?' Bài thực hành có dữ liệu hiện cách tính sau khi bấm Chấm bài.':''):'Topic này chưa có câu hỏi.')+'</p></section>';return}
+ if(!qs.length){box.innerHTML='<section class="card21"><p>'+(isLab21(t)?'Đáp án của các bài luyện nằm ở phần cuối <a href="'+encodeURI(t.handbook)+'" data-title="'+esc(t.title)+'">handbook</a>.'+(CASELAB21.includes(t.id)?' Bài thực hành có dữ liệu hiện cách tính sau khi bấm Chấm bài.':''):'Topic này chưa có câu hỏi.')+'</p></section>';return}
  box.innerHTML='<div class="filters21"><select id="f21" aria-label="Lọc câu"><option value="all">Tất cả ('+qs.length+')</option><option value="wrong">Làm sai lần gần nhất ('+qs.filter(q=>last.get(q.id)===false).length+')</option><option value="todo">Chưa làm ('+qs.filter(q=>!last.has(q.id)).length+')</option><option value="unv">CHƯA XÁC MINH ('+qs.filter(fm21Unverified).length+')</option><option value="added">Có bổ sung</option></select><input id="s21" placeholder="Tìm trong đề bài…" aria-label="Tìm câu"></div><div id="ql21"></div><p><button id="more21" hidden>Xem thêm</button></p>'
  const f=document.getElementById('f21'),s=document.getElementById('s21'),ql=document.getElementById('ql21'),more=document.getElementById('more21'),focus=p.get('q')
  let shown=0,pool=[]
@@ -204,6 +204,6 @@ function archivePage(){
   for(const t of ts)add('Sách gốc theo topic',t.legacyBook,t.title)
   for(const a of books)if(a[3]?.includes(goal)&&a[6]!=='Giáo trình mới'&&!String(a[4]).startsWith('Handbook20/'))add(a[6]||'Giáo trình',a[4],a[1])
   const body=[...groups].map(([g,items])=>'<details class="shelf19"'+(groups.size<3?' open':'')+'><summary>'+esc(g)+'<small>'+items.length+' tài liệu</small></summary><div>'+items.map(([f,title])=>'<div class="doc17"><a href="'+encodeURI(f)+'" data-title="'+esc(title)+'" target="_blank"><small>'+esc(f.split('.').pop().toUpperCase())+'</small><span>'+esc(title)+'</span></a></div>').join('')+'</div></details>').join('')
-  screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'">← '+esc(roomNames[goal]||goal)+'</a><h1>Lưu trữ</h1><p>Sách gốc và tài liệu tham khảo dài. Bài học chính nằm trong handbook của từng topic.</p>'+(goal==='case-mastery'?'<section class="card21"><h2>Dữ liệu case</h2>'+[['promo-users.csv','Khuyến mãi: khách và nhóm thử'],['promo-orders.csv','Khuyến mãi: đơn hàng'],['promo-refunds.csv','Khuyến mãi: khoản hoàn'],['capacity-sensitivity.csv','Mở rộng công suất: bảng đối chiếu']].map(([f,n])=>'<div class="doc17"><a href="data/case/'+f+'" download><small>CSV</small><span>'+n+'</span></a></div>').join('')+'</section><p class="note21">Slide và sách gốc thuộc bên thứ ba nên không đăng công khai. Bạn có thể nạp bản riêng trong <a href="#mine?goal=case-mastery">Tài liệu cá nhân</a>.</p>':'')+(body||(goal==='case-mastery'?'':'<p>'+(goal==='cma'?'Tài liệu CMA sẽ được đưa vào sau.':'Chưa có tài liệu lưu trữ.')+'</p>'))+'</main>'
+  screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'">← '+esc(roomNames[goal]||goal)+'</a><h1>Lưu trữ</h1><p>Sách gốc và tài liệu tham khảo dài. Bài học chính nằm trong handbook của từng topic.</p>'+(['case-mastery','cma'].includes(goal)?'<section class="card21"><h2>Dữ liệu thực hành</h2>'+(goal==='cma'?[['cma-microsoft.csv','Microsoft: doanh thu và lợi nhuận, năm tài chính 2025–2026'],['cma-forecast.csv','Số thực tế và hai bộ dự báo']]:[['promo-users.csv','Khuyến mãi: khách và nhóm thử'],['promo-orders.csv','Khuyến mãi: đơn hàng'],['promo-refunds.csv','Khuyến mãi: khoản hoàn'],['capacity-sensitivity.csv','Mở rộng công suất: bảng đối chiếu']]).map(([f,n])=>'<div class="doc17"><a href="data/case/'+f+'" download><small>CSV</small><span>'+n+'</span></a></div>').join('')+'</section><p class="note21">Slide và sách gốc thuộc bên thứ ba nên không đăng công khai. Bạn có thể nạp bản riêng trong <a href="#mine?goal='+goal+'">Tài liệu cá nhân</a>.</p>':'')+(body||(['case-mastery','cma'].includes(goal)?'':'<p>Chưa có tài liệu lưu trữ.</p>'))+'</main>'
  })
 }

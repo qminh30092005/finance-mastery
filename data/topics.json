@@ -15,7 +15,7 @@
 {"id":"apt","name":"Aptitude","status":"active","card":false},
 {"id":"techp","name":"Tech","status":"active","card":false},
 {"id":"case-mastery","name":"Business Case","status":"active","card":true,"source":"CASE-MASTERY-V2.zip"},
-{"id":"cma","name":"CMA / FP&A","status":"planned","card":true,"source":"CMA-7-Module.zip"}
+{"id":"cma","name":"CMA / FP&A","status":"active","card":true,"source":"CMA-7-Module.zip"}
 ],
 "topics":[
 {"id":"arg.structure","title":"Cấu trúc lập luận","titleEn":"Argument Structure","area":"Đánh giá lập luận","programs":["gens","mt","mta","apt","case","ib"],"chapters":["arg.structure"],"handbook":"Handbook20/arg.structure.pdf","legacyBook":"Sach/Cấu trúc lập luận.pdf","questions":{"gens":10,"mt":10,"mta":10,"apt":10,"case":10,"ib":1},"subtypes":5,"status":"handbook-v2"},
@@ -98,12 +98,12 @@
 {"id":"case.22","title":"Tổ chức thực thi","titleEn":"Strategy Execution and Organisation","area":"Business Case","programs":["case-mastery"],"chapters":[],"handbook":"Handbook20/case.22.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CASE-MASTERY-V2 · Hướng dẫn 24 chủ đề · 22"},
 {"id":"case.23","title":"Thảo luận nhóm","titleEn":"Group Discussion and Group Case","area":"Business Case","programs":["case-mastery"],"chapters":[],"handbook":"Handbook20/case.23.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CASE-MASTERY-V2 · Hướng dẫn 24 chủ đề · 23"},
 {"id":"case.24","title":"Trình bày khuyến nghị","titleEn":"Presenting a Recommendation","area":"Business Case","programs":["case-mastery"],"chapters":[],"handbook":"Handbook20/case.24.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CASE-MASTERY-V2 · Hướng dẫn 24 chủ đề · 24"},
-{"id":"cma.01","title":"Giới thiệu kế toán quản trị và chức năng tài chính","titleEn":"Introduction to Management Accounting and the Corporate Finance Function","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 01"},
-{"id":"cma.02","title":"Tài chính và kinh doanh","titleEn":"Business and Finance","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 02"},
-{"id":"cma.03","title":"Công nghệ và hệ thống","titleEn":"Systems and Technology","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 03"},
-{"id":"cma.04","title":"Phân tích và dự báo","titleEn":"Analysis and Projections","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 04"},
-{"id":"cma.05","title":"Đối tác kinh doanh","titleEn":"Business Partnering","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 05"},
-{"id":"cma.06","title":"Mô hình và phân tích","titleEn":"Models and Analytics","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 06"},
-{"id":"cma.07","title":"Truyền thông kinh doanh","titleEn":"Business Communication","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":null,"legacyBook":null,"questions":{},"subtypes":0,"status":"planned","source":"CMA-7-Module · Module 07"}
+{"id":"cma.01","title":"Giới thiệu kế toán quản trị và chức năng tài chính","titleEn":"Introduction to Management Accounting and the Corporate Finance Function","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.01.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 01"},
+{"id":"cma.02","title":"Tài chính và kinh doanh","titleEn":"Business and Finance","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.02.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 02"},
+{"id":"cma.03","title":"Công nghệ và hệ thống","titleEn":"Systems and Technology","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.03.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 03"},
+{"id":"cma.04","title":"Phân tích và dự báo","titleEn":"Analysis and Projections","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.04.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 04"},
+{"id":"cma.05","title":"Đối tác kinh doanh","titleEn":"Business Partnering","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.05.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 05"},
+{"id":"cma.06","title":"Mô hình và phân tích","titleEn":"Models and Analytics","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.06.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 06"},
+{"id":"cma.07","title":"Truyền thông kinh doanh","titleEn":"Business Communication","area":"CMA / FP&A","programs":["cma"],"chapters":[],"handbook":"Handbook20/cma.07.pdf","legacyBook":null,"questions":{},"subtypes":0,"status":"handbook-v2","source":"CMA-7-Module · Module 07"}
 ]
 }

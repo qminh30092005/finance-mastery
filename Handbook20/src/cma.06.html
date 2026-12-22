@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Mô hình và phân tích</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-bars] svg{width:78%}figure[data-xy] svg{width:74%}th,td{padding:2.3pt 6pt}p{orphans:2;widows:2}body{font-size:10.7pt;line-height:1.33}h2{font-size:17pt;margin-bottom:7pt}h3{font-size:12.8pt;margin:10pt 0 3pt}h4{margin:8pt 0 3pt}.lead,h3+p,h4+p{break-after:avoid}.src{break-before:avoid}.vars{break-before:avoid}table.keep{break-inside:avoid!important}ol.small>li{break-inside:avoid}table{margin:5pt 0 6pt}table.small{font-size:9.6pt}.run h2{margin-top:16pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24pt;padding:3pt 8pt}.eq math[display=block]{margin:4pt 0;width:auto}.src{display:block;margin-top:4pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · CMA / FP&amp;A</div>
+<h1>Mô hình và phân tích</h1>
+<div class="en">MODELS AND ANALYTICS</div>
+<p style="margin-top:18pt;max-width:122mm">Một mô hình tài chính chỉ có giá trị khi trả lời được một quyết định và người khác kiểm tra được nó. Sách đi từ thiết kế, liên kết ba báo cáo, khoản tài trợ và vòng lặp lãi vay đến thẩm định dự án, phân bổ nguồn lực, đo bất định và rà soát mô hình.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Thiết kế mô hình, liên kết ba báo cáo, khoản tài trợ và vòng lặp, thẩm định dự án đầu tư, tối ưu có ràng buộc, độ nhạy và kịch bản, mô phỏng, kiểm tra mô hình; Master Case.</p>
+<p><b>Ví dụ:</b> Mọi số liệu do handbook tự đặt hoặc lấy từ bộ bài tập nội bộ để học. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Viết đặc tả một trang và tách đầu vào, tính toán, đầu ra, kiểm tra.</li>
+<li>Dự báo ba báo cáo khớp nhau, tính khoản tài trợ và xử lý vòng lặp lãi vay.</li>
+<li>Lập dòng tiền tăng thêm sau thuế và chọn đúng tiêu chuẩn khi các dự án loại trừ nhau.</li>
+<li>Phân bổ nguồn lực khan hiếm với một hoặc hai ràng buộc và đọc giá bóng.</li>
+<li>Tìm điểm chuyển, dựng kịch bản nhất quán và diễn giải kết quả mô phỏng.</li>
+<li>Kiểm chứng, xác nhận và ký duyệt mô hình theo mức rủi ro.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Vị trí trong kỳ thi</a></li>
+<li class="c"><a href="#c2">Chương 2. Thiết kế mô hình</a><ol><li>2.1. Đặc tả · 2.2. Năm lớp · 2.3. Sổ giả định · 2.4. Biến trùng</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Liên kết ba báo cáo</a></li>
+<li class="c"><a href="#c4">Chương 4. Khoản tài trợ và vòng lặp</a></li>
+<li class="c"><a href="#c5">Chương 5. Thẩm định dự án đầu tư</a><ol><li>5.1. Dòng tiền liên quan · 5.2. Ví dụ · 5.3. Chọn tiêu chuẩn · 5.4. Giới hạn vốn</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Tối ưu có ràng buộc</a></li>
+<li class="c"><a href="#c7">Chương 7. Độ nhạy, kịch bản và mô phỏng</a></li>
+<li class="c"><a href="#c8">Chương 8. Kiểm tra và rà soát mô hình</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam: Dự báo 2027 và mở rộng công suất</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Vị trí trong kỳ thi</h2>
+<table class="small"><tr><th style="width:36%">Kỳ thi và phần</th><th style="width:12%">Tỷ trọng</th><th>Nội dung của sách này được hỏi</th></tr>
+<tr><td>CMA phần 1, mục B. Planning, Budgeting, and Forecasting</td><td>20 %</td><td>Báo cáo dự kiến, dự báo, kế hoạch lợi nhuận</td></tr>
+<tr><td>CMA phần 1, mục F. Technology and Analytics</td><td>15 %</td><td>Phân tích dữ liệu, trực quan hóa, vòng đời hệ thống</td></tr>
+<tr><td>CMA phần 2, mục C. Business Decision Analysis</td><td>25 %</td><td>Hòa vốn, phân tích biên, nguồn lực khan hiếm</td></tr>
+<tr><td>CMA phần 2, mục E. Capital Investment Decisions</td><td>10 %</td><td>Dòng tiền tăng thêm, thuế, NPV, IRR, hoàn vốn, độ nhạy</td></tr>
+<tr><td>FPAC phần II, miền B. Models and Analytics</td><td>35–40 %</td><td>Quan hệ giữa các báo cáo, kiểm tra và ghi chép mô hình, điểm ngoại lai, thử kịch bản</td></tr></table>
+<p><b>Hình thức.</b> FPAC phần II có 55 câu trong 245 phút: 45 bài mô phỏng tác vụ và 10 câu phân tích tình huống. CMA hỏi bằng 100 câu trắc nghiệm và hai câu ở phần thứ hai của mỗi phần thi; với bài thi tiếng Anh từ kỳ tháng 9–10/2026 đó là câu hỏi tình huống, trừ Trung Quốc, Đài Loan (Trung Quốc) và Nhật Bản. Đặc tả FPAC yêu cầu nhận ra thông tin còn thiếu, nên bước đầu là xác định số nào thuộc về quyết định.</p>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Việc phải làm</th></tr>
+<tr><td>incremental after-tax cash flow</td><td>So có dự án với không có dự án, cộng lá chắn thuế khấu hao</td></tr>
+<tr><td>mutually exclusive · independent</td><td>Chọn NPV cao nhất · nhận mọi dự án NPV dương</td></tr>
+<tr><td>external financing needed, revolver, plug</td><td>Tính khoản vay để đạt mức tiền sàn</td></tr>
+<tr><td>binding constraint · shadow price</td><td>Xếp theo lãi trên nguồn lực · giá trị của một đơn vị thêm</td></tr>
+<tr><td>cross-foot · roll-forward · tie out</td><td>Cộng chéo · lăn số dư · đối chiếu khớp</td></tr>
+<tr><td>reasonableness test</td><td>So kết quả với giới hạn vật lý, lịch sử, phép tính tay</td></tr></table>
+<span class="src">Nguồn: ICMA, Content Specification Outlines, hiệu lực 01/09/2024; IMA, trang CMA case-based questions; AFP, FPAC exam specifications và testing time. Truy cập 22/12/2026.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Thiết kế mô hình</h2>
+<h3>2.1. Đặc tả một trang</h3>
+<p>Mỗi mô hình trả lời một quyết định. Đặc tả viết trước khi mở bảng tính và được người đặt hàng xác nhận.</p>
+<table class="small"><tr><th style="width:20%">Mục</th><th>Nội dung</th><th>Ví dụ</th></tr>
+<tr><td>Quyết định</td><td>Các lựa chọn và ngày phải chọn</td><td>Đầu tư dây chuyền cuối 2027, 2028, 2029 hoặc không</td></tr>
+<tr><td>Thước đo</td><td>Một chỉ tiêu chính, tối đa hai chỉ tiêu phụ</td><td>NPV; dư nợ ròng trên EBITDA</td></tr>
+<tr><td>Kỳ và độ chi tiết</td><td>Độ dài kỳ bằng độ dài của ràng buộc chặt nhất</td><td>Theo năm cho NPV, theo tuần cho tiền</td></tr>
+<tr><td>Đơn vị</td><td>Tiền, sản lượng, danh nghĩa hay thực</td><td>Tỷ đồng danh nghĩa, triệu chai</td></tr>
+<tr><td>Giới hạn</td><td>Điều mô hình không trả lời</td><td>Không xét phản ứng giá của đối thủ</td></tr></table>
+<h3>2.2. Năm lớp</h3>
+<figure data-flow="1. Đầu vào|số có nguồn, có chủ sở hữu > 2. Tính toán|không gõ số trực tiếp vào công thức > 3. Báo cáo|ba báo cáo, dòng tiền dự án > 4. Đầu ra|chỉ tiêu, biểu đồ, kịch bản > 5. Kiểm tra|cờ lỗi, tổng bằng 0"><figcaption>Hình 2.1. Dòng dữ liệu đi một chiều từ trái sang phải. Công thức lấy ngược từ đầu ra về tính toán là dấu hiệu vòng lặp.</figcaption></figure>
+<ul><li><b>Một công thức cho một dòng.</b> Mọi cột thời gian dùng cùng công thức; khác biệt giữa các kỳ xử lý bằng cờ 0 và 1.</li>
+<li><b>Quy ước dấu.</b> Chọn một: Dòng tiền ra mang dấu âm, hoặc mọi số dương và trừ trong công thức. Ghi quy ước ở trang đầu.</li>
+<li><b>Bảng lăn số dư (ROLL-FORWARD).</b> Đầu kỳ + tăng − giảm = cuối kỳ cho phải thu, tồn kho, tài sản cố định, nợ và vốn chủ.</li></ul>
+<h3>2.3. Sổ giả định</h3>
+<table class="small"><tr><th>Giả định</th><th>Giá trị</th><th>Khoảng hợp lý</th><th>Nguồn, ngày</th><th>Chủ sở hữu</th><th>Tác động</th></tr>
+<tr><td>Tăng trưởng cầu</td><td>5 %</td><td>2–8 %</td><td>Bán ra 36 tháng, 30/11/2026</td><td>Bán hàng</td><td>Cao</td></tr>
+<tr><td>Biến phí trà</td><td>4.850 đồng</td><td>4.700–5.100</td><td>Hợp đồng quý IV</td><td>Mua hàng</td><td>Cao</td></tr>
+<tr><td>Thời gian thu tiền</td><td>45,6 ngày</td><td>43–55</td><td>Sổ phải thu 2026</td><td>Ngân quỹ</td><td>Vừa</td></tr>
+<tr><td>Giá trị thu hồi</td><td>Bằng sổ sách</td><td>50–100 %</td><td>Giả định, chưa có báo giá</td><td>Tài chính</td><td>Vừa</td></tr></table>
+<p>Số tự đặt phải mang nhãn giả định. Ưu tiên kiểm chứng những dòng vừa có tác động cao vừa có nguồn yếu.</p>
+<h3>2.4. Biến trùng</h3>
+<div class="ex"><b class="t">Ví dụ 2.1. Dự báo cả giá, lượng và tăng trưởng</b><p>Giá tăng 5 %, lượng tăng 3 % thì doanh thu tăng 1,05 × 1,03 − 1 = <b>8,15 %</b>. Ô nhập tăng trưởng doanh thu 10 % trong cùng mô hình tạo hai doanh thu khác nhau. Giữ hai biến gốc, để tăng trưởng là kết quả tính ra và so nó với mục tiêu 10 % ở phần kiểm tra.</p></div>
+<span class="src">Nguồn tham khảo: Quality Assurance Guidance for Models, DESNZ 11/2025, tr. PDF 10–14; The AQuA Book, UK Government 7/2025.</span>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Liên kết ba báo cáo</h2>
+<h3>3.1. Động lực và mối nối</h3>
+<table class="small"><tr><th style="width:21%">Khoản</th><th>Động lực dự báo</th><th>Mối nối phải khớp</th></tr>
+<tr><td>Phải thu</td><td>Doanh thu bán chịu × số ngày thu / 365</td><td>Đầu kỳ + hóa đơn − tiền thu = cuối kỳ</td></tr>
+<tr><td>Tồn kho</td><td>Giá vốn × số ngày tồn / 365</td><td>Đầu kỳ + sản xuất, mua − giá vốn = cuối kỳ</td></tr>
+<tr><td>Phải trả</td><td>Mua chịu × số ngày trả / 365</td><td>Đầu kỳ + mua − tiền trả = cuối kỳ</td></tr>
+<tr><td>Tài sản cố định ròng</td><td>Kế hoạch đầu tư, thời gian sử dụng</td><td>Đầu kỳ + đầu tư − khấu hao − giá trị sổ sách tài sản bán</td></tr>
+<tr><td>Nợ vay</td><td>Lịch trả gốc, khoản tài trợ</td><td>Đầu kỳ + vay − trả = cuối kỳ; lãi theo dư nợ</td></tr>
+<tr><td>Vốn chủ sở hữu</td><td>Chính sách cổ tức</td><td>Đầu kỳ + lãi ròng − cổ tức + phát hành − mua lại</td></tr>
+<tr><td>Tiền</td><td>Kết quả của báo cáo lưu chuyển tiền tệ</td><td>Đầu kỳ + CFO + CFI + CFF + tỷ giá = cuối kỳ</td></tr></table>
+<e>"CFO" = "LN" + "KH" - Δ"NWC" - "Lãi thanh lý";; "NWC" = "AR" + "Tồn kho" - "AP"</e>
+<p class="vars">LN: lãi ròng; KH: khấu hao; CFO, CFI, CFF: dòng tiền hoạt động, đầu tư, tài chính; NWC: vốn lưu động (NET WORKING CAPITAL) không gồm tiền và nợ vay; AR, AP: phải thu, phải trả. Điều kiện: Lãi vay trình bày trong dòng tiền hoạt động.</p>
+<h3>3.2. Thử năm cú sốc</h3>
+<p>Kiểm tra liên kết bằng cách thay một giao dịch và theo dõi ba báo cáo. Thuế suất 20 %, nộp ngay.</p>
+<table class="small"><tr><th style="width:38%">Giao dịch</th><th class="n">Lãi ròng</th><th class="n">CFO</th><th class="n">Tiền</th><th class="n">Tài sản</th><th class="n">Nợ + vốn</th></tr>
+<tr><td>Khấu hao tăng 10</td><td class="n">−8,0</td><td class="n">+2,0</td><td class="n">+2,0</td><td class="n">−8,0</td><td class="n">−8,0</td></tr>
+<tr><td>Bán chịu 50, giá vốn 30</td><td class="n">+16,0</td><td class="n">−4,0</td><td class="n">−4,0</td><td class="n">+16,0</td><td class="n">+16,0</td></tr>
+<tr><td>Mua chịu tồn kho 20</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">+20,0</td><td class="n">+20,0</td></tr>
+<tr><td>Vay 100 vào ngày cuối kỳ</td><td class="n">0</td><td class="n">0</td><td class="n">+100,0</td><td class="n">+100,0</td><td class="n">+100,0</td></tr>
+<tr><td>Bán máy sổ sách 12 giá 15</td><td class="n">+2,4</td><td class="n">−0,6</td><td class="n">+14,4</td><td class="n">+2,4</td><td class="n">+2,4</td></tr></table>
+<p>Dòng cuối: Lãi thanh lý 3 bị trừ khỏi CFO vì 15 đã nằm ở dòng tiền đầu tư. CFO chỉ còn phần thuế −0,6.</p>
+<div class="box warn"><b class="t">Bẫy</b><ul><li>Bảng cân đối khớp chưa chứng minh mô hình đúng. Ghi nhầm khấu hao vào chi phí bán hàng vẫn khớp.</li><li>Phải thu tăng phải mang dấu âm trong CFO. Lỗi dấu làm chênh lệch bằng đúng hai lần biến động.</li><li>Dùng tỷ lệ trên doanh thu cho tài sản cố định khi công suất còn trống làm phóng đại đầu tư.</li></ul></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Khoản tài trợ và vòng lặp</h2>
+<h3>4.1. Khoản tài trợ là đầu ra</h3>
+<e>"Tiền trước tài trợ" = "Tiền đầu kỳ" + "CFO" + "CFI" - "Trả gốc" - "Cổ tức";; "Tài trợ" = max(0; "Tiền sàn" - "Tiền trước tài trợ")</e>
+<p>Khoản tài trợ (FINANCING PLUG) báo nhu cầu vốn. Mô hình phải in con số này trước khi tự động thêm nợ, để ngân quỹ xác nhận hạn mức. Tiền không được dùng làm khoản bù để ép bảng cân đối khớp: Khi đó mọi lỗi liên kết biến thành tiền.</p>
+<figure data-flow="1. Tính tiền|chưa có khoản vay mới > 2. So mức sàn|thiếu hoặc dư > 3. Thiếu|vay thêm, kiểm tra hạn mức > 4. Dư|trả nợ ngắn hạn trước, giữ mức sàn > 5. Cân đối|tài sản trừ nguồn vốn bằng 0"><figcaption>Hình 4.1. Thiếu vượt hạn mức đã duyệt: Dừng mô hình và báo thiếu vốn, không tự tăng hạn mức.</figcaption></figure>
+<h3>4.2. Vòng lặp lãi vay</h3>
+<p>Lãi phụ thuộc dư nợ bình quân, dư nợ cuối kỳ phụ thuộc khoản vay, khoản vay lại phụ thuộc lãi phải trả. Đây là vòng lặp (CIRCULARITY).</p>
+<e>D_1 = D_0 + N + (1 - t) * i * {D_0 + D_1 // 2};; D_1 = {D_0 + N + (1 - t) * i * D_0/2 // 1 - (1 - t) * i/2}</e>
+<p class="vars"><i>D</i><sub>0</sub>, <i>D</i><sub>1</sub>: dư nợ đầu và cuối kỳ; <i>N</i>: nhu cầu vốn trước lãi sau thuế; <i>i</i>: lãi suất; <i>t</i>: thuế suất. Điều kiện: Vay đều trong kỳ, thuế nộp trong kỳ, công ty có lãi chịu thuế.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Dư nợ 200, nhu cầu 100, lãi suất 10 %, thuế 20 %</b><p>Nghiệm đại số: <i>D</i><sub>1</sub> = (200 + 100 + 0,8 × 10 % × 100) / (1 − 0,04) = 308 / 0,96 = <b>320,83</b>; lãi 26,04.</p>
+<table class="small"><tr><th>Vòng tính, bắt đầu từ lãi bằng 0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th></tr>
+<tr><td>Dư nợ cuối kỳ</td><td class="n">300,00</td><td class="n">320,00</td><td class="n">320,80</td><td class="n">320,83</td></tr>
+<tr><td>Lãi trên dư nợ bình quân</td><td class="n">25,00</td><td class="n">26,00</td><td class="n">26,04</td><td class="n">26,04</td></tr></table>
+<p>Tính lãi trên dư đầu kỳ: Lãi 20, dư nợ 200 + 100 + 16 = 316,00. Sai số dư nợ −4,83, tương đương 1,5 %.</p></div>
+<table class="small"><tr><th style="width:27%">Cách xử lý</th><th>Khi dùng</th><th>Rủi ro</th></tr>
+<tr><td>Lãi trên dư đầu kỳ</td><td>Vay cuối kỳ, kỳ ngắn, khoản vay nhỏ so với dư nợ</td><td>Thiếu lãi khi vay lớn đầu kỳ; ghi rõ sai số</td></tr>
+<tr><td>Nghiệm đại số</td><td>Một khoản vay, một lãi suất</td><td>Sai khi có trần hạn mức hoặc nhiều lớp nợ</td></tr>
+<tr><td>Lặp trong bảng tính</td><td>Nhiều lớp nợ, có công tắc ngắt vòng</td><td>Một ô lỗi lan toàn mô hình, khó kiểm tra</td></tr></table>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Thẩm định dự án đầu tư</h2>
+<h3>5.1. Dòng tiền liên quan</h3>
+<e>"OCF" = ("Tiết kiệm tiền" - "Chi phí tiền tăng thêm") * (1 - t) + "KH" * t;; "TV" = S - t * (S - "BV") + "NWC"_"thu hồi"</e>
+<p class="vars">OCF: dòng tiền hoạt động sau thuế; <i>S</i>: giá bán thanh lý; BV: giá trị sổ sách; TV: dòng tiền cuối dự án. Điều kiện: Công ty có thu nhập chịu thuế để dùng hết lá chắn thuế (TAX SHIELD).</p>
+<table class="small"><tr><th style="width:50%">Đưa vào</th><th>Loại ra</th></tr>
+<tr><td>Chi phí cơ hội của tài sản sẵn có</td><td>Chi phí chìm: Khảo sát, nghiên cứu đã trả</td></tr>
+<tr><td>Doanh thu mất ở sản phẩm đang bán</td><td>Chi phí chung phân bổ không đổi</td></tr>
+<tr><td>Vốn lưu động ban đầu, bổ sung và thu hồi</td><td>Lãi vay và trả gốc khi chiết khấu theo WACC</td></tr>
+<tr><td>Thuế trên lãi hoặc lỗ thanh lý</td><td>Khấu hao (chỉ giữ phần tiết kiệm thuế)</td></tr></table>
+<p>Ghép dòng tiền danh nghĩa với suất danh nghĩa. Suất thực = (1 + danh nghĩa) / (1 + lạm phát) − 1; với 12 % và 4 % là 7,69 %, không phải 8 %.</p>
+<h3>5.2. Hai ví dụ</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Vốn lưu động đảo kết luận</b><p>Đầu tư 500, tiết kiệm tiền ròng 210 cuối mỗi năm trong 3 năm, suất chiết khấu 10 %, hệ số hiện giá 2,486852.</p>
+<ul><li>NPV = 210 × 2,486852 − 500 = <b>+22,24</b>. Mức tiết kiệm hòa vốn 500 / 2,486852 = 201,06, đệm 8,94 mỗi năm (4,3 %).</li>
+<li>Thêm vốn lưu động 100, thu hồi đủ cuối năm 3: Tác động −100 + 100 / 1,1<sup>3</sup> = −24,87. NPV còn <b>−2,63</b>; IRR giảm từ 12,51 % còn 9,77 %.</li></ul>
+<p>Vốn lưu động được hoàn lại đủ bằng tiền danh nghĩa nhưng vẫn tốn chi phí thời gian.</p></div>
+<div class="ex"><b class="t">Ví dụ 5.2. Thuế, khấu hao và thanh lý</b><p>Đầu tư 600 khấu hao đều 4 năm về 0, vốn lưu động 50, tiết kiệm tiền trước thuế 260, bán lại 80, thuế 20 %, suất 10 %.</p>
+<p>OCF = 260 × 0,8 + 150 × 0,2 = 238. TV = 80 − 0,2 × 80 + 50 = 114. NPV = −650 + 238 × 3,169865 + 114 × 0,683013 = <b>+182,29</b>; IRR 21,6 %.</p>
+<table class="small"><tr><th>Lỗi thường gặp</th><th class="n">NPV sai</th><th class="n">Lệch</th></tr>
+<tr><td>Bỏ lá chắn thuế khấu hao</td><td class="n">87,20</td><td class="n">−95,10</td></tr>
+<tr><td>Bỏ vốn lưu động</td><td class="n">198,14</td><td class="n">+15,85</td></tr>
+<tr><td>Quên thuế trên 80 thanh lý</td><td class="n">193,22</td><td class="n">+10,93</td></tr></table></div>
+<h3>5.3. Chọn tiêu chuẩn</h3>
+<table class="small"><tr><th style="width:21%">Tiêu chuẩn</th><th>Dùng tốt khi</th><th>Dẫn sai khi</th></tr>
+<tr><td>NPV</td><td>Mọi quyết định có suất chiết khấu hợp lý</td><td>So dự án khác thời hạn được lặp lại mà không quy đổi</td></tr>
+<tr><td>IRR</td><td>Dòng tiền đổi dấu một lần, dự án độc lập</td><td>Loại trừ nhau, khác quy mô, đổi dấu nhiều lần</td></tr>
+<tr><td>Chỉ số sinh lời (PROFITABILITY INDEX)</td><td>Giới hạn vốn một kỳ, dự án chia nhỏ được</td><td>Dự án không chia nhỏ, giới hạn nhiều kỳ</td></tr>
+<tr><td>Hoàn vốn (PAYBACK)</td><td>Sàng lọc thanh khoản, công nghệ mau lỗi thời</td><td>Bỏ qua dòng tiền sau thời điểm hoàn vốn</td></tr>
+<tr><td>Chi phí tương đương năm (EQUIVALENT ANNUAL COST)</td><td>Thiết bị khác tuổi thọ, thay thế liên tục</td><td>Nhu cầu kết thúc trước tuổi thọ</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.3. IRR cao hơn, NPV thấp hơn</b><p>P: −200, +130, +130. Q: −300, +180, +195. Hai dự án loại trừ nhau.</p>
+<table class="small"><tr><th></th><th class="n">IRR</th><th class="n">NPV tại 8 %</th><th class="n">NPV tại 10 %</th></tr>
+<tr><td>P</td><td class="n">19,4 %</td><td class="n">31,82</td><td class="n">25,62</td></tr>
+<tr><td>Q</td><td class="n">16,0 %</td><td class="n">33,85</td><td class="n">24,79</td></tr>
+<tr><td>Q − P: −100, +50, +65</td><td class="n">9,4 %</td><td class="n">+2,02</td><td class="n">−0,83</td></tr></table>
+<p>IRR của phần tăng thêm là điểm chuyển: Suất chiết khấu dưới 9,4 % chọn Q, trên mức đó chọn P.</p></div>
+<figure><svg viewBox="0 0 640 200" width="78%"><g font-size="10.5" fill="#17302b"><line x1="50" y1="150" x2="625" y2="150" stroke="#888"/><line x1="50" y1="15" x2="50" y2="185" stroke="#888"/>
+<polyline points="50,54 190,83.2 274,99.1 330,109 470,131.9 610,152.2" fill="none" stroke="#1e5a86" stroke-width="2"/><polyline points="50,30 190,72.7 274,95.8 330,110.3 470,143.6 610,173.3" fill="none" stroke="#d08a1d" stroke-width="2"/>
+<circle cx="313.5" cy="106.1" r="3.5" fill="#c0392b"/><text x="322" y="98" fill="#c0392b">Điểm chuyển 9,4 %; NPV 27,4</text>
+<text x="600" y="143" fill="#1e5a86" text-anchor="end">Dự án P</text><text x="600" y="185" fill="#d08a1d" text-anchor="end">Dự án Q</text><text x="44" y="34" text-anchor="end">75</text><text x="44" y="58" text-anchor="end">60</text><text x="44" y="154" text-anchor="end">0</text>
+<g text-anchor="middle"><text x="190" y="164">5 %</text><text x="330" y="164">10 %</text><text x="470" y="164">15 %</text><text x="330" y="190">Suất chiết khấu</text></g></g></svg><figcaption>Hình 5.1. NPV theo suất chiết khấu. Dự án Q có dòng tiền muộn và lớn hơn nên nhạy hơn với suất chiết khấu.</figcaption></figure>
+<ul><li><b>Nhiều IRR.</b> Dòng tiền −100, +230, −132 có hai nghiệm 10 % và 20 %. NPV tại 5 % là −0,68, tại 15 % là +0,19. Dùng NPV, không so IRR với suất yêu cầu.</li>
+<li><b>Khác tuổi thọ.</b> Máy X giá 100, chi phí 20 mỗi năm, 2 năm; máy Y giá 200, chi phí 12, 5 năm; suất 10 %. Hiện giá chi phí X là 134,71, Y là 245,49. Chi phí tương đương năm: X 77,62, Y <b>64,76</b>. Chọn Y nếu nhu cầu kéo dài.</li></ul>
+<h3>5.4. Giới hạn vốn</h3>
+<div class="ex"><b class="t">Ví dụ 5.4. Xếp theo chỉ số sinh lời không đủ</b><p>Ngân sách 150, dự án không chia nhỏ. Chỉ số sinh lời = 1 + NPV / vốn.</p>
+<table class="small"><tr><th></th><th class="n">K</th><th class="n">L</th><th class="n">M</th><th class="n">N</th></tr>
+<tr><td>Vốn · NPV</td><td class="n">100 · 32</td><td class="n">60 · 21</td><td class="n">50 · 14</td><td class="n">40 · 9</td></tr>
+<tr><td>Chỉ số sinh lời</td><td class="n">1,32</td><td class="n">1,35</td><td class="n">1,28</td><td class="n">1,23</td></tr></table>
+<p>Chọn lần lượt theo chỉ số: L, M, N dùng hết 150, NPV 44. Tổ hợp K và M cũng dùng 150, NPV <b>46</b>. Với ít dự án, liệt kê mọi tổ hợp khả thi rồi chọn tổng NPV lớn nhất.</p></div>
+<span class="src">Nguồn tham khảo: MIT OpenCourseWare 15.414, bài 2 và bài 3 (2003); Managerial Accounting, Saylor, tr. PDF 472–510. Ví dụ 5.1 theo bộ bài tập nội bộ, bài 06, câu 1 và 2.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Tối ưu có ràng buộc</h2>
+<h3>6.1. Một nguồn lực khan hiếm</h3>
+<p>Xếp sản phẩm theo số dư đảm phí trên một đơn vị nguồn lực, làm đủ cầu của sản phẩm đứng đầu rồi chuyển xuống. Quy tắc đúng khi chỉ có <b>một</b> ràng buộc chặt ngoài giới hạn cầu.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. 120 giờ máy</b><p>A lãi 60, cần 3 giờ: 20 mỗi giờ. B lãi 48, cần 2 giờ: 24 mỗi giờ, cầu tối đa 30. Làm 30 B dùng 60 giờ, còn 60 giờ làm 20 A. Tổng 30 × 48 + 20 × 60 = <b>2.640</b>. Chỉ làm A, sản phẩm có lãi đơn vị cao hơn, được 2.400.</p></div>
+<h3>6.2. Hai nguồn lực</h3>
+<e>"max " 60 A + 48 B;; 3 A + 2 B ≤ 120;; A + 2 B ≤ 70;; 0 ≤ B ≤ 30</e>
+<p>Thêm ràng buộc 70 giờ công, A cần 1 giờ, B cần 2 giờ. Phương án cũ (20 A, 30 B) cần 80 giờ công nên không khả thi. Nghiệm của quy hoạch tuyến tính (LINEAR PROGRAMMING) nằm ở một đỉnh của miền khả thi.</p>
+<figure><svg viewBox="0 0 640 214" width="74%"><g font-size="10.5" fill="#17302b"><polygon points="60,180 60,45 160,45 310,78.75 460,180" fill="#dcebdf"/><path d="M60 8V180H585" fill="none" stroke="#444" stroke-width="1.2"/><line x1="193.3" y1="0" x2="460" y2="180" stroke="#1e5a86" stroke-width="1.8"/><line x1="60" y1="22.5" x2="560" y2="135" stroke="#d08a1d" stroke-width="1.8"/><line x1="60" y1="45" x2="500" y2="45" stroke="#888" stroke-dasharray="4 3"/><text x="410" y="138" fill="#1e5a86">Giờ máy</text><text x="505" y="115" fill="#d08a1d">Giờ công</text><text x="505" y="48" fill="#666">Cầu B = 30</text><g><circle cx="60" cy="45" r="3.2"/><circle cx="160" cy="45" r="3.2"/><circle cx="310" cy="78.75" r="4" fill="#c0392b"/><circle cx="460" cy="180" r="3.2"/></g><text x="156" y="61" font-weight="700">G</text><text x="303" y="98" font-weight="700" fill="#c0392b">E</text><text x="150" y="125" fill="#3f5a1c">Miền khả thi</text><g text-anchor="end"><text x="54" y="49">30</text><text x="54" y="26">35</text><text x="54" y="184">0</text><text x="54" y="12" font-style="italic">B</text></g><g text-anchor="middle"><text x="160" y="194">10</text><text x="310" y="194">25</text><text x="460" y="194">40</text><text x="580" y="194" font-style="italic">A</text></g></g></svg><figcaption>Hình 6.1. Trục ngang: Số sản phẩm A; trục đứng: Số sản phẩm B. E là nghiệm tối ưu (25; 22,5), G là kết quả khi ưu tiên B theo giờ máy (10; 30).</figcaption></figure>
+<table class="small"><tr><th>Đỉnh (A; B)</th><th class="n">(0; 30)</th><th class="n">G (10; 30)</th><th class="n">E (25; 22,5)</th><th class="n">(40; 0)</th></tr>
+<tr><td>Tổng số dư đảm phí</td><td class="n">1.440</td><td class="n">2.040</td><td class="n"><b>2.580</b></td><td class="n">2.400</td></tr></table>
+<p><b>Giá bóng (SHADOW PRICE).</b> Thêm một giờ máy: A tăng 0,5, B giảm 0,25, lãi tăng 30 − 12 = <b>18</b>. Thêm một giờ công: A giảm 0,5, B tăng 0,75, lãi tăng −30 + 36 = <b>6</b>. Kiểm tra: 120 × 18 + 70 × 6 = 2.580. Doanh nghiệp trả phụ trội tối đa 18 cho một giờ máy. Giá bóng của giờ máy chỉ đúng khi tổng giờ máy nằm trong khoảng 90–210; ngoài khoảng này, ràng buộc chặt đã đổi.</p>
+<p><b>Sản phẩm nguyên chiếc.</b> Làm tròn xuống (25; 22) được 2.556. Nghiệm nguyên tốt nhất là (26; 21) với <b>2.568</b>, nên không làm tròn mà phải thử các điểm lân cận.</p>
+<h3>6.3. Chi phí bậc thang</h3>
+<div class="ex"><b class="t">Ví dụ 6.2. Hòa vốn nằm ngoài công suất</b><p>Định phí 200, giá 50, biến phí 30. Vượt 8 đơn vị phải thêm định phí 100. Công suất 14.</p>
+<p>Khoảng 0–8: Hòa vốn 200 / 20 = 10, ngoài khoảng. Khoảng 9–14: 300 / 20 = 15, vượt công suất. Không có điểm hòa vốn.</p></div>
+<figure data-bars="4 đơn vị=−120;8 đơn vị=−40;9 đơn vị=−120;12 đơn vị=−60;14 đơn vị=−20"><figcaption>Hình 6.2. Lợi nhuận theo sản lượng của ví dụ 6.2. Mức lỗ thấp nhất là 20 tại công suất tối đa.</figcaption></figure>
+<p>Muốn hòa vốn phải đổi thông số: Giá 51,43 tại 14 đơn vị, giá 55 tại 8 đơn vị, hoặc định phí tăng thêm không quá 80. Luôn kiểm tra nghiệm có thuộc đúng khoảng đã dùng để tính.</p>
+<span class="src">Nguồn đề ví dụ 6.1 và 6.2: Bộ bài tập nội bộ, bài 06, câu 3 và 4. Mục 6.2 do handbook mở rộng.</span>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Độ nhạy, kịch bản và mô phỏng</h2>
+<h3>7.1. Bốn công cụ, bốn câu hỏi</h3>
+<table class="small"><tr><th style="width:25%">Công cụ</th><th>Trả lời</th><th>Giới hạn</th></tr>
+<tr><td>Độ nhạy (SENSITIVITY)</td><td>Biến nào làm kết quả đổi nhiều nhất</td><td>Thay từng biến, bỏ qua quan hệ giữa các biến</td></tr>
+<tr><td>Điểm chuyển (BREAK-EVEN)</td><td>Biến phải đi tới đâu thì quyết định đổi</td><td>Không nói khả năng đi tới đó</td></tr>
+<tr><td>Kịch bản (SCENARIO)</td><td>Kết quả trong một bối cảnh nhất quán</td><td>Ít điểm, xác suất chủ quan</td></tr>
+<tr><td>Mô phỏng (SIMULATION)</td><td>Phân phối kết quả và xác suất lỗ</td><td>Phụ thuộc phân phối và tương quan đã đặt</td></tr></table>
+<h3>7.2. Điểm chuyển của dự án ở ví dụ 5.1</h3>
+<table class="small"><tr><th>Biến</th><th class="n">Cơ sở</th><th class="n">NPV khi xấu đi 10 %</th><th class="n">NPV khi tốt lên 10 %</th><th class="n">Điểm chuyển</th><th class="n">Đệm</th></tr>
+<tr><td>Tiết kiệm mỗi năm</td><td class="n">210</td><td class="n">−29,98</td><td class="n">+74,46</td><td class="n">201,06</td><td class="n">−4,3 %</td></tr>
+<tr><td>Vốn đầu tư</td><td class="n">500</td><td class="n">−27,76</td><td class="n">+72,24</td><td class="n">522,24</td><td class="n">+4,4 %</td></tr>
+<tr><td>Suất chiết khấu, đổi 1 điểm phần trăm</td><td class="n">10 %</td><td class="n">+13,18</td><td class="n">+31,57</td><td class="n">12,51 %</td><td class="n">+2,51 điểm</td></tr></table>
+<p>Hai biến đầu chỉ có đệm hơn 4 %. Việc đáng làm là lấy báo giá cố định và kiểm chứng mức tiết kiệm bằng chạy thử, không phải tranh luận suất chiết khấu.</p>
+<h3>7.3. Kịch bản nhất quán</h3>
+<ol><li>Chọn một nguyên nhân gốc, ví dụ giá nguyên liệu tăng.</li><li>Suy ra mọi biến chịu ảnh hưởng: Biến phí, giá bán, sản lượng, tồn kho, thời hạn trả tiền.</li><li>Đặt ngày xảy ra và thời gian kéo dài.</li><li>Ghi hành động ứng phó riêng, không trộn vào kịch bản trước ứng phó.</li></ol>
+<p>Kịch bản lấy mọi biến ở mức xấu nhất cùng lúc thường bất khả và làm người đọc bỏ qua cảnh báo. Giá trị kỳ vọng của các kịch bản không thay cho việc nhìn kịch bản lỗ: Một công ty không đủ tiền để sống qua kịch bản xấu không nhận được giá trị trung bình.</p>
+<h3>7.4. Mô phỏng</h3>
+<figure data-flow="1. Chọn biến|ba đến năm biến có tác động lớn > 2. Phân phối|tam giác khi chỉ có thấp, thường, cao > 3. Tương quan|giá và lượng, giá và biến phí > 4. Chạy|cố định hạt giống, lưu phiên bản > 5. Đọc|P10, P50, P90, xác suất lỗ"><figcaption>Hình 7.1. Quy trình mô phỏng. Bỏ bước 3 thường làm phân phối kết quả quá hẹp hoặc quá rộng.</figcaption></figure>
+<e>"Sai số chuẩn của trung bình" = {s // N^{1/2}}</e>
+<p class="vars"><i>s</i>: độ lệch chuẩn của kết quả; <i>N</i>: số lượt chạy. Với <i>s</i> = 40 và <i>N</i> = 3.000, sai số chuẩn 0,73. Tăng số lượt chỉ giảm sai số tính toán, không sửa được giả định sai.</p>
+<h3>7.5. Làm sạch dữ liệu đầu vào</h3>
+<p>Điểm ngoại lai (OUTLIER) theo quy tắc khoảng tứ phân vị: Nằm ngoài Q1 − 1,5 × IQR hoặc Q3 + 1,5 × IQR. Đánh dấu và tìm nguyên nhân trước khi loại.</p>
+<div class="ex"><b class="t">Ví dụ 7.1. Tháng bán 148</b><p>Doanh số tám tháng đã sắp xếp: 96, 98, 99, 101, 102, 104, 105, 148. Q1 = 98,5; Q3 = 104,5; IQR = 6; ngưỡng trên 113,5. Giá trị 148 là ngoại lai. Trung bình có nó là 106,6, không có nó là 100,7.</p><p>Nếu 148 là đơn hàng một lần: Tách riêng, dự báo nền theo 100,7. Nếu là mùa cao điểm lặp lại hằng năm: Giữ và dùng chỉ số mùa vụ, xem sách Phân tích và dự báo.</p></div>
+<span class="src">Nguồn tham khảo: Quality Assurance Guidance for Models, DESNZ 11/2025, tr. PDF 18; MIT OpenCourseWare 15.414, bài 3, tr. 33–35. Quy ước tứ phân vị: Trung vị của mỗi nửa dữ liệu.</span>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Kiểm tra và rà soát mô hình</h2>
+<h3>8.1. Kiểm chứng và xác nhận</h3>
+<p>Kiểm chứng (VERIFICATION) trả lời mô hình có tính đúng như đặc tả không, bằng tính tay và phép thử. Xác nhận (VALIDATION) trả lời mô hình có phản ánh đúng bài toán không, bằng người hiểu quy trình và dữ liệu thực tế. Mô hình có thể qua kiểm chứng và trượt xác nhận.</p>
+<table class="small"><tr><th style="width:33%">Phép thử</th><th>Kết quả phải có</th><th>Lỗi phát hiện</th></tr>
+<tr><td>Sản lượng bằng 0</td><td>Lỗ bằng định phí</td><td>Biến phí gõ cứng</td></tr>
+<tr><td>Giá bằng biến phí đơn vị</td><td>Số dư đảm phí bằng 0 ở mọi mức lượng</td><td>Sai đơn vị nghìn, triệu</td></tr>
+<tr><td>Suất chiết khấu bằng 0</td><td>NPV bằng tổng dòng tiền; ví dụ 5.1: 630 − 500 = 130</td><td>Lệch kỳ, bỏ sót năm</td></tr>
+<tr><td>Thời hạn một kỳ</td><td>Khớp phép tính tay</td><td>Sai cờ thời gian</td></tr>
+<tr><td>Cầu vượt công suất</td><td>Lượng giao bằng công suất</td><td>Thiếu hàm giới hạn</td></tr>
+<tr><td>Tổng tài sản − tổng nguồn vốn</td><td>Bằng 0 ở mọi kỳ và mọi kịch bản</td><td>Mối nối thiếu</td></tr>
+<tr><td>Cộng dọc và cộng ngang (CROSS-FOOTING)</td><td>Cùng một tổng</td><td>Dòng mới nằm ngoài vùng cộng</td></tr></table>
+<h3>8.2. Lỗi bảng tính hay gặp</h3>
+<table class="small"><tr><th style="width:36%">Lỗi</th><th>Hậu quả và cách phát hiện</th></tr>
+<tr><td>=NPV(10 %; CF0:CF3)</td><td>Hàm chiết khấu cả CF0 một kỳ: 20,22 thay cho 22,24. Đúng: =CF0 + NPV(10 %; CF1:CF3)</td></tr>
+<tr><td>Trừ lãi vay rồi chiết khấu theo WACC</td><td>Tính chi phí nợ hai lần, NPV thấp hơn thực tế</td></tr>
+<tr><td>Suất năm với dòng tiền tháng</td><td>Suất tháng = (1 + suất năm)<sup>1/12</sup> − 1; 12 % năm là 0,949 % tháng, không phải 1 %</td></tr>
+<tr><td>Số gõ cứng giữa dòng công thức</td><td>Kịch bản đổi nhưng một kỳ đứng yên; so công thức theo hàng</td></tr>
+<tr><td>Hàm bẫy lỗi trả về 0</td><td>Che lỗi tham chiếu; hiện cờ lỗi thay vì số 0</td></tr></table>
+<h3>8.3. Mức rà soát theo rủi ro và thời gian</h3>
+<table class="small"><tr><th style="width:17%">Thời gian có</th><th>Việc tối thiểu</th></tr>
+<tr><td>Dưới nửa ngày</td><td>Đồng nghiệp xem cách tiếp cận; tìm ô lỗi; thử độ nhạy thô; so với kết quả tương tự; ghi nhãn, đơn vị và câu nói rõ mô hình chưa được rà đầy đủ</td></tr>
+<tr><td>Nửa ngày đến 2 ngày</td><td>Thêm: Kiểm tra phương pháp, sơ đồ công thức, tính lại từ đầu đến cuối một mẫu nhỏ, đơn vị, phiên bản, sổ giả định</td></tr>
+<tr><td>2 đến 5 ngày</td><td>Thêm: So với dữ liệu thực tế, tài liệu người dùng, thử khả năng sử dụng</td></tr>
+<tr><td>Trên 5 ngày</td><td>Toàn bộ phép thử, nhật ký rà soát hoàn chỉnh</td></tr></table>
+<p>Người lập mô hình tự kiểm trước, người rà soát độc lập kiểm sau, người duyệt ký. Phiếu ký gồm: Quyết định mà mô hình phục vụ, phạm vi đã kiểm, rủi ro còn lại, kết luận phù hợp hay không. Dùng lại mô hình cho mục đích khác phải ký lại.</p>
+<div class="box"><b class="t">Bốn tài liệu đi kèm mô hình</b><ul><li>Đặc tả và sơ đồ các lớp.</li><li>Sổ giả định có nguồn, ngày, chủ sở hữu.</li><li>Nhật ký phiên bản tách khỏi nhật ký lượt chạy.</li><li>Nhật ký lỗi và phiếu ký duyệt.</li></ul></div>
+<span class="src">Nguồn tham khảo: Quality Assurance Guidance for Models, DESNZ 11/2025, tr. PDF 13–22; The AQuA Book, UK Government 7/2025.</span>
+</section>
+
+<section id="cc">
+<h2>Master Case. Mộc Lam: Dự báo 2027 và mở rộng công suất</h2>
+<p class="lead">Hội đồng quản trị hỏi hai việc: Năm 2027 cần vay thêm bao nhiêu, và có nên đầu tư dây chuyền mới ngay cuối năm 2027 không. Đơn vị: tỷ đồng, trừ khi ghi khác.</p>
+<h3>C.1. Ba báo cáo dự kiến 2027</h3>
+<p>Dữ liệu chung: Doanh thu 1.274, số dư đảm phí 508,2, định phí 372, EBIT 136,2, khấu hao 54, lãi vay 22, thuế 20 %. <b>Giả định bổ sung:</b> Phải thu 12,5 % và tồn kho 10 % doanh thu như năm 2026; phải trả 138; đầu tư thường xuyên 90; trả nợ dài hạn 20; cổ tức 45; tiền tối thiểu 60; khoản vay mới giải ngân cuối năm.</p>
+<div class="two"><table class="small"><tr><th>Bảng cân đối</th><th class="n">2026</th><th class="n">2027</th></tr>
+<tr><td>Tiền</td><td class="n">60,0</td><td class="n">60,0</td></tr><tr><td>Phải thu</td><td class="n">150,0</td><td class="n">159,3</td></tr><tr><td>Tồn kho</td><td class="n">120,0</td><td class="n">127,4</td></tr><tr><td>Ngắn hạn khác</td><td class="n">20,0</td><td class="n">20,0</td></tr><tr><td>Tài sản cố định ròng</td><td class="n">550,0</td><td class="n">586,0</td></tr><tr><td><b>Tổng tài sản</b></td><td class="n"><b>900,0</b></td><td class="n"><b>952,7</b></td></tr>
+<tr><td>Phải trả</td><td class="n">130,0</td><td class="n">138,0</td></tr><tr><td>Nợ khác</td><td class="n">20,0</td><td class="n">20,0</td></tr><tr><td>Vay ngắn hạn</td><td class="n">100,0</td><td class="n">118,3</td></tr><tr><td>Vay dài hạn</td><td class="n">150,0</td><td class="n">130,0</td></tr><tr><td>Vốn chủ sở hữu</td><td class="n">500,0</td><td class="n">546,4</td></tr><tr><td><b>Tổng nguồn vốn</b></td><td class="n"><b>900,0</b></td><td class="n"><b>952,7</b></td></tr></table>
+<table class="small"><tr><th>Lưu chuyển tiền tệ 2027</th><th class="n">Số tiền</th></tr>
+<tr><td>Lãi ròng (136,2 − 22) × 0,8</td><td class="n">91,36</td></tr><tr><td>Khấu hao</td><td class="n">54,00</td></tr><tr><td>Phải thu tăng</td><td class="n">−9,25</td></tr><tr><td>Tồn kho tăng</td><td class="n">−7,40</td></tr><tr><td>Phải trả tăng</td><td class="n">8,00</td></tr><tr><td><b>Dòng tiền hoạt động</b></td><td class="n"><b>136,71</b></td></tr><tr><td>Đầu tư thường xuyên</td><td class="n">−90,00</td></tr><tr><td>Trả nợ dài hạn</td><td class="n">−20,00</td></tr><tr><td>Cổ tức</td><td class="n">−45,00</td></tr><tr><td>Tiền trước tài trợ, 60 + (−18,29)</td><td class="n">41,71</td></tr><tr><td><b>Khoản tài trợ để đạt 60</b></td><td class="n"><b>18,29</b></td></tr></table></div>
+<p><b>Kiểm tra vòng lặp.</b> Lãi 22 bằng 8,8 % của dư nợ đầu năm 250. Nếu tính trên dư nợ bình quân, khoản tài trợ là 18,23 và lãi 21,92; chênh 0,06 nên cách dùng dư đầu kỳ chấp nhận được.</p>
+<p><b>Độ nhạy của khoản tài trợ.</b> Thu tiền chậm thêm 5 ngày làm nhu cầu tăng 1.274 × 5 / 365 = 17,5, lên 35,7. EBIT thấp hơn 10 % làm nhu cầu tăng 10,9, lên 29,2. Đề nghị hạn mức <b>50</b>, đủ cho hai cú sốc cùng lúc (18,3 + 17,5 + 10,9 = 46,6).</p>
+<h3>C.2. Mô hình dự án mở rộng</h3>
+<p><b>Giả định bổ sung:</b> Cầu tăng 5 % mỗi năm từ 139 triệu chai năm 2027; dây chuyền 120 tỷ đồng, thêm 20 triệu chai, khấu hao 6 năm; định phí tiền mặt 5 mỗi năm; vốn lưu động 10 % doanh thu tăng thêm; phân tích đến hết 2033; cuối kỳ thu hồi vốn lưu động và giá trị sổ sách còn lại; giá mua không đổi khi hoãn. WACC 12 %.</p>
+<div class="box warn"><b class="t">Hai quyết định về mô hình làm đổi dấu NPV</b><ul><li><b>Lượng tăng thêm.</b> Công suất hiện có 150. Lượng của dự án chỉ là phần cầu vượt 150, không phải toàn bộ 20 triệu chai từ năm đầu.</li><li><b>Biên bị mất.</b> Khi thiếu công suất, công ty sẽ bớt sản phẩm có lãi thấp nhất trên mỗi chai: Trà 3.150 đồng, so với nước trái cây 3.750 và cà phê 4.500. Vì vậy mỗi chai công suất thêm đáng 3.150 đồng. Dùng giá và biên cà phê cho NPV +34,4, kết luận sai.</li></ul></div>
+<table class="small keep"><tr><th style="width:34%">Đầu tư cuối 2027</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th><th class="n">2031</th><th class="n">2032</th><th class="n">2033</th></tr>
+<tr><td>Cầu, triệu chai</td><td class="n">139,0</td><td class="n">146,0</td><td class="n">153,2</td><td class="n">160,9</td><td class="n">169,0</td><td class="n">177,4</td><td class="n">186,3</td></tr>
+<tr><td>Lượng tăng thêm</td><td class="n"></td><td class="n">0</td><td class="n">3,25</td><td class="n">10,91</td><td class="n">18,96</td><td class="n">20,00</td><td class="n">20,00</td></tr>
+<tr><td>Số dư đảm phí tăng thêm</td><td class="n"></td><td class="n">0</td><td class="n">10,23</td><td class="n">34,37</td><td class="n">59,71</td><td class="n">63,00</td><td class="n">63,00</td></tr>
+<tr><td>EBIT (trừ 5 và khấu hao 20)</td><td class="n"></td><td class="n">−25,00</td><td class="n">−14,77</td><td class="n">9,37</td><td class="n">34,71</td><td class="n">38,00</td><td class="n">38,00</td></tr>
+<tr><td>EBIT × 0,8 + khấu hao</td><td class="n"></td><td class="n">0</td><td class="n">8,18</td><td class="n">27,49</td><td class="n">47,77</td><td class="n">50,40</td><td class="n">50,40</td></tr>
+<tr><td>Vốn lưu động</td><td class="n"></td><td class="n">0</td><td class="n">−2,60</td><td class="n">−6,13</td><td class="n">−6,44</td><td class="n">−0,84</td><td class="n">+16,00</td></tr>
+<tr><td><b>Dòng tiền</b></td><td class="n"><b>−120,00</b></td><td class="n"><b>0</b></td><td class="n"><b>5,58</b></td><td class="n"><b>21,36</b></td><td class="n"><b>41,33</b></td><td class="n"><b>49,56</b></td><td class="n"><b>66,40</b></td></tr></table>
+<p>NPV đầu tư ngay = <b>−12,3</b>, IRR 9,4 %. Hoãn một năm: NPV +10,7. Hoãn hai năm, chấp nhận mất 3,25 triệu chai năm 2029: Dòng tiền −120,00 (2029), 18,76, 41,33, 49,56 và 106,40 (2033, gồm giá trị sổ sách 40); NPV <b>+26,0</b> tính về cuối 2027.</p>
+<figure data-bars="Cầu tăng 3 %=−71,0/−48,0/−26,4;Cầu tăng 5 %=−12,3/10,7/26,0;Cầu tăng 7 %=16,5/39,5/43,4;Cầu tăng 8 %=22,6/45,3/43,4" data-legend="Đầu tư cuối 2027/Cuối 2028/Cuối 2029" data-unit="tỷ đồng, NPV"><figcaption>Hình C.1. NPV theo thời điểm đầu tư và tốc độ tăng cầu. Đầu tư ngay luôn kém hoãn một năm vì năm 2028 chưa thiếu công suất.</figcaption></figure>
+<h3>C.3. Độ nhạy và điểm chuyển</h3>
+<figure><svg viewBox="0 0 640 176" width="84%"><g font-size="10.5" fill="#17302b"><line x1="473.9" y1="14" x2="473.9" y2="152" stroke="#444"/><line x1="337.5" y1="14" x2="337.5" y2="152" stroke="#c0392b" stroke-dasharray="4 3"/>
+<g fill="#c0564a"><rect x="199.1" y="20" width="274.8" height="18"/><rect x="419.3" y="46" width="54.6" height="18"/><rect x="437.4" y="72" width="36.5" height="18"/><rect x="439.5" y="98" width="34.4" height="18"/><rect x="463.8" y="124" width="10.1" height="18"/></g>
+<g fill="#5b9a6b"><rect x="473.9" y="20" width="91.2" height="18"/><rect x="473.9" y="46" width="54.7" height="18"/><rect x="473.9" y="72" width="42" height="18"/><rect x="473.9" y="98" width="34.5" height="18"/><rect x="473.9" y="124" width="10.2" height="18"/></g>
+<g text-anchor="end"><text x="160" y="33">Tăng cầu 3 % · 7 %</text><text x="160" y="59">Biên trà ±10 %</text><text x="160" y="85">WACC 14 % · 10 %</text><text x="160" y="111">Vốn đầu tư ±10 %</text><text x="160" y="137">Định phí ±20 %</text>
+<text x="195" y="33">−26,4</text><text x="415" y="59">15,6</text><text x="433" y="85">19,0</text><text x="435" y="111">19,4</text><text x="459" y="137">24,1</text></g>
+<text x="570" y="33">43,4</text><text x="533" y="59">36,4</text><text x="520" y="85">34,0</text><text x="513" y="111">32,6</text><text x="489" y="137">27,9</text>
+<text x="473.9" y="166" text-anchor="middle">Cơ sở 26,0</text><text x="337.5" y="166" text-anchor="middle" fill="#c0392b">NPV bằng 0</text></g></svg><figcaption>Hình C.2. Biểu đồ lốc xoáy, phương án đầu tư cuối 2029. Chỉ tốc độ tăng cầu có thể đưa NPV xuống dưới 0 trong khoảng đã xét.</figcaption></figure>
+<table class="small"><tr><th>Điểm chuyển (NPV bằng 0)</th><th class="n">Đầu tư cuối 2027</th><th class="n">Cuối 2028</th><th class="n">Cuối 2029</th></tr>
+<tr><td>Tốc độ tăng cầu tối thiểu</td><td class="n">5,78 %</td><td class="n">4,55 %</td><td class="n">3,75 %</td></tr>
+<tr><td>Số dư đảm phí tối thiểu mỗi chai, đồng</td><td class="n">3.501</td><td class="n">2.846</td><td class="n">2.363</td></tr>
+<tr><td>Vốn đầu tư tối đa</td><td class="n">105,7</td><td class="n">135,2</td><td class="n">167,5</td></tr></table>
+<h3>C.4. Mô phỏng</h3>
+<p>Phân phối tam giác, giả định bổ sung: Tăng cầu 2 – 5 – 8 %; biên trà 2.700 – 3.150 – 3.450 đồng; vốn 114 – 120 – 144. Chạy 3.000 lượt, hạt giống cố định, ba biến độc lập.</p>
+<table class="small"><tr><th>NPV, tỷ đồng</th><th class="n">Trung bình</th><th class="n">P10</th><th class="n">P50</th><th class="n">P90</th><th class="n">Xác suất NPV âm</th></tr>
+<tr><td>Đầu tư cuối 2027</td><td class="n">−24,6</td><td class="n">−64,8</td><td class="n">−19,4</td><td class="n">6,8</td><td class="n">81,4 %</td></tr>
+<tr><td>Đầu tư cuối 2029</td><td class="n">14,8</td><td class="n">−17,8</td><td class="n">20,5</td><td class="n">37,8</td><td class="n">21,1 %</td></tr></table>
+<figure data-bars="Dưới −60=12,3/0,4;−60 đến −40=13,1/3,1;−40 đến −20=23,7/5,9;−20 đến 0=32,3/11,7;0 đến 20=17,0/27,9;20 đến 40=1,5/44,3;Trên 40=0,0/6,7" data-legend="Đầu tư cuối 2027/Đầu tư cuối 2029" data-unit="% số lượt"><figcaption>Hình C.3. Phân phối NPV của 3.000 lượt chạy.</figcaption></figure>
+<p>Trung bình 14,8 thấp hơn NPV cơ sở 26,0 vì công suất chặn phần tăng: Cầu cao hơn không bán thêm quá 20 triệu chai, còn cầu thấp mất trọn phần lãi. Báo NPV cơ sở như giá trị kỳ vọng sẽ lạc quan. Bảng cũng giả định cứ đến 2029 là đầu tư; quy tắc ở mục C.5 cho phép bỏ dự án khi cầu yếu, nên rủi ro thực tế thấp hơn 21,1 %.</p>
+<h3>C.5. Khuyến nghị</h3>
+<div class="box"><b class="t">Trình hội đồng quản trị</b><ol><li><b>Chưa đầu tư dây chuyền cuối năm 2027.</b> Giữ đầu tư thường xuyên 90 và xin hạn mức vay ngắn hạn 50.</li>
+<li>Lấy phương án đầu tư cuối 2029 làm cơ sở, NPV 26,0. Trong 2028 hoàn tất thiết kế và báo giá có thời hạn.</li>
+<li>Đầu tư ngay sẽ đưa nhu cầu vay mới từ 18,3 lên 138,3 và dư nợ ròng trên EBITDA từ 0,99 lên 1,62 lần, trong khi năm 2028 chưa bán thêm chai nào.</li></ol></div>
+<div class="box warn"><b class="t">Điều kiện đảo chiều</b><ul><li>Cầu dự báo tăng trên <b>7,7 %</b> mỗi năm khi rà soát quý IV/2028: Đầu tư cuối 2028.</li><li>Cầu tăng dưới <b>3,75 %</b> mỗi năm: Bỏ dự án, xem lại khi sản lượng vượt 145 triệu chai.</li><li>Biên trà dưới 2.363 đồng mỗi chai hoặc báo giá trên 167,5: Bỏ dự án ở quy mô này.</li><li>Khách hàng rời bỏ vì thiếu hàng năm 2029 kéo dài sang các năm sau: Tính lại, vì mô hình chỉ ghi mất doanh số một năm.</li></ul></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small keep"><tr><th style="width:30%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Dòng tiền hoạt động</td><td>Lãi ròng + khấu hao − ΔNWC − lãi thanh lý</td></tr>
+<tr><td>Khoản tài trợ</td><td>max(0; tiền sàn − tiền trước tài trợ); là đầu ra, không dùng tiền làm khoản bù</td></tr>
+<tr><td>Nợ với lãi bình quân</td><td>[<i>D</i><sub>0</sub> + <i>N</i> + (1 − <i>t</i>)<i>iD</i><sub>0</sub> / 2] / [1 − (1 − <i>t</i>)<i>i</i> / 2]</td></tr>
+<tr><td>Dòng tiền dự án</td><td>(Thu − chi) × (1 − <i>t</i>) + khấu hao × <i>t</i> − ΔNWC; không trừ lãi vay</td></tr>
+<tr><td>Thanh lý sau thuế</td><td><i>S</i> − <i>t</i> × (<i>S</i> − BV)</td></tr>
+<tr><td>Loại trừ nhau</td><td>Chọn NPV cao nhất; IRR phần tăng thêm là điểm chuyển</td></tr>
+<tr><td>Chi phí tương đương năm</td><td>Hiện giá chi phí / hệ số hiện giá niên kim</td></tr>
+<tr><td>Suất thực</td><td>(1 + danh nghĩa) / (1 + lạm phát) − 1</td></tr>
+<tr><td>Một ràng buộc</td><td>Xếp theo số dư đảm phí / đơn vị nguồn lực</td></tr>
+<tr><td>Hai ràng buộc</td><td>So các đỉnh; giá bóng chỉ đúng trong khoảng ràng buộc không đổi</td></tr>
+<tr><td>Hòa vốn bậc thang</td><td>Định phí của khoảng / CM; nghiệm phải thuộc khoảng đó</td></tr>
+<tr><td>Ngoại lai</td><td>Ngoài Q1 − 1,5 IQR và Q3 + 1,5 IQR</td></tr>
+<tr><td>Hàm NPV trong Excel</td><td>=CF0 + NPV(suất; CF1:CFn)</td></tr></table>
+<h3>D.2. Luyện tập 12 câu</h3>
+<p class="small">Câu 1 đến 10 trả lời ngắn, câu 11 và 12 là câu mở. Thời gian gợi ý: 50 phút.</p>
+<ol class="small">
+<li>Mô hình có giá tăng 4 %, lượng tăng 6 % và một ô nhập tăng trưởng doanh thu 9 %. Tính tăng trưởng đúng và nêu lỗi thiết kế.</li>
+<li>Depreciation rises by 20, tax rate 25 %. Effect on net income, cash and total assets.</li>
+<li>Tiền đầu kỳ 40, dòng tiền hoạt động 70, đầu tư 95, cổ tức 20, tiền sàn 30. Tính khoản tài trợ.</li>
+<li>Dư nợ đầu kỳ 400, nhu cầu trước lãi 50, lãi suất 8 % trên dư nợ bình quân, thuế 25 %. Tính dư nợ cuối kỳ và lãi.</li>
+<li>Investment 800, after-tax cash inflow 260 a year for 4 years, cost of capital 12 %. NPV and minimum annual inflow.</li>
+<li>Máy có giá trị sổ sách 30, bán được 50, thuế 20 %. Tính dòng tiền thanh lý sau thuế.</li>
+<li>220 giờ máy. A lãi 45, cần 1,5 giờ, cầu không giới hạn. B lãi 64, cần 2 giờ, cầu 40. C lãi 30, cần 0,8 giờ, cầu 100. Phân bổ và tổng lãi.</li>
+<li>A spreadsheet uses =NPV(10 %, −500, 210, 210, 210). What does it return, and what is the correct NPV?</li>
+<li>Which statement is correct?
+<ul class="opt"><li>A. Sensitivity analysis changes several related inputs together</li><li>B. A scenario should move related inputs in a consistent way</li><li>C. Simulation removes the need to review assumptions</li><li>D. A balanced balance sheet proves the model is valid</li></ul></li>
+<li>Mutually exclusive projects: X has IRR 18 %, Y has IRR 15 % and a larger outlay. The IRR of Y minus X is 13 %. Cost of capital 11 %. Choose one.</li>
+<li><b>Câu mở.</b> Bạn rà soát mô hình trước giờ họp hai tiếng. Tiền đầu kỳ 50, lưu chuyển tiền thuần −12, tiền trên bảng cân đối 45. Phải thu tăng 10 nhưng dòng tiền ghi +10. Dòng tiền dự án đã trừ lãi vay 6 rồi chiết khấu theo WACC. Viết nhận xét và quyết định có trình mô hình không.</li>
+<li><b>Câu mở.</b> Dự án có NPV cơ sở 18 (xác suất 50 %), bất lợi −30 (30 %), thuận lợi 45 (20 %). Công ty còn hạn mức vay 25 và kịch bản bất lợi cần thêm 35 tiền mặt trong năm đầu. Viết khuyến nghị.</li></ol>
+<table class="small ans keep"><tr><th style="width:7%">Câu</th><th>Đáp án và lý do</th></tr>
+<tr><td>1</td><td>1,04 × 1,06 − 1 = <b>10,24 %</b>. Ba biến cho một quan hệ; bỏ ô 9 %, dùng nó làm mốc kiểm tra</td></tr>
+<tr><td>2</td><td>Lãi ròng <b>−15</b>, tiền <b>+5</b>, tài sản −20 + 5 = <b>−15</b>, khớp với vốn chủ</td></tr>
+<tr><td>3</td><td>40 + 70 − 95 − 20 = −5; tài trợ 30 − (−5) = <b>35</b></td></tr>
+<tr><td>4</td><td>(450 + 0,75 × 8 % × 200) / (1 − 0,03) = 462 / 0,97 = <b>476,29</b>; lãi <b>35,05</b></td></tr>
+<tr><td>5</td><td>260 × 3,037349 − 800 = <b>−10,29</b>; tối thiểu 800 / 3,037349 = <b>263,39</b>. Từ chối</td></tr>
+<tr><td>6</td><td>50 − 20 % × 20 = <b>46</b></td></tr>
+<tr><td>7</td><td>Mỗi giờ: C 37,5; B 32; A 30. C 100 (80 giờ), B 40 (80 giờ), A 40 (60 giờ). Tổng 3.000 + 2.560 + 1.800 = <b>7.360</b></td></tr>
+<tr><td>8</td><td>Trả về <b>20,22</b>; đúng là <b>22,24</b>, vì hàm chiết khấu cả khoản đầu tư ban đầu một kỳ</td></tr>
+<tr><td>9</td><td><b>B</b>. A mô tả kịch bản; C sai vì kết quả phụ thuộc giả định; D chỉ là một phép kiểm chứng</td></tr>
+<tr><td>10</td><td><b>Y</b>. Phần vốn tăng thêm sinh 13 %, cao hơn 11 %, nên NPV của Y lớn hơn</td></tr>
+<tr><td>11</td><td>Tiền phải là 38, lệch 7. Dấu phải thu sai làm dòng tiền cao hơn 20; sửa xong lưu chuyển thuần là −32, tiền là 18, vậy còn lỗi khác. Lãi vay bị tính hai lần. Chưa trình kết quả; trình phương pháp, danh mục lỗi, thời hạn sửa và một phép tính tay giới hạn</td></tr>
+<tr><td>12</td><td>Kỳ vọng 9 − 9 + 9 = <b>+9</b>, nhưng kịch bản bất lợi thiếu 10 so với hạn mức. Chỉ duyệt khi có thêm hạn mức hoặc chia giai đoạn; nêu mốc dừng, người theo dõi, biến phải kiểm chứng trước</td></tr></table>
+<p class="small"><b>Thang điểm câu 11 và 12 (10 điểm mỗi câu):</b> Phát hiện hoặc phép tính đúng 4; hậu quả đối với quyết định 2; hành động có thứ tự và người chịu trách nhiệm 2; điều kiện đảo chiều hoặc giới hạn đã nêu rõ 2. Câu 12 chỉ dựa vào giá trị kỳ vọng dương: Tối đa 5 điểm.</p>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Mô hình và phân tích|một mô hình, một quyết định;Thiết kế|đặc tả, năm lớp, sổ giả định|không trùng biến;Ba báo cáo|bảng lăn số dư, ΔNWC|thử năm cú sốc;Tài trợ|tiền sàn, khoản vay là đầu ra|vòng lặp lãi vay;Dự án|dòng tiền tăng thêm sau thuế|NPV, IRR phần tăng thêm;Ràng buộc|lãi trên nguồn lực, đỉnh, giá bóng|chi phí bậc thang;Bất định|điểm chuyển, kịch bản nhất quán|mô phỏng P10, P50, P90;Kiểm tra|kiểm chứng và xác nhận|phép thử cực biên, cộng chéo;Quản trị|phiên bản, nhật ký lượt chạy|rà soát độc lập, ký duyệt"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>
