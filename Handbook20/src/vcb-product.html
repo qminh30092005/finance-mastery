@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Vietcombank – Sản phẩm và dịch vụ ngân hàng</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>.fs{display:grid;grid-template-columns:44mm 1fr;gap:8pt;align-items:start;break-inside:avoid;margin:6pt 0 10pt}.fs figure{margin:0;text-align:center}.fs img{max-width:44mm;max-height:40mm;object-fit:contain}.fs figcaption{font-size:7.4pt;font-style:italic;text-transform:uppercase;color:#5b6f68;line-height:1.3}.fs table{margin:0;font-size:10pt}.fs th{width:30%}code{font-family:Consolas,monospace;font-size:.88em}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH VIETCOMBANK</div>
+<h1>Sản phẩm và dịch vụ ngân hàng</h1>
+<div class="en">BANKING PRODUCTS &amp; SERVICES</div>
+<p style="margin-top:18pt;max-width:122mm">Phần đầu giải thích cơ chế và cách tính của thẻ, tiền gửi, bảo hiểm, ngân hàng số, chuyển tiền, tài trợ thương mại và Excel. Phần sau là Fact Sheet của các sản phẩm Vietcombank. Master Case chọn sản phẩm cho Minh Phát và giám đốc công ty.</p></div>
+<div class="small">
+<p><b>Sản phẩm:</b> đọc trên vietcombank.com.vn ngày 22/12/2026. Trang giới thiệu không nêu đủ điều kiện, nên chỗ thiếu được ghi rõ, không suy đoán.</p>
+<p><b>Quan hệ với bản BIDV:</b> Chương 1–7 dùng chung vì 60 câu sản phẩm trong ngân hàng câu hỏi dùng chung. Chương 8, mục C.4 của Master Case và bốn câu luyện cuối viết riêng cho Vietcombank.</p>
+<p><b>Văn bản đã đọc:</b> Luật Kinh doanh bảo hiểm 2022, Điều 22, 35, 40; Thông tư 64/2024/TT-NHNN. Thông tư 67/2023/TT-BTC và Thông tư 18/2024/TT-NHNN đọc qua báo chí, trang luật.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Lãi suất, phí, tỷ giá trong ví dụ là giả định.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tính lãi thẻ, khoản thanh toán tối thiểu và hạn mức khả dụng.</li>
+<li>So sánh rút tiết kiệm trước hạn với vay cầm cố.</li>
+<li>Nhận ra hành vi bán bảo hiểm sai quy định.</li>
+<li>Tính số tiền thực nhận khi chuyển tiền quốc tế, bán ngoại tệ, chiết khấu chứng từ.</li>
+<li>Chọn sản phẩm Vietcombank theo nhu cầu và nêu đúng rủi ro cho khách.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Thẻ</a></li>
+<li class="c"><a href="#c2">Chương 2. Tiền gửi</a></li>
+<li class="c"><a href="#c3">Chương 3. Bảo hiểm qua ngân hàng</a></li>
+<li class="c"><a href="#c4">Chương 4. Ngân hàng số</a></li>
+<li class="c"><a href="#c5">Chương 5. Chuyển tiền và ngoại tệ</a></li>
+<li class="c"><a href="#c6">Chương 6. Tài trợ thương mại</a></li>
+<li class="c"><a href="#c7">Chương 7. Excel cho nhân viên ngân hàng</a></li>
+<li class="c"><a href="#c8">Chương 8. Fact Sheet sản phẩm Vietcombank</a></li>
+<li class="c"><a href="#cc">Master Case. Gói sản phẩm cho Minh Phát và ông P</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+<h4>Khách cần gì, tìm ở nhóm nào</h4>
+<table class="small"><tr><th>Nhu cầu</th><th>Nhóm sản phẩm</th><th>Câu hỏi phải hỏi trước</th></tr>
+<tr><td>Chi trước, trả sau</td><td>Thẻ tín dụng, thấu chi</td><td>Có trả đủ sao kê mỗi tháng không?</td></tr>
+<tr><td>Giữ tiền an toàn</td><td>Tiết kiệm, chứng chỉ tiền gửi</td><td>Khi nào cần dùng tiền?</td></tr>
+<tr><td>Bảo vệ thu nhập</td><td>Bảo hiểm</td><td>Đóng phí được bao nhiêu năm?</td></tr>
+<tr><td>Trả lương, trả nhà cung cấp</td><td>Ngân hàng số doanh nghiệp</td><td>Ai lập, ai duyệt lệnh?</td></tr>
+<tr><td>Mua hàng nước ngoài</td><td>L/C, nhờ thu, chuyển tiền</td><td>Hai bên tin nhau đến mức nào?</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Thẻ</h2>
+<h3>1.1. Ba loại thẻ</h3>
+<table class="small"><tr><th></th><th>Ghi nợ (DEBIT)</th><th>Tín dụng (CREDIT)</th><th>Trả trước (PREPAID)</th></tr>
+<tr><td>Nguồn tiền</td><td>Số dư tài khoản thanh toán</td><td>Hạn mức ngân hàng cấp</td><td>Số tiền đã nạp</td></tr>
+<tr><td>Có phải cấp tín dụng</td><td>Không, trừ khi có thấu chi</td><td>Có</td><td>Không</td></tr>
+<tr><td>Lãi</td><td>Chỉ trên phần thấu chi</td><td>Theo điều khoản, có thời gian miễn lãi</td><td>Không</td></tr>
+<tr><td>Thẩm định thu nhập</td><td>Không</td><td>Có</td><td>Không</td></tr></table>
+<p><b>Thấu chi (OVERDRAFT):</b> tài khoản có 5 triệu, hạn mức thấu chi 20 triệu, khách chi 12 triệu. Ngân hàng cho vay 7 triệu và tính lãi theo số ngày của 7 triệu, không tính trên cả hạn mức.</p>
+<h3>1.2. Thời gian miễn lãi</h3>
+<figure data-flow="10/4|Mua 12 triệu > 25/4|Mua 8 triệu > 05/5|Chốt sao kê 20 triệu > 20/5|Hạn thanh toán"><figcaption>Hình 1.1. Một kỳ sao kê. Mua càng gần sau ngày chốt sao kê thì thời gian miễn lãi càng dài.</figcaption></figure>
+<ul><li>Miễn lãi áp dụng cho giao dịch <b>mua hàng</b> và chỉ khi khách trả <b>đủ</b> dư nợ sao kê đến hạn.</li>
+<li>Rút tiền mặt không có miễn lãi: lãi chạy từ ngày rút, cộng phí rút.</li>
+<li>Trả đủ mức tối thiểu: không bị phí chậm trả, không bị chuyển quá hạn, nhưng vẫn mất miễn lãi.</li></ul>
+<h3>1.3. Lãi khi không trả đủ</h3>
+<e>"Lãi" = {r // 365} * Σ ("Dư nợ" * "Số ngày giữ dư nợ đó")</e>
+<div class="ex"><b class="t">Ví dụ 1.1. Trả thiếu, theo Hình 1.1</b><p>Ngày 20/5 trả 5 triệu. Lãi 30 %/năm, tính trên toàn bộ dư nợ từ ngày ghi nợ. Tính đến 05/6.</p>
+<table class="small"><tr><th>Khoảng</th><th class="n">Dư nợ, triệu</th><th class="n">Số ngày</th><th class="n">Tích</th></tr>
+<tr><td>10/4 đến 25/4</td><td class="n">12</td><td class="n">15</td><td class="n">180</td></tr><tr><td>25/4 đến 20/5</td><td class="n">20</td><td class="n">25</td><td class="n">500</td></tr><tr><td>20/5 đến 05/6</td><td class="n">15</td><td class="n">16</td><td class="n">240</td></tr></table>
+<e>"Lãi" = {0,30 // 365} * 920 = 0,756164 " triệu" = 756.164 " đồng"</e></div>
+<h3>1.4. Thanh toán tối thiểu và hạn mức khả dụng</h3>
+<e>"Tối thiểu" = p * ("Dư nợ" - "Trả góp");; + "Trả góp đến hạn" + "Vượt hạn mức" + "Tối thiểu kỳ trước còn thiếu"</e>
+<e>"Khả dụng" = "Hạn mức" - "Dư nợ" - "Gốc trả góp còn lại"</e>
+<div class="ex"><b class="t">Ví dụ 1.2</b><p>Dư nợ sao kê 40 triệu, trong đó trả góp đến hạn 3; vượt hạn mức 1,5; kỳ trước còn thiếu 0,8; tỷ lệ 5 %.</p><e>"Tối thiểu" = 5% * 37 + 3 + 1,5 + 0,8 = 7,15 " triệu"</e>
+<p>Thẻ khác hạn mức 80, trả góp 36 triệu trong 12 kỳ đã trả 4 kỳ, dư nợ mua hàng 15.</p><e>"Khả dụng" = 80 - 36 * {8 // 12} - 15 = 41 " triệu"</e></div>
+<h3>1.5. Rút tiền mặt và giao dịch ngoại tệ</h3>
+<div class="ex"><b class="t">Ví dụ 1.3. Rút 6 triệu, phí 4 %, lãi 28 %/năm, trả sau 25 ngày</b><e>"Chi phí" = 240.000 + 6.000.000 * 0,28 * {25 // 365} = 355.068 " đồng";; "Quy năm" = {355.068 // 6.000.000} * {365 // 25} = 86,4%</e></div>
+<div class="ex"><b class="t">Ví dụ 1.4. Mua hàng 300 USD</b><p>Tỷ giá tổ chức thẻ 25.400, phí chuyển đổi 2,5 %. Tỷ giá bán tiền mặt trên bảng ngân hàng là số nhiễu.</p><e>300 * 25.400 * 1,025 = 7.810.500 " đồng"</e></div>
+<p><b>Hạn mức rút tiền mặt nằm trong hạn mức thẻ.</b> Số rút được là số nhỏ hơn giữa hạn mức rút còn lại và hạn mức thẻ còn lại. Hạn mức thẻ 50, hạn mức rút 25, đang nợ 30: rút tối đa 20, không phải 25.</p>
+<table class="small"><tr><th>Trần theo Thông tư 18/2024/TT-NHNN, Điều 13</th><th class="n">Mức</th></tr>
+<tr><td>Rút tiền mặt thẻ tín dụng, theo mỗi BIN</td><td class="n">100 triệu đồng/tháng</td></tr><tr><td>Rút ngoại tệ tiền mặt ở nước ngoài</td><td class="n">tương đương 30 triệu đồng/thẻ/ngày</td></tr>
+<tr><td>Thẻ trả trước vô danh, số dư mọi thời điểm</td><td class="n">5 triệu đồng</td></tr><tr><td>Thẻ trả trước định danh, tổng giao dịch</td><td class="n">100 triệu đồng/tháng</td></tr></table>
+<h3>1.6. Giao dịch khách không thực hiện</h3>
+<figure data-flow="Khóa thẻ|ngay trên ứng dụng hoặc tổng đài > Ghi nhận|giờ, số tiền, đơn vị bán > Yêu cầu tra soát|theo mẫu > Điều tra|ngân hàng, tổ chức thẻ > Trả lời|đúng hạn đã cam kết"><figcaption>Hình 1.2. Thứ tự xử lý. Khóa trước, điều tra sau. Không hứa chắc sẽ hoàn tiền.</figcaption></figure>
+<p>Khách có ít nhất 60 ngày kể từ ngày giao dịch để yêu cầu tra soát. Thẻ có BIN do Ngân hàng Nhà nước cấp: ngân hàng xử lý tối đa 30 ngày làm việc.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>"Trả tối thiểu thì không bị tính lãi": sai, chỉ tránh được phí chậm trả.</li><li>"Lãi chỉ tính trên phần còn thiếu": sai khi điều khoản ghi toàn bộ dư nợ từ ngày ghi nợ.</li></ul></div>
+<span class="src">Nguồn: luatvietnam.vn, hạn mức thẻ theo Thông tư 18/2024; Điều 19 qua kết quả tìm kiếm. Thông tư 45/2025/TT-NHNN sửa đổi từ 05/01/2026, chưa đọc toàn văn · truy cập 22/12/2026</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Tiền gửi</h2>
+<h3>2.1. Các dạng</h3>
+<table class="small"><tr><th></th><th>Không kỳ hạn</th><th>Tiết kiệm có kỳ hạn</th><th>Chứng chỉ tiền gửi (CERTIFICATE OF DEPOSIT)</th></tr>
+<tr><td>Bản chất</td><td>Tiền thanh toán</td><td>Tiền gửi cá nhân</td><td>Giấy tờ có giá ngân hàng phát hành</td></tr>
+<tr><td>Vị thế của khách</td><td>Chủ nợ</td><td>Chủ nợ</td><td>Chủ nợ, không phải cổ đông</td></tr>
+<tr><td>Cần tiền trước hạn</td><td>Dùng ngay</td><td>Rút trước hạn hoặc cầm cố</td><td>Theo điều khoản: chuyển nhượng, cầm cố, rút</td></tr></table>
+<h3>2.2. Rút trước hạn</h3>
+<e>"Lãi" = "Gốc" * r * {"Số ngày thực gửi" // 365}</e>
+<p>Toàn bộ số ngày đã gửi được tính theo lãi suất không kỳ hạn. Số ngày trước đó không được giữ lãi suất cao.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Rút hết</b><p>Gửi 400 triệu, 12 tháng, 5,2 %. Rút sau 150 ngày, hưởng 0,1 %.</p><e>400.000.000 * 0,1% * {150 // 365} = 164.384 " đồng"</e></div>
+<div class="ex"><b class="t">Ví dụ 2.2. Rút một phần</b><p>Gửi 500 triệu, 180 ngày, 5 %. Ngày 60 rút 200 triệu hưởng 0,2 %, còn 300 triệu giữ lãi suất cũ.</p>
+<e>200.000.000 * 0,2% * {60 // 365} = 65.753;; 300.000.000 * 5% * {180 // 365} = 7.397.260;; "Tổng" = 7.463.013 " đồng"</e></div>
+<h3>2.3. Rút hay vay cầm cố</h3>
+<div class="ex"><b class="t">Ví dụ 2.3. Tiếp ví dụ 2.2, vay cầm cố 200 triệu trong 120 ngày, lãi 6,5 %</b>
+<e>"Lãi vay" = 200.000.000 * 6,5% * {120 // 365} = 4.273.973;; "Lãi gửi mất đi" = 200.000.000 * 5% * {180 // 365} - 65.753 = 4.865.753</e>
+<p>Vay cầm cố lợi hơn 591.780 đồng. Càng gần ngày đáo hạn, vay cầm cố càng có lợi. Mới gửi vài ngày thì rút thường rẻ hơn.</p></div>
+<h3>2.4. Lãi trả trước</h3>
+<e>r_{"tương đương cuối kỳ"} = {r_{"trước"} // 1 - r_{"trước"}}</e>
+<p>Lãi trả trước 5,5 %: khách bỏ ra 94,5, sau một năm nhận 100, tương đương 5,82 % trả cuối kỳ. Phải quy đổi trước khi so với mức niêm yết trả sau.</p>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>"Chứng chỉ tiền gửi là cổ phần của ngân hàng": sai, đó là khoản nợ của ngân hàng.</li><li>Rút một phần: tính hai dòng riêng, phần rút theo số ngày thực gửi, phần còn lại theo cả kỳ hạn.</li></ul></div>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Bảo hiểm qua ngân hàng</h2>
+<h3>3.1. Ai làm gì</h3>
+<figure data-flow="Ngân hàng|Đại lý: giới thiệu, thu phí hộ, tiếp nhận hồ sơ > Doanh nghiệp bảo hiểm|Phát hành hợp đồng, giữ rủi ro, chi trả > Khách hàng|Kê khai trung thực, đóng phí"><figcaption>Hình 3.1. Bancassurance. Hợp đồng nằm giữa khách và doanh nghiệp bảo hiểm.</figcaption></figure>
+<p>Ngân hàng nhận hoa hồng, là thu nhập ngoài lãi. Ngân hàng không giữ rủi ro bảo hiểm nhưng chịu rủi ro uy tín và rủi ro bị xử lý nếu bán sai.</p>
+<h3>3.2. Giới hạn khi bán</h3>
+<div class="box law"><b class="t">Quy định cần thuộc</b><ul>
+<li><b>Tự nguyện:</b> phải cho khách biết bảo hiểm không phải điều kiện bắt buộc để dùng sản phẩm khác của ngân hàng (Thông tư 67/2023/TT-BTC).</li>
+<li><b>60 ngày:</b> không tư vấn, giới thiệu, chào bán bảo hiểm liên kết đầu tư trong 60 ngày trước và 60 ngày sau khi giải ngân toàn bộ khoản vay (Thông tư 67/2023).</li>
+<li><b>21 ngày:</b> hợp đồng trên 1 năm, khách được từ chối trong 21 ngày từ khi nhận hợp đồng, nhận lại phí sau khi trừ chi phí hợp lý nếu có (Luật Kinh doanh bảo hiểm, Điều 35).</li>
+<li><b>Khai báo:</b> cố ý khai sai để được trả tiền thì hợp đồng có thể bị hủy và không được chi trả (Điều 22).</li></ul></div>
+<h3>3.3. Đọc điều khoản</h3>
+<table class="small"><tr><th>Khái niệm</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+<tr><td>Thời gian chờ (WAITING PERIOD)</td><td>Hợp đồng đã hiệu lực nhưng một số quyền lợi chưa được trả</td><td>Hiệu lực 01/9, chờ 30 ngày với bệnh. Viêm ruột thừa ngày 15/9: không trả. Tai nạn ngày 15/9: trả nếu không áp dụng chờ</td></tr>
+<tr><td>Loại trừ (EXCLUSION)</td><td>Không bao giờ trả</td><td>Thương tật do đua xe</td></tr>
+<tr><td>Người thụ hưởng</td><td>Người nhận tiền</td><td>Bảo hiểm 1,5 tỷ, ngân hàng thụ hưởng trong dư nợ 900 triệu: ngân hàng nhận 900, gia đình nhận 600</td></tr></table>
+<h3>3.4. Bảo hiểm liên kết đầu tư và tính phù hợp</h3>
+<ul><li><b>Liên kết đơn vị (UNIT-LINKED):</b> khách chọn quỹ, giá trị lên xuống theo thị trường, khách chịu rủi ro đầu tư.</li>
+<li><b>Liên kết chung (UNIVERSAL LIFE):</b> có mức lãi suất cam kết tối thiểu theo hợp đồng.</li>
+<li>Cả hai có phí ban đầu, phí hủy hợp đồng. Hủy sớm thường nhận ít hơn số phí đã đóng.</li></ul>
+<table class="small"><tr><th>Khách nói</th><th>Xử lý</th></tr>
+<tr><td>Cần lại toàn bộ tiền sau 1–3 năm</td><td>Tiền gửi khớp kỳ hạn, không giới thiệu liên kết đơn vị</td></tr>
+<tr><td>Không chấp nhận mất vốn</td><td>Tiền gửi. Bảo hiểm chỉ cho nhu cầu bảo vệ, bằng phần thu nhập dư đều</td></tr>
+<tr><td>"Cứ đánh dấu Không cho nhanh"</td><td>Từ chối, giải thích hậu quả khai sai, để khách tự khai</td></tr>
+<tr><td>"Lãi cao hơn tiết kiệm phải không?"</td><td>Nói rõ đây không phải tiền gửi ngân hàng, giá trị quỹ có thể giảm</td></tr></table>
+<span class="src">Nguồn: hethongphapluat.com, Luật 08/2022/QH15; thoibaotaichinhvietnam.vn 08/11/2023 và vneconomy.vn 14/11/2023 về Thông tư 67/2023. Luật sửa đổi 2025 và Thông tư 96/2026/TT-BTC: bản tóm tắt đã đọc không nhắc các điều trên, chưa đối chiếu toàn văn · truy cập 22/12/2026</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Ngân hàng số</h2>
+<h3>4.1. Xác thực</h3>
+<table class="small"><tr><th></th><th>SMS OTP</th><th>Smart OTP</th><th>Sinh trắc học</th></tr>
+<tr><td>Dựa vào</td><td>Số điện thoại</td><td>Thiết bị đã đăng ký và mã PIN</td><td>Khuôn mặt của chủ tài khoản</td></tr>
+<tr><td>Điểm yếu</td><td>Chiếm SIM, đọc trộm tin nhắn</td><td>Khách bị lừa đọc mã</td><td>Khách bị lừa tự xác thực</td></tr>
+<tr><td>Bảo đảm</td><td>Người giữ SIM</td><td>Người giữ máy</td><td>Đúng chủ tài khoản</td></tr></table>
+<p>Khuôn mặt được đối chiếu với dữ liệu trong chip thẻ căn cước hoặc qua VNeID, không phải với ảnh khách tự chụp gửi lên. Với cá nhân, ngưỡng là trên 10 triệu đồng một lần hoặc làm tổng trong ngày vượt 20 triệu đồng (Thông tư 50/2024/TT-NHNN, qua bản tóm tắt).</p>
+<h3>4.2. Lừa đảo mạo danh</h3>
+<figure data-flow="Dấu hiệu|gấp, bí mật, tài khoản lạ > Tạm dừng|chưa lập lệnh > Hỏi riêng|ai gọi, vì sao > Xác minh|gọi số chính thức > Báo cấp trên|ghi nhận sự việc"><figcaption>Hình 4.1. Xử lý tại quầy. Cơ quan điều tra không yêu cầu chuyển tiền vào "tài khoản tạm giữ" qua điện thoại.</figcaption></figure>
+<p>Khách đã đọc OTP cho kẻ gian: theo điều khoản, khách thường chịu thiệt hại. Ngân hàng vẫn phải khóa dịch vụ, tra soát, đề nghị ngân hàng nhận phong tỏa và hướng dẫn trình báo.</p>
+<h3>4.3. Doanh nghiệp</h3>
+<ul><li><b>Người lập, người duyệt (MAKER – CHECKER):</b> hai người khác nhau, để một người không tự chuyển tiền được.</li>
+<li><b>Chi lương theo lô:</b> một tệp cho hàng nghìn người, duyệt một lần, đối chiếu tự động. Với công ty có phần mềm quản trị (ERP), kết nối qua API để không phải nhập lại.</li></ul>
+<h3>4.4. Open API</h3>
+<div class="box law"><b class="t">Thông tư 64/2024/TT-NHNN, hiệu lực 01/3/2025</b><ul>
+<li>Bên thứ ba lấy dữ liệu qua giao diện của ngân hàng khi khách đồng ý rõ ràng, tự nguyện (Điều 3.6, Điều 4).</li>
+<li>Khách phải có công cụ tra cứu và rút lại sự đồng ý (Điều 11.5).</li>
+<li>Thời hạn truy vấn dữ liệu sau khi đồng ý không quá 180 ngày, trừ thỏa thuận khác (Điều 11.6).</li>
+<li>Kết nối có từ trước phải tuân thủ muộn nhất 01/3/2027 (Điều 15.2).</li></ul></div>
+<p>Đưa tên đăng nhập và mật khẩu cho ứng dụng quản lý chi tiêu để nó tự vào tài khoản là cách làm sai: khách mất kiểm soát phạm vi và vi phạm điều khoản bảo mật.</p>
+<span class="src">Nguồn: caselaw.vn, Thông tư 64/2024/TT-NHNN · truy cập 22/12/2026</span>
+</section>
+
+<section id="c5">
+<h2>Chương 5. Chuyển tiền và ngoại tệ</h2>
+<h3>5.1. Trong nước và quốc tế</h3>
+<table class="small"><tr><th></th><th>Nhanh 24/7 qua NAPAS</th><th>Liên ngân hàng thường</th><th>Quốc tế qua SWIFT</th></tr>
+<tr><td>Ghi có</td><td>Gần như tức thời, cả ngày nghỉ</td><td>Theo giờ xử lý</td><td>Tùy số ngân hàng trung gian</td></tr>
+<tr><td>Giới hạn</td><td>Có trần mỗi lần</td><td>Phù hợp số tiền lớn</td><td>Cần chứng từ mục đích</td></tr></table>
+<figure data-flow="Ngân hàng chuyển|ghi nợ khách > Ngân hàng đại lý|giữ tài khoản hai bên > Ngân hàng nhận|ghi có người hưởng"><figcaption>Hình 5.1. SWIFT chuyển thông điệp. Tiền đi qua tài khoản mở tại ngân hàng đại lý (CORRESPONDENT BANK).</figcaption></figure>
+<table class="small"><tr><th>Thuật ngữ</th><th>Cần nhớ</th></tr>
+<tr><td>Mã BIC</td><td>8 hoặc 11 ký tự: 4 ngân hàng, 2 quốc gia, 2 địa điểm, 3 chi nhánh. BFTVVNVX của Vietcombank: ký tự 5–6 là VN</td></tr>
+<tr><td>ISO 20022</td><td>MT103 tương ứng pacs.008, chuyển tiền khách hàng. pacs.009 là chuyển giữa ngân hàng; camt.053 là sao kê</td></tr></table>
+<h3>5.2. Ai chịu phí</h3>
+<table class="small"><tr><th>Mã</th><th>Người chuyển</th><th>Người hưởng</th></tr>
+<tr><td>OUR</td><td>Toàn bộ phí</td><td>Nhận đủ</td></tr><tr><td>SHA</td><td>Phí ngân hàng mình</td><td>Phí trung gian và ngân hàng nhận</td></tr><tr><td>BEN</td><td>Không</td><td>Toàn bộ phí</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.1. Chuyển 12.000 USD, SHA</b><p>Phí ngân hàng chuyển trả riêng; trung gian trừ 25; ngân hàng nhận trừ 15.</p><e>12.000 - 25 - 15 = 11.960 " USD"</e></div>
+<h3>5.3. Chọn đúng cột tỷ giá</h3>
+<p>Mua, bán là theo phía ngân hàng. Khách <b>bán</b> thì dùng tỷ giá <b>mua</b>. Tiền giấy dùng cột tiền mặt; tiền trong tài khoản dùng cột chuyển khoản.</p>
+<table class="small"><tr><th>USD/VND giả định</th><th class="n">Mua tiền mặt</th><th class="n">Mua chuyển khoản</th><th class="n">Bán</th></tr><tr><td>Niêm yết</td><td class="n">25.150</td><td class="n">25.180</td><td class="n">25.520</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.2</b><p>Kiều hối 3.000 USD vào tài khoản, bán hết. Học phí 10.000 USD chuyển OUR, phí 0,2 % và phí OUR 20 USD, trả bằng VND.</p>
+<e>3.000 * 25.180 = 75.540.000 " đồng";; (10.000 + 20 + 20) * 25.520 = 256.220.800 " đồng"</e></div>
+<div class="ex"><b class="t">Ví dụ 5.3. Tỷ giá chéo</b><p>EUR/USD mua 1,0850, bán 1,0870. Ngân hàng mua EUR: đổi EUR ra USD, rồi USD ra VND, cả hai bước dùng giá mua.</p><e>"EUR/VND"_{"mua"} = 1,0850 * 25.180 = 27.320,3;; "EUR/VND"_{"bán"} = 1,0870 * 25.520 = 27.740,2</e></div>
+<h3>5.4. Quyền và giấy tờ</h3>
+<ul><li><b>Nhận kiều hối:</b> được nhận ngoại tệ tiền mặt, ghi có tài khoản ngoại tệ, hoặc bán lấy VND. Không bắt buộc bán.</li>
+<li><b>Chuyển ra nước ngoài:</b> cá nhân cư trú được mua, chuyển cho mục đích cho phép như học tập, chữa bệnh, khi có chứng từ chứng minh mục đích và số tiền (Nghị định 70/2014/NĐ-CP, Điều 7; Thông tư 20/2022/TT-NHNN, đã được sửa trong năm 2026, chưa đối chiếu bản hợp nhất).</li></ul>
+<span class="src">Nguồn: nhandan.vn, luatvietnam.vn về Thông tư 20/2022, qua kết quả tìm kiếm · truy cập 22/12/2026</span>
+</section>
+
+<section id="c6">
+<h2>Chương 6. Tài trợ thương mại</h2>
+<h3>6.1. Thang rủi ro của người bán</h3>
+<figure data-flow="Trả trước|người bán an toàn nhất > L/C|ngân hàng cam kết trả > D/P|trả tiền mới có chứng từ > D/A|ký chấp nhận là có chứng từ > Ghi sổ|người bán rủi ro nhất"><figcaption>Hình 6.1. Từ trái sang phải, rủi ro người bán tăng. Người mua thì ngược lại.</figcaption></figure>
+<ul><li><b>L/C độc lập với hàng hóa:</b> chứng từ phù hợp thì ngân hàng trả, dù hàng kém chất lượng. Người mua khiếu nại người bán theo hợp đồng.</li>
+<li><b>Thời hạn kiểm tra:</b> tối đa 5 ngày làm việc sau ngày xuất trình (UCP 600, Điều 14b).</li>
+<li><b>L/C xác nhận (CONFIRMED L/C):</b> thêm một ngân hàng uy tín cam kết trả độc lập. Dùng khi ngân hàng phát hành yếu hoặc nước đó rủi ro cao.</li>
+<li><b>L/C dự phòng (STANDBY L/C):</b> công cụ bảo đảm. Bình thường không rút tiền, chỉ trả khi người hưởng xuất trình yêu cầu nêu vi phạm.</li></ul>
+<p>Quy trình L/C và các lỗi chứng từ nằm trong handbook "Tài chính doanh nghiệp, thanh toán, kế toán và thuế", Chương 7.</p>
+<h3>6.2. Chiết khấu bộ chứng từ</h3>
+<e>"Thực nhận" = F * (1 - r * {n // 360} - "phí")</e>
+<div class="ex"><b class="t">Ví dụ 6.1. Hối phiếu 80.000 USD còn 120 ngày, 6 %, phí 0,1 %</b><e>80.000 - 1.600 - 80 = 78.320 " USD"</e></div>
+<table class="small"><tr><th></th><th>Có truy đòi</th><th>Miễn truy đòi</th></tr><tr><td>Người mua không trả</td><td>Ngân hàng đòi lại người bán</td><td>Ngân hàng chịu, trừ gian lận</td></tr><tr><td>Giá</td><td>Thấp hơn</td><td>Cao hơn</td></tr></table>
+<h3>6.3. UPAS L/C</h3>
+<figure data-flow="Người bán|xuất trình, nhận tiền ngay > Ngân hàng tài trợ|trả thay > Ngân hàng phát hành|cam kết hoàn trả > Người mua|trả sau 90–360 ngày"><figcaption>Hình 6.2. UPAS (USANCE PAYABLE AT SIGHT): L/C trả chậm với người mua nhưng trả ngay với người bán.</figcaption></figure>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Excel cho nhân viên ngân hàng</h2>
+<table class="small"><tr><th></th><th>A. Mã</th><th>B. Chi nhánh</th><th class="n">C. Dư nợ, tỷ</th></tr>
+<tr><td>2</td><td>KH01</td><td>HN</td><td class="n">800</td></tr><tr><td>3</td><td>KH02</td><td>DN</td><td class="n">450</td></tr><tr><td>4</td><td>KH03</td><td>HN</td><td class="n">1.200</td></tr><tr><td>5</td><td>KH04</td><td>HCM</td><td class="n">650</td></tr><tr><td>6</td><td>KH05</td><td>DN</td><td class="n">300</td></tr><tr><td>7</td><td>KH06</td><td>HN</td><td class="n">500</td></tr></table>
+<h3>7.1. Đếm, cộng, tìm</h3>
+<table class="small"><tr><th style="width:46%">Công thức</th><th style="width:16%">Kết quả</th><th>Lưu ý</th></tr>
+<tr><td><code>=SUMIF(B2:B7,"HN",C2:C7)</code></td><td>2.500</td><td>Vùng điều kiện trước, vùng cộng sau</td></tr>
+<tr><td><code>=COUNTIF(C2:C7,"&gt;=500")</code></td><td>4</td><td>Bằng 500 cũng được đếm</td></tr>
+<tr><td><code>=XLOOKUP("KH09",A2:A7,C2:C7,"Không có")</code></td><td>Không có</td><td>Thiếu tham số thứ tư thì ra #N/A</td></tr>
+<tr><td><code>=VLOOKUP(720,E2:F6,2,TRUE)</code></td><td>B</td><td>Thang 0 D, 500 C, 650 B, 750 A, 850 AA: lấy mốc lớn nhất không vượt 720. Cột dò phải tăng dần</td></tr>
+<tr><td><code>=LEN(TRIM("  VCB   2026 "))</code></td><td>8</td><td>TRIM bỏ dấu cách hai đầu, giữa hai từ còn một. LEN của số 2024 là 4</td></tr></table>
+<h3>7.2. IF lồng nhau và tham chiếu</h3>
+<p>IF dừng ở điều kiện đúng đầu tiên. <code>=IF(A2&gt;10,2,IF(A2&gt;90,3,…))</code> với 200 trả về 2, vì 200 &gt; 10 đã đúng. Viết đúng: xét từ lớn xuống.</p>
+<p><code>=IF(A2&gt;360,5,IF(A2&gt;180,4,IF(A2&gt;90,3,IF(A2&gt;10,2,1))))</code></p>
+<table class="small"><tr><th>Dạng</th><th>Sao chép xuống 3 dòng</th><th>Sao chép sang 2 cột, xuống 2 dòng</th></tr>
+<tr><td><code>=B2*$F$1</code></td><td><code>=B5*$F$1</code></td><td><code>=D4*$F$1</code></td></tr><tr><td><code>=$A2*B$1</code></td><td><code>=$A5*B$1</code></td><td><code>=$A4*D$1</code></td></tr></table>
+<h3>7.3. PMT và NPV</h3>
+<e>"PMT" = -{P * i // 1 - (1 + i)^{-n}}</e>
+<p>Vay 500 triệu, 10,8 %/năm, 48 tháng: <code>=PMT(10.8%/12,48,500000000)</code> = −12.874.252. Dấu âm vì là tiền chi ra. Lãi suất phải chia 12, kỳ phải tính bằng tháng.</p>
+<p><code>NPV</code> trong Excel chiết khấu cả ô đầu tiên một kỳ. Dòng tiền −800; 300; 350; 400 ở 12 %:</p>
+<table class="small"><tr><th>Công thức</th><th class="n">Kết quả</th><th></th></tr><tr><td><code>=NPV(12%,B1:B4)</code></td><td class="n">28,20</td><td>Sai: năm 0 bị chiết khấu thừa một kỳ</td></tr><tr><td><code>=B1+NPV(12%,B2:B4)</code></td><td class="n">31,59</td><td>Đúng, bằng 28,20 × 1,12</td></tr></table>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Fact Sheet sản phẩm Vietcombank</h2>
+<p class="lead">Mỗi sản phẩm có bốn mục. Phí, lãi suất và ưu đãi thay đổi theo thời kỳ, cần xem lại trước ngày thi.</p>
+<h3>8.1. Thẻ tín dụng</h3>
+<h4>Vietcombank Vibe</h4>
+<div class="fs"><figure><img src="img/vcb-vibe.jpg"><figcaption>Nguồn: vietcombank.com.vn, thẻ Vibe · truy cập 22/12/2026</figcaption></figure>
+<table><tr><th>Phân khúc, nhu cầu</th><td>Người trẻ mua sắm online, đặt xe, giao đồ ăn</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Miễn lãi đến <b>45 ngày</b>. Tích điểm VCB Loyalty: 2 điểm mỗi 1.000 đồng; <b>x8</b> cho Shopee, Grab, tối đa 300.000 điểm/tháng; x2 ở nước ngoài</td></tr>
+<tr><th>Điều kiện, hạn mức</th><td>Từ 15 tuổi theo quy định pháp luật; chứng minh năng lực tài chính. Hạn mức đến 300 triệu đồng. Rút tiền trong nước 50 % hạn mức</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Phí thường niên 400.000 đồng, miễn năm sau nếu chi từ 50 triệu. Thanh toán tối thiểu 5 %</td></tr></table></div>
+<h4>Vietcombank Vibe Platinum</h4>
+<div class="fs"><figure><img src="img/vcb-vibe-platinum.jpg"><figcaption>Nguồn: vietcombank.com.vn, thẻ Vibe Platinum · truy cập 22/12/2026</figcaption></figure>
+<table><tr><th>Phân khúc, nhu cầu</th><td>Khách thu nhập khá, hay du lịch</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Miễn lãi đến <b>50 ngày</b>. <b>x10</b> điểm cho du lịch, lưu trú, bảo hiểm, tối đa 500.000 điểm/tháng; x3 ở nước ngoài. Bảo hiểm chuyến đi đến 11,65 tỷ đồng</td></tr>
+<tr><th>Điều kiện, hạn mức</th><td>Hạn mức từ 70 triệu đồng. Rút tiền trong nước 100 % hạn mức</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Phí thường niên 800.000 đồng, miễn năm sau nếu chi từ 100 triệu. Tối thiểu 2 %: trả ít thì dư nợ chịu lãi kéo dài hơn</td></tr></table></div>
+<figure data-flow="20 hằng tháng|chốt sao kê > 05 tháng sau|Vibe đến hạn, 45 ngày > 10 tháng sau|Vibe Platinum đến hạn, 50 ngày"><figcaption>Hình 8.1. Vì sao 45 và 50. Mua ngay sau ngày chốt được trọn một kỳ khoảng 30 ngày, cộng 15 hoặc 20 ngày chờ đến hạn.</figcaption></figure>
+<h4>So sánh các thẻ tín dụng khác</h4>
+<table class="small"><tr><th>Thẻ</th><th>Lợi ích chính</th><th class="n">Miễn lãi</th><th class="n">Rút tiền trong nước, % hạn mức</th></tr>
+<tr><td>Cashplus Platinum American Express</td><td>Hoàn 1,5 % chi tiêu nước ngoài, 0,5 % còn lại, không giới hạn; bảo hiểm chuyến đi đến 23,3 tỷ đồng</td><td class="n">50 ngày</td><td class="n">100 %</td></tr>
+<tr><td>Vietnam Airlines American Express</td><td>1 dặm Bông Sen Vàng mỗi 23.000 đồng chi ngoại tệ, mỗi 28.000 đồng chi còn lại</td><td class="n">50 ngày</td><td class="n">75 %</td></tr>
+<tr><td>Visa Snack</td><td>Mở trên MoMo, tuổi 25–50; hoàn 0,3 % tại MoMo, 0,2 % còn lại; hạn mức 5–300 triệu</td><td class="n">45 ngày</td><td class="n">Không rút được</td></tr></table>
+<p>Rút tiền ở nước ngoài: 30 triệu đồng/ngày. Tổng rút tiền mặt các thẻ tín dụng cùng thương hiệu: 100 triệu đồng/tháng. Đề hỏi "bao nhiêu phần trăm" phải nhìn <b>tên thẻ</b> trước, vì mỗi thẻ một mức.</p>
+<h4>VCB Loyalty</h4>
+<div class="box law"><b class="t">Điều kiện hội viên: đáp ứng đồng thời hai điều</b><ul><li>Dịch vụ VCB Digibank đang hoạt động.</li><li>Có ít nhất một thẻ <b>quốc tế</b> cá nhân do Vietcombank phát hành, đang hoạt động. Thẻ ghi nợ nội địa Connect24 không đủ.</li></ul></div>
+<ul><li>Đổi quà từ 20.000 điểm. Điểm hết hạn ngày 31/10 năm sau. Quy tắc niêm yết: 1 điểm = 1 đồng.</li>
+<li>Ba ví: điểm thưởng, hoàn tiền, dặm bay.</li>
+<li>Chi 10 triệu đồng bằng Vibe ở mức thường: 10.000 × 2 = 20.000 điểm, vừa đủ mức đổi tối thiểu.</li></ul>
+<h3>8.2. Thẻ ghi nợ</h3>
+<div class="fs"><figure><img src="img/vcb-connect24.jpg"><figcaption>Nguồn: vietcombank.com.vn, thẻ Connect24 · truy cập 22/12/2026</figcaption></figure>
+<table><tr><th></th><th>Connect24, nội địa</th><th>DigiCard, Visa phi vật lý</th></tr>
+<tr><th>Phân khúc, nhu cầu</th><td>Trả lương, chi tiêu trong nước; thẻ phụ cho con 6 đến dưới 15 tuổi</td><td>Thanh toán online trong và ngoài nước</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Rút 100 triệu/ngày, chi 200 triệu/ngày</td><td>Hoàn 5 % một số lĩnh vực online, tối đa 300.000 đồng/kỳ; 0,2 % còn lại</td></tr>
+<tr><th>Điều kiện, TSBĐ</th><td>Từ 15 tuổi. Phí phát hành thẻ vật lý 49.999 đồng, miễn phí thường niên</td><td>Từ 18 tuổi, có VCB Digibank</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Rút tại ATM Vietcombank là nội mạng, ATM ngân hàng khác là ngoại mạng, phí khác nhau</td><td>Lộ số thẻ online: khóa thẻ trên ứng dụng</td></tr></table></div>
+<h3>8.3. Ngân hàng số</h3>
+<table class="small"><tr><th></th><th>VCB Digibank</th><th>VCB DigiBiz</th><th>VCB CashUp</th></tr>
+<tr><th>Phân khúc, nhu cầu</th><td><b>Cá nhân</b></td><td>Doanh nghiệp nhỏ và vừa</td><td>Doanh nghiệp lớn, nhiều tài khoản, chi nhánh</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Chuyển tiền, hóa đơn, tiết kiệm, bảo hiểm, đặt vé. Không phí đăng ký, duy trì, chuyển tiền</td><td>Ứng dụng và web; lập và duyệt lệnh một cấp hoặc hai cấp; chi lương, bảng kê</td><td>Quản lý phải thu, phải trả, thanh khoản tập trung, kể cả tài khoản ngoài hệ thống</td></tr>
+<tr><th>Điều kiện, TSBĐ</th><td>Mở online bằng eKYC từ đủ 15 tuổi, chỉ có quốc tịch Việt Nam. TSBĐ: không áp dụng</td><td>Đăng ký tại điểm giao dịch; miễn phí chuyển tiền theo gói SME. TSBĐ: không áp dụng</td><td>Thiết kế theo khách hàng. TSBĐ: không áp dụng</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Chỉ tự nhập Smart OTP cho giao dịch của mình</td><td>Mô hình một cấp không có người kiểm soát thứ hai</td><td>Phân quyền sai là lộ dòng tiền cả nhóm</td></tr></table>
+<div class="fs"><figure><img src="img/vcb-cashup.jpg"><figcaption>Nguồn: vietcombank.com.vn, VCB CashUp · truy cập 22/12/2026</figcaption></figure>
+<div><p><b>Kết nối hệ thống (HOST TO HOST, API):</b> phần mềm kế toán của doanh nghiệp gửi lệnh và nhận sao kê trực tiếp qua đường truyền riêng.</p>
+<p><b>Online Lending:</b> doanh nghiệp đã có hợp đồng tín dụng giải ngân trực tuyến qua VCB-iB@nking hoặc VCB CashUp, cần chữ ký số của tổ chức và người đại diện. Đây là kênh giải ngân, không phải phê duyệt vay tự động.</p></div></div>
+<h3>8.4. Tiền gửi</h3>
+<table class="small"><tr><th>Sản phẩm</th><th class="n">Tối thiểu, đồng</th><th>Kỳ hạn, đặc tính</th><th>Lưu ý</th></tr>
+<tr><td>Tiền gửi trực tuyến 2.0</td><td class="n">3.000.000</td><td>14 ngày, 1–13 tháng, 24 tháng; lãi suất cố định</td><td>Công dân Việt Nam có VCB Digibank</td></tr>
+<tr><td>Rút gốc linh hoạt</td><td class="n">3.000.000</td><td>1–24 tháng; rút mỗi lần từ 1 triệu, không giới hạn số lần</td><td>Phần rút hưởng lãi không kỳ hạn thấp nhất, phần còn lại giữ lãi suất</td></tr>
+<tr><td>Tích lũy trực tuyến</td><td class="n">3.000.000</td><td>Kỳ hạn gốc 6, 9, 12, 24 tháng; góp từ 1 triệu</td><td>Mỗi lần góp hưởng lãi suất của <b>kỳ hạn còn lại</b>, thường thấp hơn</td></tr>
+<tr><td>Tiết kiệm tự động</td><td class="n">1.000.000</td><td>Đến 60 tháng; tự chuyển từ tài khoản thanh toán; nhận cả USD từ 100</td><td>Rút trước hạn hưởng lãi không kỳ hạn</td></tr>
+<tr><td>Trả lãi định kỳ</td><td class="n">30.000.000</td><td>3–60 tháng; nhận lãi tháng hoặc quý; USD, EUR từ 2.000</td><td>Hợp người cần thu nhập đều; ngoại tệ rút trước hạn 0 %</td></tr>
+<tr><td>Tiền gửi cho con</td><td class="n">3.000.000</td><td>12 tháng, tự góp hằng tháng</td><td>Đặt tên theo con, chủ tài khoản vẫn là cha mẹ</td></tr>
+<tr><td>Chứng chỉ tiền gửi trực tuyến</td><td class="n">Trang không nêu</td><td>Mua bán, chuyển nhượng 24/7 trên VCB Digibank; dùng làm TSBĐ. Trang nêu lãi suất đến 7,5 %/năm</td><td>"Đến" là mức cao nhất, không phải mức của mọi kỳ hạn</td></tr></table>
+<p class="small"><b>Phân khúc:</b> cá nhân muốn giữ vốn. <b>Bản chất:</b> khách là chủ nợ của ngân hàng.</p>
+<h3>8.5. Cho vay cá nhân, hộ kinh doanh</h3>
+<table class="small"><tr><th>Mục đích</th><th>Mức vay tối đa</th><th>Thời hạn</th><th>Điều kiện, TSBĐ</th></tr>
+<tr><td>Nhà ở, đất ở</td><td>100 % giá trị hợp đồng, không quá 50 tỷ đồng</td><td>30 năm</td><td>Đến 75 tuổi khi hết hạn vay; bất động sản, giấy tờ có giá</td></tr>
+<tr><td>Ô tô</td><td><b>70 %</b> giá trị xe nếu thế chấp chính xe đó; 100 % nếu dùng tài sản khác</td><td>96 tháng</td><td>18–60 tuổi; bất động sản, ô tô</td></tr>
+<tr><td>Tín chấp theo lương</td><td>Theo phân khúc</td><td>84 tháng; thấu chi 12 tháng</td><td>Hợp đồng lao động từ 1 năm; lương sau thuế từ 7 triệu/tháng; không TSBĐ</td></tr>
+<tr><td>Tiêu dùng có TSBĐ</td><td>2 tỷ đồng</td><td>120 tháng</td><td>Thu nhập từ 5 triệu/tháng</td></tr>
+<tr><td>Kinh doanh tài lộc</td><td>85 % chi phí hợp lý của phương án</td><td>12 tháng</td><td>Hộ, cá nhân kinh doanh; có TSBĐ</td></tr></table>
+<div class="fs"><figure><img src="img/vcb-vaynha.jpg"><figcaption>Nguồn: vietcombank.com.vn, vay mua nhà ở, đất ở · truy cập 22/12/2026</figcaption></figure>
+<ul><li><b>Cầm cố giấy tờ có giá:</b> đến 100 % giá trị giấy tờ. Khách giữ nguyên lãi sổ tiết kiệm và chỉ trả lãi vay theo ngày thực tế.</li>
+<li><b>Rủi ro, lưu ý:</b> "đến 100 % giá trị hợp đồng" là trần nhu cầu vốn. Giá trị tài sản bảo đảm và khả năng trả nợ vẫn quyết định số được duyệt.</li></ul></div>
+<div class="ex"><b class="t">Ví dụ 8.1. Vay mua xe 800 triệu đồng</b><p>Thế chấp chính xe: vay tối đa 560, tự có 240. Thế chấp nhà: vay tối đa 800. Thu nhập vẫn phải đủ trả nợ theo cả hai cách.</p></div>
+<h3>8.6. Bảo hiểm FWD phân phối qua Vietcombank</h3>
+<table class="small"><tr><th></th><th>Vững ước mơ</th><th>Đầu tư đón đầu</th><th>Sức khỏe trực tuyến</th></tr>
+<tr><th>Phân khúc, nhu cầu</th><td>Người đang vay, 18–70 tuổi</td><td>Người chấp nhận rủi ro đầu tư, 30 ngày–70 tuổi</td><td>18–50 tuổi, cần chi phí nằm viện</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Trả 100 % số tiền bảo hiểm khi tử vong, thương tật toàn bộ vĩnh viễn; gói nâng cao thêm ung thư, đột quỵ, nhồi máu cơ tim</td><td>Liên kết đơn vị, 7 quỹ; hợp đồng đến 80 tuổi</td><td>Nội trú 50 hoặc 100 triệu đồng/năm</td></tr>
+<tr><th>Điều kiện, TSBĐ</th><td>Thời hạn bằng thời hạn vay, 6 tháng–30 năm</td><td>Bắt buộc đóng phí 3 năm đầu</td><td>Thời hạn 1 năm, tái tục đến 75 tuổi</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Tự nguyện, không phải điều kiện để được vay</td><td>Khách chịu rủi ro quỹ; dừng sớm thường lỗ</td><td>Phí tăng theo tuổi; có loại trừ</td></tr></table>
+<ul><li><b>Ai quyết định chi trả:</b> FWD, theo hồ sơ và quy tắc điều khoản. Vietcombank là đại lý, hỗ trợ tiếp nhận.</li>
+<li><b>Loại trừ trong đề:</b> tự tử, tự gây thương tích trong 24 tháng từ ngày hiệu lực hoặc khôi phục gần nhất (theo đáp án đề về FWD Care; điều khoản gốc <span class="uv">CHƯA XÁC MINH</span>).</li></ul>
+<h3>8.7. Chuyển tiền quốc tế</h3>
+<table class="small"><tr><th></th><th>SWIFT</th><th>MoneyGram</th></tr>
+<tr><th>Phân khúc, nhu cầu</th><td>Học phí, trợ cấp, thanh toán vào tài khoản</td><td>Người nhận không cần tài khoản, cần nhanh</td></tr>
+<tr><th>Cơ chế, đặc tính</th><td>Trên 200 quốc gia, 190 loại tiền; xử lý từ 30 phút; Swift Go cho món nhỏ phí cố định</td><td>Nhận tại điểm giao dịch</td></tr>
+<tr><th>Điều kiện, TSBĐ</th><td colspan="2">Chứng từ chứng minh mục đích. Kênh VCB Digibank: theo đáp án đề, người cư trú là công dân Việt Nam có tài khoản thanh toán. TSBĐ: không áp dụng</td></tr>
+<tr><th>Rủi ro, lưu ý</th><td>Phí trung gian nếu chọn SHA, BEN</td><td>Lộ mã nhận tiền</td></tr></table>
+<p>Mã SWIFT của Vietcombank: <b>BFTVVNVX</b>.</p>
+<h3>8.8. Doanh nghiệp</h3>
+<table class="small"><tr><th>Sản phẩm</th><th>Nhu cầu và cơ chế</th><th>Mức công bố</th><th>Lưu ý</th></tr>
+<tr><td>Vay ngắn hạn theo hạn mức</td><td>Vốn quay vòng; một bộ hồ sơ, rút nhiều lần</td><td>Tối đa 12 tháng</td><td>Tổng giải ngân có thể vượt hạn mức, dư nợ thì không</td></tr>
+<tr><td>Vay từng lần</td><td>Nhu cầu không thường xuyên, theo phương án</td><td>Tối đa 12 tháng</td><td>Mỗi lần một hồ sơ</td></tr>
+<tr><td>Thấu chi</td><td>Chi vượt số dư; tiền về tự trả gốc</td><td>Tối đa 12 tháng</td><td>Không dùng cho nhu cầu dài hạn</td></tr>
+<tr><td>Vay đầu tư dự án</td><td>Dự án mới, mở rộng; có thể hợp vốn</td><td>85 % tổng mức đầu tư, 15 năm</td><td>Vốn tự có tối thiểu tương ứng 15 %</td></tr>
+<tr><td>Chiết khấu chứng từ</td><td>Ứng tiền cho bộ chứng từ nhờ thu, L/C xuất khẩu</td><td>Đến 100 % trị giá bộ chứng từ</td><td>Hỏi rõ có truy đòi hay không</td></tr>
+<tr><td>Bao thanh toán (FACTORING)</td><td>Ứng trước khoản phải thu, theo dõi thu nợ</td><td>Đến 100 % khoản phải thu</td><td>Rủi ro nằm ở người mua</td></tr>
+<tr><td>L/C trả chậm, trả ngay cho người bán</td><td>Người mua trả sau, người bán nhận tiền trước đáo hạn</td><td>Trang không nêu</td><td>Cùng cơ chế UPAS ở mục 6.3</td></tr>
+<tr><td>Tài trợ khoản phải trả</td><td>Thỏa thuận ba bên, cấp vốn cho bên bán theo <b>hạn mức của bên mua</b></td><td>Trang không nêu</td><td>Bên mua phải chấp thuận</td></tr>
+<tr><td>Bảo lãnh</td><td>Dự thầu, thực hiện hợp đồng, hoàn tạm ứng, thuế, đối ứng</td><td>Trang không nêu</td><td>Tra cứu bảo lãnh trên trang Vietcombank</td></tr>
+<tr><td>Ngoại tệ kỳ hạn, quyền chọn</td><td>Khóa tỷ giá hoặc mua quyền</td><td>Kỳ hạn thanh toán từ 3 ngày làm việc</td><td>Dưới mốc này là giao ngay</td></tr></table>
+<p class="small"><b>TSBĐ:</b> trang doanh nghiệp của Vietcombank không công bố tỷ lệ cho vay trên tài sản, handbook không điền số.</p>
+<span class="src">Nguồn: vietcombank.com.vn, các trang Thẻ, VCB Loyalty, Ngân hàng số, Tiết kiệm, Vay, Bảo hiểm, Chuyển và nhận tiền, Khách hàng SME, Khách hàng doanh nghiệp · truy cập 22/12/2026</span>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Gói sản phẩm cho Minh Phát và ông P</h2>
+<p class="lead">Tháng 01/2027. Minh Phát có doanh thu 240 tỷ, hạn mức 25 tỷ, nhập khẩu từng lô 400.000 USD. Ông P là giám đốc, có 2 tỷ đồng riêng. Lãi suất, phí và tỷ giá đều là giả định.</p>
+<h3>C.1. Nhu cầu và sản phẩm</h3>
+<table class="small"><tr><th>Nhu cầu</th><th>Chọn</th><th>Không chọn, vì sao</th></tr>
+<tr><td>Trả lương 120 người từ phần mềm kế toán</td><td>VCB DigiBiz duyệt hai cấp; khi lớn hơn thì Kết nối hệ thống</td><td>Chuyển tay từng người: dễ sai, không đối chiếu được</td></tr>
+<tr><td>Nhà cung cấp đòi tiền ngay, công ty muốn trả sau 180 ngày</td><td>UPAS L/C hoặc vay VND trả ngay: tính ở C.2</td><td>D/A: nhà cung cấp không chấp nhận</td></tr>
+<tr><td>Ông P cần 2 tỷ sau 12 tháng để mua nhà, không chấp nhận mất vốn</td><td>Tiền gửi 12 tháng: tính ở C.3</td><td>Liên kết đơn vị: giá trị biến động, phí hủy cao những năm đầu</td></tr></table>
+<h3>C.2. UPAS L/C hay vay VND</h3>
+<p>Lô 400.000 USD, tỷ giá 25.500. UPAS: chi phí 4,5 %/năm bằng USD, năm 360 ngày. Vay VND 7,5 %/năm, năm 365 ngày. Cùng 180 ngày.</p>
+<e>"UPAS" = 400.000 * 4,5% * {180 // 360} = 9.000 " USD" = 229,5 " triệu đồng";; "Vay VND" = 10.200 * 7,5% * {180 // 365} = 377,3 " triệu đồng"</e>
+<p>UPAS rẻ hơn 147,8 triệu nếu tỷ giá đứng yên. Tỷ giá tăng thì phải trả thêm trên cả 409.000 USD.</p>
+<e>S_{"hòa vốn"} = {10.200 + 377,3 // 0,409} = 25.861;; "Mức tăng" = {25.861 // 25.500} - 1 = 1,42%</e>
+<figure data-bars="Tỷ giá đứng yên=229,5/377,3;Tăng 1 %=333,8/377,3;Tăng 3 %=542,4/377,3" data-legend="UPAS bằng USD/Vay VND" data-unit="triệu đồng"><figcaption>Hình C.1. Tổng chi phí theo kịch bản tỷ giá.</figcaption></figure>
+<p><b>Quyết định:</b> công ty bán hàng thu VND, nên UPAS phải đi cùng mua kỳ hạn USD, hoặc vay VND trả ngay. Nếu tổng phí sau khi khóa tỷ giá vẫn dưới 377,3 triệu thì chọn UPAS.</p>
+<h3>C.3. 2 tỷ của ông P</h3>
+<table class="small"><tr><th>Phương án, triệu đồng</th><th class="n">Giữ đủ 12 tháng</th><th class="n">Cần 500 triệu ở ngày 182</th></tr>
+<tr><td>A. Kỳ hạn 12 tháng, 6 %; cần tiền thì rút một phần, hưởng 0,1 %</td><td class="n">120,0</td><td class="n">90,2</td></tr>
+<tr><td>B. Như A, cần tiền thì vay cầm cố 500 trong 183 ngày, 8 %</td><td class="n">120,0</td><td class="n">99,9</td></tr>
+<tr><td>C. Kỳ hạn 1 tháng quay vòng, 4 %</td><td class="n">81,5</td><td class="n">71,2</td></tr></table>
+<e>"A" = 1.500 * 6% + 500 * 0,1% * {182 // 365} = 90,2;; "B" = 120 - 500 * 8% * {183 // 365} = 99,9;; "C" = 1.500 * 4,074% + 500 * 2,017% = 71,2</e>
+<p>Chọn A, giữ quyền vay cầm cố. Kỳ hạn ngắn "cho linh hoạt" vẫn kém hơn cả khi ông P thật sự cần tiền giữa chừng.</p>
+<h3>C.4. Thẻ cho ông P</h3>
+<p>Mỗi tháng ông P chi 10 triệu đồng: 2 triệu trên Shopee và Grab, 3 triệu ở nước ngoài, 5 triệu còn lại. Ông luôn trả đủ sao kê.</p>
+<table class="small"><tr><th>Thẻ</th><th>Lợi ích mỗi năm</th><th>Phí thường niên từ năm thứ hai</th></tr>
+<tr><td>Cashplus Platinum Amex</td><td>12 × (3 × 1,5 % + 7 × 0,5 %) = 0,96 triệu đồng</td><td>800.000 đồng; trang không nêu điều kiện miễn</td></tr>
+<tr><td>Vibe</td><td>Điểm thường tối thiểu 12 × 10.000 × 2 = 240.000, cộng phần x8 và x2 theo thể lệ</td><td>Miễn, vì chi 120 triệu, trên mốc 50</td></tr>
+<tr><td>Vibe Platinum</td><td>Điểm thường tối thiểu 240.000, cộng phần x3, x10 theo thể lệ</td><td>Miễn, vì chi 120 triệu, trên mốc 100</td></tr></table>
+<p>Hoàn tiền trông cao hơn nhưng trừ phí chỉ còn 160.000 đồng mỗi năm. Trang sản phẩm không nói rõ hệ số x8 nhân trên 1 điểm hay 2 điểm cơ bản, nên handbook không tính ra một con số. Nhân viên phải mở thể lệ trước khi trả lời khách.</p>
+<h3>C.5. Ba tình huống xấu</h3>
+<table class="small"><tr><th>Tình huống</th><th>Xử lý</th></tr>
+<tr><td>Khoản vay dự án của Minh Phát sắp giải ngân, chi nhánh thiếu chỉ tiêu bảo hiểm. Có người đề nghị mời ông P mua liên kết đơn vị "cho hồ sơ nhanh"</td><td>Từ chối. Không gắn bảo hiểm với việc duyệt vay. Nếu ông P là khách vay thì còn vướng khoảng cấm 60 ngày trước và sau giải ngân</td></tr>
+<tr><td>Kế toán nhận cuộc gọi "Vietcombank nâng cấp hệ thống" và đọc Smart OTP. Một lệnh 850 triệu đang chờ duyệt</td><td>Kế toán trưởng từ chối lệnh, khóa quyền người lập, gọi hotline trên trang Vietcombank, đổi thiết bị xác thực. Cơ chế hai người đã chặn được thiệt hại</td></tr>
+<tr><td>Hàng về kém chất lượng, chứng từ L/C phù hợp</td><td>Ngân hàng vẫn phải trả. Minh Phát khiếu nại nhà cung cấp theo hợp đồng. Lô sau thêm giấy giám định vào bộ chứng từ</td></tr></table>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và ngưỡng</h3>
+<table class="small"><tr><th>Chủ đề</th><th>Ghi nhớ</th></tr>
+<tr><td>Lãi thẻ</td><td>Tổng (dư nợ × số ngày) × lãi suất / 365, từ ngày ghi nợ nếu không trả đủ</td></tr>
+<tr><td>Tối thiểu</td><td>% × dư nợ ngoài trả góp + trả góp + vượt hạn mức + thiếu kỳ trước</td></tr>
+<tr><td>Rút trước hạn</td><td>Toàn bộ số ngày đã gửi theo lãi không kỳ hạn</td></tr>
+<tr><td>Lãi trả trước</td><td>r / (1 − r)</td></tr>
+<tr><td>Bảo hiểm</td><td>21 ngày cân nhắc, hợp đồng trên 1 năm · 60 ngày trước và sau giải ngân, liên kết đầu tư</td></tr>
+<tr><td>Sinh trắc học</td><td>Trên 10 triệu/lần · tổng vượt 20 triệu/ngày</td></tr>
+<tr><td>Open API</td><td>Đồng ý rõ ràng, rút lại được, truy vấn không quá 180 ngày</td></tr>
+<tr><td>Chuyển tiền</td><td>OUR người chuyển · SHA chia · BEN người hưởng · BIC 8 hoặc 11 · pacs.008</td></tr>
+<tr><td>Tỷ giá</td><td>Khách bán: giá mua. Tiền giấy: cột tiền mặt</td></tr>
+<tr><td>Chiết khấu</td><td>F × (1 − r × n/360 − phí)</td></tr>
+<tr><td>Thẻ Vibe</td><td>45 ngày · x8 Shopee, Grab · hạn mức đến 300 triệu</td></tr>
+<tr><td>Thẻ Vibe Platinum</td><td>50 ngày · x10 du lịch, lưu trú, bảo hiểm · hạn mức từ 70 triệu</td></tr>
+<tr><td>VCB Loyalty</td><td>Digibank hoạt động <b>và</b> một thẻ quốc tế hoạt động</td></tr>
+<tr><td>Kênh số</td><td>Digibank cá nhân · DigiBiz nhỏ và vừa · CashUp dòng tiền doanh nghiệp lớn</td></tr>
+<tr><td>Excel</td><td>NPV đúng = năm 0 + NPV(năm 1 trở đi) · IF xét từ lớn xuống</td></tr></table>
+<h3>D.2. Luyện đề</h3>
+<ol>
+<li>Dư nợ sao kê 25 triệu, khách trả tối thiểu đúng hạn. A. Không lãi, không phí · B. Có lãi, không phí chậm trả · C. Có cả hai · D. Bị khóa thẻ</li>
+<li>Hạn mức thẻ 60, hạn mức rút tiền mặt 30 nằm trong hạn mức thẻ, đang nợ mua hàng 45. Rút tối đa: A. 30 · B. 15 · C. 45 · D. 60</li>
+<li>Rút 10 triệu bằng thẻ tín dụng, phí 3 %, lãi 24 %, trả sau 30 ngày: A. 300.000 · B. 197.260 · C. 497.260 · D. 540.000</li>
+<li>Gửi 300 triệu, 9 tháng, 5 %. Rút sau 100 ngày, 0,2 %: A. 164.384 · B. 4.109.589 · C. 600.000 · D. 0</li>
+<li>Khách nhận hợp đồng bảo hiểm 20 năm được 18 ngày và muốn hủy. A. Mất hết phí · B. Được hoàn phí trừ chi phí hợp lý · C. Chỉ nhận giá trị hoàn lại · D. Phải chờ 2 năm</li>
+<li>Khách mang 2.000 USD tiền giấy đến bán, bảng ở mục 5.3. A. 50.300.000 · B. 50.360.000 · C. 51.040.000 · D. 50.000.000</li>
+<li>Chuyển 5.000 USD, BEN, tổng phí các ngân hàng 45 USD. Người hưởng nhận: A. 5.000 · B. 5.045 · C. 4.955 · D. 4.980</li>
+<li>Người bán muốn an toàn nhất khi ngân hàng phát hành L/C ở nước rủi ro cao. A. D/A · B. L/C xác nhận · C. D/P · D. L/C hủy ngang</li>
+<li><code>=COUNTIF(C2:C7,"&gt;500")</code> trên bảng Chương 7: A. 2 · B. 3 · C. 4 · D. 5</li>
+<li>Kế toán muốn vừa lập vừa duyệt lệnh "cho nhanh". A. Đồng ý với lệnh nhỏ · B. Từ chối, giữ hai vai trò · C. Cho dùng chung OTP · D. Bỏ hạn mức</li>
+<li>Khách có VCB Digibank và thẻ nội địa Connect24, chưa có thẻ khác. Hội viên VCB Loyalty? A. Có · B. Chưa, thiếu thẻ quốc tế · C. Chưa, thiếu tiết kiệm · D. Chỉ khi là khách ưu tiên</li>
+<li>Miễn lãi tối đa của Vibe và Vibe Platinum: A. 45 và 45 · B. 50 và 45 · C. 45 và 50 · D. 55 và 55</li>
+<li>Mua xe 900 triệu, thế chấp chính xe đó tại Vietcombank. Vay tối đa: A. 900 · B. 720 · C. 630 · D. 450</li>
+<li>Hợp đồng FWD bán qua Vietcombank. Ai quyết định chi trả? A. Vietcombank · B. FWD · C. Ngân hàng Nhà nước · D. Chi nhánh bán</li></ol>
+<table class="small" style="break-inside:avoid"><tr><th>Câu</th><th>Đáp án</th><th>Lý do</th></tr>
+<tr><td>1</td><td>B</td><td>Mất miễn lãi nhưng không chậm trả</td></tr><tr><td>2</td><td>B</td><td>Số nhỏ hơn giữa 30 và 60 − 45</td></tr><tr><td>3</td><td>C</td><td>300.000 + 197.260</td></tr><tr><td>4</td><td>A</td><td>300 triệu × 0,2 % × 100/365</td></tr><tr><td>5</td><td>B</td><td>Trong 21 ngày</td></tr>
+<tr><td>6</td><td>A</td><td>2.000 × 25.150</td></tr><tr><td>7</td><td>C</td><td>Người hưởng chịu toàn bộ</td></tr><tr><td>8</td><td>B</td><td>Thêm cam kết độc lập</td></tr><tr><td>9</td><td>B</td><td>800, 1.200, 650; số 500 không lớn hơn 500</td></tr><tr><td>10</td><td>B</td><td>Phân tách nhiệm vụ</td></tr>
+<tr><td>11</td><td>B</td><td>Hai điều kiện đồng thời</td></tr><tr><td>12</td><td>C</td><td>Hạn trả ngày 05 và ngày 10</td></tr><tr><td>13</td><td>C</td><td>900 × 70 %</td></tr><tr><td>14</td><td>B</td><td>Bên bảo hiểm giữ rủi ro</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Sản phẩm ngân hàng|nhu cầu · cơ chế · rủi ro;Thẻ|trả đủ mới miễn lãi|rút tiền: lãi từ ngày rút;Tiền gửi|rút trước hạn: lãi không kỳ hạn|so với vay cầm cố;Bảo hiểm|tự nguyện, 21 ngày|liên kết đầu tư: cấm 60 ngày;Ngân hàng số|người lập khác người duyệt|không đọc OTP;Ngoại tệ|khách bán: giá mua|OUR · SHA · BEN;Thương mại|L/C xét chứng từ|D/A rủi ro hơn D/P;Thẻ VCB|Vibe 45 ngày, x8|Platinum 50 ngày, x10;Kênh số VCB|Digibank: cá nhân|DigiBiz, CashUp: doanh nghiệp"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script>
+</body></html>
