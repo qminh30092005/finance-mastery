@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>BIDV – Đạo đức, tuân thủ và AML/KYC</title>
+<link rel="stylesheet" href="hb.css">
+<style>
+.ex{border:1px solid #c9d7c2;background:#f7faf4;border-radius:6pt;padding:6pt 10pt;margin:7pt 0;break-inside:avoid}
+.ex b.t{display:block;color:#3f5a1c;margin-bottom:2pt}
+.ex .eq{background:#eef3ea}
+.num td:first-child{width:38%}
+.uv{color:#b03a2e;font-weight:700;font-size:.85em;letter-spacing:.03em}
+.sit td:first-child{width:34%}
+</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH BIDV</div>
+<h1>Đạo đức, tuân thủ và AML/KYC</h1>
+<div class="en">ETHICS, COMPLIANCE &amp; ANTI-MONEY LAUNDERING</div>
+<p style="margin-top:18pt;max-width:122mm">Handbook thứ năm của lộ trình BIDV. Ba lớp bảo vệ của một ngân hàng: chuẩn mực đạo đức của từng cán bộ, hệ thống kiểm soát nội bộ ba tuyến, và nghĩa vụ phòng, chống rửa tiền. Phần pháp luật đi theo các văn bản đang có hiệu lực ngày 22/12/2026, gồm đợt sửa Luật Phòng, chống rửa tiền từ 01/12/2026. Phần tình huống dùng một khung 5 bước để trả lời các câu hỏi ứng xử. Master Case là hồ sơ Minh Phát nhìn từ góc độ tuân thủ.</p></div>
+<div class="small">
+<p><b>Đã đối chiếu toàn văn:</b></p>
+<ul>
+<li>Luật Phòng, chống rửa tiền số 14/2022/QH15, bản hợp nhất với Luật số 23/2026/QH16 (hiệu lực 01/12/2026): Điều 3, 4, 8–12, 15–18, 20, 24–28, 33a, 34, 37, 38, 40, 44, 45.</li>
+<li>Nghị định 19/2023/NĐ-CP, bản hợp nhất với Nghị định 427/2026/NĐ-CP (hiệu lực 01/12/2026): Điều 6, 7, 8, 12.</li>
+<li>Thông tư ngày 30/11/2026 sửa đổi Thông tư 27/2025/TT-NHNN (hiệu lực 01/12/2026), bản đăng trên Cổng thông tin điện tử Chính phủ.</li>
+<li>Thông tư 83/2025/TT-NHNN về hệ thống kiểm soát nội bộ (hiệu lực 01/7/2026): Điều 3, 4, 5, 74.</li>
+<li>Bộ chuẩn mực đạo đức nghề nghiệp và quy tắc ứng xử của cán bộ ngân hàng, ban hành kèm Quyết định 11/QĐ-HHNH ngày 25/02/2019 của Hiệp hội Ngân hàng Việt Nam.</li></ul>
+<p><b>Đối chiếu qua bản tóm tắt chính thức hoặc báo chí:</b> Thông tư 27/2025/TT-NHNN bản gốc; Quyết định 11/2023/QĐ-TTg; Thông tư 50/2024/TT-NHNN và Thông tư 77/2025/TT-NHNN; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP; Luật Căn cước 2023 và Nghị định 69/2024/NĐ-CP.</p>
+<p><b>Dẫn chiếu theo tên:</b> quy định nội bộ của BIDV về quà tặng, xung đột lợi ích (không công khai); phân loại sự kiện rủi ro hoạt động của Ủy ban Basel; Khuyến nghị của FATF; Bộ quy tắc đạo đức của CFA Institute.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Số liệu ví dụ và mọi tình tiết về Minh Phát là giả định để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu, mục lục và bản đồ tuân thủ</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol>
+<li>Áp dụng khung 5 bước để chọn cách ứng xử trong một tình huống đạo đức.</li>
+<li>Xếp một bộ phận, một lỗi vào đúng tuyến bảo vệ và đúng loại sự kiện rủi ro hoạt động.</li>
+<li>Xác định khi nào phải nhận biết khách hàng, thông tin cần thu thập và chủ sở hữu hưởng lợi theo ngưỡng 25 %.</li>
+<li>Phân biệt giao dịch giá trị lớn, giao dịch đáng ngờ, chuyển tiền điện tử và thời hạn báo cáo từng loại.</li>
+<li>Xử lý yêu cầu cung cấp thông tin khách hàng mà không vi phạm bảo mật.</li>
+<li>Nhận diện và xử lý xung đột lợi ích, quà tặng, áp lực từ cấp trên.</li>
+</ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Khung đạo đức nghề nghiệp</a><ol><li>1.1. Vì sao ngân hàng cần chuẩn mực đạo đức</li><li>1.2. Sáu chuẩn mực của cán bộ ngân hàng</li><li>1.3. Khung ra quyết định 5 bước</li><li>1.4. Cơ chế khuyến khích</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Kiểm soát nội bộ và ba tuyến bảo vệ</a><ol><li>2.1. Ba tuyến bảo vệ</li><li>2.2. Nguyên tắc kiểm soát</li><li>2.3. Rủi ro hoạt động</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Phòng, chống rửa tiền</a><ol><li>3.1. Khái niệm và ba giai đoạn</li><li>3.2. Đối tượng báo cáo</li><li>3.3. Tiếp cận dựa trên rủi ro</li><li>3.4. Hành vi bị cấm, quy định nội bộ</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Nhận biết khách hàng</a><ol><li>4.1. Khi nào phải nhận biết</li><li>4.2. Thông tin và xác minh</li><li>4.3. Chủ sở hữu hưởng lợi</li><li>4.4. Biện pháp tăng cường</li><li>4.5. Định danh điện tử, sinh trắc học</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Báo cáo và biện pháp tạm thời</a></li>
+<li class="c"><a href="#c6">Chương 6. Bảo mật thông tin và dữ liệu cá nhân</a></li>
+<li class="c"><a href="#c7">Chương 7. Xung đột lợi ích, quà tặng và ứng xử</a></li>
+<li class="c"><a href="#cc">Master Case. Minh Phát dưới góc độ tuân thủ</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp và sơ đồ tư duy</a></li>
+</ol></div>
+
+<figure class="fig">
+<svg viewBox="0 0 640 150" width="94%">
+<g font-size="10.5" text-anchor="middle">
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="10" y="30" width="145" height="74" rx="6"/><rect x="170" y="30" width="145" height="74" rx="6"/><rect x="330" y="30" width="145" height="74" rx="6"/><rect x="490" y="30" width="140" height="74" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="82" y="52">Đạo đức</text><text x="242" y="52">Kiểm soát nội bộ</text><text x="402" y="52">Phòng, chống rửa tiền</text><text x="560" y="52">Bảo mật dữ liệu</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="82" y="70">Bộ chuẩn mực VNBA</text><text x="82" y="86">quy tắc nội bộ</text><text x="242" y="70">Thông tư 83/2025</text><text x="242" y="86">ba tuyến bảo vệ</text><text x="402" y="70">Luật 14/2022 sửa 2026</text><text x="402" y="86">NĐ 19/2023 · TT 27/2025</text><text x="560" y="70">Luật TCTD Điều 13</text><text x="560" y="86">Luật 91/2025</text></g>
+<text x="320" y="132" fill="#555" font-size="9.5">Cùng một tình huống thường chạm nhiều lớp: bỏ qua KYC cho khách quen vừa vi phạm đạo đức, vừa phá kiểm soát, vừa vi phạm Luật PCRT</text>
+</g></svg>
+<figcaption>Hình A.1. Bốn lớp quy định mà cán bộ ngân hàng phải tuân thủ đồng thời.</figcaption></figure>
+<table class="small"><tr><th>Đề thi còn dẫn</th><th>Văn bản đang áp dụng (22/12/2026)</th><th>Hệ quả</th></tr>
+<tr><td>Thông tư 09/2023/TT-NHNN</td><td>Thông tư 27/2025 từ 01/11/2025, sửa đổi từ 01/12/2026</td><td>Thêm chu kỳ cập nhật KYC 5 / 2 / 1 năm</td></tr>
+<tr><td>Thông tư 13/2018/TT-NHNN</td><td>Thông tư 83/2025 từ 01/7/2026</td><td>Ba tuyến bảo vệ giữ nguyên; định nghĩa rủi ro mới</td></tr>
+<tr><td>Quyết định 2345/QĐ-NHNN</td><td>Thông tư 50/2024 từ 01/01/2025, sửa bởi Thông tư 77/2025</td><td>Ngưỡng 10 triệu / 20 triệu đồng giữ nguyên</td></tr>
+<tr><td>Nghị định 13/2023/NĐ-CP</td><td>Luật 91/2025/QH15 và Nghị định 356/2025 từ 01/01/2026</td><td>Bảo vệ dữ liệu cá nhân thành luật</td></tr>
+<tr><td>"Luật PCRT 2022" về chủ sở hữu hưởng lợi</td><td>Luật sửa 2026; Nghị định 427/2026</td><td>Thêm ngưỡng 25 % và quy tắc nhóm gia đình</td></tr></table>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section id="c1">
+<h2>Chương 1. Khung đạo đức nghề nghiệp</h2>
+<h3>1.1. Vì sao ngân hàng cần chuẩn mực đạo đức</h3>
+<p>Ngân hàng kinh doanh bằng tiền của người khác. Khách hàng gửi tiền, giao thông tin và tin rằng cán bộ hành xử vì lợi ích của họ. Một vi phạm cá nhân gây ra ba loại thiệt hại: tổn thất tài chính trực tiếp, chế tài của cơ quan quản lý, và rủi ro danh tiếng (REPUTATIONAL RISK) kéo dài nhiều năm.</p>
+<h4>1.1.1. Rủi ro đạo đức và lựa chọn bất lợi</h4>
+<p>Hai khái niệm từ lý thuyết thông tin bất cân xứng, hay bị nhầm trong đề:</p>
+<table class="small"><tr><th></th><th>Lựa chọn bất lợi (ADVERSE SELECTION)</th><th>Rủi ro đạo đức (MORAL HAZARD)</th></tr>
+<tr><td>Thời điểm</td><td><b>Trước</b> khi ký hợp đồng</td><td><b>Sau</b> khi ký hợp đồng</td></tr>
+<tr><td>Bản chất</td><td>Bên có thông tin xấu chủ động tìm đến</td><td>Bên được tài trợ thay đổi hành vi theo hướng rủi ro hơn</td></tr>
+<tr><td>Ví dụ tín dụng</td><td>Doanh nghiệp sắp mất khả năng thanh toán chấp nhận lãi suất cao nhất</td><td>Doanh nghiệp dùng vốn vay vào dự án rủi ro hơn phương án đã trình</td></tr>
+<tr><td>Biện pháp</td><td>Thẩm định, xếp hạng, tài sản bảo đảm</td><td>Giám sát sau cho vay, điều khoản hợp đồng, giải ngân theo tiến độ</td></tr></table>
+
+<h3>1.2. Sáu chuẩn mực của cán bộ ngân hàng</h3>
+<p>Bộ chuẩn mực của Hiệp hội Ngân hàng Việt Nam (Điều 4) áp dụng cho cán bộ của các tổ chức hội viên, trong đó có BIDV. Mỗi ngân hàng xây dựng quy tắc riêng trên nền này.</p>
+<table class="small"><tr><th style="width:26%">Chuẩn mực</th><th>Yêu cầu chính</th></tr>
+<tr><td>1. Tính tuân thủ</td><td>Tuân thủ pháp luật, quy định ngành và nội bộ; không đồng lõa, không để bị can thiệp dẫn tới làm trái</td></tr>
+<tr><td>2. Sự cẩn trọng</td><td>Lường trước rủi ro; không chủ quan, không làm tắt, không bỏ qua các bước trong quy trình</td></tr>
+<tr><td>3. Sự liêm chính</td><td>Minh bạch trong quan hệ liên quan đến lợi ích tài chính; không tham ô, vụ lợi; báo cáo kịp thời khi phát hiện vi phạm</td></tr>
+<tr><td>4. Sự tận tâm và chuyên cần</td><td>Làm việc chu đáo, học hỏi liên tục; không tắc trách</td></tr>
+<tr><td>5. Tính chủ động, sáng tạo, thích ứng</td><td>Cải tiến cách làm; không ỷ lại, đẩy việc cho người khác</td></tr>
+<tr><td>6. Ý thức bảo mật thông tin</td><td>Bảo mật thông tin nội bộ và khách hàng; không đưa thông tin sai lệch; lưu giữ hồ sơ đúng quy định</td></tr></table>
+<p>Điều 5 quy định quy tắc ứng xử theo ba quan hệ: với cấp trên (chấp hành, nhưng mạnh dạn bày tỏ ý kiến để tránh sai sót), với cấp dưới (công bằng, không trù dập, không lợi dụng chức vụ), với đồng nghiệp (hỗ trợ, không lợi dụng quan hệ để gian lận); và với khách hàng, đối tác (đối xử công bằng, không nhũng nhiễu, tránh hành động dẫn đến xung đột lợi ích).</p>
+<span class="src">Nguồn: Hiệp hội Ngân hàng Việt Nam, Bộ chuẩn mực đạo đức nghề nghiệp và quy tắc ứng xử của cán bộ ngân hàng, kèm Quyết định 11/QĐ-HHNH ngày 25/02/2019, Điều 4, 5 · truy cập 22/12/2026</span>
+
+<h3>1.3. Khung ra quyết định 5 bước</h3>
+<p>Phần lớn câu hỏi tình huống có bốn phương án: một phương án làm ngơ, một phương án tự xử lý quá tay, một phương án đẩy trách nhiệm, và một phương án đúng quy trình. Khung dưới đây giúp tìm phương án thứ tư.</p>
+<figure class="fig">
+<svg viewBox="0 10 640 90" width="96%">
+<g font-size="10.5" text-anchor="middle">
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="5" y="20" width="118" height="70" rx="6"/><rect x="131" y="20" width="118" height="70" rx="6"/><rect x="257" y="20" width="118" height="70" rx="6"/><rect x="383" y="20" width="118" height="70" rx="6"/><rect x="509" y="20" width="126" height="70" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="64" y="42">1. Nhận diện</text><text x="190" y="42">2. Ai bị ảnh hưởng</text><text x="316" y="42">3. Quy định nào</text><text x="442" y="42">4. Các phương án</text><text x="572" y="42">5. Hành động</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="64" y="60">Vấn đề đạo đức</text><text x="64" y="74">hay chỉ nghiệp vụ?</text><text x="190" y="60">Khách hàng, ngân hàng,</text><text x="190" y="74">đồng nghiệp, xã hội</text><text x="316" y="60">Luật, quy định</text><text x="316" y="74">nội bộ, chuẩn mực</text><text x="442" y="60">Phép thử báo chí:</text><text x="442" y="74">lên mặt báo có ổn?</text><text x="572" y="60">Làm, báo cáo,</text><text x="572" y="74">ghi nhận bằng văn bản</text></g>
+</g></svg>
+<figcaption>Hình 1.1. Khung 5 bước. Khi phương án tốt nhất vượt thẩm quyền của mình, bước 5 là báo cáo cấp có thẩm quyền, không phải tự quyết.</figcaption></figure>
+<div class="box warn"><b class="t">Bốn dấu hiệu phương án sai</b><ul><li>Làm ngơ vì "không phải việc của mình" hoặc "chưa bao giờ sai".</li>
+<li>Tự xử lý vượt quyền: tự điều tra khách hàng, tự công khai vi phạm ra mạng xã hội.</li>
+<li>Thỏa hiệp "lần này thôi" với khách quen, cấp trên, chỉ tiêu.</li>
+<li>Chỉ báo cáo miệng, không để lại dấu vết.</li></ul></div>
+
+<h3>1.4. Cơ chế khuyến khích và rủi ro đạo đức nghề nghiệp</h3>
+<p>Chỉ tiêu bán hàng quá cao tạo động cơ ép khách, bán sản phẩm không phù hợp, nới tiêu chuẩn tín dụng. Luật Các tổ chức tín dụng cấm gắn việc bán bảo hiểm không bắt buộc với sản phẩm ngân hàng dưới mọi hình thức (khoản 5 Điều 15). Biện pháp xử lý gốc rễ là sửa cơ chế, không chỉ nhắc nhở:</p>
+<ul><li>Gắn thưởng với chất lượng: tỷ lệ hủy hợp đồng trong thời gian cân nhắc, khiếu nại, nợ quá hạn của danh mục đã bán.</li>
+<li>Tuyến hai gọi điện xác nhận ngẫu nhiên với khách hàng về việc tự nguyện mua.</li>
+<li>Tách người tư vấn khỏi người hưởng hoa hồng trực tiếp với sản phẩm rủi ro cao.</li></ul>
+<div class="box warn"><b class="t">Bẫy</b>Nới tiêu chuẩn tín dụng để đạt chỉ tiêu, cho khách vay vượt khả năng trả vì "khách tự nguyện": cả hai đều sai. Khả năng trả nợ là điều kiện cho vay, không phải lựa chọn của khách.</div>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section id="c2">
+<h2>Chương 2. Kiểm soát nội bộ và ba tuyến bảo vệ</h2>
+<p class="lead">Thông tư 83/2025/TT-NHNN thay Thông tư 13/2018 từ 01/7/2026. Hệ thống kiểm soát nội bộ có ba trụ cột: hoạt động kiểm soát, quản lý rủi ro và kiểm toán nội bộ.</p>
+<h3>2.1. Ba tuyến bảo vệ (khoản 2 Điều 4)</h3>
+<figure class="fig">
+<svg viewBox="0 0 640 190" width="94%">
+<g font-size="10.5" text-anchor="middle">
+<rect x="10" y="8" width="620" height="32" rx="6" fill="#0f3f63"/><text x="320" y="29" fill="#fff" font-weight="700">Hội đồng quản trị · Ban kiểm soát · Tổng giám đốc (quản lý cấp cao)</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="10" y="56" width="196" height="120" rx="6"/></g>
+<g fill="#fff6e6" stroke="#c98a1a"><rect x="222" y="56" width="196" height="120" rx="6"/></g>
+<g fill="#fbe9e7" stroke="#b03a2e"><rect x="434" y="56" width="196" height="120" rx="6"/></g>
+<g font-weight="700"><text x="108" y="78" fill="#0f3f63">Tuyến 1</text><text x="320" y="78" fill="#7a4d00">Tuyến 2</text><text x="532" y="78" fill="#8e2a1f">Tuyến 3</text></g>
+<g font-size="9.5" fill="#333"><text x="108" y="98">Bộ phận tạo ra rủi ro:</text><text x="108" y="113">quan hệ khách hàng, giao dịch,</text><text x="108" y="128">thẩm định, kinh doanh vốn</text><text x="108" y="150" font-style="italic">Nhận dạng, kiểm soát,</text><text x="108" y="164" font-style="italic">giảm thiểu rủi ro</text>
+<text x="320" y="98">Tối thiểu: Bộ phận tuân thủ</text><text x="320" y="113">và Bộ phận quản lý rủi ro</text><text x="320" y="150" font-style="italic">Chính sách, đo lường, theo dõi</text><text x="320" y="164" font-style="italic">rủi ro toàn ngân hàng</text>
+<text x="532" y="98">Kiểm toán nội bộ,</text><text x="532" y="113">thuộc Ban kiểm soát</text><text x="532" y="150" font-style="italic">Đánh giá độc lập</text><text x="532" y="164" font-style="italic">hai tuyến còn lại</text></g>
+</g></svg>
+<figcaption>Hình 2.1. Ba tuyến bảo vệ độc lập theo khoản 2 Điều 4 Thông tư 83/2025.</figcaption></figure>
+<ul><li><b>Tuyến 1 sở hữu rủi ro.</b> Câu "kiểm tra hồ sơ là việc của Tuân thủ và Kiểm toán, phòng giao dịch chỉ cần đạt chỉ tiêu" là sai: người tạo ra rủi ro phải kiểm soát nó ngay trong quy trình.</li>
+<li><b>Tuyến 2 không tự kinh doanh.</b> Quản lý rủi ro và tuân thủ đặt chính sách, đo lường, cảnh báo; không phê duyệt thay tuyến 1.</li>
+<li><b>Tuyến 3 phải độc lập.</b> Kiểm toán viên không được kiểm toán quy trình do chính mình thiết kế hoặc vận hành trước đó; kết quả báo cáo Ban kiểm soát (Điều 58 Luật TCTD).</li></ul>
+<span class="src">Nguồn: Thông tư 83/2025/TT-NHNN, Điều 3, 4, 74, bản đăng trên LawPlayer đồng bộ từ vbpl.vn · truy cập 22/12/2026</span>
+
+<h3>2.2. Nguyên tắc kiểm soát</h3>
+<p>Điểm c khoản 1 Điều 5 Thông tư 83/2025 yêu cầu phân tách rõ chức năng để "không có cá nhân nào chi phối toàn bộ một giao dịch hoặc quy trình nghiệp vụ", không giao cho một người các nhiệm vụ có thể phát sinh xung đột lợi ích, và có kiểm soát trước, trong và sau giao dịch.</p>
+<table class="small"><tr><th style="width:26%">Nguyên tắc</th><th>Nội dung</th><th>Vi phạm điển hình</th></tr>
+<tr><td>Phân tách nhiệm vụ (SEGREGATION OF DUTIES)</td><td>Khởi tạo, phê duyệt, hạch toán, đối chiếu do người khác nhau</td><td>Một người vừa lập vừa duyệt lệnh chuyển tiền</td></tr>
+<tr><td>Bốn mắt (FOUR-EYES)</td><td>Mỗi giao dịch có người thứ hai kiểm tra thực chất</td><td>Kiểm soát viên duyệt ngay lệnh của giao dịch viên lâu năm mà không đối chiếu chứng từ: kiểm soát mất hiệu lực dù vẫn có chữ ký</td></tr>
+<tr><td>Tách thẩm định và quyết định</td><td>Người lập tờ trình không phải người phê duyệt</td><td>Giám đốc chi nhánh tự gặp khách, tự thẩm định, tự ký duyệt khoản vay cho người quen</td></tr>
+<tr><td>Kiểm soát lúc sát giờ</td><td>Áp lực thời gian không là lý do bỏ người duyệt thứ hai</td><td>Một người dùng mã của đồng nghiệp để duyệt cho kịp giờ chuyển tiền</td></tr>
+<tr><td>Bằng chứng văn bản</td><td>Chỉ đạo phải có dấu vết</td><td>"Chỉ đạo miệng" thông qua khoản vay, giải ngân trước thẩm định sau</td></tr></table>
+<div class="box warn"><b class="t">Bẫy</b>Cấp trên yêu cầu "giải ngân trước, bổ sung hồ sơ sau" không làm thay đổi quy trình. Cán bộ đề nghị chỉ đạo bằng văn bản, nêu rõ rủi ro, báo cáo lên cấp cao hơn hoặc Bộ phận tuân thủ nếu vẫn bị ép; không tự ý giải ngân.</div>
+
+<h3>2.3. Rủi ro hoạt động</h3>
+<div class="box law"><b class="t">Khoản 16 Điều 3 Thông tư 83/2025</b>Rủi ro hoạt động là rủi ro do các cơ chế, chính sách, quy trình, quy định nội bộ không đầy đủ hoặc có sai sót, do yếu tố con người, do các lỗi, sự cố của hệ thống, do các yếu tố bên ngoài. Rủi ro hoạt động bao gồm cả rủi ro pháp lý và không bao gồm rủi ro danh tiếng, rủi ro chiến lược.</div>
+<table class="small"><tr><th style="width:36%">7 loại sự kiện theo Basel</th><th>Ví dụ tại ngân hàng</th></tr>
+<tr><td>1. Gian lận nội bộ (INTERNAL FRAUD)</td><td>Giao dịch viên cấu kết với người ngoài làm giả ủy quyền để rút tiền tiết kiệm của khách cao tuổi</td></tr>
+<tr><td>2. Gian lận bên ngoài (EXTERNAL FRAUD)</td><td>Kẻ gian giả mạo khách hàng, chiếm đoạt qua ứng dụng; tấn công mạng</td></tr>
+<tr><td>3. Thực hành lao động và an toàn nơi làm việc</td><td>Bồi thường do phân biệt đối xử, quấy rối, tai nạn lao động</td></tr>
+<tr><td>4. Khách hàng, sản phẩm và thực hành kinh doanh</td><td>Bán sản phẩm không phù hợp, vi phạm bảo mật khách hàng, quảng cáo sai</td></tr>
+<tr><td>5. Thiệt hại tài sản vật chất</td><td>Cháy, lũ lụt tại điểm giao dịch</td></tr>
+<tr><td>6. Gián đoạn kinh doanh và lỗi hệ thống</td><td>Hệ thống ngân hàng lõi lỗi, ghi nợ trùng giao dịch</td></tr>
+<tr><td>7. Thực hiện, chuyển giao và quản lý quy trình</td><td>Nhập sai số tiền, sai tài khoản; thiếu hồ sơ</td></tr></table>
+<span class="src">Nguồn: Basel Committee on Banking Supervision, phân loại sự kiện rủi ro hoạt động (Basel II, Phụ lục 9; Basel III bộ chuẩn OPE) · dẫn chiếu theo tên</span>
+<div class="box warn"><b class="t">Bẫy</b><ul><li>Khách hàng không trả được nợ do kinh doanh thua lỗ là rủi ro tín dụng, không phải rủi ro hoạt động. Giá trái phiếu giảm do lãi suất tăng là rủi ro thị trường.</li>
+<li>Gian lận có nhân viên tham gia là gian lận nội bộ, kể cả khi có người ngoài cùng thực hiện.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section id="c3">
+<h2>Chương 3. Phòng, chống rửa tiền</h2>
+<p class="lead">Luật Phòng, chống rửa tiền số 14/2022/QH15 có hiệu lực từ 01/3/2023, được sửa đổi bởi Luật 23/2026/QH16 từ 01/12/2026. Văn bản hướng dẫn: Nghị định 19/2023 (sửa bởi Nghị định 427/2026), Thông tư 27/2025 (sửa đổi từ 01/12/2026).</p>
+<h3>3.1. Khái niệm và ba giai đoạn</h3>
+<div class="box law"><b class="t">Khoản 1, 2 Điều 3</b>Rửa tiền là hành vi của tổ chức, cá nhân nhằm hợp pháp hóa nguồn gốc của tài sản do phạm tội mà có. Tài sản do phạm tội mà có gồm tài sản có được trực tiếp hoặc gián tiếp từ hành vi phạm tội và phần thu nhập, hoa lợi, lợi tức, lợi nhuận sinh ra từ tài sản đó.</div>
+<figure class="fig">
+<svg viewBox="0 0 640 150" width="94%">
+<g font-size="10.5" text-anchor="middle">
+<g fill="#fbe9e7" stroke="#b03a2e"><rect x="10" y="20" width="190" height="96" rx="6"/></g>
+<g fill="#fff6e6" stroke="#c98a1a"><rect x="225" y="20" width="190" height="96" rx="6"/></g>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="440" y="20" width="190" height="96" rx="6"/></g>
+<g stroke="#777" stroke-width="2"><line x1="200" y1="68" x2="225" y2="68"/><line x1="415" y1="68" x2="440" y2="68"/></g>
+<g font-weight="700"><text x="105" y="40" fill="#8e2a1f">1. Sắp đặt (PLACEMENT)</text><text x="320" y="40" fill="#7a4d00">2. Phân tán (LAYERING)</text><text x="535" y="40" fill="#0f3f63">3. Quy tụ (INTEGRATION)</text></g>
+<g font-size="9.5" fill="#333"><text x="105" y="62">Đưa tiền bẩn vào hệ thống:</text><text x="105" y="77">nộp tiền mặt chia nhỏ,</text><text x="105" y="92">mua tài sản bằng tiền mặt</text>
+<text x="320" y="62">Che giấu nguồn gốc:</text><text x="320" y="77">chuyển qua nhiều tài khoản,</text><text x="320" y="92">nhiều nước, công ty vỏ bọc</text>
+<text x="535" y="62">Đưa trở lại như tiền sạch:</text><text x="535" y="77">mua bất động sản, góp vốn,</text><text x="535" y="92">"lợi nhuận" của doanh nghiệp</text></g>
+<text x="320" y="138" fill="#555" font-size="9.5">Ngân hàng dễ phát hiện nhất ở giai đoạn 1, nơi tiền mặt lần đầu tiếp xúc với hệ thống</text>
+</g></svg>
+<figcaption>Hình 3.1. Ba giai đoạn rửa tiền.</figcaption></figure>
+
+<h3>3.2. Đối tượng báo cáo (Điều 4)</h3>
+<ul><li><b>Tổ chức tài chính</b> được cấp phép nhận tiền gửi, cho vay, cho thuê tài chính, dịch vụ thanh toán, trung gian thanh toán, bảo lãnh, ngoại hối, chứng khoán, bảo hiểm nhân thọ, đổi tiền, và <b>dịch vụ tài sản mã hóa</b> (điểm n, bổ sung từ 01/12/2026).</li>
+<li><b>Ngành nghề phi tài chính có liên quan:</b> trò chơi có thưởng, kinh doanh bất động sản (trừ cho thuê, tư vấn), kim khí quý, đá quý, kế toán, công chứng, luật sư, dịch vụ thành lập và quản lý doanh nghiệp.</li></ul>
+
+<h3>3.3. Tiếp cận dựa trên rủi ro</h3>
+<p>Tiếp cận dựa trên rủi ro (RISK-BASED APPROACH) là dùng nguồn lực kiểm soát tương xứng với mức rủi ro, thay vì áp cùng một mức cho mọi khách hàng.</p>
+<ol><li><b>Đánh giá rủi ro của ngân hàng</b> (Điều 15): cập nhật hằng năm, được phê duyệt theo quy định nội bộ, báo cáo NHNN trong 45 ngày.</li>
+<li><b>Phân loại khách hàng</b> thấp, trung bình, cao (Điều 16) dựa trên khách hàng, sản phẩm dịch vụ, vị trí địa lý và yếu tố khác; thực hiện ngay hoặc trong 10 ngày làm việc kể từ khi hoàn thành nhận biết khách hàng.</li>
+<li><b>Áp biện pháp tương ứng:</b></li></ol>
+<table class="small"><tr><th>Mức rủi ro</th><th>Biện pháp</th><th>Cập nhật KYC định kỳ (từ 01/12/2026)</th></tr>
+<tr><td>Thấp</td><td>Được nhận biết ở mức giảm nhẹ sau lần đầu; có thể hoàn tất xác minh sau khi cung cấp dịch vụ, tối đa 15 ngày làm việc</td><td>Tối thiểu 5 năm/lần</td></tr>
+<tr><td>Trung bình</td><td>Nhận biết đầy đủ theo Điều 9</td><td>Tối thiểu 2 năm/lần</td></tr>
+<tr><td>Cao</td><td>Nhận biết tăng cường, giám sát chặt chẽ giao dịch</td><td>Tối thiểu 1 năm/lần</td></tr></table>
+<p class="small">Có rủi ro mới hoặc thông tin thay đổi thì cập nhật ngay. Không được áp mức giảm nhẹ khi có nghi ngờ rửa tiền.</p>
+<span class="src">Nguồn: Luật Phòng, chống rửa tiền, bản hợp nhất 2026, Điều 15, 16; Nghị định 19/2023 hợp nhất, Điều 6 khoản 8; Thông tư sửa đổi Thông tư 27/2025 ngày 30/11/2026, Điều 1 · truy cập 22/12/2026</span>
+
+<h3>3.4. Hành vi bị cấm và quy định nội bộ</h3>
+<h4>3.4.1. Bảy hành vi bị nghiêm cấm (Điều 8)</h4>
+<ol class="small"><li>Tổ chức, tham gia hoặc tạo điều kiện, trợ giúp rửa tiền.</li>
+<li>Thiết lập, duy trì tài khoản vô danh hoặc dùng tên giả.</li>
+<li>Thiết lập, duy trì quan hệ với ngân hàng vỏ bọc (SHELL BANK): ngân hàng không có hiện diện thực tế nơi được cấp phép.</li>
+<li>Cung cấp trái phép dịch vụ nhận tiền mặt, séc, công cụ lưu trữ giá trị để thanh toán cho người thụ hưởng.</li>
+<li>Lợi dụng chức vụ trong phòng, chống rửa tiền để xâm phạm quyền lợi của người khác.</li>
+<li>Cản trở việc cung cấp thông tin phục vụ phòng, chống rửa tiền.</li>
+<li>Đe dọa, trả thù người phát hiện, báo cáo, tố cáo hành vi rửa tiền.</li></ol>
+<h4>3.4.2. Quy định nội bộ (Điều 24)</h4>
+<p>Ngân hàng phải ban hành quy định nội bộ gồm: chính sách chấp nhận khách hàng (kể cả từ chối khi không hoàn thành được KYC), quy trình KYC, quản lý rủi ro, báo cáo, lưu trữ và bảo mật, biện pháp tạm thời, đào tạo, kiểm soát và kiểm toán nội bộ. Đánh giá lại hằng năm; gửi NHNN trong 10 ngày kể từ khi ban hành hoặc sửa đổi.</p>
+<div class="box"><b class="t">Lưu giữ hồ sơ (Điều 38)</b>Hồ sơ nhận biết khách hàng, kết quả phân tích và tài liệu giao dịch: <b>5 năm</b> kể từ ngày kết thúc giao dịch, đóng tài khoản hoặc ngày báo cáo. Báo cáo giao dịch và tài liệu kèm theo: 5 năm kể từ ngày phát sinh giao dịch.</div>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section id="c4">
+<h2>Chương 4. Nhận biết khách hàng</h2>
+<p class="lead">Nhận biết khách hàng (KYC – KNOW YOUR CUSTOMER) gồm thu thập, cập nhật và xác minh thông tin (khoản 1 Điều 9). Mục đích: biết khách hàng là ai, ai thực sự đứng sau, quan hệ để làm gì, và mức rủi ro rửa tiền bao nhiêu.</p>
+<h3>4.1. Khi nào phải nhận biết khách hàng</h3>
+<table class="small"><tr><th style="width:4%">#</th><th>Trường hợp (khoản 2 Điều 9 Luật; Điều 6 Nghị định 19/2023 hợp nhất)</th></tr>
+<tr><td>1</td><td>Khách hàng lần đầu mở tài khoản (thanh toán, ví điện tử, tài khoản khác) hoặc lần đầu thiết lập quan hệ</td></tr>
+<tr><td>2</td><td>Khách hàng không có tài khoản, hoặc có nhưng không giao dịch 6 tháng liên tục, thực hiện nộp, rút, chuyển tiền tổng từ <b>400 triệu đồng/ngày</b> trở lên (trừ tất toán tiết kiệm, trả nợ vay, trả nợ thẻ, nghĩa vụ với Nhà nước, khoản thanh toán định kỳ đã đăng ký)</td></tr>
+<tr><td>3</td><td>Chuyển tiền điện tử thiếu tên, địa chỉ, số tài khoản của người khởi tạo</td></tr>
+<tr><td>4</td><td>Nghi ngờ khách hàng hoặc giao dịch liên quan rửa tiền, kể cả giao dịch chưa hoàn thành (khách bỏ ngang khi bị hỏi mục đích)</td></tr>
+<tr><td>5</td><td>Nghi ngờ tính chính xác, đầy đủ của thông tin đã thu thập; thông tin bổ sung không khớp</td></tr>
+<tr><td>6</td><td>Giao dịch tài sản mã hóa tổng từ 1.000 USD/ngày với khách không có ví hoặc ví ngừng hoạt động 6 tháng (từ 01/12/2026)</td></tr></table>
+
+<h3>4.2. Thông tin cần thu thập và xác minh</h3>
+<ul><li><b>Cá nhân Việt Nam</b> (điểm a khoản 1 Điều 10): họ tên, ngày sinh, quốc tịch, nghề nghiệp, chức vụ, số điện thoại, số định danh cá nhân hoặc hộ chiếu, địa chỉ thường trú và nơi ở hiện tại.</li>
+<li><b>Tổ chức</b> (điểm e): tên, hình thức pháp lý, trụ sở, mã số doanh nghiệp, số định danh của tổ chức (nếu có), lĩnh vực kinh doanh; thông tin về người thành lập, người đại diện theo pháp luật và theo ủy quyền, Giám đốc, Kế toán trưởng.</li>
+<li><b>Chủ sở hữu hưởng lợi</b> (khoản 2) và <b>mục đích, bản chất quan hệ</b> (khoản 3).</li>
+<li><b>Xác minh</b> (Điều 12) bằng căn cước, căn cước điện tử, hộ chiếu còn hiệu lực; giấy chứng nhận đăng ký doanh nghiệp, điều lệ, tài khoản định danh điện tử của tổ chức. Ngân hàng khai thác được thông tin trong cơ sở dữ liệu quốc gia thì không yêu cầu khách cung cấp lại (khoản 5 Điều 10).</li></ul>
+<div class="box warn"><b class="t">Khách không cung cấp đủ thông tin</b>Ngân hàng được từ chối mở tài khoản, từ chối giao dịch hoặc chấm dứt quan hệ (điểm a khoản 8 Điều 6 Nghị định 19/2023 hợp nhất), và phải xem xét báo cáo giao dịch đáng ngờ. "Khách quen nên bỏ qua KYC" không có cơ sở: Điều 9 không có ngoại lệ cho khách quen.</div>
+
+<h3>4.3. Chủ sở hữu hưởng lợi</h3>
+<div class="box law"><b class="t">Khoản 7 Điều 3 Luật PCRT, sửa từ 01/12/2026</b>Chủ sở hữu hưởng lợi là một hoặc nhiều cá nhân trực tiếp hoặc gián tiếp có quyền sở hữu hoặc quyền kiểm soát cuối cùng trên thực tế đối với khách hàng, bao gồm cả thỏa thuận pháp lý hoặc cá nhân mà khách hàng thực hiện giao dịch thay mặt họ.</div>
+<p>Với khách hàng là tổ chức, khoản 2 Điều 7 Nghị định 19/2023 (sửa bởi Nghị định 427/2026) xác định theo ba bước:</p>
+<ol><li><b>Sở hữu:</b> cá nhân sở hữu trực tiếp, gián tiếp hoặc cả hai từ <b>25 %</b> vốn điều lệ hoặc cổ phần có quyền biểu quyết. Phải rà soát từng tầng trong cấu trúc sở hữu. Nhóm cá nhân có quan hệ gia đình hoặc hợp đồng mà tổng sở hữu từ 25 % thì <b>tất cả</b> cá nhân trong nhóm là chủ sở hữu hưởng lợi.</li>
+<li><b>Kiểm soát:</b> nếu không có ai đạt bước 1, hoặc nghi ngờ người đạt bước 1 không phải chủ thực sự, xác định người kiểm soát qua quyền bổ nhiệm đa số HĐQT, Giám đốc; sửa điều lệ; quyết định chính sách tài chính, đầu tư; tổ chức lại, giải thể.</li>
+<li><b>Quản lý cấp cao:</b> nếu vẫn không xác định được, chọn người giữ vị trí quản lý cấp cao có quyền lớn nhất, trừ người đại diện vốn nhà nước.</li></ol>
+<p class="small">Doanh nghiệp niêm yết đã công bố chủ sở hữu hưởng lợi: dùng thông tin đã công bố.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Truy qua nhiều tầng</b>
+<p>Công ty K có cơ cấu: ông A sở hữu trực tiếp 10 %; bà B 30 %; Công ty H sở hữu 40 %; các cổ đông nhỏ 20 %. Công ty H do ông A và ông C (em trai ông A) mỗi người sở hữu 50 %.</p>
+<p>Cách tính sở hữu gián tiếp phổ biến là nhân tỷ lệ qua từng tầng. Nghị định không ghi công thức, nên đây là cách làm thực tiễn <span class="uv">CHƯA XÁC MINH</span> với hướng dẫn của NHNN.</p>
+<div class="eq"><math display="block"><mrow><msub><mi>s</mi><mtext>A</mtext></msub><mo>=</mo><mn>10</mn><mi>%</mi><mo>+</mo><mn>40</mn><mi>%</mi><mo>×</mo><mn>50</mn><mi>%</mi><mo>=</mo><mn>30</mn><mi>%</mi></mrow></math>
+<math display="block"><mrow><msub><mi>s</mi><mtext>C</mtext></msub><mo>=</mo><mn>40</mn><mi>%</mi><mo>×</mo><mn>50</mn><mi>%</mi><mo>=</mo><mn>20</mn><mi>%</mi></mrow></math>
+<math display="block"><mrow><msub><mi>s</mi><mrow><mtext>A</mtext><mo>+</mo><mtext>C</mtext></mrow></msub><mo>=</mo><mn>30</mn><mi>%</mi><mo>+</mo><mn>20</mn><mi>%</mi><mo>=</mo><mn>50</mn><mi>%</mi></mrow></math></div>
+<ul><li>Ông A: 30 % ≥ 25 %, là chủ sở hữu hưởng lợi.</li>
+<li>Bà B: 30 % trực tiếp, là chủ sở hữu hưởng lợi.</li>
+<li>Ông C: riêng 20 % chưa đủ, nhưng cùng ông A tạo nhóm gia đình 50 % ≥ 25 %: cũng là chủ sở hữu hưởng lợi.</li></ul></div>
+<figure class="fig">
+<svg viewBox="0 0 640 194" width="88%">
+<g font-size="10.5" text-anchor="middle">
+<g stroke="#777"><line x1="390" y1="38" x2="390" y2="62"/><line x1="140" y1="79" x2="330" y2="79"/><line x1="80" y1="96" x2="260" y2="150"/><line x1="390" y1="96" x2="340" y2="150"/><line x1="550" y1="96" x2="390" y2="150"/></g>
+<rect x="230" y="150" width="180" height="36" rx="6" fill="#0f3f63"/><text x="320" y="173" fill="#fff" font-weight="700">Công ty K</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="330" y="4" width="120" height="34" rx="6"/><rect x="20" y="62" width="120" height="34" rx="6"/><rect x="330" y="62" width="120" height="34" rx="6"/><rect x="490" y="62" width="120" height="34" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="390" y="26">Ông C</text><text x="80" y="84">Ông A</text><text x="390" y="84">Công ty H</text><text x="550" y="84">Bà B</text></g>
+<g fill="#7a4d00" font-size="9.5"><text x="412" y="54">50 %</text><text x="235" y="72">50 %</text><text x="160" y="132">10 %</text><text x="378" y="132">40 %</text><text x="490" y="132">30 %</text></g>
+</g></svg>
+<figcaption>Hình 4.1. Cấu trúc sở hữu của Công ty K trong ví dụ 4.1. Ông A và ông C có quan hệ gia đình.</figcaption></figure>
+<div class="box warn"><b class="t">Bẫy</b><ul><li>Người đứng tên hộ không phải chủ sở hữu hưởng lợi; người thực sự kiểm soát mới là. Công ty U do Công ty V nước ngoài sở hữu 100 %, V do ông W sở hữu qua người đứng tên hộ: chủ sở hữu hưởng lợi là ông W.</li>
+<li>Từ 01/7/2025 doanh nghiệp cũng phải tự thu thập, lưu giữ thông tin chủ sở hữu hưởng lợi theo Luật Doanh nghiệp sửa đổi (xem handbook "Pháp luật ngân hàng và doanh nghiệp", mục 9.4). Ngân hàng vẫn phải tự xác minh.</li></ul></div>
+
+<h3>4.4. Biện pháp tăng cường</h3>
+<table class="small"><tr><th style="width:26%">Trường hợp</th><th>Yêu cầu</th></tr>
+<tr><td>Cá nhân nước ngoài có ảnh hưởng chính trị (PEP) (Điều 17)</td><td>Có hệ thống xác định PEP; <b>quản lý cấp cao chấp thuận</b> trước khi thiết lập quan hệ; xác minh nguồn gốc tài sản; giám sát suốt quan hệ. Áp dụng cả cho cha, mẹ, vợ, chồng, con, anh chị em ruột, người đồng sở hữu pháp nhân với PEP</td></tr>
+<tr><td>Ngân hàng đại lý (Điều 18)</td><td>Tìm hiểu bản chất kinh doanh, uy tín, việc bị điều tra; đánh giá biện pháp PCRT của đối tác; Tổng giám đốc hoặc người được ủy quyền chấp thuận; không cho ngân hàng vỏ bọc dùng tài khoản</td></tr>
+<tr><td>Sản phẩm, công nghệ mới (Điều 19)</td><td>Đánh giá rủi ro trước khi triển khai</td></tr>
+<tr><td>Giao dịch đặc biệt (Điều 20)</td><td>Giao dịch giá trị lớn bất thường hoặc phức tạp; giao dịch với quốc gia trong danh sách FATF hoặc Danh sách cảnh báo: giám sát tăng cường, có thể từ chối</td></tr></table>
+<p class="small">"Giá trị lớn bất thường" là không tương xứng với thu nhập hoặc mức giao dịch thường xuyên của khách. "Phức tạp" là không phù hợp quy mô, loại hình, lĩnh vực của khách (Điều 8 Nghị định 19/2023).</p>
+
+<h3>4.5. Định danh điện tử và xác thực sinh trắc học</h3>
+<ul><li>Công dân xuất trình tài khoản định danh điện tử mức độ 2 trên ứng dụng VNeID có giá trị tương đương xuất trình thẻ căn cước (Luật Căn cước 2023; Nghị định 69/2024/NĐ-CP).</li>
+<li>Thông tư 50/2024/TT-NHNN (hiệu lực 01/01/2025, kế thừa Quyết định 2345/QĐ-NHNN) yêu cầu cá nhân chuyển tiền trực tuyến <b>trên 10 triệu đồng/lần</b>, hoặc giao dịch làm tổng giá trị chuyển trong ngày <b>vượt 20 triệu đồng</b>, phải xác thực bằng sinh trắc học khớp với dữ liệu trong chip căn cước hoặc cơ sở dữ liệu dân cư.</li>
+<li>Thông tư 77/2025/TT-NHNN (hiệu lực chung 01/3/2026, một số điều theo lộ trình) mở rộng yêu cầu cho hộ kinh doanh, doanh nghiệp siêu nhỏ và tổ chức mới thành lập.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.2</b><p>Trong một ngày, khách hàng cá nhân chuyển tiền trực tuyến ba lần: 8, 9 và 5 triệu đồng.</p>
+<div class="eq"><math display="block"><mrow><mtext>Sau lần 2</mtext><mo>:</mo><mn>8</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>17</mn><mo>≤</mo><mn>20</mn></mrow></math>
+<math display="block"><mrow><mtext>Sau lần 3</mtext><mo>:</mo><mn>17</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>22</mn><mo>&gt;</mo><mn>20</mn></mrow></math></div>
+<p>Không lần nào trên 10 triệu đồng, nhưng lần thứ ba làm tổng trong ngày vượt 20 triệu đồng: lần thứ ba phải xác thực sinh trắc học.</p></div>
+<span class="src">Nguồn: Luật PCRT hợp nhất 2026, Điều 9, 10, 12, 17–20; Nghị định 19/2023 hợp nhất, Điều 6–8 · truy cập 22/12/2026. Thông tư 50/2024, 77/2025 và Luật Căn cước: qua Techcombank, "Xác thực sinh trắc học khi chuyển tiền", và VietnamPlus, "Từ 1/7, nhiều giao dịch doanh nghiệp phải xác thực khuôn mặt" · truy cập 22/12/2026</span>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section id="c5">
+<h2>Chương 5. Báo cáo và biện pháp tạm thời</h2>
+<h3>5.1. Ba loại báo cáo</h3>
+<table class="small"><tr><th style="width:22%">Loại</th><th>Khi nào</th><th style="width:30%">Thời hạn (Điều 37)</th></tr>
+<tr><td>Giao dịch có giá trị lớn (LARGE-VALUE TRANSACTION)</td><td>Giao dịch <b>tiền mặt</b> VND hoặc ngoại tệ, một hoặc nhiều lần trong một ngày, tổng từ <b>400 triệu đồng</b> (Quyết định 11/2023/QĐ-TTg, thay mức 300 triệu đồng từ 01/12/2023)</td><td>1 ngày làm việc nếu báo cáo điện tử; 2 ngày làm việc nếu bằng giấy</td></tr>
+<tr><td>Chuyển tiền điện tử</td><td>Vượt mức Thống đốc quy định: trong nước từ 500 triệu đồng, quốc tế từ 1.000 USD (Thông tư 27/2025, qua bản tóm tắt)</td><td>Như trên</td></tr>
+<tr><td>Giao dịch đáng ngờ (STR – SUSPICIOUS TRANSACTION REPORT)</td><td>Có cơ sở hợp lý để nghi ngờ tài sản do phạm tội mà có. <b>Không phụ thuộc số tiền</b>, kể cả giao dịch chưa hoàn thành</td><td>3 ngày làm việc kể từ ngày phát sinh, hoặc 1 ngày làm việc kể từ ngày phát hiện. Có dấu hiệu tội phạm: 24 giờ, báo cả cơ quan có thẩm quyền</td></tr></table>
+<figure class="fig">
+<svg viewBox="0 0 640 120" width="94%">
+<g font-size="10" text-anchor="middle">
+<line x1="40" y1="60" x2="610" y2="60" stroke="#555" stroke-width="1.5"/>
+<g fill="#0f3f63"><circle cx="60" cy="60" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="340" cy="60" r="5"/><circle cx="480" cy="60" r="5"/><circle cx="600" cy="60" r="5"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="60" y="44">Ngày T</text><text x="200" y="44">+24 giờ</text><text x="340" y="44">T + 1 ngày LV</text><text x="480" y="44">T + 2 ngày LV</text><text x="600" y="44">T + 3 ngày LV</text></g>
+<g fill="#3e5a55"><text x="60" y="82">phát sinh</text><text x="200" y="82">STR có dấu hiệu</text><text x="200" y="95">tội phạm</text><text x="340" y="82">Giao dịch lớn,</text><text x="340" y="95">chuyển tiền (điện tử)</text><text x="480" y="82">Giao dịch lớn</text><text x="480" y="95">(văn bản giấy)</text><text x="600" y="82">STR (từ ngày</text><text x="600" y="95">phát sinh)</text></g>
+</g></svg>
+<figcaption>Hình 5.1. Mốc thời hạn báo cáo. STR phát hiện muộn: 1 ngày làm việc kể từ ngày phát hiện.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 5.1. Cộng dồn trong ngày</b><p>Buổi sáng khách hàng nộp 250 triệu đồng tiền mặt vào tài khoản, buổi chiều nộp tiếp 160 triệu đồng.</p>
+<div class="eq"><math display="block"><mrow><mn>250</mn><mo>+</mo><mn>160</mn><mo>=</mo><mn>410</mn><mo>≥</mo><mn>400</mn></mrow></math></div>
+<p>Phải báo cáo giao dịch giá trị lớn. Báo cáo này là thủ tục, không có nghĩa khách hàng bị nghi ngờ và không làm giao dịch bị từ chối.</p></div>
+
+<h3>5.2. Dấu hiệu đáng ngờ</h3>
+<p><b>Dấu hiệu cơ bản</b> (Điều 27): khách từ chối hoặc cung cấp thông tin sai, không nhất quán; thuyết phục ngân hàng không báo cáo; không xác định được danh tính; số điện thoại không liên lạc được; giao dịch theo lệnh của người trong Danh sách cảnh báo; số tiền không phù hợp thu nhập, hoạt động kinh doanh; yêu cầu giao dịch sai trình tự.</p>
+<p><b>Dấu hiệu trong ngân hàng</b> (Điều 28, chọn lọc):</p>
+<ul class="small"><li>Doanh số thay đổi đột biến; tiền vào ra nhanh; doanh số lớn nhưng số dư gần bằng không.</li>
+<li>Nhiều khoản nhỏ từ nhiều tài khoản về một tài khoản; nhiều giao dịch, <b>mỗi giao dịch gần mức phải báo cáo</b> (chia nhỏ – STRUCTURING).</li>
+<li>Thường xuyên đổi tiền mệnh giá nhỏ sang mệnh giá lớn.</li>
+<li>Mở nhiều tài khoản ở khu vực khác nơi cư trú, kinh doanh.</li>
+<li>Dùng tài khoản cá nhân cho giao dịch của tổ chức hoặc thay cho người khác.</li>
+<li>Đăng nhập liên tục đổi thiết bị hoặc địa chỉ IP ở nước ngoài.</li>
+<li>Nguồn gốc tài sản bảo đảm, nguồn vốn đầu tư không rõ ràng.</li></ul>
+<p class="small">Từ 01/12/2026 có thêm Điều 33a cho tài sản mã hóa: chia nhỏ dưới ngưỡng, nạp rút liên tiếp ngay sau khi mở tài khoản, chuyển tới nhà cung cấp ở quốc gia rủi ro cao, đổi qua nhiều loại tài sản mã hóa chấp nhận lỗ.</p>
+<div class="ex"><b class="t">Ví dụ 5.2. Chia nhỏ giao dịch</b><p>Trong năm ngày liên tiếp, khách hàng Y và hai người thân lần lượt nộp tiền mặt vào cùng một tài khoản, mỗi người mỗi ngày khoảng 130 triệu đồng. Y từng hỏi "nộp bao nhiêu thì không phải khai".</p>
+<div class="eq"><math display="block"><mrow><mn>3</mn><mo>×</mo><mn>130</mn><mo>=</mo><mn>390</mn><mo>&lt;</mo><mn>400</mn></mrow></math>
+<math display="block"><mrow><mn>390</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>1.950</mn><mtext> triệu đồng trong 5 ngày</mtext></mrow></math></div>
+<p>Từng ngày chưa tới ngưỡng giao dịch lớn, nhưng mẫu hình khớp điểm 2 Điều 28 và câu hỏi của Y khớp điểm 2 Điều 27. Xử lý: báo cáo giao dịch đáng ngờ trong 1 ngày làm việc kể từ khi phát hiện; không cảnh báo Y.</p></div>
+
+<h3>5.3. Chuyển tiền điện tử</h3>
+<p>Lệnh chuyển tiền phải mang thông tin người khởi tạo và người thụ hưởng (Khuyến nghị 16 của FATF). Ngân hàng phải có chính sách để thực hiện, từ chối, tạm dừng, kiểm soát sau hoặc báo cáo đáng ngờ đối với lệnh thiếu thông tin (khoản 2 Điều 34). Lệnh quốc tế đến thiếu tên và số tài khoản người khởi tạo: yêu cầu ngân hàng chuyển bổ sung theo quy trình dựa trên rủi ro; nếu có dấu hiệu đáng ngờ thì tạm dừng và báo cáo.</p>
+
+<h3>5.4. Danh sách và biện pháp tạm thời</h3>
+<table class="small"><tr><th style="width:24%">Danh sách</th><th>Do ai lập</th><th>Hệ quả</th></tr>
+<tr><td>Danh sách đen</td><td>Bộ Công an (khủng bố, tài trợ khủng bố); Bộ Quốc phòng (phổ biến vũ khí hủy diệt hàng loạt)</td><td>Trì hoãn giao dịch ngay</td></tr>
+<tr><td>Danh sách cảnh báo</td><td>NHNN: tổ chức, cá nhân rủi ro cao về rửa tiền</td><td>Dấu hiệu đáng ngờ; giám sát tăng cường</td></tr>
+<tr><td>Danh sách quốc gia của FATF</td><td>Lực lượng đặc nhiệm tài chính</td><td>Giám sát giao dịch đặc biệt</td></tr></table>
+<p><b>Trì hoãn giao dịch</b> (Điều 44): áp dụng ngay khi nghi ngờ hoặc phát hiện bên liên quan thuộc Danh sách đen, khi có lý do tin giao dịch liên quan tội phạm, hoặc khi cơ quan có thẩm quyền yêu cầu. Báo cáo ngay cho cơ quan có thẩm quyền và NHNN. Thời hạn tối đa <b>3 ngày làm việc</b>. Ngân hàng không chịu trách nhiệm pháp lý về hậu quả nếu làm đúng quy định.</p>
+<p class="small">Căn cứ trùng khớp (Điều 12 Nghị định 19/2023): trùng toàn bộ thông tin, hoặc trùng một nhóm như họ tên và ngày sinh, họ tên và số định danh, kèm thông tin cho thấy có liên quan. <b>Phong tỏa, niêm phong, tạm giữ</b> tài sản (Điều 45) chỉ thực hiện theo quyết định của cơ quan có thẩm quyền.</p>
+
+<h3>5.5. Không tiết lộ việc báo cáo</h3>
+<div class="box law"><b class="t">Khoản 2 Điều 40</b>Đối tượng báo cáo, người quản lý, người lao động không được tiết lộ thông tin về việc đã báo cáo giao dịch đáng ngờ hoặc các thông tin liên quan đến giao dịch đáng ngờ đã báo cáo cho Ngân hàng Nhà nước.</div>
+<p>Khách hàng hỏi "ngân hàng có báo cáo gì về tôi không": không xác nhận, không phủ nhận, phục vụ bình thường theo quy trình, báo cáo bổ sung nội bộ về câu hỏi này. Gợi ý cho khách cách tránh bị báo cáo cũng là tiết lộ (TIPPING-OFF).</p>
+<p>Người phát hiện, báo cáo được bảo vệ: đe dọa, trả thù họ là hành vi bị cấm (khoản 7 Điều 8).</p>
+<span class="src">Nguồn: Luật PCRT hợp nhất 2026, Điều 3, 8, 26–28, 33a, 34, 37, 40, 44, 45; Nghị định 19/2023 hợp nhất, Điều 12 · truy cập 22/12/2026. Quyết định 11/2023/QĐ-TTg: LuatVietnam. Ngưỡng chuyển tiền điện tử: VietnamFinance, "Từ 1/11, chuyển tiền điện tử từ 500 triệu phải cung cấp dữ liệu giao dịch" · truy cập 22/12/2026</span>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section id="c6">
+<h2>Chương 6. Bảo mật thông tin và dữ liệu cá nhân</h2>
+<h3>6.1. Bí mật thông tin khách hàng</h3>
+<div class="box law"><b class="t">Khoản 3 Điều 13 Luật Các tổ chức tín dụng 2024</b>Tổ chức tín dụng không được cung cấp thông tin khách hàng cho tổ chức, cá nhân khác, trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định của luật, hoặc được sự chấp thuận của khách hàng.</div>
+<table class="small sit"><tr><th>Người hỏi</th><th>Cách xử lý đúng</th></tr>
+<tr><td>Người gọi xưng là con của khách hàng cao tuổi, đọc đúng ngày sinh, hỏi số dư "để lo viện phí"</td><td>Không cung cấp. Biết ngày sinh không chứng minh được quyền. Hướng dẫn chủ tài khoản liên hệ trực tiếp hoặc làm ủy quyền</td></tr>
+<tr><td>Người gọi xưng điều tra viên, đòi gửi ngay sao kê 12 tháng qua ứng dụng nhắn tin vì "vụ án gấp"</td><td>Đề nghị văn bản yêu cầu đúng thẩm quyền, gửi qua đầu mối pháp chế theo quy trình; không gửi qua kênh cá nhân</td></tr>
+<tr><td>Người xưng luật sư của khách hàng</td><td>Cần văn bản ủy quyền hợp lệ của khách hàng; luật sư không phải cơ quan nhà nước</td></tr>
+<tr><td>Bạn thân làm ở ngân hàng đối thủ hỏi lãi suất ưu đãi của một khách lớn</td><td>Từ chối; đây vừa là bí mật khách hàng vừa là bí mật kinh doanh</td></tr>
+<tr><td>Đồng nghiệp ở phòng khác không phụ trách khách hàng</td><td>Chỉ cung cấp khi có nhu cầu công việc (NEED-TO-KNOW)</td></tr></table>
+<p>Nghĩa vụ bảo mật còn tiếp tục sau khi khách hàng đóng tài khoản và sau khi cán bộ nghỉ việc.</p>
+
+<h3>6.2. Luật Bảo vệ dữ liệu cá nhân 2025</h3>
+<p>Luật số 91/2025/QH15 có hiệu lực từ 01/01/2026, đưa các quy định của Nghị định 13/2023 lên thành luật; Nghị định 356/2025/NĐ-CP hướng dẫn, và quy định tổ chức hoạt động tài chính, ngân hàng, thông tin tín dụng phải áp dụng tiêu chuẩn, quy chuẩn kỹ thuật về bảo vệ dữ liệu cá nhân. Chế tài hành chính được quy định riêng tại nghị định xử phạt.</p>
+<ul><li>Xử lý dữ liệu cá nhân phải có căn cứ, phổ biến nhất là sự đồng ý của chủ thể dữ liệu; đúng mục đích đã thông báo; không thu thập quá mức cần thiết.</li>
+<li>Thông tin tài khoản, giao dịch, tín dụng thuộc nhóm dữ liệu mà ngân hàng phải bảo vệ ở mức cao.</li>
+<li>Mua, bán dữ liệu cá nhân bị cấm.</li>
+<li>Khi xảy ra vi phạm dữ liệu, tổ chức phải thông báo theo thời hạn của luật.</li></ul>
+<span class="src">Nguồn: PwC Việt Nam, "Quy định mới về bảo vệ dữ liệu cá nhân", 28/01/2026; EY Việt Nam, bản tin Nghị định 356/2025 · truy cập 22/12/2026. Chưa đọc toàn văn Luật 91/2025; mức phạt cụ thể <span class="uv">CHƯA XÁC MINH</span>.</span>
+
+<h3>6.3. Tình huống dữ liệu hằng ngày</h3>
+<table class="small sit"><tr><th>Tình huống</th><th>Đánh giá và xử lý</th></tr>
+<tr><td>Gửi file danh sách khách hàng (họ tên, số định danh, số dư) từ email công việc về email cá nhân để làm thêm ở nhà</td><td>Vi phạm: dữ liệu rời khỏi hệ thống được kiểm soát, dù không có ý đồ xấu. Thu hồi, báo cáo bộ phận an ninh thông tin</td></tr>
+<tr><td>Tài liệu khách hàng bỏ quên ở máy in chung</td><td>Thu lại, trả đúng người phụ trách; nếu không rõ thì nộp bộ phận quản lý và báo cáo sự cố</td></tr>
+<tr><td>Bàn về hồ sơ khách hàng trong thang máy, quán cà phê</td><td>Dừng lại; không thảo luận thông tin khách hàng ở nơi công cộng</td></tr>
+<tr><td>Dán tờ trình tín dụng vào công cụ trí tuệ nhân tạo (AI) công cộng để tóm tắt</td><td>Không được. Chỉ dùng công cụ được ngân hàng phê duyệt, và ẩn danh dữ liệu trước khi đưa vào trợ lý AI nội bộ nếu quy định yêu cầu</td></tr>
+<tr><td>Bật công cụ AI ghi âm cuộc họp với khách hàng</td><td>Phải được khách hàng đồng ý và công cụ được phê duyệt</td></tr>
+<tr><td>Trả lời nhầm "trả lời tất cả" kèm nhận xét nội bộ về khách hàng</td><td>Báo ngay cấp trên và bộ phận tuân thủ, đề nghị thu hồi; không tự liên hệ xin lỗi khách theo cách tiết lộ thêm</td></tr></table>
+
+<h3>6.4. Thông tin nội bộ chưa công bố</h3>
+<ul><li><b>Thông tin trọng yếu chưa công bố (MATERIAL NON-PUBLIC INFORMATION):</b> thương vụ đang đàm phán, kết quả kinh doanh chưa công bố. Không giao dịch, không tiết lộ, kể cả đăng ảnh "ăn mừng" lên LinkedIn hay mạng xã hội.</li>
+<li><b>Lý thuyết khảm (MOSAIC THEORY):</b> được kết luận từ việc ghép nhiều thông tin công khai hoặc không trọng yếu. Kết luận đó không vi phạm, dù nó trùng với thông tin nội bộ.</li>
+<li>Tình cờ nghe tin thâu tóm từ giám đốc tài chính của khách hàng tại tiệc: không giao dịch, báo bộ phận tuân thủ để đưa cổ phiếu vào danh sách hạn chế.</li></ul>
+</section>
+
+<!-- ================= CHƯƠNG 7 ================= -->
+<section id="c7">
+<h2>Chương 7. Xung đột lợi ích, quà tặng và ứng xử</h2>
+<p class="lead">Quy định nội bộ cụ thể của BIDV về quà tặng và xung đột lợi ích không công khai. Chương này đi theo luật, Thông tư 83/2025, bộ chuẩn mực của Hiệp hội Ngân hàng và thông lệ chung của ngành.</p>
+<h3>7.1. Xung đột lợi ích</h3>
+<p>Thông tư 83/2025 định nghĩa xung đột lợi ích là tình huống một cá nhân, bộ phận ra quyết định theo thẩm quyền tạo ra lợi ích không phù hợp hoặc trái với lợi ích của ngân hàng (khoản 5 Điều 3). Ba bước xử lý chung: <b>khai báo</b> với cấp quản lý, <b>rút khỏi</b> việc thẩm định, thảo luận, biểu quyết, và <b>ghi nhận</b> bằng văn bản.</p>
+<table class="small sit"><tr><th>Tình huống</th><th>Xử lý</th></tr>
+<tr><td>Chuyên viên quan hệ khách hàng được giao hồ sơ vay của công ty do anh rể làm giám đốc, sở hữu phần lớn vốn</td><td>Khai báo quan hệ và đề nghị chuyển hồ sơ cho người khác</td></tr>
+<tr><td>Thành viên hội đồng tín dụng nắm nhiều cổ phiếu của Công ty T đang xin cơ cấu nợ</td><td>Công khai lợi ích, không tham gia thảo luận và biểu quyết</td></tr>
+<tr><td>Chuyên viên thẩm định muốn vay mua nhà tại chính chi nhánh</td><td>Được vay nhưng hồ sơ do người khác thẩm định; có tài sản bảo đảm, không ưu đãi (Điều 135 Luật TCTD: người thẩm định, xét duyệt thuộc diện hạn chế cấp tín dụng)</td></tr>
+<tr><td>Làm cố vấn có thù lao cho một công ty khởi nghiệp</td><td>Xin chấp thuận bằng văn bản trước; từ chối nếu công ty là khách hàng hoặc đối thủ</td></tr></table>
+
+<h3>7.2. Quà tặng và chiêu đãi</h3>
+<p>Phép thử: món quà có thể làm người khác nghĩ rằng quyết định của mình bị ảnh hưởng không? Nếu có, từ chối.</p>
+<table class="small"><tr><th style="width:36%">Thường chấp nhận được, kèm kê khai</th><th>Phải từ chối và báo cáo</th></tr>
+<tr><td>Hộp bánh, giỏ quà giá trị nhỏ dịp Tết, Trung thu, dưới ngưỡng của quy định nội bộ</td><td>Đồng hồ đắt tiền "cảm ơn" sau khi khoản vay được duyệt</td></tr>
+<tr><td>Bữa ăn công việc thông thường, cả hai bên cùng tham dự</td><td>Tiền mặt, thẻ quà tặng, phiếu mua hàng ở bất kỳ mức nào</td></tr>
+<tr><td>Tham quan nhà máy của khách hàng để thẩm định, ngân hàng tự trả chi phí đi lại</td><td>Chuyến tham quan kèm nghỉ dưỡng, vé máy bay do khách hàng trả; quà khi hồ sơ đang chờ quyết định</td></tr></table>
+<p class="small">Phân biệt quà của <b>khách hàng hiện tại</b> (cảm ơn dịch vụ đã nhận) với quà của <b>bên đang tìm kiếm kinh doanh</b> (mong được ưu tiên): loại sau rủi ro cao hơn. Khi từ chối, nói khéo và dẫn quy định của ngân hàng, không để khách mất thể diện.</p>
+
+<h3>7.3. Đối xử công bằng với khách hàng</h3>
+<ul><li><b>Sản phẩm phù hợp:</b> khách cao tuổi, khẩu vị rủi ro thấp muốn mua sản phẩm rủi ro cao: giải thích rủi ro, ghi nhận bằng văn bản ý kiến của khách; không bán chỉ vì khách đồng ý. Khách thận trọng khăng khăng mua cổ phiếu đầu cơ: tư vấn rõ, ghi nhận, áp dụng quy trình đối với giao dịch không phù hợp hồ sơ.</li>
+<li><b>Quảng cáo trung thực:</b> tờ rơi ghi sản phẩm đầu tư "không rủi ro" là sai; số liệu tiếp thị không được loại các tài khoản kém hiệu quả để làm đẹp kết quả.</li>
+<li><b>Hỗ trợ khách hàng khuyết tật:</b> khách khiếm thị mở tài khoản: đọc to nội dung, có người làm chứng theo quy trình, không từ chối phục vụ.</li>
+<li><b>Lạm dụng tài chính khách cao tuổi:</b> người thân liên tục rút tiền lớn bất thường thay mặt khách: báo cáo theo quy trình nội bộ, xem xét báo cáo đáng ngờ.</li>
+<li><b>Hạng dịch vụ:</b> khách VIP được ưu tiên về tiện ích, không được ưu tiên vượt quy định hay bỏ qua kiểm soát.</li></ul>
+
+<h3>7.4. Áp lực từ cấp trên và tố giác</h3>
+<figure class="fig">
+<svg viewBox="0 0 640 130" width="94%">
+<g font-size="10" text-anchor="middle">
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="5" y="30" width="148" height="62" rx="6"/><rect x="163" y="30" width="148" height="62" rx="6"/><rect x="321" y="30" width="148" height="62" rx="6"/></g>
+<g fill="#fff6e6" stroke="#c98a1a"><rect x="479" y="30" width="156" height="62" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="79" y="52">1. Nêu ý kiến</text><text x="237" y="52">2. Đề nghị văn bản</text><text x="395" y="52">3. Báo cấp cao hơn</text><text x="557" y="52" fill="#7a4d00">4. Kênh tố giác</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="79" y="70">với chính cấp trên,</text><text x="79" y="83">dẫn quy định cụ thể</text><text x="237" y="70">chỉ đạo bằng văn bản,</text><text x="237" y="83">lưu email, biên bản</text><text x="395" y="70">hoặc Bộ phận tuân thủ,</text><text x="395" y="83">Kiểm toán nội bộ</text><text x="557" y="70">khi các bước trước không</text><text x="557" y="83">hiệu quả hoặc bị trả đũa</text></g>
+<text x="320" y="118" fill="#555" font-size="9.5">Không tự thực hiện chỉ đạo trái quy định trong lúc chờ; không công khai ra ngoài trước khi dùng hết kênh nội bộ</text>
+</g></svg>
+<figcaption>Hình 7.1. Thang leo thang khi nhận chỉ đạo trái quy định.</figcaption></figure>
+<table class="small sit"><tr><th>Chỉ đạo</th><th>Đánh giá</th></tr>
+<tr><td>"Sửa số liệu tài chính trong tờ trình cho đẹp"</td><td>Làm sai lệch hồ sơ: từ chối, đi theo thang leo thang</td></tr>
+<tr><td>"Xóa email trước đợt kiểm toán"</td><td>Hủy bằng chứng: từ chối, báo Bộ phận tuân thủ</td></tr>
+<tr><td>"Dùng lại số liệu định giá cũ cho kịp hạn"</td><td>Định giá phải phản ánh thời điểm hiện tại; nêu rủi ro, đề nghị gia hạn</td></tr>
+<tr><td>"Bỏ qua kiểm tra tài sản bảo đảm vì khách quen của Giám đốc"</td><td>Vi phạm quy trình: từ chối, yêu cầu văn bản</td></tr>
+<tr><td>Kênh tố giác không phản hồi, sau đó bị điều chuyển vị trí</td><td>Ghi nhận bằng chứng, báo cáo cấp cao hơn hoặc Ban kiểm soát; trả đũa người báo cáo là vi phạm</td></tr></table>
+
+<h3>7.5. Ứng xử với đồng nghiệp</h3>
+<ul class="small"><li><b>Biết đồng nghiệp vi phạm</b> (khai khống chi phí, giao dịch trước khuyến nghị): có nghĩa vụ báo cáo theo kênh nội bộ; im lặng là đồng lõa theo chuẩn mực liêm chính.</li>
+<li><b>Quấy rối, chế giễu, phân biệt đối xử:</b> hỗ trợ người bị hại, báo cáo nhân sự; không coi là "chuyện riêng".</li>
+<li><b>Hòa nhập:</b> bật phụ đề, gửi tài liệu trước cho đồng nghiệp khiếm thính; nói chậm, viết tóm tắt cho đồng nghiệp nước ngoài.</li>
+<li><b>Nhận trách nhiệm:</b> làm trễ việc của người khác hoặc dự án thất bại: nói rõ phần lỗi của mình, đưa phương án khắc phục; không đổ lỗi trong họp.</li>
+<li><b>Cam kết thời hạn:</b> thấy thời hạn không thực tế thì báo sớm cho quản lý kèm phương án; trễ hẹn với khách thì báo trước, không im lặng.</li>
+<li><b>Bàn giao:</b> trước kỳ nghỉ bàn giao khách hàng bằng văn bản, nêu việc đang dở và hạn chót.</li></ul>
+
+<h3>7.6. Đạo đức trong nghiên cứu và đầu tư</h3>
+<p>Phần này phục vụ các câu tình huống dùng chung với chương trình chứng khoán. Khung tham chiếu là Bộ quy tắc đạo đức và chuẩn mực hành nghề của CFA Institute (dẫn theo tên).</p>
+<table class="small"><tr><th style="width:28%">Nguyên tắc</th><th>Áp dụng</th></tr>
+<tr><td>Ưu tiên giao dịch</td><td>Thứ tự: khách hàng, rồi ngân hàng hay công ty, rồi cá nhân. Không giao dịch cá nhân trước lệnh của khách hay trước khi khuyến nghị được công bố (FRONT-RUNNING)</td></tr>
+<tr><td>Độc lập, khách quan</td><td>Không hoãn hạ khuyến nghị theo đề nghị của khối ngân hàng đầu tư; quản lý không được sửa khuyến nghị vì quan hệ khách hàng. Nắm giữ cổ phiếu của công ty mình viết báo cáo: công bố hoặc không nhận phân tích</td></tr>
+<tr><td>Đối xử công bằng</td><td>Không báo trước thay đổi khuyến nghị cho khách lớn; phân bổ cổ phiếu IPO bị đăng ký vượt theo tỷ lệ cho mọi khách đủ điều kiện, không ưu tiên tài khoản tự doanh hay người thân</td></tr>
+<tr><td>Công bố có chọn lọc</td><td>Doanh nghiệp chỉ cho một nhóm nhà phân tích biết thông tin trọng yếu: đó là thông tin nội bộ, không dùng</td></tr>
+<tr><td>Trình bày kết quả</td><td>Không gọi kết quả kiểm định quá khứ (BACKTEST) là thành tích thực; không định giá trái phiếu kém thanh khoản cao bất thường cuối quý</td></tr>
+<tr><td>Ghi nguồn</td><td>Không sao chép biểu đồ, nội dung của báo cáo trả phí hay của tư vấn mà không trích nguồn và không được phép</td></tr>
+<tr><td>Gắn nhãn "xanh"</td><td>Chỉ gọi quỹ, trái phiếu là xanh hay bền vững khi có tiêu chí và bằng chứng; con số phát thải tài trợ phải có phương pháp, tránh tẩy xanh (GREENWASHING)</td></tr>
+<tr><td>Kênh liên lạc</td><td>Lệnh của khách gửi qua tin nhắn cá nhân: hướng khách sang kênh chính thức được ghi âm, lưu trữ; không tự thực hiện theo tin nhắn</td></tr></table>
+<span class="src">Nguồn: Thông tư 83/2025/TT-NHNN, Điều 3, 5; Luật Các tổ chức tín dụng 2024, Điều 13, 15, 135; Bộ chuẩn mực của Hiệp hội Ngân hàng 2019 · truy cập 22/12/2026. CFA Institute Code of Ethics and Standards of Professional Conduct: dẫn theo tên.</span>
+</section>
+
+<!-- ================= MASTER CASE ================= -->
+<section id="cc">
+<h2>Master Case. Minh Phát dưới góc độ tuân thủ</h2>
+<p class="lead">Nối tiếp bốn handbook trước. Công ty CP Bao bì Minh Phát là khách hàng doanh nghiệp của BIDV. Cơ cấu cổ đông, quan hệ gia đình, số tiền, ngày tháng và mọi tình tiết dưới đây là <b>giả định case</b>. Tiền: triệu đồng, trừ khi ghi khác.</p>
+<h3>C.1. Hồ sơ</h3>
+<ul><li>Cổ đông (như handbook "Pháp luật ngân hàng và doanh nghiệp"): ông P (chủ doanh nghiệp, Chủ tịch HĐQT) 55 %, vợ ông P 10 %, ba cổ đông khác 35 %. Tổng giám đốc, người đại diện theo pháp luật: bà Q.</li>
+<li>Trong 35 % còn lại: Công ty TNHH Đầu tư Phát Đạt nắm 20 %; hai cá nhân không liên quan mỗi người 7,5 %. Phát Đạt do con trai ông P sở hữu 60 %, ông P 40 %.</li>
+<li>Em trai của vợ ông P là Phó Tổng giám đốc BIDV, nên Minh Phát thuộc diện hạn chế cấp tín dụng (điểm d khoản 1 Điều 135 Luật TCTD), như đã kết luận ở handbook trước.</li></ul>
+
+<h3>C.2. Tám tình huống</h3>
+<h4>Tình huống 1. Xác định chủ sở hữu hưởng lợi khi cập nhật KYC</h4>
+<figure class="fig">
+<svg viewBox="0 0 640 196" width="90%">
+<g font-size="10.5" text-anchor="middle">
+<g stroke="#777" fill="none"><line x1="390" y1="38" x2="390" y2="62"/><path d="M80,62 Q230,18 330,74"/><line x1="80" y1="96" x2="250" y2="152"/><line x1="220" y1="96" x2="290" y2="152"/><line x1="390" y1="96" x2="350" y2="152"/><line x1="555" y1="96" x2="400" y2="152"/></g>
+<rect x="230" y="152" width="180" height="38" rx="6" fill="#0f3f63"/><text x="320" y="176" fill="#fff" font-weight="700">Minh Phát</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="330" y="4" width="120" height="34" rx="6"/><rect x="20" y="62" width="120" height="34" rx="6"/><rect x="160" y="62" width="120" height="34" rx="6"/><rect x="330" y="62" width="120" height="34" rx="6"/><rect x="490" y="62" width="130" height="34" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="390" y="26">Con trai ông P</text><text x="80" y="84">Ông P</text><text x="220" y="84">Vợ ông P</text><text x="390" y="84">Phát Đạt</text><text x="555" y="84">2 cá nhân</text></g>
+<g fill="#7a4d00" font-size="9.5"><text x="412" y="54">60 %</text><text x="222" y="34">40 %</text><text x="150" y="132">55 %</text><text x="268" y="132">10 %</text><text x="386" y="132">20 %</text><text x="500" y="132">7,5 % × 2</text></g>
+</g></svg>
+<figcaption>Hình C.1. Cấu trúc sở hữu Minh Phát khi cập nhật KYC (giả định).</figcaption></figure>
+<div class="eq"><math display="block"><mrow><msub><mi>s</mi><mtext>P</mtext></msub><mo>=</mo><mn>55</mn><mi>%</mi><mo>+</mo><mn>20</mn><mi>%</mi><mo>×</mo><mn>40</mn><mi>%</mi><mo>=</mo><mn>63</mn><mi>%</mi></mrow></math>
+<math display="block"><mrow><msub><mi>s</mi><mtext>con</mtext></msub><mo>=</mo><mn>20</mn><mi>%</mi><mo>×</mo><mn>60</mn><mi>%</mi><mo>=</mo><mn>12</mn><mi>%</mi></mrow></math>
+<math display="block"><mrow><msub><mi>s</mi><mtext>gia đình</mtext></msub><mo>=</mo><mn>63</mn><mi>%</mi><mo>+</mo><mn>10</mn><mi>%</mi><mo>+</mo><mn>12</mn><mi>%</mi><mo>=</mo><mn>85</mn><mi>%</mi></mrow></math></div>
+<p><b>Kết luận:</b> ông P là chủ sở hữu hưởng lợi (63 % ≥ 25 %). Vợ và con trai ông P riêng lẻ dưới 25 %, nhưng thuộc nhóm gia đình tổng 85 %, nên cũng là chủ sở hữu hưởng lợi. Hai cá nhân 7,5 % không phải. BIDV thu thập thông tin nhận dạng của cả ba người, lưu sơ đồ sở hữu vào hồ sơ. Minh Phát có quan hệ gia đình với người quản lý BIDV và là khách hàng lớn: xếp rủi ro tối thiểu trung bình, cập nhật KYC tối thiểu 2 năm/lần.</p>
+
+<h4>Tình huống 2. Tiền mặt và chia nhỏ</h4>
+<p>Thứ Ba 12/01/2027, ông P nộp 380 tiền mặt vào tài khoản Minh Phát buổi sáng, 150 buổi chiều.</p>
+<div class="eq"><math display="block"><mrow><mn>380</mn><mo>+</mo><mn>150</mn><mo>=</mo><mn>530</mn><mo>≥</mo><mn>400</mn></mrow></math></div>
+<p>Báo cáo giao dịch giá trị lớn chậm nhất thứ Tư 13/01/2027 (1 ngày làm việc, báo cáo điện tử). Giao dịch vẫn thực hiện bình thường.</p>
+<p>Từ thứ Hai 18/01 đến thứ Năm 21/01/2027, mỗi ngày ông P, vợ và con trai mỗi người nộp 125 vào tài khoản Minh Phát. Ông P hỏi giao dịch viên "nộp mỗi người dưới 400 thì có phải khai không".</p>
+<div class="eq"><math display="block"><mrow><mn>3</mn><mo>×</mo><mn>125</mn><mo>=</mo><mn>375</mn><mo>&lt;</mo><mn>400</mn><mtext> mỗi ngày</mtext></mrow></math>
+<math display="block"><mrow><mn>375</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>1.500</mn><mtext> trong 4 ngày</mtext></mrow></math></div>
+<p>Dấu hiệu: chia nhỏ gần ngưỡng (khoản 2 Điều 28), hỏi cách tránh báo cáo (Điều 27), tiền mặt nộp thay cho doanh nghiệp. Bộ phận PCRT phát hiện thứ Sáu 22/01: báo cáo giao dịch đáng ngờ chậm nhất thứ Hai 25/01/2027 (1 ngày làm việc kể từ ngày phát hiện). Giao dịch viên trả lời ông P theo quy định chung, không hướng dẫn cách chia.</p>
+
+<h4>Tình huống 3. Quà Tết và lời mời tham quan</h4>
+<p>Trước Tết, khi hồ sơ gia hạn hạn mức đang chờ phê duyệt, Minh Phát gửi chuyên viên quan hệ khách hàng một hộp bánh, một phong bì 5 triệu đồng, và mời ba ngày ở Phú Quốc "thăm nhà máy mới", vé máy bay và khách sạn do Minh Phát trả.</p>
+<table class="small sit"><tr><th>Phần</th><th>Xử lý</th></tr>
+<tr><td>Hộp bánh</td><td>Nhận nếu dưới ngưỡng quy định nội bộ, kê khai</td></tr>
+<tr><td>Phong bì tiền mặt</td><td>Từ chối, hoàn trả, báo cáo cấp quản lý; tiền mặt không bao giờ là quà chấp nhận được</td></tr>
+<tr><td>Chuyến đi</td><td>Thăm nhà máy để thẩm định là việc cần làm, nhưng BIDV tự chi trả chi phí đi lại; từ chối phần nghỉ dưỡng</td></tr></table>
+
+<h4>Tình huống 4. Chuyên viên thẩm định là cháu của vợ ông P</h4>
+<p>Quan hệ cô (dì) – cháu không nằm trong danh sách "vợ, chồng, cha, mẹ, con, anh, chị, em" của khoản 24 Điều 4 Luật TCTD, nên không làm phát sinh hạn chế cấp tín dụng mới. Nhưng đây là xung đột lợi ích: chuyên viên khai báo với trưởng phòng, rút khỏi hồ sơ, hồ sơ chuyển người khác; việc chuyển được ghi nhận bằng văn bản.</p>
+
+<h4>Tình huống 5. Giám đốc chi nhánh yêu cầu giải ngân trước</h4>
+<p>Minh Phát cần 10 tỷ đồng gấp. Giám đốc chi nhánh nói miệng: "giải ngân trước, hồ sơ thế chấp bổ sung tuần sau".</p>
+<ul><li>Minh Phát thuộc diện hạn chế: khoản cấp tín dụng phải có bảo đảm và được HĐQT BIDV thông qua. Giải ngân trước khi hoàn tất bảo đảm là vi phạm cả quy định nội bộ lẫn Điều 135.</li>
+<li>Chuyên viên đi theo thang leo thang (Hình 7.1): nêu quy định, đề nghị chỉ đạo bằng văn bản, báo Bộ phận tuân thủ nếu vẫn bị ép. Không giải ngân.</li></ul>
+
+<h4>Tình huống 6. Chuyển tiền quốc tế thiếu thông tin</h4>
+<p>Thứ Tư 03/3/2027, Minh Phát nhận lệnh chuyển đến 85.000 USD từ một đối tác nước ngoài. Lệnh thiếu địa chỉ và số tài khoản người chuyển. Phần mềm sàng lọc báo tên đối tác trùng với một tổ chức trong Danh sách đen; quốc gia đăng ký cũng trùng.</p>
+<ol><li>Trùng tên kèm thông tin nhận dạng khác: đủ căn cứ trùng khớp (Điều 12 Nghị định 19/2023). Áp dụng <b>trì hoãn giao dịch</b>, báo cáo ngay cơ quan có thẩm quyền và NHNN.</li>
+<li>Thời hạn trì hoãn tối đa 3 ngày làm việc: tới thứ Hai 08/3/2027.</li>
+<li>Thiếu thông tin người khởi tạo: yêu cầu ngân hàng chuyển bổ sung; giao dịch này đồng thời là giao dịch phải báo cáo chuyển tiền điện tử quốc tế.</li>
+<li>Nếu chỉ trùng tên mà các thông tin khác khác nhau: không trì hoãn tự động; xác minh thêm, giám sát tăng cường.</li></ol>
+
+<h4>Tình huống 7. Yêu cầu sao kê qua Zalo</h4>
+<p>Một người xưng là điều tra viên gọi điện, nhắn tin qua Zalo yêu cầu gửi ngay sao kê tài khoản Minh Phát 6 tháng vì "liên quan vụ án". Xử lý: không gửi; đề nghị văn bản yêu cầu của cơ quan có thẩm quyền theo đúng thủ tục, chuyển đầu mối pháp chế. Đây cũng có thể là thủ đoạn lừa đảo nhằm lấy dữ liệu khách hàng.</p>
+
+<h4>Tình huống 8. Ông P hỏi "có báo cáo gì về tôi không"</h4>
+<p>Sau khi tài khoản bị hỏi thêm về nguồn tiền, ông P gọi chuyên viên quan hệ khách hàng hỏi thẳng. Trả lời: ngân hàng thực hiện theo quy định chung, không xác nhận hay phủ nhận việc báo cáo; ghi nhận và báo bộ phận PCRT về cuộc gọi. Khuyên ông P "đừng nộp tiền mặt nữa kẻo bị báo cáo" là tiết lộ thông tin, vi phạm khoản 2 Điều 40.</p>
+
+<h3>C.3. Bảng thời hạn của case</h3>
+<table class="small"><tr><th>Sự kiện</th><th>Ngày</th><th>Việc phải làm</th><th>Hạn</th></tr>
+<tr><td>Nộp 530 tiền mặt</td><td>T3 12/01/2027</td><td>Báo cáo giao dịch giá trị lớn (điện tử)</td><td>T4 13/01/2027</td></tr>
+<tr><td>Phát hiện chia nhỏ</td><td>T6 22/01/2027</td><td>Báo cáo giao dịch đáng ngờ</td><td>T2 25/01/2027</td></tr>
+<tr><td>Trùng Danh sách đen</td><td>T4 03/3/2027</td><td>Trì hoãn, báo cáo ngay</td><td>Trì hoãn tối đa đến T2 08/3/2027</td></tr>
+<tr><td>Hồ sơ KYC, báo cáo</td><td>—</td><td>Lưu trữ</td><td>5 năm</td></tr></table>
+</section>
+
+<!-- ================= TỜ TỔNG HỢP ================= -->
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Con số cần thuộc</h3>
+<table class="small num"><tr><th>Nội dung</th><th>Con số</th><th>Căn cứ</th></tr>
+<tr><td>Giao dịch tiền mặt giá trị lớn</td><td>Từ 400 triệu đồng/ngày</td><td>QĐ 11/2023/QĐ-TTg</td></tr>
+<tr><td>KYC khách vãng lai, tài khoản ngủ 6 tháng</td><td>Từ 400 triệu đồng/ngày</td><td>Điều 6 NĐ 19/2023</td></tr>
+<tr><td>KYC tài sản mã hóa</td><td>Từ 1.000 USD/ngày</td><td>NĐ 427/2026</td></tr>
+<tr><td>Báo cáo chuyển tiền điện tử</td><td>Trong nước 500 triệu đồng; quốc tế 1.000 USD</td><td>TT 27/2025 (qua tóm tắt)</td></tr>
+<tr><td>Chủ sở hữu hưởng lợi</td><td>Từ 25 %; cộng nhóm gia đình</td><td>Điều 7 NĐ 19/2023</td></tr>
+<tr><td>Phân loại rủi ro khách hàng</td><td>Trong 10 ngày làm việc sau KYC</td><td>TT 27/2025</td></tr>
+<tr><td>Cập nhật KYC thấp / trung bình / cao</td><td>5 / 2 / 1 năm</td><td>TT 27/2025 sửa 2026</td></tr>
+<tr><td>Hoàn tất xác minh rủi ro thấp</td><td>Tối đa 15 ngày làm việc</td><td>Điều 6 NĐ 19/2023</td></tr>
+<tr><td>Báo cáo giao dịch lớn, chuyển tiền</td><td>1 ngày LV (điện tử) / 2 ngày LV (giấy)</td><td>Điều 37 Luật PCRT</td></tr>
+<tr><td>Báo cáo đáng ngờ</td><td>3 ngày LV từ phát sinh / 1 ngày LV từ phát hiện; 24 giờ nếu có dấu hiệu tội phạm</td><td>Điều 37</td></tr>
+<tr><td>Trì hoãn giao dịch</td><td>Tối đa 3 ngày làm việc</td><td>Điều 44</td></tr>
+<tr><td>Lưu trữ hồ sơ</td><td>5 năm</td><td>Điều 38</td></tr>
+<tr><td>Đánh giá rủi ro ngân hàng</td><td>Hằng năm; báo cáo NHNN trong 45 ngày</td><td>Điều 15</td></tr>
+<tr><td>Sinh trắc học (cá nhân, trực tuyến)</td><td>Trên 10 triệu/lần hoặc tổng trên 20 triệu/ngày</td><td>TT 50/2024 (qua tóm tắt)</td></tr></table>
+
+<h3>D.2. Làm gì khi…</h3>
+<table class="small sit"><tr><th>Khi</th><th>Làm</th></tr>
+<tr><td>Khách không cung cấp đủ thông tin KYC</td><td>Từ chối hoặc chấm dứt quan hệ; xem xét báo cáo đáng ngờ</td></tr>
+<tr><td>Khách hỏi cách để không bị báo cáo</td><td>Trả lời theo quy định chung; ghi nhận là dấu hiệu đáng ngờ</td></tr>
+<tr><td>Trùng Danh sách đen</td><td>Trì hoãn, báo cáo ngay</td></tr>
+<tr><td>Ai đó hỏi thông tin khách qua điện thoại, tin nhắn</td><td>Không cung cấp; yêu cầu văn bản đúng thẩm quyền hoặc chấp thuận của khách</td></tr>
+<tr><td>Hồ sơ của người thân</td><td>Khai báo, rút khỏi hồ sơ</td></tr>
+<tr><td>Quà khi hồ sơ đang chờ duyệt</td><td>Từ chối, báo cáo</td></tr>
+<tr><td>Cấp trên yêu cầu làm tắt</td><td>Nêu quy định, đề nghị văn bản, leo thang</td></tr>
+<tr><td>Thấy đồng nghiệp vi phạm</td><td>Báo cáo theo kênh nội bộ</td></tr>
+<tr><td>Nắm thông tin nội bộ chưa công bố</td><td>Không giao dịch, không tiết lộ, báo Tuân thủ</td></tr></table>
+
+<h3>D.3. Bẫy thường gặp</h3>
+<ul class="small"><li>Moral hazard xảy ra <b>sau</b> khi ký hợp đồng; adverse selection xảy ra <b>trước</b>.</li>
+<li>Báo cáo giao dịch lớn chỉ áp dụng cho <b>tiền mặt</b>; báo cáo đáng ngờ không có ngưỡng.</li>
+<li>Tuân thủ và Quản lý rủi ro là tuyến 2; Kiểm toán nội bộ là tuyến 3.</li>
+<li>Kiểm soát viên ký nhưng không kiểm tra thực chất: bốn mắt mất hiệu lực.</li>
+<li>Khách quen không được miễn KYC; khách rủi ro thấp chỉ được giảm nhẹ khi không có nghi ngờ.</li>
+<li>Phong tỏa tài khoản chỉ theo quyết định của cơ quan có thẩm quyền; trì hoãn là việc ngân hàng tự làm khi đủ căn cứ.</li>
+<li>Đề còn dẫn Quyết định 2345 và Thông tư 09/2023: căn cứ đã đổi, ngưỡng sinh trắc học không đổi.</li></ul>
+
+<h3 style="break-before:page">D.4. Luyện đề: 10 câu có lời giải</h3>
+<p class="small">Câu hỏi do handbook soạn theo dạng đề, không chép từ ngân hàng câu hỏi. Mỗi câu ghi đáp án, lý do và phương án bẫy.</p>
+<div class="ex"><b class="t">Câu 1</b>Một khách hàng vãng lai nộp tiền mặt 180 triệu đồng buổi sáng và 230 triệu đồng buổi chiều cùng ngày để chuyển cho người khác. Ngân hàng phải làm gì?
+<p>A. Không làm gì vì mỗi lần dưới 400 triệu đồng · B. Nhận biết khách hàng và báo cáo giao dịch giá trị lớn · C. Từ chối giao dịch · D. Báo cáo đáng ngờ ngay, không cần KYC</p>
+<p><b>Đáp án B.</b> 180 + 230 = 410 ≥ 400: vừa là trường hợp phải KYC khách không có tài khoản (Điều 6 NĐ 19/2023), vừa phải báo cáo giao dịch lớn. Bẫy A: ngưỡng tính theo tổng trong ngày.</p></div>
+<div class="ex"><b class="t">Câu 2</b>Công ty X: bà M sở hữu 15 %; Công ty Y sở hữu 50 %, trong đó bà M nắm 30 % vốn của Y. Bà M có phải chủ sở hữu hưởng lợi của X?
+<p><b>Có.</b> 15 % + 50 % × 30 % = 15 % + 15 % = 30 % ≥ 25 %. Bẫy: chỉ nhìn sở hữu trực tiếp 15 %.</p></div>
+<div class="ex"><b class="t">Câu 3</b>Bộ phận nào thuộc tuyến bảo vệ thứ hai?
+<p>A. Phòng quan hệ khách hàng · B. Kiểm toán nội bộ · C. Bộ phận tuân thủ · D. Ban kiểm soát</p>
+<p><b>Đáp án C.</b> Tuyến 2 gồm tối thiểu bộ phận tuân thủ và bộ phận quản lý rủi ro. Bẫy B: kiểm toán nội bộ là tuyến 3.</p></div>
+<div class="ex"><b class="t">Câu 4</b>Sau khi ký hợp đồng tín dụng, doanh nghiệp dùng vốn vay đầu tư vào dự án bất động sản thay cho dây chuyền sản xuất đã trình. Hiện tượng này là?
+<p><b>Rủi ro đạo đức (MORAL HAZARD).</b> Xảy ra sau hợp đồng, bên vay thay đổi hành vi. Bẫy: lựa chọn bất lợi xảy ra trước hợp đồng.</p></div>
+<div class="ex"><b class="t">Câu 5</b>Nhân viên phát hiện giao dịch đáng ngờ vào thứ Năm; giao dịch phát sinh từ thứ Hai cùng tuần. Hạn báo cáo?
+<p><b>Thứ Sáu cùng tuần</b> (1 ngày làm việc kể từ ngày phát hiện). Mốc 3 ngày làm việc tính từ thứ Hai rơi đúng thứ Năm, ngày mới phát hiện, nên dùng mốc tính từ ngày phát hiện. Bẫy: cộng 3 ngày từ ngày phát hiện.</p></div>
+<div class="ex"><b class="t">Câu 6</b>Khách hàng hỏi: "Ngân hàng có báo cáo giao dịch của tôi lên NHNN không?" trong khi ngân hàng vừa gửi báo cáo đáng ngờ.
+<p><b>Không xác nhận, không phủ nhận,</b> phục vụ theo quy trình, báo bộ phận PCRT. Bẫy: "trả lời trung thực với khách" vi phạm khoản 2 Điều 40.</p></div>
+<div class="ex"><b class="t">Câu 7</b>Khách cá nhân chuyển trực tuyến trong ngày: 6, 7, 9 triệu đồng. Lần nào phải xác thực sinh trắc học?
+<p>6 + 7 = 13 ≤ 20; 13 + 9 = 22 &gt; 20. <b>Lần thứ ba.</b> Bẫy: "không lần nào vì đều dưới 10 triệu".</p></div>
+<div class="ex"><b class="t">Câu 8</b>Kiểm soát viên luôn duyệt ngay lệnh của một giao dịch viên lâu năm mà không đối chiếu chứng từ. Vấn đề là gì?
+<p><b>Nguyên tắc bốn mắt mất hiệu lực</b> dù vẫn đủ chữ ký. Bẫy: "không sao vì đã có hai người ký".</p></div>
+<div class="ex"><b class="t">Câu 9</b>Một khách VIP biếu chuyên viên phiếu mua hàng 2 triệu đồng khi hồ sơ vay đang chờ phê duyệt.
+<p><b>Từ chối, báo cáo cấp quản lý.</b> Phiếu mua hàng tương đương tiền; thời điểm hồ sơ chờ duyệt làm tăng rủi ro. Bẫy: "nhận rồi kê khai" chỉ áp dụng cho quà nhỏ, không phải tiền.</p></div>
+<div class="ex"><b class="t">Câu 10</b>Tên người thụ hưởng trùng tên một cá nhân trong Danh sách đen, nhưng ngày sinh và quốc tịch khác.
+<p><b>Chưa đủ căn cứ trùng khớp</b> để trì hoãn tự động; xác minh thêm, giám sát tăng cường, báo cáo nếu có nghi ngờ. Bẫy: trì hoãn mọi trường hợp trùng tên.</p></div>
+
+<figure class="fig">
+<svg viewBox="0 0 640 260" width="96%">
+<g font-size="10.5" text-anchor="middle">
+<g stroke="#9db4c6" stroke-width="1.5"><line x1="320" y1="130" x2="110" y2="45"/><line x1="320" y1="130" x2="530" y2="45"/><line x1="320" y1="130" x2="90" y2="130"/><line x1="320" y1="130" x2="550" y2="130"/><line x1="320" y1="130" x2="110" y2="215"/><line x1="320" y1="130" x2="530" y2="215"/><line x1="320" y1="130" x2="320" y2="230"/></g>
+<ellipse cx="320" cy="130" rx="96" ry="30" fill="#0f3f63"/><text x="320" y="127" fill="#fff" font-weight="700">Đạo đức và</text><text x="320" y="142" fill="#fff" font-weight="700">tuân thủ</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="20" y="22" width="180" height="46" rx="6"/><rect x="440" y="22" width="180" height="46" rx="6"/><rect x="5" y="107" width="170" height="46" rx="6"/><rect x="465" y="107" width="170" height="46" rx="6"/><rect x="20" y="192" width="180" height="46" rx="6"/><rect x="440" y="192" width="180" height="46" rx="6"/><rect x="235" y="210" width="170" height="46" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="110" y="41">Chuẩn mực VNBA</text><text x="530" y="41">Ba tuyến bảo vệ</text><text x="90" y="126">KYC</text><text x="550" y="126">Báo cáo</text><text x="110" y="211">Bảo mật</text><text x="530" y="211">Xung đột lợi ích</text><text x="320" y="229">Thang leo thang</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="110" y="57">6 chuẩn mực · khung 5 bước</text><text x="530" y="57">TT 83/2025 · 7 loại Basel</text><text x="90" y="142">BO 25 % · PEP · 5/2/1 năm</text><text x="550" y="142">400 tr · STR · 1/2/3 ngày LV</text><text x="110" y="227">Điều 13 Luật TCTD · Luật 91</text><text x="530" y="227">Khai báo · rút lui · quà</text><text x="320" y="245">ý kiến → văn bản → cấp trên</text></g>
+</g></svg>
+<figcaption>Hình D.1. Sơ đồ tư duy của handbook.</figcaption></figure>
+</section>
+
+</body></html>
