@@ -1,0 +1,39 @@
+@page{size:A4;margin:18mm 17mm 18mm 19mm}
+*{box-sizing:border-box}
+body{font-family:"Times New Roman",Times,serif;font-size:11.6pt;line-height:1.48;color:#17302b;margin:0}
+h1,h2,h3,h4{font-weight:700;color:#0f3f63;line-height:1.25;break-after:avoid}
+h2{font-size:19pt;margin:0 0 10pt;padding-bottom:5pt;border-bottom:2px solid #0f3f63;break-before:page}
+h3{font-size:14pt;margin:16pt 0 6pt}
+h4{font-size:12pt;margin:11pt 0 4pt;color:#1e5a86}
+p{margin:4pt 0}
+ul,ol{margin:3pt 0 6pt;padding-left:18pt}li{margin:2pt 0}
+.lead{color:#3e5a55;font-style:italic;margin-bottom:8pt}
+.box{border:1px solid #b9cde0;background:#f3f8fc;border-radius:6pt;padding:7pt 10pt;margin:8pt 0;break-inside:avoid}
+.box.warn{background:#fff6e8;border-color:#e3c48c}
+.box.law{background:#f4f6f1;border-color:#c3d0b4}
+.box b.t{display:block;color:#0f3f63;margin-bottom:2pt}
+.box.warn b.t{color:#8a5a00}.box.law b.t{color:#3f5a1c}
+table{border-collapse:collapse;width:100%;margin:6pt 0 8pt;font-size:10.6pt;break-inside:avoid}
+th,td{border:1px solid #c6d3dc;padding:3pt 6pt;text-align:left;vertical-align:top}
+th{background:#e7eff6;color:#0f3f63}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.08em}
+math[display=block]{display:block math;margin:7pt auto;text-align:center}
+.eq{background:#eef4f9;border-radius:5pt;padding:5pt 8pt;margin:6pt 0;break-inside:avoid}
+.vars{font-size:10.4pt;color:#3e5a55;margin:2pt 0 6pt 6pt}
+.fig{margin:8pt 0;text-align:center;break-inside:avoid}
+.fig figcaption{font-size:9.6pt;font-style:italic;color:#506a64;margin-top:3pt}
+.src{font-size:8.6pt;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:#5b6f68}
+.cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;border-left:10pt solid #0f3f63;padding:20mm 0 10mm 14mm}
+.cover .k{font-size:11pt;letter-spacing:.2em;color:#1e5a86}
+.cover h1{font-size:34pt;margin:10pt 0 6pt;color:#0f3f63}
+.cover .en{font-size:12pt;letter-spacing:.08em;color:#506a64}
+.toc a{color:#17302b;text-decoration:none}
+.toc ol{list-style:none;padding-left:0}.toc ol ol{padding-left:16pt}
+.toc li{margin:1.5pt 0}.toc .c{font-weight:700;margin-top:5pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.step{counter-increment:s}
+.small{font-size:10pt}
+.brk{break-before:page}
+.keep{break-inside:avoid}
+svg text{font-family:"Times New Roman",serif}
