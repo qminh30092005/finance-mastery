@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Đọc biểu đồ và so sánh</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>/*c4*/body{font-size:10.9pt;line-height:1.36}h2{font-size:17.5pt;margin-bottom:6pt}.run h2{margin-top:16pt}h3{font-size:13pt;margin:11pt 0 4pt}table{font-size:10pt;margin:4pt 0 6pt}th,td{padding:2.2pt 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{padding:3pt 8pt;margin:5pt 0}math[display=block]{margin:6pt auto}math+math{margin-top:9pt!important}.fig svg{width:90%}.toc>ol{columns:2}.toc .c{margin:0 0 2pt}.br{break-inside:auto!important}.src{display:inline-block;margin-top:2pt}.p{border-left:3pt solid #1e5a86;padding:2pt 0 2pt 9pt;margin:5pt 0;font-size:10.6pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Đọc biểu đồ và so sánh</h1>
+<div class="en">READING CHARTS AND COMPARISONS</div>
+<p style="margin-top:18pt;max-width:122mm">Sách dạy cách đọc bảng và biểu đồ trong một business case: chốt định nghĩa và mẫu số, chọn đúng phép so sánh, tách thay đổi cơ cấu khỏi thay đổi thực, xử lý điểm bất thường và viết câu kết luận dẫn tới quyết định.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Kiểm tra năm điểm · Loại biểu đồ và bẫy trục · Điểm phần trăm, chỉ số, CAGR · Đóng góp tăng trưởng · Hiệu ứng cơ cấu · Cùng tập cửa hàng · Trung vị, ngoại lệ, cỡ mẫu · Phễu khách hàng.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu. Mọi ví dụ và số liệu do handbook tự đặt.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Kiểm tra định nghĩa, đơn vị, mẫu số, kỳ, mẫu và trục trong một phút.</li>
+<li>Chọn thước đo so sánh đúng với quyết định và phát hiện cách trình bày gây hiểu nhầm.</li>
+<li>Tách tác động cơ cấu khỏi thay đổi bên trong từng nhóm bằng phép tính.</li>
+<li>Đánh giá một điểm bất thường và một chênh lệch từ mẫu nhỏ.</li>
+<li>Viết tiêu đề biểu đồ thành một kết luận có hệ quả với quyết định.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Quy trình đọc một phút</a></li>
+<li class="c"><a href="#c2">Chương 2. Loại biểu đồ và bẫy trình bày</a></li>
+<li class="c"><a href="#c3">Chương 3. Thước đo so sánh</a></li>
+<li class="c"><a href="#c4">Chương 4. Cơ cấu và thay đổi thực</a></li>
+<li class="c"><a href="#c5">Chương 5. Trung bình, ngoại lệ, cỡ mẫu</a></li>
+<li class="c"><a href="#c6">Chương 6. Tương quan, phễu, câu kết luận</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam ở kênh hiện đại</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Quy trình đọc một phút</h2>
+<h3>1.1. Trình tự</h3>
+<figure data-flow="Câu hỏi|quyết định nào cần số này > Định nghĩa|đại lượng, đơn vị, mẫu số > Phạm vi|kỳ, tập cửa hàng, cỡ mẫu > Trục|gốc, thang, hai trục > Kết luận|số, so với gì, hệ quả"><figcaption>Hình 1.1. Đọc câu hỏi trước biểu đồ. Tiêu đề biểu đồ được viết sau cùng.</figcaption></figure>
+<table class="small"><tr><th style="width:17%">Điểm kiểm tra</th><th style="width:38%">Nội dung cần chốt</th><th>Sai lầm điển hình</th></tr>
+<tr><td>Đại lượng</td><td>Doanh thu bán vào kênh hay bán đến người dùng; trước hay sau chiết khấu</td><td>Coi hàng nằm ở kho đại lý là nhu cầu cuối</td></tr>
+<tr><td>Mẫu số</td><td>Tỷ lệ trên khách, trên đơn hay trên lượt truy cập</td><td>So tỷ lệ chuyển đổi trên lượt với tỷ lệ trên khách</td></tr>
+<tr><td>Kỳ</td><td>Cùng kỳ năm trước, lũy kế, 12 tháng gần nhất</td><td>So quý IV với quý III ở ngành có mùa vụ</td></tr>
+<tr><td>Phạm vi</td><td>Toàn mạng lưới hay cùng tập cửa hàng; bao nhiêu quan sát</td><td>Gán doanh thu cửa hàng mới cho cửa hàng cũ</td></tr>
+<tr><td>Trục</td><td>Gốc bằng 0, thang logarit, hai trục tung</td><td>Đọc độ cao cột thay vì đọc số</td></tr></table>
+<h3>1.2. Từ khóa tiếng Anh trong đề</h3>
+<table class="small"><tr><th style="width:36%">Cụm từ</th><th>Việc phải làm</th></tr>
+<tr><td>as a share of; out of; per</td><td>Xác định mẫu số trước khi tính</td></tr>
+<tr><td>percentage points; percent</td><td>Hiệu số tuyệt đối của hai tỷ lệ; thay đổi tương đối</td></tr>
+<tr><td>year on year; quarter on quarter; year to date</td><td>So cùng kỳ; so quý liền trước; lũy kế từ đầu năm</td></tr>
+<tr><td>like-for-like; same-store</td><td>Chỉ giữ cửa hàng hoạt động đủ cả hai kỳ</td></tr>
+<tr><td>indexed to 100; rebased</td><td>So tốc độ, không so quy mô</td></tr>
+<tr><td>what is the key takeaway; so what</td><td>Viết một câu kết luận có hệ quả, không mô tả lại biểu đồ</td></tr>
+<tr><td>cannot be determined</td><td>Kiểm tra dữ kiện thiếu, thường là mẫu số hoặc quy mô nhóm</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 1.1. Tính lại một điểm từ số gốc</b><p>Biểu đồ ghi thị phần 28 %. Bảng kèm theo ghi doanh thu 84 và quy mô thị trường 320 (tỷ đồng).</p>
+<e>"Tính theo bảng" = {84 // 320} = 26,25%;; "Mẫu số ngầm của biểu đồ" = {84 // 28%} = 300</e>
+<p>Mẫu số của biểu đồ là 300, không phải 320. Phần chênh 20 cần được giải thích, ví dụ thị trường không tính xuất khẩu. Khi chưa rõ, không so 28 % này với thị phần của đối thủ lấy từ nguồn khác.</p></div>
+<p><span class="src">Đọc thêm: bộ ghi chép Case Mastery, chuyên đề 05; UK Aqua Book, tr. 33–38</span></p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Loại biểu đồ và bẫy trình bày</h2>
+<h3>2.1. Chọn và đọc theo mục đích</h3>
+<table class="small"><tr><th style="width:21%">Loại</th><th style="width:34%">Dùng tốt cho</th><th>Bẫy cần tìm</th></tr>
+<tr><td>Cột</td><td>So sánh độ lớn giữa nhóm, ít kỳ</td><td>Trục không bắt đầu từ 0</td></tr>
+<tr><td>Đường</td><td>Xu hướng nhiều kỳ</td><td>Khoảng thời gian không đều; chọn điểm đầu là đáy</td></tr>
+<tr><td>Cột chồng 100 %</td><td>Cơ cấu</td><td>Tỷ trọng giảm trong khi giá trị tuyệt đối tăng</td></tr>
+<tr><td>Thác nước (WATERFALL)</td><td>Cầu nối từ kỳ gốc đến kỳ sau</td><td>Tổng các bước không khớp chênh lệch</td></tr>
+<tr><td>Phân tán (SCATTER)</td><td>Quan hệ giữa hai biến</td><td>Tương quan bị đọc thành nhân quả; vài điểm kéo đường xu hướng</td></tr>
+<tr><td>Hai trục tung</td><td>Hai đơn vị khác nhau, cùng thời gian</td><td>Điểm cắt nhau do chọn thang, không có ý nghĩa</td></tr>
+<tr><td>Marimekko</td><td>Phân khúc và thị phần cùng lúc</td><td>Diện tích là quy mô; chỉ nhìn chiều cao là sai</td></tr></table>
+<h3>2.2. Trục bị cắt</h3>
+<figure><svg viewBox="0 -8 640 186" width="97%"><g font-size="10.5" text-anchor="middle" fill="#17302b">
+<text x="160" y="3" font-weight="700" fill="#0f3f63">Trục từ 90 đến 105</text><text x="480" y="3" font-weight="700" fill="#0f3f63">Trục từ 0 đến 105</text>
+<path d="M50 24 V150 H280" fill="none" stroke="#444"/><path d="M370 24 V150 H600" fill="none" stroke="#444"/>
+<g fill="#1e5a86"><rect x="75" y="99.6" width="44" height="50.4"/><rect x="143" y="74.4" width="44" height="75.6"/><rect x="211" y="49.2" width="44" height="100.8"/><rect x="395" y="34.8" width="44" height="115.2"/><rect x="463" y="31.2" width="44" height="118.8"/><rect x="531" y="27.6" width="44" height="122.4"/></g>
+<g font-size="10"><text x="97" y="95">96</text><text x="165" y="70">99</text><text x="233" y="45">102</text><text x="417" y="30">96</text><text x="485" y="27">99</text><text x="553" y="24">102</text>
+<text x="97" y="164">2024</text><text x="165" y="164">2025</text><text x="233" y="164">2026</text><text x="417" y="164">2024</text><text x="485" y="164">2025</text><text x="553" y="164">2026</text>
+<text x="40" y="153">90</text><text x="38" y="30">105</text><text x="362" y="153">0</text><text x="356" y="30">105</text></g></g></svg>
+<figcaption>Hình 2.1. Cùng một dãy số. Bên trái cột 2026 cao gấp đôi cột 2024 vì (102 − 90) / (96 − 90) = 2. Mức tăng thật là 102 / 96 − 1 = 6,25 %.</figcaption></figure>
+<p>Trục không bắt đầu từ 0 chấp nhận được với biểu đồ đường khi mục đích là xem dao động, và phải ghi rõ thang. Với biểu đồ cột, độ dài cột là dữ liệu nên trục phải bắt đầu từ 0.</p>
+<h3>2.3. Chọn mốc</h3>
+<div class="ex"><b class="t">Ví dụ 2.1. Hai kết luận trái nhau từ một chuỗi</b><p>Doanh thu các năm 2022 đến 2026: 100, 70, 78, 88, 98.</p>
+<e>"Từ 2023" = {98 // 70} - 1 = +40%;; "Từ 2022" = {98 // 100} - 1 = -2%</e>
+<p>Mốc 2023 là đáy. Báo cáo trung thực nêu cả hai: phục hồi 40 % từ đáy nhưng chưa trở lại mức 2022.</p></div>
+<p><span class="src">Đọc thêm: Saylor Introductory Statistics, tr. 15–28; Saylor Principles of Microeconomics, tr. 996–1006</span></p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Thước đo so sánh</h2>
+<h3>3.1. Bốn thước đo</h3>
+<e>"Điểm phần trăm" = p_1 - p_0;; "Thay đổi tương đối" = {p_1 // p_0} - 1;; "CAGR" = {({V_n // V_0})}^{1 / n} - 1;; "Đóng góp của nhóm " i = {V_{i,1} - V_{i,0} // V_0}</e>
+<p class="vars">p<sub>0</sub>, p<sub>1</sub> là tỷ lệ kỳ gốc và kỳ sau; V là giá trị; n là số khoảng thời gian, bằng số mốc trừ 1; V<sub>0</sub> trong công thức đóng góp là tổng kỳ gốc của mọi nhóm. CAGR (COMPOUND ANNUAL GROWTH RATE) chỉ có nghĩa khi giá trị đầu và cuối đều dương.</p>
+<ul><li>Tỷ lệ từ 20 % lên 25 %: tăng 5 điểm phần trăm, tương đương tăng 25 % tương đối.</li>
+<li>Doanh thu từ 100 (năm 2022) lên 160 (năm 2026): có 4 khoảng, CAGR 12,5 %. Dùng nhầm 5 khoảng cho 9,9 %.</li></ul>
+<div class="ex"><b class="t">Ví dụ 3.1. Chỉ số che quy mô</b>
+<table class="small"><tr><th>Dòng hàng</th><th class="n">Kỳ gốc</th><th class="n">Kỳ sau</th><th class="n">Chỉ số</th><th class="n">Tăng tuyệt đối</th><th class="n">Đóng góp</th></tr>
+<tr><td>A</td><td class="n">500</td><td class="n">600</td><td class="n">120</td><td class="n">100</td><td class="n">18,5 điểm %</td></tr>
+<tr><td>B</td><td class="n">40</td><td class="n">60</td><td class="n">150</td><td class="n">20</td><td class="n">3,7 điểm %</td></tr>
+<tr><td>Tổng</td><td class="n">540</td><td class="n">660</td><td class="n">122,2</td><td class="n">120</td><td class="n">22,2 %</td></tr></table>
+<p>Biểu đồ chỉ số cho thấy B tăng nhanh hơn. Nhưng A tạo 100 / 120 = 83 % mức tăng. Phân bổ vốn cần nhìn cả hai: B có đà, A có quy mô.</p></div>
+<h3>3.2. Chọn thước đo theo quyết định</h3>
+<table class="small"><tr><th style="width:37%">Quyết định</th><th style="width:30%">Thước đo chính</th><th>Phải kèm</th></tr>
+<tr><td>Phân bổ ngân sách giữa các kênh</td><td>Số dư đảm phí tăng thêm trên chi phí</td><td>Quy mô còn mở rộng được</td></tr>
+<tr><td>Đánh giá quản lý cửa hàng</td><td>Tăng trưởng cùng tập cửa hàng</td><td>Thay đổi giờ mở cửa, cải tạo</td></tr>
+<tr><td>Vào thị trường mới</td><td>Quy mô và CAGR</td><td>Phần có khả năng giành được</td></tr>
+<tr><td>So hai công ty khác quy mô</td><td>Tỷ suất, chỉ số</td><td>Giá trị tuyệt đối của mẫu số</td></tr></table>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Cơ cấu và thay đổi thực</h2>
+<h3>4.1. Tổng giảm trong khi mọi nhóm tăng</h3>
+<p>Tỷ lệ chung là bình quân gia quyền. Khi trọng số dịch về nhóm có tỷ lệ thấp, tỷ lệ chung có thể đi ngược với mọi nhóm. Hiện tượng này là nghịch lý Simpson (SIMPSON'S PARADOX).</p>
+<e>Δp = Σ_i s_{i,0} * (p_{i,1} - p_{i,0}) + Σ_i (s_{i,1} - s_{i,0}) * p_{i,1}</e>
+<p class="vars">s<sub>i</sub> là tỷ trọng của nhóm i trong mẫu số; p<sub>i</sub> là tỷ lệ của nhóm. Số hạng đầu là thay đổi thực trong nhóm theo cơ cấu cũ; số hạng sau là tác động cơ cấu.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Tỷ lệ mua giảm 5 điểm phần trăm</b>
+<table class="small"><tr><th></th><th class="n">Lượt quý I</th><th class="n">Đơn quý I</th><th class="n">Tỷ lệ</th><th class="n">Lượt quý II</th><th class="n">Đơn quý II</th><th class="n">Tỷ lệ</th></tr>
+<tr><td>Web</td><td class="n">1.000</td><td class="n">100</td><td class="n">10 %</td><td class="n">3.000</td><td class="n">360</td><td class="n">12 %</td></tr>
+<tr><td>Ứng dụng</td><td class="n">1.000</td><td class="n">400</td><td class="n">40 %</td><td class="n">1.000</td><td class="n">440</td><td class="n">44 %</td></tr>
+<tr><td>Chung</td><td class="n">2.000</td><td class="n">500</td><td class="n">25 %</td><td class="n">4.000</td><td class="n">800</td><td class="n">20 %</td></tr></table>
+<e>"Trong nhóm" = 0,5 * 2 + 0,5 * 4 = +3;; "Cơ cấu" = 0,25 * 12 - 0,25 * 44 = -8;; "Tổng" = 3 - 8 = -5 "điểm phần trăm"</e>
+<p>Trang bán hàng tốt lên. Lượt vào web tăng gấp ba làm giảm tỷ lệ chung. Câu hỏi quyết định chuyển thành: 2.000 lượt web tăng thêm tốn bao nhiêu tiền và mang lại số dư đảm phí bao nhiêu.</p></div>
+<h3>4.2. Cùng tập cửa hàng (LIKE-FOR-LIKE)</h3>
+<e>"Tăng trưởng cùng tập" = {"Doanh thu kỳ sau của cửa hàng có mặt cả hai kỳ" // "Doanh thu kỳ gốc của chính các cửa hàng đó"} - 1</e>
+<p>Tách ba khối: cửa hàng cùng hoạt động, mở mới, đóng cửa. Ba khối cộng lại phải bằng tổng thay đổi. Chỉ số cùng tập vẫn có thiên lệch: cửa hàng yếu đã đóng không còn trong mẫu, nên kết quả thường đẹp hơn thực tế của cả mạng lưới.</p>
+<div class="box warn"><b class="t">Giới hạn của phép tách</b><p>Phép tách mô tả phần nào đến từ cơ cấu, chưa nói vì sao cơ cấu đổi. Không suy ra rằng dồn ngân sách sang ứng dụng sẽ giữ được tỷ lệ 44 %, vì khách mới của ứng dụng có thể khác khách hiện tại. Đổi thứ tự (trọng số mới trước) cho hai số hạng khác, tổng không đổi.</p></div>
+<p><span class="src">Đọc thêm: bộ ghi chép Case Mastery, chuyên đề 02 và 05; OpenIntro Statistics, tr. 39–78</span></p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Trung bình, ngoại lệ, cỡ mẫu</h2>
+<h3>5.1. Trung bình và trung vị</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Một cửa hàng kéo cả vùng</b><p>Tăng trưởng của bảy cửa hàng (%): −1, 1, 2, 2, 3, 4, 31.</p>
+<table class="small"><tr><th>Cách tính</th><th class="n">Kết quả</th><th>Ý nghĩa</th></tr>
+<tr><td>Trung bình đủ bảy cửa hàng</td><td class="n">42 / 7 = 6,0 %</td><td>Bị kéo lên bởi một điểm</td></tr>
+<tr><td>Trung vị</td><td class="n">2 %</td><td>Mức của cửa hàng điển hình</td></tr>
+<tr><td>Trung bình khi bỏ điểm 31</td><td class="n">11 / 6 = 1,8 %</td><td>Kiểm tra kết luận có đảo không</td></tr></table>
+<p>Nếu ngưỡng tiếp tục đầu tư là 5 %, kết luận đảo khi bỏ một điểm. Cách xử lý: trình bày cả hai kết quả và điều tra cửa hàng tăng 31 % (đối thủ gần đó đóng cửa, đơn hàng một lần, lỗi ghi nhận). Không xóa điểm chỉ vì nó khác biệt.</p></div>
+<h3>5.2. Chênh lệch từ mẫu nhỏ</h3>
+<e>"Khoảng tin cậy 95%" ≈ (p_A - p_B) ± 1,96 * {({p_A * (1 - p_A) // n_A} + {p_B * (1 - p_B) // n_B})}^{1 / 2}</e>
+<p class="vars">p là tỷ lệ mẫu, n là cỡ mẫu của nhóm A và B; số mũ 1/2 là căn bậc hai. Điều kiện: hai mẫu ngẫu nhiên, độc lập, mỗi mẫu có đủ số trường hợp mua và không mua (thường lấy tối thiểu 5 đến 10).</p>
+<div class="ex"><b class="t">Ví dụ 5.2. Mẫu 40 và mẫu 400</b><p>Bao bì A có 30 % người mua thử, bao bì B có 20 %.</p>
+<ul><li>Mỗi nhóm 40 người (12 và 8 người mua): sai số ±18,9 điểm phần trăm. Khoảng từ −8,9 đến 28,9 chứa 0, chưa đủ kết luận A tốt hơn.</li>
+<li>Mỗi nhóm 400 người: sai số ±6,0. Khoảng từ 4,0 đến 16,0 không chứa 0. Có bằng chứng A tốt hơn.</li></ul>
+<p>Mẫu lớn gấp 10 lần thu hẹp sai số khoảng 3,2 lần (căn bậc hai của 10).</p></div>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Tương quan, phễu, câu kết luận</h2>
+<h3>6.1. Tương quan không thay cho nhân quả</h3>
+<p>Khu vực có nhiều nhân viên bán hàng có doanh thu cao có thể vì công ty đã đưa nhân viên đến nơi đông khách. Bằng chứng mạnh hơn là thay đổi trước và sau so với nhóm tương tự không can thiệp. Nếu chỉ có một thời điểm, câu kết luận dùng "đi cùng", không dùng "làm tăng".</p>
+<h3>6.2. Phễu khách hàng (CUSTOMER FUNNEL)</h3>
+<div class="ex"><b class="t">Ví dụ 6.1. Chi phí thấp trên mỗi khách chưa chắc là kênh tốt</b><p>Mỗi kênh chi 100 triệu đồng.</p>
+<table class="small"><tr><th></th><th class="n">Kênh X</th><th class="n">Kênh Y</th></tr>
+<tr><td>Số người nhận thông điệp</td><td class="n">50.000</td><td class="n">20.000</td></tr>
+<tr><td>Hỏi thông tin · đủ điều kiện · mua</td><td class="n">4 % · 50 % · 25 %</td><td class="n">2 % · 80 % · 40 %</td></tr>
+<tr><td>Số khách mua</td><td class="n">250</td><td class="n">128</td></tr>
+<tr><td>Chi phí trên mỗi khách, nghìn đồng</td><td class="n">400</td><td class="n">781</td></tr>
+<tr><td>Số dư đảm phí mỗi khách, nghìn đồng</td><td class="n">500</td><td class="n">1.500</td></tr>
+<tr><td>Kết quả sau chi phí kênh, triệu đồng</td><td class="n">25</td><td class="n">92</td></tr></table>
+<p>X thắng ở chi phí trên mỗi khách, Y thắng ở kết quả. Điểm nghẽn của Y nằm ở bước hỏi thông tin (2 %). Trước khi tăng ngân sách phải hỏi khách tăng thêm có giữ được ba tỷ lệ này không.</p></div>
+<h3>6.3. Viết tiêu đề thành kết luận</h3>
+<p>Mẫu câu: <b>đối tượng + thay đổi có số + so với gì + hệ quả với quyết định</b>.</p>
+<table class="small"><tr><th style="width:32%">Tiêu đề mô tả</th><th>Tiêu đề kết luận</th></tr>
+<tr><td>Doanh thu theo dòng sản phẩm</td><td>Dòng A tạo 83 % mức tăng doanh thu, nên ưu tiên giữ công suất cho A</td></tr>
+<tr><td>Tỷ lệ mua quý I và quý II</td><td>Tỷ lệ mua giảm 5 điểm phần trăm do thêm lượt web, không do trang kém đi</td></tr>
+<tr><td>Kết quả thử bao bì</td><td>Mẫu 40 người chưa đủ để chọn bao bì, cần thử với 400 người mỗi nhóm</td></tr></table>
+<p><span class="src">Đọc thêm: MIT 15.810 Marketing Analytics, tr. 14–18; Saylor Introductory Statistics, tr. 29–36</span></p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Mộc Lam ở kênh hiện đại</h2>
+<p class="lead">Đơn vị: tỷ đồng, trừ khi ghi khác. Số tài chính là dữ liệu chung của bộ sách Business Case. Các mục ghi "giả định thêm" chỉ dùng trong sách này.</p>
+<h3>C.1. Đề bài</h3>
+<p class="p">Marketing director: "Modern trade grew 15% in 2026, twice as fast as the company. Let us repeat it: open 100 more modern-trade outlets in the same districts for 10 billion."</p>
+<table class="small"><tr><th></th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Doanh thu công ty</td><td class="n">1.120</td><td class="n">1.200</td><td class="n">+7,1 %</td></tr>
+<tr><td>Sản lượng, triệu chai</td><td class="n">127</td><td class="n">131</td><td class="n">+3,1 %</td></tr>
+<tr><td>Doanh thu kênh hiện đại (2025: giả định thêm)</td><td class="n">260</td><td class="n">300</td><td class="n">+15,4 %</td></tr>
+<tr><td>Số điểm bán kênh hiện đại (giả định thêm)</td><td class="n">400</td><td class="n">500</td><td class="n">+25,0 %</td></tr></table>
+<p><b>Giả định thêm.</b> 100 điểm mới đạt 50 doanh thu trong năm 2026. Trong 400 điểm cũ, 150 điểm nằm cùng quận với điểm mới: doanh thu từ 100 xuống 88. 250 điểm ở quận khác: từ 160 lên 162. Biên số dư đảm phí 40 %. Mỗi điểm mới tốn 0,12 mỗi năm (chiết khấu trưng bày, nhân viên) và 0,1 đầu tư ban đầu.</p>
+<h3>C.2. Biểu đồ 1: Biên số dư đảm phí toàn công ty</h3>
+<p>Biên giảm từ 40,13 % xuống 40,00 %. Tách theo ba dòng sản phẩm, trọng số là tỷ trọng doanh thu:</p>
+<table class="small"><tr><th></th><th class="n">Tỷ trọng 2025</th><th class="n">Tỷ trọng 2026</th><th class="n">Biên 2025</th><th class="n">Biên 2026</th></tr>
+<tr><td>Trà đóng chai</td><td class="n">50,9 %</td><td class="n">50,0 %</td><td class="n">40 %</td><td class="n">40 %</td></tr>
+<tr><td>Cà phê lon</td><td class="n">31,3 %</td><td class="n">33,3 %</td><td class="n">45 %</td><td class="n">45 %</td></tr>
+<tr><td>Nước trái cây</td><td class="n">17,9 %</td><td class="n">16,7 %</td><td class="n">32 %</td><td class="n">30 %</td></tr></table>
+<e>"Biên theo cơ cấu 2026, biên dòng 2025" = {600 * 40% + 400 * 45% + 200 * 32% // 1.200} = 40,33%;; "Cơ cấu" = 40,33 - 40,13 = +0,20;; "Trong nhóm" = 40,00 - 40,33 = -0,33 "điểm phần trăm"</e>
+<p>Biên chung gần như đứng yên nhưng che hai lực ngược chiều: cơ cấu tốt lên nhờ Cà phê lon, còn Nước trái cây mất 2 điểm phần trăm biên. Ở đây đổi cơ cấu trước, đổi biên sau; đảo thứ tự thì hai số thay đổi nhẹ, tổng vẫn là −0,13.</p>
+<h3>C.3. Biểu đồ 2: Tăng trưởng 15 % đến từ đâu</h3>
+<figure data-bars="Kênh hiện đại 2025=260;Điểm cũ cùng quận=−12;Điểm cũ quận khác=2;Điểm mới=50;Kênh hiện đại 2026=300" data-unit="tỷ đồng"><figcaption>Hình C.1. Ba cột giữa là thay đổi, cộng lại bằng +40. Toàn bộ tăng trưởng đến từ điểm mới.</figcaption></figure>
+<e>"Cùng tập cửa hàng" = {88 + 162 // 260} - 1 = -3,8%;; "Doanh thu mỗi điểm" = {260 // 400} = 0,65 → {300 // 500} = 0,60</e>
+<table class="small"><tr><th>Nhóm điểm cũ</th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Cùng quận với điểm mới (150)</td><td class="n">100</td><td class="n">88</td><td class="n">−12,0 %</td></tr>
+<tr><td>Quận khác (250)</td><td class="n">160</td><td class="n">162</td><td class="n">+1,3 %</td></tr>
+<tr><td><b>Chênh lệch kép</b> (DIFFERENCE-IN-DIFFERENCES)</td><td class="n"></td><td class="n"></td><td class="n"><b>−13,25 điểm %</b></td></tr></table>
+<p>Nếu không có điểm mới, nhóm cùng quận được ước tính tăng 1,25 % như nhóm còn lại. Doanh thu bị điểm mới lấy mất là 100 × 13,25 % = 13,25, tức 26,5 % doanh thu của điểm mới. Đây là hiện tượng ăn lẫn (CANNIBALIZATION). Kết luận dựa trên giả định hai nhóm quận có xu hướng như nhau khi không can thiệp.</p>
+<h3>C.4. Biểu đồ 3: Kinh tế của 100 điểm tiếp theo</h3>
+<table class="small"><tr><th>Lợi ích mỗi năm, trước thuế</th><th class="n">Cùng quận</th><th class="n">Quận chưa có điểm bán</th></tr>
+<tr><td>Số dư đảm phí của điểm mới: 50 × 40 %</td><td class="n">20,0</td><td class="n">20,0</td></tr>
+<tr><td>Mất ở điểm cũ: 13,25 × 40 %</td><td class="n">−5,3</td><td class="n">0</td></tr>
+<tr><td>Chi phí duy trì: 100 × 0,12</td><td class="n">−12,0</td><td class="n">−12,0</td></tr>
+<tr><td><b>Lợi ích ròng</b></td><td class="n"><b>2,7</b></td><td class="n"><b>8,0</b></td></tr>
+<tr><td>Thời gian hoàn vốn của 10 tỷ đồng</td><td class="n">3,7 năm</td><td class="n">1,25 năm</td></tr></table>
+<div class="box"><b class="t">Khuyến nghị</b><ol>
+<li>Không mở 100 điểm trong các quận cũ. Lợi ích ròng chỉ 2,7 tỷ đồng mỗi năm vì điểm mới lấy khách của điểm cũ.</li>
+<li>Mở trước 30 điểm ở quận chưa có điểm bán, vốn 3 tỷ đồng, theo dõi hai quý so với cùng kỳ và so với quận đối chứng.</li>
+<li>Báo cáo kênh hiện đại theo hai dòng: cùng tập cửa hàng và điểm mới.</li></ol></div>
+<p><b>Rủi ro.</b> Quận mới có sức mua thấp hơn; chi phí giao hàng cao hơn; đối thủ đáp trả bằng chiết khấu trưng bày. <b>Ngưỡng:</b> để hoàn vốn trong 2 năm, mỗi điểm cần lợi ích 0,05 mỗi năm.</p>
+<e>"Doanh thu tối thiểu mỗi điểm" = {0,12 + 0,05 // 40%} = 0,425 "tỷ đồng mỗi năm"</e>
+<p>Dừng mở rộng khi doanh thu quy năm, đã điều chỉnh mùa vụ, dưới 0,425. Dưới 0,30 thì điểm bán không bù được chi phí duy trì.</p>
+<p><b>Điều kiện đảo khuyến nghị.</b> Nếu mức giảm 12 % của nhóm cùng quận có nguyên nhân riêng, ví dụ hai siêu thị lớn sửa chữa trong năm, thì phần ăn lẫn nhỏ hơn. Khi doanh thu bị lấy mất dưới 7,5 (thay vì 13,25), mở cùng quận cho lợi ích ròng từ 5,0 trở lên và hoàn vốn trong 2 năm. Bước kiểm tra: đối chiếu từng điểm trong 150 điểm với ngày khai trương của điểm mới gần nhất.</p>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Quy tắc và công thức</h3>
+<table class="small"><tr><th style="width:27%">Tình huống</th><th>Công thức hoặc phép thử</th></tr>
+<tr><td>Trước khi đọc</td><td>Đại lượng, mẫu số, kỳ, phạm vi, trục; tính lại một điểm</td></tr>
+<tr><td>Hai tỷ lệ</td><td>Hiệu là điểm phần trăm; thương trừ 1 là thay đổi tương đối</td></tr>
+<tr><td>CAGR</td><td>(V cuối / V đầu)<sup>1/n</sup> − 1, n = số mốc − 1</td></tr>
+<tr><td>Đóng góp tăng trưởng</td><td>Thay đổi của nhóm / tổng kỳ gốc; cộng các nhóm bằng tăng trưởng chung</td></tr>
+<tr><td>Cơ cấu</td><td>Trong nhóm: trọng số cũ × thay đổi tỷ lệ. Cơ cấu: thay đổi trọng số × tỷ lệ mới</td></tr>
+<tr><td>Cùng tập cửa hàng</td><td>Chỉ giữ cửa hàng có mặt đủ hai kỳ; tách mở mới, đóng cửa</td></tr>
+<tr><td>Ngoại lệ</td><td>Báo cáo có và không có điểm đó; điều tra sự kiện</td></tr>
+<tr><td>Cỡ mẫu</td><td>Khoảng 95 % chứa 0 thì chưa đủ bằng chứng; sai số giảm theo căn bậc hai của n</td></tr>
+<tr><td>Phễu</td><td>Nhân tỷ lệ các bước; so kết quả sau chi phí, không so chi phí mỗi khách</td></tr>
+<tr><td>Chênh lệch kép</td><td>Thay đổi nhóm can thiệp − thay đổi nhóm so sánh</td></tr></table>
+<h3>D.2. Luyện tập</h3>
+<ol class="small">
+<li>Tỷ lệ nợ quá hạn tăng từ 2,0 % lên 2,6 %. Phát biểu đúng: A. Tăng 0,6 % · B. Tăng 0,6 điểm phần trăm, tương đương 30 % · C. Tăng 30 điểm phần trăm · D. Tăng 1,3 %.</li>
+<li>Doanh thu 2023 là 200, 2026 là 266,2. CAGR: A. 7,4 % · B. 10,0 % · C. 11,0 % · D. 33,1 %.</li>
+<li>Biểu đồ cột có trục từ 80. Hai cột 88 và 92. Tỷ lệ chiều cao nhìn thấy và mức tăng thật: A. 1,05 lần, 5 % · B. 1,5 lần, 4,5 % · C. 1,5 lần, 50 % · D. 1,05 lần, 4,5 %.</li>
+<li>Tổng kỳ gốc 400. Dòng P tăng từ 100 lên 130, dòng Q từ 300 lên 310. Tỷ trọng của P trong mức tăng: A. 25 % · B. 30 % · C. 75 % · D. 90 %.</li>
+<li>Nhóm 1 tỷ lệ 60 % ở cả hai kỳ, nhóm 2 tỷ lệ 20 % ở cả hai kỳ. Tỷ trọng nhóm 1 từ 50 % xuống 30 %. Tỷ lệ chung: A. Không đổi · B. Giảm 8 điểm phần trăm · C. Giảm 20 điểm phần trăm · D. Tăng 8 điểm phần trăm.</li>
+<li>Chuỗi có 50 cửa hàng, doanh thu 100. Năm sau có 60 cửa hàng, doanh thu 114, trong đó cửa hàng mới 18. Tăng trưởng cùng tập (không đóng cửa hàng nào): A. +14 % · B. +4 % · C. −4 % · D. −5 %.</li>
+<li>Thu nhập của năm khách: 8, 9, 10, 11, 62. Mức đại diện cho khách điển hình: A. 10 · B. 20 · C. 9,5 · D. 62.</li>
+<li>Kênh gửi 10.000 tin, 5 % hỏi, 40 % đủ điều kiện, 30 % mua, chi phí 24 triệu đồng. Chi phí mỗi khách mua: A. 48.000 · B. 120.000 · C. 400.000 · D. 800.000 đồng.</li>
+<li><b>Bài mở 1.</b> Thời gian giao hàng trung bình của công ty giảm từ 30 xuống 27 giờ. Nội thành từ 20 lên 22 giờ, ngoại tỉnh từ 40 lên 42 giờ. Tỷ trọng đơn nội thành từ 50 % lên 75 %. Viết một câu kết luận và một khuyến nghị.</li>
+<li><b>Bài mở 2.</b> Viết tiêu đề kết luận cho bảng: Mộc Lam 2026, Trà đóng chai có sản lượng 75 triệu chai (2025: 76), giá 8.000 đồng (2025: 7.500), biến phí 4.800 đồng (2025: 4.500).</li></ol>
+<table class="small br"><tr><th style="width:7%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>2,6 − 2,0 = 0,6 điểm phần trăm; 2,6 / 2,0 − 1 = 30 %</td></tr>
+<tr><td>2</td><td>B</td><td>266,2 / 200 = 1,331 = 1,1<sup>3</sup>; có 3 khoảng</td></tr>
+<tr><td>3</td><td>B</td><td>12 / 8 = 1,5; 92 / 88 − 1 = 4,5 %</td></tr>
+<tr><td>4</td><td>C</td><td>30 / (30 + 10) = 75 %</td></tr>
+<tr><td>5</td><td>B</td><td>40 % → 0,3 × 60 + 0,7 × 20 = 32 %</td></tr>
+<tr><td>6</td><td>C</td><td>(114 − 18) / 100 − 1 = −4 %</td></tr>
+<tr><td>7</td><td>A</td><td>Trung vị 10; trung bình 20 bị kéo bởi 62</td></tr>
+<tr><td>8</td><td>C</td><td>10.000 × 5 % × 40 % × 30 % = 60 khách; 24 triệu / 60</td></tr></table>
+<div class="ex"><b class="t">Lời giải mẫu bài mở</b>
+<p><b>Bài 1.</b> Kiểm tra: 0,5 × 20 + 0,5 × 40 = 30; 0,75 × 22 + 0,25 × 42 = 27. Kết luận: "Giao hàng chậm thêm 2 giờ ở cả hai khu vực; mức trung bình giảm chỉ vì tỷ trọng đơn nội thành tăng". Khuyến nghị: không thưởng đội giao hàng theo số trung bình; tìm nguyên nhân chậm chung của hai khu vực, bắt đầu từ khâu kho. Theo cơ cấu cũ, thời gian là 32 giờ.</p>
+<p><b>Bài 2.</b> "Trà đóng chai tăng 12 tỷ đồng số dư đảm phí nhờ số dư mỗi chai tăng 200 đồng, trong khi sản lượng giảm 1,3 %; trước khi tăng giá tiếp cần đo lượng khách mất do giá." Kiểm tra: 75 × 3.200 − 76 × 3.000 = 240 − 228 = 12.</p></div>
+<table class="small"><tr><th style="width:30%">Chấm bài mở (10 điểm)</th><th>Điều kiện được điểm</th></tr>
+<tr><td>Đọc đúng số, 4</td><td>Có phép kiểm tra tổng hoặc phép chuẩn hóa cơ cấu</td></tr>
+<tr><td>Câu kết luận, 3</td><td>Có đối tượng, số, mốc so sánh</td></tr>
+<tr><td>Hệ quả, 3</td><td>Nêu hành động và điều chưa kết luận được từ dữ liệu</td></tr></table>
+<h3>D.3. Câu tiếng Anh để trình bày biểu đồ</h3>
+<table class="small"><tr><th style="width:24%">Mục đích</th><th style="width:44%">Mẫu câu</th><th>Điều kiện dùng</th></tr>
+<tr><td>Nêu thay đổi</td><td><i>Revenue rose by 7.1% year on year, from 1,120 to 1,200 billion.</i></td><td>Có mốc, đơn vị và hai giá trị</td></tr>
+<tr><td>Phân biệt tỷ lệ</td><td><i>The margin fell by 2 percentage points, from 32% to 30%.</i></td><td>Hiệu của hai tỷ lệ</td></tr>
+<tr><td>Nêu nguồn thay đổi</td><td><i>New outlets account for all of the growth; same-store sales fell by 3.8%.</i></td><td>Đã tách các khối và khớp tổng</td></tr>
+<tr><td>Nêu cơ cấu</td><td><i>The overall rate fell because of a mix shift, not because either channel got worse.</i></td><td>Đã tính phần trong nhóm</td></tr>
+<tr><td>Nêu giới hạn</td><td><i>The sample is too small to conclude that A outperforms B.</i></td><td>Khoảng tin cậy chứa 0</td></tr>
+<tr><td>Nêu hệ quả</td><td><i>We should therefore test new districts before repeating the rollout.</i></td><td>Theo sau một con số đã nêu</td></tr></table>
+<h3>D.4. Lỗi thường gặp và cách sửa</h3>
+<table class="small"><tr><th style="width:38%">Câu sai</th><th>Câu sửa</th></tr>
+<tr><td>"Biên Nước trái cây giảm 2 %"</td><td>Biên giảm 2 điểm phần trăm, tương đương 6,25 % tương đối (30 / 32 − 1)</td></tr>
+<tr><td>"Kênh hiện đại tăng 15 % nên cửa hàng hoạt động tốt hơn"</td><td>Doanh thu mỗi điểm giảm từ 0,65 xuống 0,60; mức tăng đến từ mở mới</td></tr>
+<tr><td>"Giá bình quân tăng 3,9 % do tăng giá"</td><td>Giá bình quân đi từ 8.819 lên 9.160 đồng do Trà đóng chai tăng giá và do cơ cấu sản phẩm đổi; phải tách hai phần</td></tr>
+<tr><td>"Không có ý nghĩa thống kê nên hai bao bì như nhau"</td><td>Dữ liệu chưa đủ để phân biệt; chênh lệch thật vẫn có thể lớn</td></tr></table>
+<h3>D.5. Sơ đồ tư duy</h3>
+<figure data-mind="Đọc biểu đồ|số → so sánh → quyết định;Kiểm tra trước|đại lượng, mẫu số, kỳ, phạm vi, trục|tính lại một điểm;Bẫy trình bày|trục cắt, chọn mốc đáy|hai trục tung, tỷ trọng;Thước đo|điểm %, tương đối, CAGR|đóng góp, chỉ số;Cơ cấu|trong nhóm + cơ cấu = tổng|cùng tập cửa hàng;Độ tin cậy|trung vị, ngoại lệ|cỡ mẫu, chênh lệch kép;Kết luận|đối tượng, số, so với gì|hệ quả với quyết định"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

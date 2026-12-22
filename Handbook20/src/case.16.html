@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Dòng tiền và hiệu quả đầu tư</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}body{font-size:11.2pt;line-height:1.42}h3{margin-top:12pt}table{font-size:10.3pt}.run h2{margin-top:18pt}.src{display:block;margin-top:5pt}figure[data-xy] svg{width:94%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Dòng tiền và hiệu quả đầu tư</h1>
+<div class="en">CASH FLOWS AND INVESTMENT APPRAISAL</div>
+<p style="margin-top:18pt;max-width:122mm">Trong đề case, phần khó không phải công thức NPV mà là quyết định khoản nào được đưa vào dòng tiền và so với phương án nào. Sách tập trung vào kịch bản không làm gì, các khoản dễ tính sai, cách chọn thước đo khi các thước đo trái nhau và điểm làm khuyến nghị đảo chiều.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> dòng tiền tăng thêm, vốn lưu động, thuế khi thanh lý, đơn vị thời gian, NPV, IRR, chi phí tương đương hằng năm, giới hạn vốn, độ nhạy, quyền trì hoãn.</p>
+<p><b>Ví dụ:</b> Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty đều là hư cấu. Mọi doanh nghiệp, số liệu và câu luyện khác do handbook tự đặt.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Dựng kịch bản không làm gì trước khi tính lợi ích của dự án.</li>
+<li>Lọc chi phí chìm, chi phí cơ hội, doanh thu bị thay thế, định phí phân bổ và lãi vay.</li>
+<li>Lập bảng dòng tiền có vốn lưu động và thuế thanh lý đúng thời điểm.</li>
+<li>Chọn giữa NPV, IRR, chi phí tương đương hằng năm và chỉ số sinh lời theo loại quyết định.</li>
+<li>Tính giá trị ngưỡng của biến quan trọng nhất và viết điều kiện đảo khuyến nghị.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Dạng đề và chọn phương pháp</a></li>
+<li class="c"><a href="#c2">Chương 2. Dòng tiền tăng thêm</a><ol><li>2.1. Kịch bản không làm gì · 2.2. Bộ lọc các khoản</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Lập bảng dòng tiền</a></li>
+<li class="c"><a href="#c4">Chương 4. Nhất quán về lạm phát và thời gian</a></li>
+<li class="c"><a href="#c5">Chương 5. Chọn giữa các phương án</a><ol><li>5.1. Khác quy mô · 5.2. Khác tuổi thọ · 5.3. Giới hạn vốn</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Độ nhạy, trì hoãn và điểm đảo chiều</a></li>
+<li class="c"><a href="#cc">Master Case. Dây chuyền trà của Mộc Lam</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Dạng đề và chọn phương pháp</h2>
+<table class="small"><tr><th style="width:36%">Cụm từ trong đề</th><th style="width:25%">Loại quyết định</th><th>Phương pháp và lý do</th></tr>
+<tr><td>should we go ahead · worth investing</td><td>Làm hoặc không làm</td><td>NPV của dòng tiền tăng thêm. IRR chỉ để truyền đạt</td></tr>
+<tr><td>either A or B · mutually exclusive</td><td>Loại trừ nhau, khác quy mô</td><td>NPV cao nhất. IRR xếp hạng sai khi quy mô khác nhau</td></tr>
+<tr><td>replace, overhaul or keep</td><td>Thay thế</td><td>NPV so với kịch bản giữ nguyên, có tính suy giảm</td></tr>
+<tr><td>different useful lives</td><td>Khác tuổi thọ, nhu cầu lặp lại</td><td>Chi phí tương đương hằng năm</td></tr>
+<tr><td>limited capital budget of …</td><td>Giới hạn vốn</td><td>Tổ hợp có tổng NPV lớn nhất. Chỉ số sinh lời là bước lọc</td></tr>
+<tr><td>recoup the investment within … years</td><td>Ràng buộc thanh khoản</td><td>Thời gian hoàn vốn dùng làm điều kiện, không dùng xếp hạng</td></tr>
+<tr><td>pilot, phased, option to expand</td><td>Có thể chờ thêm thông tin</td><td>Cây quyết định, so đầu tư ngay với thử trước</td></tr>
+<tr><td>sunk, already spent, allocated</td><td>Bẫy dữ kiện</td><td>Loại khỏi dòng tiền</td></tr></table>
+<h4>Trình tự làm bài</h4>
+<figure data-flow="1. Đối chứng|nếu không làm thì dòng tiền ra sao > 2. Lọc khoản|chỉ giữ phần chênh lệch > 3. Lập bảng|đầu tư, vận hành, kết thúc > 4. Chọn thước đo|theo loại quyết định > 5. Điểm lật|biến nào đổi làm đổi lựa chọn"><figcaption>Hình 1.1. Hai bước đầu quyết định phần lớn chất lượng câu trả lời.</figcaption></figure>
+<div class="box"><b class="t">Khi các thước đo trái nhau</b><ul><li>NPV dương, hoàn vốn dài: Kiểm tra khả năng tài trợ và rủi ro cuối kỳ, không tự động loại.</li><li>IRR cao, NPV thấp: Dự án nhỏ. Hỏi số vốn còn lại có cơ hội sinh lời trên chi phí vốn hay không.</li><li>Lợi nhuận kế toán năm đầu giảm, NPV dương: Vấn đề truyền thông với cổ đông, không phải lý do từ chối.</li></ul></div>
+<span class="src">Nguồn đọc: Lewellen, MIT 15.414, Principles of Valuation, trang PDF 1–32. Saylor, Managerial Accounting, trang PDF 472–493.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Dòng tiền tăng thêm</h2>
+<e>"Dòng tiền tăng thêm" = "Dòng tiền công ty khi làm" - "Dòng tiền công ty khi không làm"</e>
+<h3>2.1. Kịch bản không làm gì</h3>
+<p>Sai lầm tốn kém nhất là lấy hiện trạng làm đối chứng. Máy cũ hỏng nhiều hơn, đối thủ giành thêm khách, giấy phép hết hạn. Khi hiện trạng xấu dần, một dự án chỉ “giữ nguyên lợi nhuận” vẫn có thể tạo nhiều giá trị. Khi hiện trạng tự tốt lên, lợi ích của dự án bị phóng đại.</p>
+<figure data-xy='[{"t":"Đối chứng giữ nguyên hiện trạng","x":"Năm","y":"D","l":[[0,55,94,80,"L"],[0,55,94,55,"K",2]],"a":[[80,56,80,75]]},{"t":"Đối chứng suy giảm","x":"Năm","y":"D","l":[[0,55,94,80,"L"],[0,55,94,25,"K",2]],"a":[[80,31,80,75]]}]'><figcaption>Hình 2.1. D: dòng tiền; L: khi làm dự án; K: khi không làm. Lợi ích là khoảng cách giữa hai đường, không phải mức tăng so với năm 0.</figcaption></figure>
+<h3>2.2. Bộ lọc các khoản</h3>
+<table class="small"><tr><th style="width:26%">Khoản</th><th style="width:19%">Xử lý</th><th>Kiểm tra trước khi quyết định</th></tr>
+<tr><td>Nghiên cứu đã chi</td><td>Loại</td><td>Bán lại kết quả nghiên cứu được không. Nếu được thì đó là chi phí cơ hội</td></tr>
+<tr><td>Kho, đất đang sở hữu</td><td>Trừ giá trị tốt nhất bị bỏ qua</td><td>Không cho thuê được và không có kế hoạch dùng thì bằng 0</td></tr>
+<tr><td>Doanh thu sản phẩm cũ bị thay thế</td><td>Trừ số dư đảm phí bị mất</td><td>Nếu đối thủ sẽ lấy nhóm khách đó khi công ty không làm, không trừ</td></tr>
+<tr><td>Định phí phân bổ</td><td>Loại</td><td>Phần định phí phải tăng thêm vì dự án thì giữ</td></tr>
+<tr><td>Lãi vay, trả gốc</td><td>Loại</td><td>Chi phí vốn đã nằm trong suất chiết khấu. Trừ thêm là tính hai lần</td></tr>
+<tr><td>Khấu hao</td><td>Trừ khi tính thuế, sau đó cộng lại</td><td>Dự án có lợi nhuận chịu thuế để dùng khoản giảm thuế không</td></tr>
+<tr><td>Vốn lưu động</td><td>Trừ mức tăng, cộng khi thu hồi</td><td>Hàng tồn và nợ khó đòi cuối kỳ có thu đủ không</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 2.1. Bánh hạt Lúa Vàng ra dòng sản phẩm mới</b><p>Số liệu mỗi năm, trước thuế, tỷ đồng: số dư đảm phí dòng mới 30, số dư đảm phí dòng cũ giảm 8, định phí chung phân bổ 5, lương nhân sự tuyển mới 4, lãi vay 4. Kho dùng cho dự án đang cho thuê 3 mỗi năm. Khảo sát thị trường đã chi 2.</p>
+<e>"Dòng tiền trước thuế" = 30 - 8 - 4 - 3 = 15</e>
+<p>Tính theo báo cáo của bộ phận sản phẩm là 30 − 5 − 4 − 4 = 17. Con số gần nhau nhưng sai ở bốn khoản: trừ thừa phân bổ và lãi vay, bỏ sót sản phẩm cũ bị thay thế và tiền thuê kho bị mất.</p><p><b>Điểm lật:</b> Nếu đối thủ sắp ra sản phẩm tương tự và lấy đi 8 trong mọi trường hợp, dòng tiền tăng thêm là 23.</p></div>
+<span class="src">Nguồn đọc: Lewellen, MIT 15.414, Evaluating Projects, trang PDF 7–20.</span>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Lập bảng dòng tiền</h2>
+<e>"FCF"_t = "EBIT"_t * (1 - T) + "Khấu hao"_t - Δ"NWC"_t - "Chi đầu tư"_t;; "Tiền thanh lý sau thuế" = S - T * (S - B)</e>
+<p class="vars"><i>T</i>: thuế suất; NWC: vốn lưu động ròng; <i>S</i>: giá bán tài sản; <i>B</i>: giá trị sổ sách khi bán. Bán thấp hơn sổ sách tạo khoản giảm thuế, nếu công ty có lãi.</p>
+<div class="ex"><b class="t">Ví dụ 3.1. Dây chuyền bốn năm</b><p>Máy 60, khấu hao đều về 0, bán cuối năm 4 được 8. Doanh thu 80, 96, 100, 70. Chi phí bằng tiền biến đổi 55 % doanh thu, định phí bằng tiền 8 mỗi năm. Vốn lưu động bằng 10 % doanh thu năm sau. Thuế 20 %, chi phí vốn 12 % (tỷ đồng).</p>
+<table class="small"><tr><th>Năm</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th></tr>
+<tr><td>EBIT = 45 % doanh thu − 8 − 15</td><td class="n"></td><td class="n">13,00</td><td class="n">20,20</td><td class="n">22,00</td><td class="n">8,50</td></tr>
+<tr><td>EBIT sau thuế</td><td class="n"></td><td class="n">10,40</td><td class="n">16,16</td><td class="n">17,60</td><td class="n">6,80</td></tr>
+<tr><td>Cộng khấu hao</td><td class="n"></td><td class="n">15,00</td><td class="n">15,00</td><td class="n">15,00</td><td class="n">15,00</td></tr>
+<tr><td>Vốn lưu động cuối năm</td><td class="n">8,00</td><td class="n">9,60</td><td class="n">10,00</td><td class="n">7,00</td><td class="n">0,00</td></tr>
+<tr><td>Trừ mức tăng vốn lưu động</td><td class="n">−8,00</td><td class="n">−1,60</td><td class="n">−0,40</td><td class="n">+3,00</td><td class="n">+7,00</td></tr>
+<tr><td>Mua máy, bán máy sau thuế</td><td class="n">−60,00</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">+6,40</td></tr>
+<tr><td><b>Dòng tiền tự do</b></td><td class="n"><b>−68,00</b></td><td class="n"><b>23,80</b></td><td class="n"><b>30,76</b></td><td class="n"><b>35,60</b></td><td class="n"><b>35,20</b></td></tr></table>
+<p>NPV = 25,5; IRR = 27,6 %.</p></div>
+<figure data-bars="Tính đúng=25,5;Bỏ vốn lưu động=28,6;Trừ thêm lãi vay 8 %=13,8;Quên cộng khấu hao và giảm thuế=−11,0" data-unit="NPV, tỷ đồng"><figcaption>Hình 3.1. Cùng dự án, bốn cách tính. Cột thứ tư trừ khấu hao như một khoản chi tiền sau thuế 12 mỗi năm và làm đảo kết luận.</figcaption></figure>
+<p>Vốn lưu động được thu hồi đủ vẫn làm giảm NPV vì tiền bị giữ nhiều năm. Trong Ví dụ 3.1, mức giảm là 28,6 − 25,5 = 3,1. Ngành bán chịu dài hoặc tồn kho lớn có mức giảm này cao hơn nhiều.</p>
+<span class="src">Nguồn đọc: Lewellen, MIT 15.414, Evaluating Projects, trang PDF 15–32.</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Nhất quán về lạm phát và thời gian</h2>
+<table class="small"><tr><th style="width:34%">Dữ kiện</th><th>Cách xử lý</th></tr>
+<tr><td>Dòng tiền theo giá hiện nay, suất chiết khấu thị trường</td><td>Đổi suất sang thực, hoặc tăng dòng tiền theo lạm phát. Không trộn hai loại</td></tr>
+<tr><td>Dòng tiền theo tháng, suất theo năm</td><td>Suất tháng = (1 + 12 %)<sup>1/12</sup> − 1 = 0,95 %. Lấy 12 % / 12 = 1 % tương đương 12,68 % mỗi năm</td></tr>
+<tr><td>Tiết kiệm bắt đầu giữa năm</td><td>Chỉ tính nửa năm đầu tiên. Giữ đầu tư ở năm 0</td></tr>
+<tr><td>Khoản giảm thuế nhờ khấu hao</td><td>Luôn là danh nghĩa, không tăng theo lạm phát</td></tr></table>
+<e>1 + r_"thực" = {1 + r_"danh nghĩa" // 1 + "Lạm phát"}</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Trộn hai loại làm đảo quyết định</b><p>Dự án cần 32, tiết kiệm 10 mỗi năm theo giá hiện nay trong 4 năm. Chi phí vốn danh nghĩa 12 %, lạm phát 4 %.</p>
+<e>r_"thực" = {1,12 // 1,04} - 1 = 7,69%;; "NPV đúng" = 10 * 3,335 - 32 = +1,3;; "NPV sai" = 10 * 3,037 - 32 = -1,6</e>
+<p>Dòng tiền theo giá hiện nay chiết khấu bằng suất danh nghĩa luôn thiên về từ chối. Dự án càng dài, sai lệch càng lớn.</p></div>
+<span class="src">Nguồn đọc: Lewellen, MIT 15.414, Principles of Valuation, trang PDF 22–28.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Chọn giữa các phương án</h2>
+<h3>5.1. Khác quy mô: NPV và IRR trái nhau</h3>
+<div class="ex"><b class="t">Ví dụ 5.1</b><table class="small"><tr><th>Phương án, chi phí vốn 12 %</th><th class="n">Đầu tư</th><th class="n">Thu mỗi năm, 3 năm</th><th class="n">NPV</th><th class="n">IRR</th></tr>
+<tr><td>Nhỏ</td><td class="n">40</td><td class="n">20</td><td class="n">8,0</td><td class="n">23,4 %</td></tr>
+<tr><td>Lớn</td><td class="n">120</td><td class="n">56</td><td class="n"><b>14,5</b></td><td class="n">18,9 %</td></tr>
+<tr><td>Phần tăng thêm, lớn trừ nhỏ</td><td class="n">80</td><td class="n">36</td><td class="n">6,5</td><td class="n">16,6 %</td></tr></table>
+<p>Mỗi đồng trong 80 bỏ thêm sinh lời 16,6 %, cao hơn 12 %, nên chọn phương án lớn. Khi chi phí vốn vượt 16,6 %, phương án nhỏ tốt hơn: tại 18 %, NPV là 3,5 so với 1,8.</p></div>
+<h3>5.2. Khác tuổi thọ</h3>
+<e>"Chi phí tương đương hằng năm" = {"Giá trị hiện tại của chi phí" // {1 - (1 + r)^{-n} // r}}</e>
+<div class="ex"><b class="t">Ví dụ 5.2</b><p>Máy A giá 50, vận hành 12 mỗi năm, dùng 3 năm. Máy B giá 78, vận hành 9, dùng 5 năm. Chi phí vốn 12 %, bỏ qua thuế.</p>
+<table class="small"><tr><th></th><th class="n">Giá trị hiện tại của chi phí</th><th class="n">Hệ số niên kim</th><th class="n">Mỗi năm</th></tr>
+<tr><td>Máy A</td><td class="n">78,8</td><td class="n">2,402</td><td class="n">32,8</td></tr><tr><td>Máy B</td><td class="n">110,4</td><td class="n">3,605</td><td class="n"><b>30,6</b></td></tr></table>
+<p>Chọn B nếu nhu cầu kéo dài. Nếu hợp đồng chỉ có 3 năm, B chỉ đáng mua khi bán lại cuối năm 3 được ít nhất 29,2. Thước đo hằng năm ngầm giả định thay máy cùng loại, cùng giá. Công nghệ giảm giá nhanh thì máy ngắn hạn có lợi thế.</p></div>
+<h3>5.3. Giới hạn vốn</h3>
+<table class="small"><tr><th>Vốn tối đa 100</th><th class="n">P</th><th class="n">Q</th><th class="n">R</th><th class="n">S</th></tr>
+<tr><td>Đầu tư</td><td class="n">60</td><td class="n">50</td><td class="n">40</td><td class="n">10</td></tr>
+<tr><td>NPV</td><td class="n">15,5</td><td class="n">13,0</td><td class="n">11,5</td><td class="n">2,0</td></tr>
+<tr><td>NPV / đầu tư</td><td class="n">0,258</td><td class="n">0,260</td><td class="n">0,288</td><td class="n">0,200</td></tr></table>
+<p>Chọn theo chỉ số từ cao xuống được R, Q, S: NPV 26,5. Tổ hợp P và R cũng dùng hết 100 nhưng đạt 27,0. Chỉ số sinh lời chỉ cho kết quả tối ưu khi dự án chia nhỏ được. Khi không chia được, phải liệt kê tổ hợp.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Độ nhạy, trì hoãn và điểm đảo chiều</h2>
+<h3>6.1. Giá trị ngưỡng thay cho bảng độ nhạy dài</h3>
+<ol><li>Tính NPV mất đi khi một biến xấu đi một đơn vị. Với dòng tiền đều, đó là thay đổi sau thuế nhân hệ số niên kim.</li>
+<li>Lấy NPV cơ sở chia cho mức mất trên một đơn vị để có khoảng đệm.</li>
+<li>So khoảng đệm với độ biến động thực tế của biến. Khoảng đệm 25 % là rộng với giá điện, hẹp với sản lượng sản phẩm mới.</li>
+<li>Khi có hai phương án, tính ngưỡng để hai NPV <b>bằng nhau</b>, không chỉ ngưỡng NPV bằng 0.</li></ol>
+<h3>6.2. Đầu tư ngay hay thử trước</h3>
+<div class="ex"><b class="t">Ví dụ 6.1. Xưởng Tơ Mây</b><p>Đầu tư 100 ngay. Xác suất 50 % giá trị hiện tại của dòng thu là 150, 50 % là 60. Có thể chạy thử một năm với chi phí 4, sau đó chỉ đầu tư nếu kết quả tốt. Suất 12 %.</p>
+<e>"Đầu tư ngay" = 0,5 * 150 + 0,5 * 60 - 100 = 5,0;; "Thử trước" = -4 + 0,5 * {150 - 100 // 1,12} = 18,3</e>
+<p>Thử trước tốt hơn vì tránh được khoản lỗ 40 khi kết quả xấu. <b>Điểm lật:</b> Nếu chờ một năm khiến đối thủ vào trước và giá trị tốt giảm từ 150 xuống dưới 120, đầu tư ngay có lợi hơn.</p></div>
+<div class="box warn"><b class="t">Bốn lỗi khi trình bày độ nhạy</b><ul><li>Cho mọi biến thay đổi ±10 % dù mức biến động thực khác nhau.</li><li>Tăng suất chiết khấu để “phản ánh rủi ro” khi rủi ro đã đưa vào xác suất.</li><li>Kịch bản tốt vượt công suất tối đa của nhà máy.</li><li>Chỉ báo NPV bình quân, không nêu mức lỗ tệ nhất và khả năng chịu lỗ.</li></ul></div>
+<span class="src">Nguồn đọc: Lewellen, MIT 15.414, Evaluating Projects, trang PDF 33–35. Ví dụ thử trước do handbook xây dựng.</span>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Dây chuyền trà của Mộc Lam</h2>
+<p class="lead">Dây chuyền chiết trà của Mộc Lam đã cũ. Giám đốc nhà máy đề nghị thay mới. Phòng tài chính phản đối vì khoản tiết kiệm chỉ vừa bù vốn. Hội đồng quản trị cần một khuyến nghị.</p>
+<h3>C.1. Số liệu</h3>
+<p>Năm 2026: trà 75 triệu chai, giá 8.000, biến phí 4.800, số dư đảm phí 3.200 đồng mỗi chai. EBITDA 170, tiền 60, nợ vay 250 tỷ đồng. Chi phí vốn 12 %, thuế 20 %.</p>
+<table class="small"><tr><th>Giả định bổ sung của handbook, tỷ đồng</th><th class="n">Thay mới</th><th class="n">Đại tu</th></tr>
+<tr><td>Chi đầu tư, khấu hao đều 5 năm</td><td class="n">90</td><td class="n">12</td></tr>
+<tr><td>Giảm biến phí, đồng mỗi chai</td><td class="n">300</td><td class="n">0</td></tr>
+<tr><td>Máy cũ: giá trị sổ sách 20, còn khấu hao 5 năm</td><td class="n">bán được 12</td><td class="n">tiếp tục dùng</td></tr>
+<tr><td>Phụ tùng dự trữ, thu hồi cuối năm 5</td><td class="n">5</td><td class="n">0</td></tr>
+<tr><td>Giá bán máy cuối năm 5, trước thuế</td><td class="n">10</td><td class="n">0</td></tr>
+<tr><td>Sản lượng tránh mất, triệu chai, năm 1 đến 5</td><td class="n">1; 2; 3; 4; 5</td><td class="n">1; 2; 3; 3; 2</td></tr></table>
+<p class="small">Nếu không làm gì, máy cũ hỏng nhiều hơn và sản lượng trà thấp hơn mức 75 triệu chai lần lượt 1, 2, 3, 4, 5 triệu chai. Khách mua sản phẩm của đối thủ khi thiếu hàng.</p>
+<h3>C.2. Dòng tiền thay mới so với không làm gì</h3>
+<e>"Năm 0" = -90 + (12 + 20% * 8) - 5 = -81,4;; "Lợi ích năm t" = 75 * 0,3 + 3,2 * L_t;; "FCF"_t = 0,8 * "Lợi ích"_t + 0,2 * (18 - 4)</e>
+<p class="vars"><i>L</i>: sản lượng tránh mất, triệu chai; 18 là khấu hao máy mới; 4 là khấu hao máy cũ không còn; 20 % × 8 là khoản giảm thuế do bán máy cũ thấp hơn sổ sách.</p>
+<table class="small"><tr><th>Năm</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">NPV 12 %</th><th class="n">IRR</th></tr>
+<tr><td>Lợi ích trước thuế, thay mới</td><td class="n"></td><td class="n">25,7</td><td class="n">28,9</td><td class="n">32,1</td><td class="n">35,3</td><td class="n">38,5</td><td class="n"></td><td class="n"></td></tr>
+<tr><td><b>FCF thay mới</b></td><td class="n">−81,4</td><td class="n">23,4</td><td class="n">25,9</td><td class="n">28,5</td><td class="n">31,0</td><td class="n">46,6</td><td class="n"><b>26,6</b></td><td class="n">23,1 %</td></tr>
+<tr><td><b>FCF đại tu</b></td><td class="n">−12,0</td><td class="n">3,0</td><td class="n">5,6</td><td class="n">8,2</td><td class="n">8,2</td><td class="n">5,6</td><td class="n"><b>9,4</b></td><td class="n">36,4 %</td></tr>
+<tr><td>Phần tăng thêm</td><td class="n">−69,4</td><td class="n">20,3</td><td class="n">20,3</td><td class="n">20,3</td><td class="n">22,9</td><td class="n">41,0</td><td class="n">17,2</td><td class="n">20,5 %</td></tr></table>
+<p>Năm 5 của phương án thay mới gồm 33,6 từ vận hành, 8,0 bán máy sau thuế và 5,0 phụ tùng.</p>
+<h3>C.3. Phòng tài chính sai ở đâu</h3>
+<table class="small"><tr><th style="width:58%">Cách tính phương án thay mới</th><th class="n">NPV, tỷ đồng</th></tr>
+<tr><td>Đối chứng giữ 75 triệu chai mãi, chỉ tính tiết kiệm biến phí</td><td class="n">1,0</td></tr>
+<tr><td>Đối chứng suy giảm nhưng trừ thêm lãi vay 10 % trên 90</td><td class="n">0,6</td></tr>
+<tr><td>Đối chứng suy giảm, không trừ lãi vay</td><td class="n"><b>26,6</b></td></tr></table>
+<p>Hai lỗi khác nhau cho cùng kết quả “vừa bù vốn”. Lỗi thứ nhất bỏ qua phần giá trị lớn nhất của dự án là sản lượng không bị mất. Lỗi thứ hai tính chi phí vay hai lần.</p>
+<h3>C.4. Thay mới hay đại tu</h3>
+<figure data-xy='[{"t":"NPV theo chi phí vốn, từ 8 % đến 28 %","x":"r","y":"N","l":[[0,99.2,20,73.1,""],[20,73.1,40,51.2,""],[40,51.2,60,32.5,""],[60,32.5,80,16.5,""],[80,16.5,100,2.8,"T"],[0,43.8,20,38.7,"",1],[20,38.7,40,34.4,"",1],[40,34.4,60,30.7,"",1],[60,30.7,80,27.5,"",1],[80,27.5,100,24.7,"Đ",1],[0,20,100,20,"0",2]],"p":[[62.5,30.3,""],[20,73.1,"26,6"],[20,38.7,"9,4"]]}]'><figcaption>Hình C.1. N: NPV; r: chi phí vốn; T: thay mới; Đ: đại tu. Hai đường cắt nhau tại 20,5 %. Dưới mức này thay mới tạo nhiều giá trị hơn dù IRR thấp hơn.</figcaption></figure>
+<p>Đại tu có IRR 36,4 % và NPV trên mỗi đồng vốn là 0,78, so với 0,33 của thay mới. Hai chỉ số này chỉ quyết định khi vốn bị giới hạn và số vốn còn lại có nơi đầu tư sinh lời trên 20,5 %.</p>
+<h3>C.5. Điểm lật và kịch bản bất lợi</h3>
+<table class="small"><tr><th style="width:40%">Biến, phương án thay mới</th><th class="n">Cơ sở</th><th class="n">Bằng đại tu khi</th><th>Nhận định</th></tr>
+<tr><td>Tiết kiệm biến phí, đồng mỗi chai</td><td class="n">300</td><td class="n">220</td><td>Đệm 27 %. Cần chạy thử tại nhà cung cấp</td></tr>
+<tr><td>Chi đầu tư, tỷ đồng</td><td class="n">90</td><td class="n">110</td><td>Đệm 22 %. Ký giá trọn gói</td></tr>
+<tr><td>Chi phí vốn</td><td class="n">12 %</td><td class="n">20,5 %</td><td>Đệm rộng</td></tr></table>
+<p><b>Kịch bản bất lợi:</b> Tiết kiệm chỉ 240 đồng, sản lượng mất chỉ bằng một nửa dự báo, chi đầu tư vượt 10 %. NPV thay mới là −6,9, đại tu là −0,5. Riêng yếu tố sản lượng mất giảm một nửa vẫn để lại NPV thay mới 13,8.</p>
+<div class="box"><b class="t">Khuyến nghị</b><ol><li>Thay mới dây chuyền trà, NPV 26,6 tỷ đồng, cao hơn đại tu 17,2.</li>
+<li>Trước khi ký, đo tỷ lệ hỏng máy của 12 tháng gần nhất và chạy thử để xác nhận tiết kiệm ít nhất 250 đồng mỗi chai.</li>
+<li>Tài trợ bằng vay trung hạn. Nếu vay toàn bộ 81,4, nợ ròng / EBITDA tăng từ 1,1 lên khoảng 1,6 lần trước khi tính lợi ích dự án. Không dùng tiền mặt 60 vì nợ ngắn hạn là 100.</li></ol></div>
+<table class="small"><tr><th style="width:38%">Rủi ro</th><th>Cách kiểm soát</th></tr>
+<tr><td>Lắp đặt trùng mùa cao điểm</td><td>Lắp trong quý thấp điểm, tích trữ trước 3 tuần hàng</td></tr>
+<tr><td>Tiết kiệm không đạt cam kết</td><td>Giữ lại 10 % giá trị hợp đồng đến khi đạt định mức</td></tr>
+<tr><td>Nhu cầu trà giảm</td><td>Chọn máy đổi được khuôn cho chai nước trái cây</td></tr></table>
+<div class="box warn"><b class="t">Điều kiện đảo khuyến nghị</b>Chuyển sang đại tu nếu tiết kiệm đo được dưới 220 đồng mỗi chai, nếu giá trọn gói vượt 110 tỷ đồng, hoặc nếu ngân hàng không cho vay trung hạn. Trong trường hợp thứ ba, đại tu giữ được phần lớn sản lượng trong ba năm và để lại quyền thay mới sau.</div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Quy tắc và công thức</h3>
+<table class="small"><tr><th style="width:33%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Đối chứng</td><td>Dự báo dòng tiền khi không làm, không lấy hiện trạng</td></tr>
+<tr><td>FCF dự án</td><td>EBIT × (1 − <i>T</i>) + khấu hao − tăng vốn lưu động − chi đầu tư</td></tr>
+<tr><td>Khi đã có lợi ích trước thuế và khấu hao</td><td>(1 − <i>T</i>) × lợi ích + <i>T</i> × khấu hao tăng thêm</td></tr>
+<tr><td>Thanh lý sau thuế</td><td>Giá bán − <i>T</i> × (giá bán − giá trị sổ sách)</td></tr>
+<tr><td>Loại khỏi dòng tiền</td><td>Chi phí chìm, định phí phân bổ, lãi vay, trả gốc</td></tr>
+<tr><td>Đưa vào dòng tiền</td><td>Chi phí cơ hội, sản phẩm cũ bị thay thế, vốn lưu động</td></tr>
+<tr><td>Suất thực</td><td>(1 + danh nghĩa) / (1 + lạm phát) − 1</td></tr>
+<tr><td>Loại trừ nhau</td><td>NPV lớn nhất. IRR của phần tăng thêm là điểm giao</td></tr>
+<tr><td>Khác tuổi thọ</td><td>Giá trị hiện tại của chi phí / hệ số niên kim</td></tr>
+<tr><td>Giới hạn vốn</td><td>Liệt kê tổ hợp, chọn tổng NPV lớn nhất</td></tr>
+<tr><td>Giá trị ngưỡng</td><td>Chênh lệch NPV / (thay đổi sau thuế trên một đơn vị × hệ số niên kim)</td></tr>
+<tr><td>Hệ số niên kim 12 %</td><td>3 năm 2,402; 4 năm 3,037; 5 năm 3,605</td></tr></table>
+<h3>D.2. Luyện tập 8 câu</h3>
+<p class="small">Câu do handbook tự soạn, đơn vị tỷ đồng. Thời gian gợi ý: 12 phút cho câu 1–6, 25 phút cho câu 7–8.</p>
+<ol class="small">
+<li>New line contribution 40, lost contribution on existing line 12, allocated overhead 6, forgone rent 5, interest 4. Incremental pre-tax cash flow: A. 13 · B. 28 · C. 23 · D. 17.</li>
+<li>Máy có giá trị sổ sách 20, bán được 30, thuế 20 %. Tiền thu sau thuế: A. 28 · B. 24 · C. 30 · D. 32.</li>
+<li>Working capital is 10 % of next year’s sales. Sales: year 1 200, year 2 260. Cash flow from working capital at end of year 1: A. −26 · B. −20 · C. +6 · D. −6.</li>
+<li>Suất thực 8 %, lạm phát 5 %. Suất danh nghĩa chính xác: A. 13,0 % · B. 13,4 % · C. 3,0 % · D. 12,6 %.</li>
+<li>Mutually exclusive: P has NPV 12, IRR 28 %; Q has NPV 19, IRR 21 %; the profiles cross at 17 %. Cost of capital 12 %, no capital limit. A. Chọn P vì IRR cao · B. Chọn cả hai · C. Chọn Q, đổi sang P nếu chi phí vốn trên 17 % · D. Không đủ dữ kiện.</li>
+<li>Giá trị hiện tại của chi phí: máy A 90 dùng 4 năm, máy B 110 dùng 6 năm. Suất 10 %, hệ số niên kim 3,170 và 4,355. Nhu cầu lặp lại: A. Chọn B, rẻ hơn khoảng 3,1 mỗi năm · B. Chọn A, rẻ hơn 20 · C. Chọn A, rẻ hơn 3,1 mỗi năm · D. Như nhau.</li>
+<li><b>Mini case.</b> Rạp phim Sao Mai có dòng tiền năm nay 10. Nếu không cải tạo, năm 1 đến 5 còn 8, 6, 4, 2, 0. Cải tạo tốn 18 thì giữ được 10 mỗi năm trong 5 năm. Khu đất bán được 35 ngay hoặc 35 vào cuối năm 5. Suất 12 %, bỏ qua thuế. Khuyến nghị phương án nào?</li>
+<li><b>Mini case.</b> Công ty Gốm An Nhiên có thể xây xưởng lớn 80 ngay: xác suất 40 % giá trị dòng thu 150, 60 % là 50. Hoặc xây xưởng nhỏ 35 với giá trị 60 khi cầu cao, 45 khi cầu thấp, sau một năm nếu cầu cao thì mở rộng thêm 50 để có thêm giá trị 100 tại thời điểm đó. Suất 12 %. Chọn phương án và nêu điều kiện đảo chiều.</li></ol>
+<table class="small"><tr><th style="width:7%">Câu</th><th style="width:10%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>40 − 12 − 5 = 23. Loại phân bổ và lãi vay</td></tr>
+<tr><td>2</td><td>A</td><td>30 − 20 % × 10 = 28</td></tr>
+<tr><td>3</td><td>D</td><td>Vốn lưu động từ 20 lên 26, chi thêm 6</td></tr>
+<tr><td>4</td><td>B</td><td>1,08 × 1,05 − 1 = 13,4 %</td></tr>
+<tr><td>5</td><td>C</td><td>NPV quyết định. Điểm giao cho biết khi nào thứ hạng đổi</td></tr>
+<tr><td>6</td><td>A</td><td>90 / 3,170 = 28,4; 110 / 4,355 = 25,3</td></tr></table>
+<h4>Gợi ý trả lời câu 7</h4>
+<p class="small">Lợi ích cải tạo so với không cải tạo là 2, 4, 6, 8, 10, giá trị hiện tại 20,0, trừ 18 còn +2,0. So đủ ba phương án: bán ngay 35,0; giữ nguyên rồi bán đất 16,0 + 19,9 = 35,9; cải tạo rồi bán đất 36,0 − 18 + 19,9 = 37,9. Chọn cải tạo, nhưng khoảng đệm so với bán ngay chỉ 2,9. Kết luận đảo nếu chi phí cải tạo vượt 20 hoặc giá đất cuối năm 5 dưới khoảng 30. Bài thiếu phương án bán ngay chỉ đạt điểm trung bình vì bỏ sót chi phí cơ hội của khu đất.</p>
+<h4>Gợi ý trả lời câu 8</h4>
+<p class="small">Xưởng lớn: 0,4 × 150 + 0,6 × 50 − 80 = 10,0, lỗ 30 khi cầu thấp. Xưởng nhỏ: 0,4 × 60 + 0,6 × 45 − 35 = 16,0, cộng quyền mở rộng 0,4 × (100 − 50) / 1,12 = 17,9, tổng 33,9 và vẫn lãi 10 khi cầu thấp. Chọn xưởng nhỏ. Điều kiện đảo: Không xin được giấy phép mở rộng sau một năm và xác suất cầu cao vượt 47 %, hoặc khách lớn chỉ ký khi có đủ công suất ngay từ đầu.</p>
+<table class="small"><tr><th>Thang chấm câu mở, 10 điểm</th><th class="n">Điểm</th></tr>
+<tr><td>Xác định đúng đối chứng và đủ phương án</td><td class="n">3</td></tr>
+<tr><td>Dòng tiền, thời điểm và phép chiết khấu đúng</td><td class="n">3</td></tr>
+<tr><td>Khuyến nghị nhất quán với thước đo đã chọn</td><td class="n">2</td></tr>
+<tr><td>Điểm lật có con số</td><td class="n">2</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Dòng tiền và đầu tư|chênh lệch giữa làm và không làm;Đối chứng|hiện trạng thường suy giảm|liệt kê đủ phương án;Lọc khoản|loại chìm, phân bổ, lãi vay|thêm cơ hội, sản phẩm bị thay thế;Bảng dòng tiền|thuế trên EBIT, cộng khấu hao|vốn lưu động, thanh lý sau thuế;Nhất quán|thực với thực, danh nghĩa với danh nghĩa|suất tháng quy đổi theo lũy thừa;Chọn phương án|NPV cho phương án loại trừ|chi phí hằng năm khi khác tuổi thọ;Điểm lật|ngưỡng để hai NPV bằng nhau|giá trị của việc chờ thông tin"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

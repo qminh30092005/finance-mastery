@@ -1,0 +1,24 @@
+{
+"case.11":{"title":"Mã giảm 40 nghìn đồng: mở rộng hay dừng?",
+"brief":["Một sàn bán lẻ giả định thử mã giảm 40 nghìn đồng trong 14 ngày. Khách mới và khách quay lại được chia ngẫu nhiên đều vào nhóm C (không nhận mã) và nhóm T (nhận mã). Giám đốc muốn gửi mã cho 100.000 khách có cơ cấu như mẫu.","Mỗi khách có tối đa một đơn. Tiền trong tệp tính bằng nghìn đồng. Khoản hoàn đã ghi đủ và không thu hồi được giá vốn. Lãi góp mỗi đơn = giá − giảm giá − giá vốn − giao hàng − tiền hoàn. Chưa tính chi phí gửi mã.","Mở ba tệp bằng Excel, tính rồi điền kết quả. Khách không mua vẫn nằm trong mẫu số."],
+"files":[["promo-users.csv","Khách và nhóm thử (4.000 dòng)"],["promo-orders.csv","Đơn hàng (1.200 dòng)"],["promo-refunds.csv","Khoản hoàn, một đơn có thể có nhiều dòng"]],
+"items":[
+{"q":"Tỷ lệ mua của nhóm C","unit":"%","a":27,"tol":0.05,"why":"540 đơn / 2.000 khách = 27 %."},
+{"q":"Tỷ lệ mua của nhóm T","unit":"%","a":33,"tol":0.05,"why":"660 / 2.000 = 33 %, cao hơn C 6 điểm phần trăm."},
+{"q":"Tổng lãi góp sau hoàn của nhóm C","unit":"nghìn đồng","a":53400,"tol":1,"why":"Khách mới 11.400 + khách quay lại 42.000. Cộng tiền hoàn theo từng đơn trước khi nối bảng. Nối thẳng sẽ nhân đôi dòng của 90 đơn có hai khoản hoàn."},
+{"q":"Tổng lãi góp sau hoàn của nhóm T","unit":"nghìn đồng","a":37200,"tol":1,"why":"Khách mới 11.550 + khách quay lại 25.650."},
+{"q":"Lãi góp tăng thêm trên mỗi khách được phân nhóm, T trừ C","unit":"nghìn đồng","a":-8.1,"tol":0.01,"why":"37.200 / 2.000 − 53.400 / 2.000 = 18,6 − 26,7 = −8,1."},
+{"q":"Tác động lên lãi góp nếu gửi cho 100.000 khách","unit":"triệu đồng","a":-810,"tol":1,"why":"−8,1 nghìn đồng × 100.000 = −810 triệu đồng, với giả định cơ cấu khách và hiệu quả không đổi."},
+{"q":"Nhóm T cần tỷ lệ mua bao nhiêu để lãi góp mỗi khách bằng nhóm C","unit":"%","a":47.37,"tol":0.1,"why":"Lãi góp mỗi đơn T = 37.200 / 660 = 56,36. Tỷ lệ cần = 26,7 / 56,36 = 47,37 %, giả định lãi góp mỗi đơn giữ nguyên."},
+{"q":"Quyết định","options":["Mở rộng cho cả 100.000 khách","Chỉ gửi ngay cho toàn bộ khách mới","Không mở rộng; thử mã thấp hơn ở khách mới, có nhóm đối chứng"],"a":2,"why":"Mã làm giảm lãi góp chung. Ở khách mới, tác động +0,15 nghìn đồng có khoảng tin cậy 95 % từ −2,45 đến +2,75, nên chưa đủ căn cứ để gửi đại trà."}]},
+"case.21":{"title":"Thuê đối tác hay tự xây trung tâm hoàn tất đơn?",
+"brief":["Một nhà bán lẻ giả định chọn phương án cho ba năm. Tiền tính bằng nghìn đồng, dòng tiền nhận cuối năm, suất chiết khấu 12 %. Không mở thì NPV tăng thêm bằng 0.","Thuê đối tác: vốn đầu 100.000, định phí 60.000 mỗi năm, góp 16 mỗi đơn. Tự xây: vốn đầu 700.000, định phí 200.000 mỗi năm, góp 30 mỗi đơn. Cả hai phục vụ tối đa 32.000 đơn mỗi năm, chất lượng ngang nhau.","Kịch bản cơ sở là 24.000 đơn mỗi năm. Bỏ qua thuế, vốn lưu động và thanh lý. Tính xong mới mở tệp đối chiếu."],
+"files":[["capacity-sensitivity.csv","Bảng đối chiếu NPV theo sản lượng và suất chiết khấu"]],
+"items":[
+{"q":"Hệ số hiện giá ba năm ở 12 %","unit":"","a":2.4018,"tol":0.002,"why":"(1 − 1,12⁻³) / 0,12 = 2,4018."},
+{"q":"NPV thuê đối tác ở 24.000 đơn","unit":"nghìn đồng","a":678193,"tol":700,"why":"(16 × 24.000 − 60.000) × 2,40183 − 100.000 = 678.193."},
+{"q":"NPV tự xây ở 24.000 đơn","unit":"nghìn đồng","a":548952,"tol":1100,"why":"(30 × 24.000 − 200.000) × 2,40183 − 700.000 = 548.952. NPV dương nhưng thấp hơn thuê 129.241."},
+{"q":"Số đơn mỗi năm để hai phương án có NPV bằng nhau","unit":"đơn","a":27844,"tol":30,"why":"(600.000 / 2,40183 + 140.000) / 14 = 27.843,5. Mức 10.000 đơn chỉ là điểm giao dòng tiền hằng năm, chưa tính 600.000 vốn thêm."},
+{"q":"Nếu chỉ có hai kịch bản 24.000 và 32.000 đơn, xác suất tối thiểu của mức cao để chọn tự xây","unit":"%","a":48.04,"tol":0.5,"why":"(27.843,5 − 24.000) / 8.000 = 48,04 %, với người ra quyết định trung lập rủi ro."},
+{"q":"Quyết định ở kịch bản cơ sở","options":["Tự xây vì NPV dương","Thuê đối tác, kèm quyền mở rộng và điều khoản thoát","Không mở"],"a":1,"why":"Cả hai có NPV dương nhưng chỉ chọn được một, nên chọn NPV cao hơn. Xem lại khi dự báo bền vững vượt khoảng 27.844 đơn mỗi năm."}]}
+}

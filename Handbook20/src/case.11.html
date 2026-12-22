@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Định giá và độ co giãn</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-xy] svg{width:66%}figure[data-bars] svg{width:78%}#cc figure[data-bars] svg{width:90%}th,td{padding:2.3pt 6pt}p{orphans:2;widows:2}body{font-size:11pt;line-height:1.37}h3{margin:12pt 0 4pt}h4{margin:8pt 0 3pt}table{margin:5pt 0 6pt}table.small{font-size:9.9pt}.run h2{margin-top:15pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24pt;padding:3pt 8pt}.eq math[display=block]{margin:4pt 0;width:auto}table.ans{break-inside:auto!important}figure[data-xy] svg{width:74%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Định giá và độ co giãn</h1>
+<div class="en">PRICING AND ELASTICITY</div>
+<p style="margin-top:18pt;max-width:122mm">Quyết định giá cần ba con số: mức giá khách chấp nhận, mức giá thuần doanh nghiệp thực thu và phản ứng của sản lượng. Sách nối ba con số này thành một quy trình: tìm khoảng giá khả thi, đo độ co giãn, so với ngưỡng sản lượng hòa, kiểm tra bằng thử nghiệm có nhóm đối chứng.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> giá theo chi phí, đối thủ và giá trị; giá thuần; độ co giãn; ngưỡng sản lượng; phân biệt giá; giá sản phẩm mới; khuyến mãi; Master Case.</p>
+<p><b>Ví dụ:</b> mọi số liệu do handbook tự đặt để học. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Xác định sàn, trần và điểm tham chiếu của giá trước khi đề xuất một mức giá.</li>
+<li>Tách giá niêm yết khỏi giá thuần và chỉ ra khoản chiết khấu làm mất lợi nhuận.</li>
+<li>Tính độ co giãn, đọc hướng thay đổi của doanh thu và phân biệt với hướng thay đổi của lợi nhuận.</li>
+<li>Tính ngưỡng sản lượng và độ co giãn tới hạn của một quyết định tăng giá, giảm giá.</li>
+<li>Thiết kế giá theo phân khúc và tính mức rò rỉ làm chính sách mất tác dụng.</li>
+<li>Đo hiệu quả khuyến mãi sau khi loại mùa vụ, mua dồn và dịch chuyển giữa sản phẩm.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Nhận diện đề và quy trình định giá</a><ol><li>1.1. Dạng đề · 1.2. Quy trình · 1.3. Từ khóa tiếng Anh</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Khoảng giá khả thi và giá thuần</a><ol><li>2.1. Sàn, tham chiếu, trần · 2.2. Giá trị kinh tế với khách · 2.3. Giá trị với kênh · 2.4. Thác giá</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Độ co giãn của cầu theo giá</a><ol><li>3.1. Công thức · 3.2. Doanh thu và lợi nhuận · 3.3. Giá tối ưu · 3.4. Yếu tố quyết định</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Ngưỡng sản lượng của quyết định giá</a></li>
+<li class="c"><a href="#c5">Chương 5. Giá theo phân khúc và giá sản phẩm mới</a></li>
+<li class="c"><a href="#c6">Chương 6. Đo hiệu quả khuyến mãi</a></li>
+<li class="c"><a href="#cc">Master Case. Giá Trà đóng chai Mộc Lam năm 2027</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Nhận diện đề và quy trình định giá</h2>
+<h3>1.1. Dạng đề</h3>
+<table class="small"><tr><th style="width:27%">Dạng đề</th><th>Câu hỏi thực chất</th><th>Con số phải có</th></tr>
+<tr><td>Đặt giá sản phẩm mới</td><td>Giá nào nằm giữa chi phí và giá trị với khách</td><td>Biến phí, giá thay thế, giá trị tăng thêm</td></tr>
+<tr><td>Tăng hoặc giảm giá</td><td>Sản lượng được phép đổi bao nhiêu</td><td>Số dư đảm phí đơn vị, độ co giãn</td></tr>
+<tr><td>Đối thủ giảm giá</td><td>Theo, giữ giá hay phản ứng ngoài giá</td><td>Sản lượng mất nếu giữ giá, lợi nhuận mất nếu theo</td></tr>
+<tr><td>Khuyến mãi</td><td>Lãi góp tăng thêm sau tác động phụ</td><td>Sản lượng nền, mua dồn, dịch chuyển</td></tr>
+<tr><td>Biên lợi nhuận giảm dù giá niêm yết giữ nguyên</td><td>Giá thuần rò rỉ ở đâu</td><td>Từng khoản chiết khấu theo khách</td></tr></table>
+<h3>1.2. Quy trình</h3>
+<figure data-flow="1. Mục tiêu|lợi nhuận, thị phần hay thanh lý tồn kho > 2. Khoảng giá|sàn: biến phí; trần: giá trị với khách > 3. Phản ứng cầu|độ co giãn, đối thủ, kênh > 4. Ngưỡng|sản lượng giữ nguyên lãi góp > 5. Thử nghiệm|có đối chứng, có điều kiện dừng"><figcaption>Hình 1.1. Năm bước của một case định giá. Thiếu bước 1 thì không có tiêu chí để chọn ở bước 4.</figcaption></figure>
+<p><b>Quy tắc chọn công cụ.</b> Có dữ liệu giá và sản lượng nhiều kỳ thì đo độ co giãn. Không có dữ liệu thì tính ngưỡng sản lượng, rồi đánh giá ngưỡng đó có hợp lý không. Sản phẩm chưa bán thì đi từ giá trị kinh tế với khách và khảo sát mức sẵn lòng trả.</p>
+<p><b>Khi quy trình dẫn sai.</b> Kết quả tính trên một sản phẩm bỏ qua sản phẩm bổ trợ và sản phẩm thay thế của cùng doanh nghiệp. Máy in và mực, trà và cà phê cùng thương hiệu phải tính lãi góp của cả danh mục.</p>
+<h3>1.3. Từ khóa tiếng Anh</h3>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Nghĩa và hệ quả tính toán</th></tr>
+<tr><td>list price · net price, pocket price</td><td>Giá niêm yết · giá thuần sau mọi khoản giảm trừ; lãi góp tính từ giá thuần</td></tr>
+<tr><td>willingness to pay (WTP)</td><td>Mức sẵn lòng trả, là trần giá của từng khách</td></tr>
+<tr><td>price sensitive · captive customers</td><td>Độ co giãn lớn · khách ít lựa chọn, độ co giãn nhỏ</td></tr>
+<tr><td>cost-plus, markup on cost</td><td>Giá bằng giá thành cộng tỷ lệ; không xét cầu</td></tr>
+<tr><td>undercut, match, price war</td><td>Bán thấp hơn, bằng giá đối thủ, cuộc chiến giá</td></tr>
+<tr><td>trade down · switch · stock up</td><td>Chuyển xuống dòng rẻ hơn · đổi hãng · mua dồn khi có khuyến mãi</td></tr>
+<tr><td>uplift, incremental volume</td><td>Phần tăng so với mức nền không khuyến mãi, không so với kỳ trước</td></tr></table>
+<span class="src">Nguồn tham khảo: MIT 15.810, Pricing, tr. 1–15; Fundamentals of Business 4e, tr. 322–334.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Khoảng giá khả thi và giá thuần</h2>
+<h3>2.1. Sàn, tham chiếu và trần</h3>
+<table class="small"><tr><th style="width:25%">Căn cứ</th><th>Cách đặt giá</th><th>Dùng khi</th><th>Điểm yếu</th></tr>
+<tr><td>Chi phí<br>(COST-BASED)</td><td>Giá thành / (1 − biên mục tiêu)</td><td>Đấu thầu, sản phẩm đặt riêng</td><td>Sản lượng giảm làm giá thành đơn vị tăng, kéo giá tăng theo</td></tr>
+<tr><td>Đối thủ<br>(COMPETITOR-BASED)</td><td>Giá tham chiếu ± chênh lệch</td><td>Sản phẩm ít khác biệt</td><td>Sao chép cả sai lầm và cơ cấu chi phí của đối thủ</td></tr>
+<tr><td>Giá trị<br>(VALUE-BASED)</td><td>Giá thay thế + khác biệt − phần nhường</td><td>Có lợi ích đo được bằng tiền</td><td>Khách phải tin và kiểm chứng được lợi ích</td></tr></table>
+<p>Sàn giá ngắn hạn là biến phí đơn vị khi còn công suất. Hết công suất, sàn giá là biến phí cộng số dư đảm phí của hàng bị thay chỗ. Sàn giá dài hạn phải bù cả định phí và chi phí vốn.</p>
+<h3>2.2. Giá trị kinh tế với khách (EVIU – EXPECTED VALUE IN USE)</h3>
+<e>"Giá trần" = "Chi phí của khách khi không dùng" - "Chi phí khác của khách khi dùng"</e>
+<div class="ex"><b class="t">Ví dụ 2.1. Nước cốt trà cho quán</b><p>Quán tự ủ 100 ly tốn 90 nghìn đồng trà, 45 nghìn nhân công, 25 nghìn hao hụt, tổng 160 nghìn. Dùng nước cốt, quán chỉ còn 6 nghìn nhân công và 4 nghìn hao hụt. Biến phí của nhà sản xuất là 70 nghìn mỗi gói.</p>
+<e>"Giá trần" = 160 - 10 = 150;; "Phần giá trị tạo thêm" = 150 - 70 = 80 "nghìn đồng"</e>
+<p>Nhường quán 20 % phần giá trị để bù rủi ro chuyển đổi: giá 150 − 16 = <b>134 nghìn đồng</b>, lãi góp 64 nghìn. Cộng 40 % vào biến phí chỉ cho giá 98 nghìn, bỏ lại 36 nghìn mỗi gói.</p></div>
+<p>Phần nhường khách cao hơn khi lợi ích khó chứng minh, chi phí chuyển đổi lớn hoặc người trả tiền không phải người hưởng lợi.</p>
+<h3>2.3. Giá trị với kênh</h3>
+<p>Điểm bán chọn sản phẩm theo lãi trên nguồn lực khan hiếm của họ, thường là chỗ trưng bày hoặc giờ công. Một giá tốt với người dùng vẫn thất bại nếu kênh lãi ít hơn khi bán.</p>
+<table class="small"><tr><th>Mỗi ô kệ, mỗi tuần</th><th class="n">Giá bán lẻ, đồng</th><th class="n">Lãi gộp của kênh</th><th class="n">Số chai bán</th><th class="n">Lãi mỗi ô kệ, đồng</th></tr>
+<tr><td>Sản phẩm X</td><td class="n">12.000</td><td class="n">20 %</td><td class="n">30</td><td class="n"><b>72.000</b></td></tr>
+<tr><td>Sản phẩm Y</td><td class="n">15.000</td><td class="n">22 %</td><td class="n">18</td><td class="n">59.400</td></tr></table>
+<p>Y có giá và tỷ lệ lãi cao hơn nhưng kém hấp dẫn hơn với điểm bán. Để Y ngang X, tỷ lệ lãi cho kênh phải là 72.000 / (18 × 15.000) = 26,7 %.</p>
+<h3>2.4. Thác giá (PRICE WATERFALL)</h3>
+<e>"Giá hóa đơn" = "Giá niêm yết" - "Chiết khấu hóa đơn";; "Giá thuần" = "Giá hóa đơn" - "Thưởng" - "Hỗ trợ" - "Chi phí trả chậm"</e>
+<figure data-bars="Giá niêm yết=10.000;Sau chiết khấu 8 %=9.200;Sau thưởng quý 4 %=8.800;Sau trưng bày 300=8.500;Sau vận chuyển 250=8.250;Sau trả chậm 181=8.069" data-unit="đồng mỗi chai"><figcaption>Hình 2.1. Chi phí trả chậm 60 ngày: 9.200 × 12 % × 60 / 365 = 181 đồng. Giá thuần bằng 80,7 % giá niêm yết.</figcaption></figure>
+<p>Báo cáo doanh thu thường dừng ở giá hóa đơn 9.200 đồng, nên 1.131 đồng tiếp theo nằm rải trong chi phí bán hàng và chi phí lãi vay. Phân tích giá thuần <b>theo từng khách</b>: khách mua ít mà nhận chiết khấu cao là chỗ sửa đầu tiên, vì sửa điều khoản không làm đổi giá niêm yết.</p>
+<span class="src">Nguồn tham khảo: MIT 15.810, Pricing, tr. 6–15; Fundamentals of Business 4e, tr. 322–327.</span>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Độ co giãn của cầu theo giá</h2>
+<h3>3.1. Công thức</h3>
+<e>E = {%Δ Q // %Δ P};; E_"cung" = {(Q_2 - Q_1) / [(Q_1 + Q_2) / 2] // (P_2 - P_1) / [(P_1 + P_2) / 2]}</e>
+<p class="vars"><i>E</i>: độ co giãn của cầu theo giá (PRICE ELASTICITY OF DEMAND), thường âm; <i>P</i>, <i>Q</i>: giá và sản lượng; <i>E</i><sub>cung</sub>: độ co giãn khoảng (ARC ELASTICITY), cho cùng kết quả dù tính theo chiều tăng hay giảm giá.</p>
+<p>So độ lớn |<i>E</i>|: lớn hơn 1 là co giãn (ELASTIC), nhỏ hơn 1 là ít co giãn (INELASTIC). Hệ số co giãn chéo (CROSS-PRICE ELASTICITY) dương với hàng thay thế, âm với hàng bổ sung.</p>
+<p><b>Điều kiện.</b> Phép chia chỉ cho độ co giãn khi các yếu tố khác giữ nguyên: mùa vụ, độ phủ, quảng cáo, giá đối thủ, thu nhập. Hai năm số liệu báo cáo hiếm khi đạt điều kiện này.</p>
+<h3>3.2. Doanh thu và lợi nhuận đổi theo hai quy tắc khác nhau</h3>
+<table class="small"><tr><th style="width:24%"></th><th>|<i>E</i>| &lt; 1</th><th>|<i>E</i>| &gt; 1</th></tr>
+<tr><td>Tăng giá</td><td>Doanh thu tăng, lợi nhuận tăng</td><td>Doanh thu giảm, lợi nhuận <b>chưa kết luận được</b></td></tr>
+<tr><td>Giảm giá</td><td>Doanh thu giảm, lợi nhuận giảm</td><td>Doanh thu tăng, lợi nhuận <b>chưa kết luận được</b></td></tr></table>
+<div class="ex"><b class="t">Ví dụ 3.1. Doanh thu tăng, lợi nhuận giảm</b><p>Giá giảm từ 20 xuống 18 nghìn đồng, sản lượng tăng từ 400 lên 470 nghìn. Biến phí 12 nghìn đồng.</p>
+<e>%Δ Q = {70 // 435} = 16,1%;; %Δ P = {-2 // 19} = -10,5%;; E = {16,1 // -10,5} = -1,53</e>
+<p>Doanh thu tăng 8.000 → 8.460 triệu (+5,75 %). Tổng số dư đảm phí giảm 400 × 8 = 3.200 → 470 × 6 = 2.820 triệu (−11,9 %). Cầu co giãn nhưng giảm giá vẫn sai.</p></div>
+<h3>3.3. Giá tối ưu</h3>
+<e>"Độ co giãn không đổi: " P^"*" = V * {E // 1 + E};; "Cầu tuyến tính " Q = a - b P": " P^"*" = {a / b + V // 2}</e>
+<p class="vars"><i>V</i>: biến phí đơn vị; <i>a</i>, <i>b</i>: hệ số đường cầu. Công thức thứ nhất chỉ có nghĩa khi <i>E</i> &lt; −1.</p>
+<div class="ex"><b class="t">Ví dụ 3.2. Hai dạng cầu, hai đáp án</b><p>Dùng số liệu Ví dụ 3.1. Đường thẳng qua hai điểm: <i>Q</i> = 1.100 − 35<i>P</i>.</p>
+<e>P^"*" = {1.100 / 35 + 12 // 2} = 21,7;; Q = 340;; "Lãi góp" = 340 * 9,71 = 3.303 "triệu đồng"</e>
+<p>Dạng co giãn không đổi cho 12 × 1,53 / 0,53 = 34,7 nghìn đồng, xa khỏi vùng giá đã quan sát 18 đến 20. Kết luận có căn cứ là <b>hướng</b>: giảm giá xuống 18 không hợp lý, nên thử mức 21 đến 22. Con số 34,7 không dùng được vì là ngoại suy.</p></div>
+<figure data-xy='[{"t":"Lãi góp theo giá, cầu tuyến tính","x":"P, nghìn đồng (12 đến 32)","y":"L","l":[[0,0,10,32.3,""],[10,32.3,20,57.2,""],[20,57.2,30,74.7,""],[30,74.7,40,84.8,""],[40,84.8,48.6,87.5,""],[48.6,87.5,60,82.6,""],[60,82.6,70,70.5,""],[70,70.5,80,50.9,""],[80,50.9,97.1,0,""],[30,74.7,30,0,"18",2],[40,84.8,40,0,"20",2],[48.6,87.5,48.6,0,"21,7",2]],"p":[[30,74.7,""],[40,84.8,""],[48.6,87.5,""]]}]'><figcaption>Hình 3.1. L là tổng số dư đảm phí. Đỉnh ở mức giá 21,7 nghìn đồng. Quanh đỉnh đường cong gần nằm ngang, nên sai lệch nhỏ của giá ít tốn kém hơn sai hướng.</figcaption></figure>
+<h3>3.4. Yếu tố quyết định độ co giãn</h3>
+<table class="small"><tr><th style="width:30%">Yếu tố</th><th>Tác động và cách kiểm tra trong case</th></tr>
+<tr><td>Hàng thay thế gần</td><td>Càng nhiều thì |<i>E</i>| càng lớn. |<i>E</i>| của một nhãn hiệu lớn hơn của cả ngành</td></tr>
+<tr><td>Tỷ trọng trong chi tiêu</td><td>Khoản nhỏ ít được so giá; khoản lớn được so kỹ</td></tr>
+<tr><td>Thời gian</td><td>Khách cần thời gian để đổi, |<i>E</i>| dài hạn thường lớn hơn ngắn hạn</td></tr>
+<tr><td>Người trả tiền khác người chọn</td><td>|<i>E</i>| nhỏ hơn, ví dụ chi phí công tác</td></tr>
+<tr><td>Vị trí trên đường cầu tuyến tính</td><td>Giá càng cao thì |<i>E</i>| càng lớn, dù độ dốc không đổi</td></tr></table>
+<span class="src">Nguồn tham khảo: Principles of Microeconomics, Saylor Foundation, tr. 209–224.</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Ngưỡng sản lượng của quyết định giá</h2>
+<p>Khi chưa có độ co giãn, đổi câu hỏi “Sản lượng sẽ đổi bao nhiêu” thành “Sản lượng <b>được phép</b> đổi bao nhiêu”.</p>
+<e>{Q_"hòa" // Q_0} = {"CM"_0 + Δ F / Q_0 // "CM"_1};; E_"tới hạn" = {Q_"hòa" / Q_0 - 1 // %Δ P}</e>
+<p class="vars">CM: số dư đảm phí đơn vị (CONTRIBUTION MARGIN), bằng giá thuần trừ biến phí; Δ<i>F</i>: định phí tăng thêm do quyết định, như quảng cáo; %Δ<i>P</i> tính trên giá cũ.</p>
+<p><b>Quy tắc.</b> Tăng giá có lợi khi |<i>E</i>| thực tế <b>nhỏ hơn</b> |<i>E</i> tới hạn|. Giảm giá có lợi khi |<i>E</i>| thực tế <b>lớn hơn</b> |<i>E</i> tới hạn| và công suất đủ cho sản lượng hòa.</p>
+<table class="small"><tr><th rowspan="2">Tỷ lệ số dư đảm phí</th><th class="n" colspan="3">Giảm giá: sản lượng phải tăng</th><th class="n" colspan="3">Tăng giá: sản lượng được giảm</th></tr>
+<tr><th class="n">5 %</th><th class="n">10 %</th><th class="n">15 %</th><th class="n">5 %</th><th class="n">10 %</th><th class="n">15 %</th></tr>
+<tr><td>30 %</td><td class="n">20,0 %</td><td class="n">50,0 %</td><td class="n">100,0 %</td><td class="n">14,3 %</td><td class="n">25,0 %</td><td class="n">33,3 %</td></tr>
+<tr><td>40 %</td><td class="n">14,3 %</td><td class="n">33,3 %</td><td class="n">60,0 %</td><td class="n">11,1 %</td><td class="n">20,0 %</td><td class="n">27,3 %</td></tr>
+<tr><td>50 %</td><td class="n">11,1 %</td><td class="n">25,0 %</td><td class="n">42,9 %</td><td class="n">9,1 %</td><td class="n">16,7 %</td><td class="n">23,1 %</td></tr>
+<tr><td>60 %</td><td class="n">9,1 %</td><td class="n">20,0 %</td><td class="n">33,3 %</td><td class="n">7,7 %</td><td class="n">14,3 %</td><td class="n">20,0 %</td></tr></table>
+<p class="small">Bảng đúng khi biến phí đơn vị và định phí không đổi.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Giảm giá kèm quảng cáo</b><p>Giá 50, biến phí 30 nghìn đồng, bán 100.000 sản phẩm. Phương án: giảm còn 46 nghìn và chi 160 triệu quảng cáo.</p>
+<e>"Chỉ giảm giá: " {20 // 16} - 1 = 25%;; "Kèm quảng cáo: " {2.000 + 160 // 0,016} = 135.000 "sản phẩm" = +35%</e>
+<p>Độ co giãn tới hạn khi chỉ giảm giá là 25 / (−8) = −3,1. Nếu nghiên cứu cho <i>E</i> = −2,0, sản lượng chỉ tăng 16 % và phương án làm giảm lãi góp.</p></div>
+<h4>Phản ứng của đối thủ</h4>
+<p>Nếu đối thủ giảm giá theo, độ co giãn thực tế rơi từ mức của nhãn hiệu về mức của ngành. Phải tính cả hai trường hợp và nêu rõ khi phương án chỉ có lợi nếu đối thủ không theo.</p>
+<table class="small"><tr><th style="width:33%">Đối thủ giảm giá, khi đó</th><th>Phản ứng ưu tiên</th></tr>
+<tr><td>Sản lượng mất nếu giữ giá nhỏ hơn ngưỡng</td><td>Giữ giá, tăng giá trị kèm theo</td></tr>
+<tr><td>Chỉ một phân khúc bị kéo đi</td><td>Dòng sản phẩm riêng hoặc ưu đãi có điều kiện cho phân khúc đó</td></tr>
+<tr><td>Đối thủ có biến phí thấp hơn lâu dài</td><td>Sửa cơ cấu chi phí hoặc đổi phân khúc; đua giá chỉ kéo dài thua lỗ</td></tr></table>
+<span class="src">Nguồn tham khảo: Managerial Accounting, Saylor Foundation, tr. 313–324 (số dư đảm phí).</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Giá theo phân khúc và giá sản phẩm mới</h2>
+<h3>5.1. Từ mức sẵn lòng trả đến chính sách giá</h3>
+<p>Ba nhóm khách có mức sẵn lòng trả khác nhau, biến phí 30 nghìn đồng. Khách mua khi giá không vượt mức sẵn lòng trả.</p>
+<table class="small"><tr><th>Nhóm</th><th class="n">Số khách</th><th class="n">Mức sẵn lòng trả, nghìn</th><th>Một giá áp dụng cho tất cả</th><th class="n">Lãi góp, nghìn</th></tr>
+<tr><td>A</td><td class="n">200</td><td class="n">90</td><td>Giá 90, chỉ A mua: 200 × 60</td><td class="n">12.000</td></tr>
+<tr><td>B</td><td class="n">300</td><td class="n">70</td><td>Giá 70, A và B mua: 500 × 40</td><td class="n"><b>20.000</b></td></tr>
+<tr><td>C</td><td class="n">500</td><td class="n">45</td><td>Giá 45, tất cả mua: 1.000 × 15</td><td class="n">15.000</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 5.1. Hai mức giá và rò rỉ</b><p>Giữ giá 70 và mở mức 45 cho C. Không rò rỉ: 20.000 + 500 × 15 = 27.500. Nếu 20 % khách A và B chuyển sang giá 45:</p>
+<e>400 * 40 + 600 * 15 = 25.000 "nghìn đồng"</e>
+<p>Vẫn hơn một giá 5.000. Gọi <i>L</i> là tỷ lệ rò rỉ: 20.000 + 7.500 − 12.500<i>L</i> = 20.000, suy ra <i>L</i> = <b>60 %</b> là mức làm chính sách mất tác dụng.</p></div>
+<p>Phân biệt giá (PRICE DISCRIMINATION) cần ba điều kiện: nhóm có mức sẵn lòng trả khác nhau, nhận diện hoặc để khách tự phân loại được, và <b>hàng rào</b> (FENCE) đủ khó vượt. Hàng rào thường dùng: thời điểm mua, dung tích, kênh, khối lượng, điều kiện hoàn hủy, thẻ sinh viên.</p>
+<h3>5.2. Giá sản phẩm mới</h3>
+<table class="small"><tr><th style="width:21%"></th><th>Giá hớt váng (SKIMMING)</th><th>Giá thâm nhập (PENETRATION)</th></tr>
+<tr><td>Cách làm</td><td>Mở cao, hạ dần theo từng nhóm khách</td><td>Mở thấp để lấy thị phần nhanh</td></tr>
+<tr><td>Điều kiện</td><td>Khác biệt rõ, khó bắt chước, công suất ban đầu nhỏ</td><td>Cầu co giãn, chi phí giảm theo quy mô, đủ vốn chịu lỗ</td></tr>
+<tr><td>Rủi ro</td><td>Lợi nhuận cao kéo đối thủ vào</td><td>Giá thấp thành giá tham chiếu, khó tăng lại</td></tr>
+<tr><td>Phép kiểm tra</td><td>Số khách nhóm đầu có bù được chi phí ra mắt không</td><td>Sản lượng hòa vốn có dưới công suất không</td></tr></table>
+<h3>5.3. Đo mức sẵn lòng trả</h3>
+<p>Phân tích kết hợp (CONJOINT ANALYSIS) cho khách chọn giữa các cấu hình rồi suy ra điểm hữu dụng của từng thuộc tính. Quy đổi thành tiền bằng tỷ lệ với điểm hữu dụng của giá.</p>
+<e>"WTP của thuộc tính" = {"Điểm hữu dụng của thuộc tính" // "Điểm hữu dụng mất đi do tăng giá"} * "Khoảng tăng giá"</e>
+<p>Tăng giá 5.000 đồng làm mất 40 điểm, nắp vặn kín thêm 24 điểm: thuộc tính này đáng giá 24 / 40 × 5.000 = <b>3.000 đồng</b>. Chỉ đưa vào sản phẩm khi chi phí thêm mỗi chai thấp hơn 3.000 đồng. Kết quả là phát biểu trong khảo sát, thường cao hơn hành vi mua thật, và không phản ánh độ phủ hay phản ứng của đối thủ.</p>
+<span class="src">Nguồn tham khảo: MIT 15.810, Pricing, tr. 16–47; Fundamentals of Business 4e, tr. 322–327.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Đo hiệu quả khuyến mãi</h2>
+<e>"Lợi ích ròng" = "CM"_1 Q_1 - "CM"_0 Q_"nền" - "Mất do mua dồn" - "Mất do dịch chuyển" - Δ F</e>
+<p class="vars"><i>Q</i><sub>nền</sub>: sản lượng nếu không khuyến mãi (BASELINE), lấy từ nhóm đối chứng; mua dồn (PANTRY LOADING): khách mua trước phần của kỳ sau; dịch chuyển (CANNIBALIZATION): khách bỏ sản phẩm khác của cùng doanh nghiệp.</p>
+<div class="ex"><b class="t">Ví dụ 6.1. Kết luận đảo dấu</b><p>Giá 10.000 giảm còn 9.000 đồng trong 4 tuần, biến phí 6.000 đồng. Trước đó bán 100 nghìn chai mỗi tuần, trong kỳ bán 140 nghìn. Cửa hàng đối chứng không khuyến mãi cũng tăng 10 % do nắng nóng. Hai tuần sau kỳ khuyến mãi chỉ bán 80 nghìn mỗi tuần, thấp hơn mức 100 nghìn. Sản phẩm khác cùng hãng mất 20 nghìn chai, lãi góp 3.500 đồng mỗi chai. Trưng bày tốn 50 triệu.</p>
+<table class="small"><tr><th>Khoản mục, triệu đồng</th><th>Cách tính</th><th class="n">Tính vội</th><th class="n">Tính đủ</th></tr>
+<tr><td>Lãi góp trong kỳ</td><td>560 nghìn × 3.000</td><td class="n">1.680</td><td class="n">1.680</td></tr>
+<tr><td>Lãi góp nền</td><td>400 nghìn, hoặc 440 nghìn sau mùa vụ, × 4.000</td><td class="n">−1.600</td><td class="n">−1.760</td></tr>
+<tr><td>Mua dồn</td><td>40 nghìn × 4.000</td><td class="n"></td><td class="n">−160</td></tr>
+<tr><td>Dịch chuyển</td><td>20 nghìn × 3.500</td><td class="n"></td><td class="n">−70</td></tr>
+<tr><td>Trưng bày</td><td></td><td class="n"></td><td class="n">−50</td></tr>
+<tr><td><b>Lợi ích ròng</b></td><td></td><td class="n"><b>+80</b></td><td class="n"><b>−360</b></td></tr></table></div>
+<h4>Thiết kế thử nghiệm giá</h4>
+<e>"Tác động" = (Y_"thử, sau" - Y_"thử, trước") - (Y_"đối chứng, sau" - Y_"đối chứng, trước")</e>
+<p>Khác biệt kép (DIFFERENCE-IN-DIFFERENCES) loại phần biến động chung của hai nhóm. Điều kiện: trước thử nghiệm hai nhóm có xu hướng song song, khách không đi chéo giữa hai vùng, và thời gian đủ dài để thấy cả giai đoạn sau mua dồn.</p>
+<span class="src">Nguồn tham khảo: Impact Evaluation in Practice 2e, World Bank, tr. 159–172 (khác biệt kép).</span>
+</section>
+
+<section id="cc">
+<h2>Master Case. Giá Trà đóng chai Mộc Lam năm 2027</h2>
+<p class="lead">Đề bài: năm 2026 Trà đóng chai chiếm một nửa doanh thu của Mộc Lam. Ban giám đốc cân nhắc tăng giá tiếp từ 8.000 lên 8.500 đồng hoặc quay về 7.500 đồng. Đơn vị tiền: tỷ đồng, trừ khi ghi khác.</p>
+<table class="small"><tr><th>Trà đóng chai</th><th class="n">2025</th><th class="n">2026</th><th>Toàn công ty 2026</th><th class="n">Số liệu</th></tr>
+<tr><td>Sản lượng, triệu chai</td><td class="n">76</td><td class="n">75</td><td>Doanh thu</td><td class="n">1.200</td></tr>
+<tr><td>Giá, đồng</td><td class="n">7.500</td><td class="n">8.000</td><td>Số dư đảm phí</td><td class="n">480</td></tr>
+<tr><td>Biến phí, đồng</td><td class="n">4.500</td><td class="n">4.800</td><td>Định phí</td><td class="n">360</td></tr>
+<tr><td>Số dư đảm phí, đồng</td><td class="n">3.000</td><td class="n">3.200</td><td>EBIT</td><td class="n">120</td></tr>
+<tr><td>Tổng số dư đảm phí</td><td class="n">228</td><td class="n">240</td><td>Sản lượng / công suất, triệu chai</td><td class="n">131 / 150</td></tr></table>
+<h3>C.1. Đọc đợt tăng giá năm 2026</h3>
+<p>Giá tăng 6,7 %, sản lượng giảm 1,3 %. Độ co giãn khoảng tính từ hai năm là −1,3 % / 6,5 % = −0,2. Con số này <b>không dùng để dự báo</b>: hai năm khác nhau về độ phủ, quảng cáo và quy mô ngành. Biến phí tăng 300 đồng cũng đã lấy đi 60 % phần giá tăng.</p>
+<h3>C.2. Thử nghiệm theo vùng <span class="small">(Giả định bổ sung)</span></h3>
+<table class="small"><tr><th>8 tuần, nghìn chai</th><th class="n">Trước</th><th class="n">Sau</th><th class="n">Thay đổi</th></tr>
+<tr><td>Vùng thử, giá 8.500 đồng</td><td class="n">2.000</td><td class="n">1.840</td><td class="n">−8 %</td></tr>
+<tr><td>Vùng đối chứng, giá 8.000 đồng</td><td class="n">3.000</td><td class="n">3.060</td><td class="n">+2 %</td></tr></table>
+<e>"Tác động" = -8% - 2% = -10%;; E = {-10% // 6,25%} = -1,6</e>
+<p>Khoảng ước lượng của thử nghiệm: −1,1 đến −2,1. Độ co giãn này tính trên <b>giá xuất xưởng</b>. Nếu giá bán lẻ 10.000 đồng và kênh giữ nguyên 2.000 đồng tiền lãi, giá lẻ chỉ tăng 5 % và độ co giãn theo giá lẻ là −2,0. Trộn hai cơ sở giá sẽ làm sai dự báo sản lượng.</p>
+<h3>C.3. Ngưỡng và kịch bản</h3>
+<e>"Tăng lên 8.500: " 1 - {3.200 // 3.700} = 13,5%;; E_"tới hạn" = -2,16;; "Giảm về 7.500: " {3.200 // 2.700} - 1 = 18,5%;; E_"tới hạn" = -2,96</e>
+<table class="small"><tr><th style="width:22%">Độ co giãn</th><th class="n">Lượng, tăng giá</th><th class="n">Doanh thu trà</th><th class="n">Chênh lãi góp</th><th class="n">Lượng, giảm giá</th><th class="n">Chênh lãi góp</th></tr>
+<tr><td>−1,1</td><td class="n">69,8</td><td class="n">593,7</td><td class="n">+18,4</td><td class="n">80,2</td><td class="n">−23,6</td></tr>
+<tr><td><b>−1,6 (cơ sở)</b></td><td class="n">67,5</td><td class="n">573,8</td><td class="n"><b>+9,8</b></td><td class="n">82,5</td><td class="n">−17,3</td></tr>
+<tr><td>−2,1</td><td class="n">65,2</td><td class="n">553,8</td><td class="n">+1,1</td><td class="n">84,8</td><td class="n">−10,9</td></tr>
+<tr><td>−2,5 (ngoài khoảng)</td><td class="n">63,3</td><td class="n">537,9</td><td class="n">−5,9</td><td class="n">86,7</td><td class="n">−5,9</td></tr></table>
+<figure data-bars="Co giãn −1,1=18,4/-23,6;Co giãn −1,6=9,8/-17,3;Co giãn −2,1=1,1/-10,9;Co giãn −2,5=-5,9/-5,9" data-legend="Tăng lên 8.500/Giảm về 7.500" data-unit="tỷ đồng lãi góp"><figcaption>Hình C.1. Trong khoảng ước lượng, tăng giá luôn cho lãi góp cao hơn mức 240 hiện tại, giảm giá luôn thấp hơn.</figcaption></figure>
+<p>Ở kịch bản cơ sở, doanh thu trà <b>giảm</b> 26,3 tỷ đồng trong khi EBIT tăng từ 120 lên 129,8 (+8,1 %). Nếu đội bán hàng được thưởng theo doanh thu, họ có lý do để giảm giá trở lại qua chiết khấu, nên phải đổi chỉ tiêu thưởng cùng lúc.</p>
+<h3>C.4. Kịch bản bất lợi: biến phí tăng thêm 200 đồng</h3>
+<p>Biến phí 5.000 đồng, không tăng giá: lãi góp 75 × 3.000 = 225. Tăng giá, <i>E</i> = −1,6: 67,5 × 3.500 = 236,3. Mức sản lượng được phép mất tăng lên 1 − 3.000 / 3.500 = 14,3 %. Chi phí tăng làm lý do tăng giá mạnh hơn, không yếu đi.</p>
+<div class="box"><b class="t">Khuyến nghị</b><ol><li><b>Tăng giá Trà đóng chai lên 8.500 đồng</b>, mở theo hai đợt vùng, mỗi đợt 8 tuần. Lãi góp kỳ vọng tăng 9,8 tỷ đồng mỗi năm khi áp dụng toàn quốc.</li>
+<li>Giữ giá Cà phê lon và Nước trái cây trong hai đợt, khóa chiết khấu ở mức hiện hành để giá thuần tăng đúng 500 đồng.</li>
+<li>Chuyển chỉ tiêu thưởng từ doanh thu sang tổng số dư đảm phí.</li></ol></div>
+<div class="box warn"><b class="t">Rủi ro và điều kiện đảo chiều</b><ul><li>Dừng mở rộng và quay về 8.000 đồng nếu sản lượng vùng áp dụng giảm quá <b>13,5 %</b> so với đối chứng trong 8 tuần, tức |<i>E</i>| vượt 2,16.</li>
+<li>Đối thủ giữ giá lâu hơn 8 tuần có thể làm |<i>E</i>| dài hạn lớn hơn số đo ngắn hạn. Theo dõi đến tuần 16 trước khi kết luận.</li>
+<li>Khách chuyển sang Cà phê lon của Mộc Lam (lãi góp 4.500 đồng) là khoản lợi chưa tính. Chuyển sang đối thủ là khoản mất đã tính.</li>
+<li>Giảm giá về 7.500 chỉ đáng xét khi |<i>E</i>| vượt 2,96. Sản lượng hòa 88,9 triệu chai vẫn trong công suất, nên công suất không phải lý do bác bỏ.</li></ul></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:32%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Giá trần theo giá trị</td><td>Chi phí của khách khi không dùng − chi phí khác khi dùng</td></tr>
+<tr><td>Giá thuần</td><td>Niêm yết − chiết khấu − thưởng − hỗ trợ − chi phí trả chậm</td></tr>
+<tr><td>Độ co giãn khoảng</td><td>%Δ<i>Q</i> / %Δ<i>P</i>, mẫu số là trung bình hai điểm</td></tr>
+<tr><td>Doanh thu</td><td>|<i>E</i>| &gt; 1: giá và doanh thu ngược chiều; |<i>E</i>| &lt; 1: cùng chiều</td></tr>
+<tr><td>Giá tối ưu</td><td><i>V</i> × <i>E</i> / (1 + <i>E</i>) khi <i>E</i> &lt; −1; hoặc (<i>a</i>/<i>b</i> + <i>V</i>) / 2 với cầu tuyến tính</td></tr>
+<tr><td>Sản lượng hòa</td><td>(CM<sub>0</sub> × <i>Q</i><sub>0</sub> + Δ<i>F</i>) / CM<sub>1</sub></td></tr>
+<tr><td>Rút gọn, biến phí không đổi</td><td>Giảm giá: <i>d</i> / (CMR − <i>d</i>); tăng giá: <i>p</i> / (CMR + <i>p</i>)</td></tr>
+<tr><td>Độ co giãn tới hạn</td><td>% sản lượng hòa / %Δ<i>P</i>; tăng giá khi |<i>E</i>| nhỏ hơn mức này</td></tr>
+<tr><td>Khuyến mãi</td><td>Lãi góp trong kỳ − lãi góp nền − mua dồn − dịch chuyển − chi phí riêng</td></tr>
+<tr><td>WTP của thuộc tính</td><td>Điểm thuộc tính / điểm giá × khoảng giá</td></tr></table>
+<h3>D.2. Luyện tập 8 câu</h3>
+<p class="small">Câu 1 đến 6 trả lời ngắn, câu 7 và 8 là mini case. Thời gian gợi ý: 35 phút.</p>
+<ol class="small">
+<li>Price rises from 40 to 44 and quantity falls from 260 to 240 thousand. Arc elasticity and direction of revenue.</li>
+<li>Giá 80, biến phí 56 nghìn đồng. Giảm giá 10 %. Sản lượng phải tăng tối thiểu bao nhiêu và độ co giãn tới hạn là bao nhiêu.</li>
+<li>Variable cost is 15, elasticity is constant at −4. Profit-maximising price.</li>
+<li>Giá niêm yết 200 nghìn đồng, chiết khấu hóa đơn 10 %, thưởng cuối năm 5 % tính trên giá hóa đơn, hỗ trợ vận chuyển 6 nghìn. Giá thuần, bỏ qua trả chậm.</li>
+<li>Khách đang tốn 48 triệu đồng mỗi năm cho giải pháp cũ. Dùng phần mềm mới vẫn tốn 12 triệu chi phí khác. Giá trần, và giá khi nhường khách một phần ba khoản tiết kiệm.</li>
+<li>Vùng thử giảm giá 5 % có sản lượng tăng 12 %, vùng đối chứng tăng 4 %. Ước lượng độ co giãn và nêu một điều kiện để tin số này.</li>
+<li><b>Mini case.</b> Đối thủ giảm giá 10 %. Sản phẩm của công ty có giá 100, biến phí 65, bán 1.000 đơn vị. Giữ giá thì mất 18 % sản lượng. Giảm theo 10 % thì giữ được sản lượng. Chọn phương án nào, và mức mất sản lượng nào làm đổi lựa chọn.</li>
+<li><b>Mini case.</b> Chuỗi cà phê muốn giảm 20 % vào khung 14 đến 16 giờ. Hãy nêu cấu trúc phân tích, dữ liệu cần xin và điều kiện dừng.</li></ol>
+<table class="small ans"><tr><th style="width:7%">Câu</th><th>Đáp án và lời giải</th></tr>
+<tr><td>1</td><td>%Δ<i>Q</i> = −20 / 250 = −8,0 %; %Δ<i>P</i> = 4 / 42 = 9,5 %; <i>E</i> = <b>−0,84</b>. Doanh thu tăng 10.400 → 10.560</td></tr>
+<tr><td>2</td><td>CM 24 → 16: phải tăng <b>50 %</b>; <i>E</i> tới hạn = 50 / (−10) = <b>−5,0</b></td></tr>
+<tr><td>3</td><td>15 × (−4) / (−3) = <b>20</b></td></tr>
+<tr><td>4</td><td>200 → 180 → 171 → <b>165 nghìn đồng</b>, bằng 82,5 % giá niêm yết</td></tr>
+<tr><td>5</td><td>Giá trần 48 − 12 = <b>36 triệu</b>; nhường 12 triệu còn <b>24 triệu đồng</b></td></tr>
+<tr><td>6</td><td>(12 − 4) / (−5) = <b>−1,6</b>. Hai vùng phải có xu hướng song song trước thử nghiệm</td></tr>
+<tr><td>7</td><td>Giữ giá: 820 × 35 = 28.700. Theo giá: 1.000 × 25 = 25.000. <b>Giữ giá</b>. Đổi lựa chọn khi mất quá 1 − 25 / 35 = <b>28,6 %</b> sản lượng</td></tr>
+<tr><td>8</td><td>Lãi góp tăng thêm = khách mới × CM sau giảm − khách sẵn có × phần giảm − khách dời giờ × phần giảm. Dữ liệu: số ly theo giờ, tỷ lệ khách quen, CM mỗi ly, công suất quầy. Thử tại cửa hàng ghép cặp trong 6 tuần. Dừng khi sản lượng cả ngày tăng dưới ngưỡng hòa</td></tr></table>
+<p class="small"><b>Thang điểm câu 7 và 8 (10 điểm mỗi câu):</b> nêu đúng quyết định và chỉ tiêu 2; cấu trúc hoặc công thức đúng 3; con số hoặc danh sách dữ liệu đúng 3; rủi ro và điều kiện đảo chiều 2. Câu 8 chỉ so doanh thu trước và sau thì tối đa 4 điểm.</p>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Định giá|lãi góp, không phải doanh thu;Khoảng giá|sàn: biến phí, chi phí cơ hội|trần: giá trị với khách;Giá thuần|trừ chiết khấu, thưởng, trả chậm|phân tích theo từng khách;Độ co giãn|%ΔQ / %ΔP, dùng trung bình|loại mùa vụ và độ phủ;Ngưỡng|CM cũ / CM mới − 1|so với độ co giãn đo được;Phân khúc|hàng rào, tính mức rò rỉ|hớt váng hoặc thâm nhập;Khuyến mãi|nền, mua dồn, dịch chuyển|khác biệt kép, điều kiện dừng"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

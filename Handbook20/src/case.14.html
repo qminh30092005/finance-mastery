@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tối ưu lợi nhuận</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-xy] svg{width:66%}figure[data-bars] svg{width:78%}#cc figure[data-bars] svg{width:90%}th,td{padding:2.3pt 6pt}p{orphans:2;widows:2}body{font-size:11pt;line-height:1.37}h3{margin:12pt 0 4pt}h4{margin:8pt 0 3pt}table{margin:5pt 0 6pt}table.small{font-size:9.9pt}.run h2{margin-top:15pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24pt;padding:3pt 8pt}.eq math[display=block]{margin:4pt 0;width:auto}table.ans{break-inside:auto!important}#cc svg{max-height:52mm}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Tối ưu lợi nhuận</h1>
+<div class="en">PROFITABILITY IMPROVEMENT</div>
+<p style="margin-top:18pt;max-width:122mm">Case lợi nhuận hỏi hai việc: khoản nào làm lợi nhuận thay đổi, và đòn bẩy nào đưa lợi nhuận về mục tiêu. Sách dùng cầu nối lợi nhuận theo giá, lượng, cơ cấu, biến phí và định phí để khoanh nguyên nhân, sau đó xếp hạng biện pháp theo tác động tăng thêm, xác suất đạt được và phần chồng lấn.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> cây lợi nhuận, cầu nối lợi nhuận, cùng cửa hàng, lãi theo phân đoạn, chi phí tránh được, đòn bẩy và chồng lấn, chẩn đoán nguyên nhân; Master Case.</p>
+<p><b>Ví dụ:</b> mọi số liệu do handbook tự đặt để học. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Dựng cây lợi nhuận và chọn nhánh cần đào sâu bằng số liệu.</li>
+<li>Lập cầu nối lợi nhuận năm nhánh có tổng khớp với biến động báo cáo.</li>
+<li>Tách tăng trưởng do cửa hàng mới, đóng và cùng cửa hàng.</li>
+<li>Phân biệt lãi góp, lãi trực tiếp và lãi sau phân bổ khi quyết định giữ hay bỏ một phân đoạn.</li>
+<li>Xếp hạng đòn bẩy và loại phần tính trùng giữa các biện pháp.</li>
+<li>Viết khuyến nghị có mục tiêu, xác suất đạt và điều kiện đảo chiều.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Nhận diện đề và cây lợi nhuận</a><ol><li>1.1. Dạng đề · 1.2. Quy trình · 1.3. Từ khóa tiếng Anh</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Cầu nối lợi nhuận</a><ol><li>2.1. Năm nhánh · 2.2. Ví dụ hai sản phẩm · 2.3. Lỗi tính trùng</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Cùng cửa hàng và cấu phần tăng trưởng</a></li>
+<li class="c"><a href="#c4">Chương 4. Lợi nhuận theo phân đoạn</a><ol><li>4.1. Ba tầng lãi · 4.2. Giữ hay bỏ · 4.3. Lợi nhuận tích lũy theo khách</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Chọn và xếp hạng đòn bẩy</a><ol><li>5.1. Độ nhạy 1 % · 5.2. Đòn bẩy thường dùng · 5.3. Chồng lấn</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Từ triệu chứng đến nguyên nhân</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam và mục tiêu EBIT 140 tỷ đồng</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Nhận diện đề và cây lợi nhuận</h2>
+<h3>1.1. Dạng đề</h3>
+<table class="small"><tr><th style="width:34%">Dạng đề</th><th>Câu hỏi thực chất</th></tr>
+<tr><td>Doanh thu tăng, lợi nhuận giảm</td><td>Biên bị ép bởi giá, cơ cấu, biến phí hay định phí tăng nhanh hơn doanh thu</td></tr>
+<tr><td>Lợi nhuận giảm trong khi ngành tăng</td><td>Mất thị phần ở phân khúc nào, chi phí đơn vị kém đối thủ ở khâu nào</td></tr>
+<tr><td>Tăng lợi nhuận thêm X trong Y tháng</td><td>Tổ hợp đòn bẩy nào đủ X sau khi trừ chồng lấn và rủi ro</td></tr>
+<tr><td>Có nên bỏ sản phẩm, kênh, chi nhánh lỗ</td><td>Chi phí nào thật sự mất đi khi bỏ</td></tr>
+<tr><td>Cắt giảm 10 % chi phí</td><td>Khoản nào cắt mà không làm mất doanh thu hoặc tăng chi phí năm sau</td></tr></table>
+<h3>1.2. Quy trình</h3>
+<figure data-flow="1. Chốt chỉ tiêu|EBIT hay lãi góp, kỳ gốc, mục tiêu > 2. Cầu nối|giá, lượng, cơ cấu, biến phí, định phí > 3. Khoanh vùng|sản phẩm, kênh, khách, vùng > 4. Nguyên nhân|giả thuyết và phép bác bỏ > 5. Đòn bẩy|tác động ròng, xác suất, thời gian"><figcaption>Hình 1.1. Đề xuất biện pháp trước bước 2 thường dẫn tới cắt chi phí trong khi nguyên nhân nằm ở giá hoặc cơ cấu.</figcaption></figure>
+<e>"EBIT" = Σ (P_i - V_i) * Q_i - F</e>
+<p class="vars"><i>P<sub>i</sub></i>, <i>V<sub>i</sub></i>, <i>Q<sub>i</sub></i>: giá thuần, biến phí đơn vị và sản lượng của sản phẩm <i>i</i>; <i>F</i>: tổng định phí. Cây lợi nhuận (PROFIT TREE) là cách triển khai công thức này theo sản phẩm, kênh hoặc khách hàng.</p>
+<p><b>Chọn cách cắt.</b> Cắt theo chiều có chênh lệch lớn nhất giữa các nhóm. Nếu mọi vùng cùng giảm 5 % thì cắt theo vùng không cho thông tin, chuyển sang cắt theo sản phẩm hoặc kênh.</p>
+<p><b>Khi cây lợi nhuận dẫn sai.</b> Cây chia theo kế toán, không chỉ ra quan hệ nhân quả. Giảm chi phí bảo trì làm nhánh định phí đẹp hơn trong năm nay và làm nhánh sản lượng xấu đi trong năm sau.</p>
+<h3>1.3. Từ khóa tiếng Anh</h3>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Nghĩa và hệ quả</th></tr>
+<tr><td>profit bridge, margin walk, waterfall</td><td>Cầu nối từ lợi nhuận kỳ gốc đến kỳ này</td></tr>
+<tr><td>price / volume / mix effect</td><td>Tác động giá, lượng, cơ cấu</td></tr>
+<tr><td>like-for-like, same-store, organic</td><td>Cùng cửa hàng, tăng trưởng nội tại; loại điểm mới, đóng, mua lại</td></tr>
+<tr><td>segment margin, direct contribution</td><td>Lãi trực tiếp của phân đoạn, trước chi phí chung</td></tr>
+<tr><td>allocated overhead, corporate charge</td><td>Chi phí chung phân bổ, thường không tránh được</td></tr>
+<tr><td>run-rate savings · one-off costs</td><td>Tiết kiệm quy năm khi đã chạy đủ · chi phí một lần để đạt tiết kiệm</td></tr>
+<tr><td>quick wins · structural change</td><td>Kết quả nhanh · thay đổi cơ cấu, cần vốn và thời gian</td></tr></table>
+<span class="src">Nguồn tham khảo: Fundamentals of Business 4e, Virginia Tech, tr. 364–383.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Cầu nối lợi nhuận</h2>
+<h3>2.1. Năm nhánh trên cùng kỳ gốc</h3>
+<e>"Lượng" = (Σ Q_1 - Σ Q_0) * c_0;; "Cơ cấu" = Σ(Q_"1i" * "CM"_"0i") - Σ Q_1 * c_0;; "Giá" = Σ Q_"1i" * Δ P_i;; "Biến phí" = -Σ Q_"1i" * Δ V_i;; "Định phí" = -(F_1 - F_0)</e>
+<p class="vars">Chỉ số 0, 1: kỳ gốc và kỳ này; CM<sub>0i</sub>: số dư đảm phí đơn vị kỳ gốc của sản phẩm <i>i</i>; <i>c</i><sub>0</sub>: số dư đảm phí bình quân một đơn vị kỳ gốc, bằng tổng số dư đảm phí chia tổng sản lượng.</p>
+<p><b>Quy ước.</b> Lượng và cơ cấu tính theo lãi đơn vị <b>kỳ gốc</b>; giá và biến phí tính theo sản lượng <b>kỳ này</b>. Với quy ước này năm nhánh cộng đúng bằng biến động EBIT, không còn phần tương tác. Đổi quy ước giữa chừng sẽ tính trùng hoặc bỏ sót.</p>
+<h3>2.2. Ví dụ hai sản phẩm</h3>
+<div class="ex"><b class="t">Ví dụ 2.1. Sản lượng tăng 20 %, EBIT chỉ tăng 14,7 %</b>
+<table class="small"><tr><th>Nghìn đồng, nghìn sản phẩm</th><th class="n">Q<sub>0</sub></th><th class="n">P<sub>0</sub></th><th class="n">V<sub>0</sub></th><th class="n">CM<sub>0</sub></th><th class="n">Q<sub>1</sub></th><th class="n">P<sub>1</sub></th><th class="n">V<sub>1</sub></th><th class="n">CM<sub>1</sub></th></tr>
+<tr><td>Phổ thông</td><td class="n">100</td><td class="n">50</td><td class="n">30</td><td class="n">20</td><td class="n">130</td><td class="n">48</td><td class="n">29</td><td class="n">19</td></tr>
+<tr><td>Cao cấp</td><td class="n">50</td><td class="n">80</td><td class="n">40</td><td class="n">40</td><td class="n">50</td><td class="n">82</td><td class="n">43</td><td class="n">39</td></tr></table>
+<p>Tổng số dư đảm phí 4.000 → 4.420 triệu, định phí 2.500 → 2.700, EBIT 1.500 → 1.720. Lãi bình quân <i>c</i><sub>0</sub> = 4.000 / 150 = 26,67 nghìn đồng.</p>
+<table class="small"><tr><th>Nhánh</th><th>Cách tính</th><th class="n">Tác động, triệu đồng</th></tr>
+<tr><td>Lượng</td><td>30 × 26,67</td><td class="n">+800</td></tr>
+<tr><td>Cơ cấu</td><td>(130 × 20 + 50 × 40) − 180 × 26,67</td><td class="n">−200</td></tr>
+<tr><td>Giá</td><td>130 × (−2) + 50 × 2</td><td class="n">−160</td></tr>
+<tr><td>Biến phí</td><td>−[130 × (−1) + 50 × 3]</td><td class="n">−20</td></tr>
+<tr><td>Định phí</td><td>−(2.700 − 2.500)</td><td class="n">−200</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td class="n"><b>+220</b></td></tr></table></div>
+<p>Đọc kết quả: tăng trưởng đến từ dòng phổ thông có lãi thấp và được mua bằng giảm giá. Tổng hai nhánh cơ cấu và giá đã lấy đi 45 % lợi ích của sản lượng.</p>
+<h3>2.3. Lỗi tính trùng</h3>
+<ul><li>Tính nhánh giá bằng chênh lệch giá <b>bình quân</b>. Giá bình quân đổi cả khi không sản phẩm nào đổi giá, vì cơ cấu đã đổi.</li>
+<li>Tính lượng theo doanh thu mà quên trừ biến phí của phần sản lượng thêm.</li>
+<li>Ghi tỷ giá, mua lại công ty hoặc khoản một lần vào nhánh giá. Các khoản này cần cột riêng trước khi lập cầu nối.</li></ul>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Cùng cửa hàng và cấu phần tăng trưởng</h2>
+<e>"Tăng trưởng cùng cửa hàng" = {"Doanh thu kỳ này của nhóm hoạt động đủ hai kỳ" // "Doanh thu kỳ gốc của chính nhóm đó"} - 1</e>
+<div class="ex"><b class="t">Ví dụ 3.1. Tổng tăng 6,3 %, nền kinh doanh giảm 3,0 %</b>
+<table class="small"><tr><th>Tỷ đồng</th><th class="n">Số cửa hàng</th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Hoạt động đủ hai năm</td><td class="n">36</td><td class="n">370</td><td class="n">359</td><td class="n">−11 (−3,0 %)</td></tr>
+<tr><td>Đóng trong năm 2026</td><td class="n">4</td><td class="n">30</td><td class="n">10</td><td class="n">−20</td></tr>
+<tr><td>Mở mới năm 2026</td><td class="n">8</td><td class="n">0</td><td class="n">56</td><td class="n">+56</td></tr>
+<tr><td><b>Toàn chuỗi</b></td><td class="n"></td><td class="n"><b>400</b></td><td class="n"><b>425</b></td><td class="n"><b>+25 (+6,3 %)</b></td></tr></table>
+<p>Tách tiếp nhóm 36 cửa hàng: lượt khách −6,0 %, giá trị mỗi hóa đơn +3,2 %, tích 0,940 × 1,032 = 0,970. Vấn đề là lượt khách. Mở thêm cửa hàng đang che dấu hiệu này và có thể là một nguyên nhân nếu điểm mới nằm gần điểm cũ.</p></div>
+<p>Cửa hàng mở giữa năm 2025 chưa đủ hai kỳ trọn vẹn nên phải loại khỏi nhóm so sánh. Cửa hàng sửa chữa đóng cửa ba tháng cũng phải loại các tháng tương ứng ở cả hai năm.</p>
+<span class="src">Nguồn tham khảo: Case Mastery, Sổ thực hành 24 dạng bài, mục 3 và 14.</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Lợi nhuận theo phân đoạn</h2>
+<h3>4.1. Ba tầng lãi và cách dùng</h3>
+<table class="small"><tr><th style="width:27%">Tầng</th><th>Công thức</th><th>Dùng cho quyết định</th></tr>
+<tr><td>Số dư đảm phí</td><td>Doanh thu − biến phí</td><td>Bán thêm, giảm giá, đơn hàng riêng</td></tr>
+<tr><td>Lãi trực tiếp (SEGMENT MARGIN)</td><td>Số dư đảm phí − định phí tránh được của phân đoạn</td><td>Giữ hay bỏ phân đoạn</td></tr>
+<tr><td>Lãi sau phân bổ</td><td>Lãi trực tiếp − chi phí chung phân bổ</td><td>Định giá dài hạn; không dùng để đóng phân đoạn</td></tr></table>
+<h3>4.2. Giữ hay bỏ</h3>
+<e>"Phần bù" = "Định phí tránh được" + "CM từ nguồn lực giải phóng" + "CM khách chuyển";; "Bỏ khi CM mất " < " Phần bù"</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Đổi tiêu thức phân bổ làm kênh lãi thành kênh lỗ</b><p>Công ty có doanh thu 500, chi phí chung 60 tỷ đồng. Kênh trực tuyến: doanh thu 100, số dư đảm phí 28, định phí trực tiếp 15. Kênh chiếm 20 % doanh thu nhưng 35 % số đơn hàng.</p>
+<table class="small"><tr><th>Tỷ đồng</th><th class="n">Phân bổ theo doanh thu</th><th class="n">Phân bổ theo số đơn</th></tr>
+<tr><td>Lãi trực tiếp, 28 − 15</td><td class="n">13</td><td class="n">13</td></tr>
+<tr><td>Chi phí chung phân bổ</td><td class="n">12</td><td class="n">21</td></tr>
+<tr><td>Lãi sau phân bổ</td><td class="n">+1</td><td class="n">−8</td></tr></table>
+<p>Nếu đóng kênh, chỉ 4 tỷ đồng chi phí chung giảm được. Lợi nhuận công ty thay đổi −28 + 15 + 4 = <b>−9 tỷ đồng</b>. Con số −8 gợi ý đóng, con số −9 cho thấy đóng làm lợi nhuận giảm.</p></div>
+<p>Chi phí chung chỉ được coi là tránh được khi có hành động cụ thể: trả mặt bằng, giảm biên chế, hủy hợp đồng. Kỳ hạn càng dài, phần tránh được càng lớn.</p>
+<h3>4.3. Lợi nhuận tích lũy theo khách</h3>
+<figure data-bars="Nhóm 1=60/60;Nhóm 2=35/95;Nhóm 3=12/107;Nhóm 4=-5/102;Nhóm 5=-22/80" data-legend="Lãi của nhóm/Lãi tích lũy" data-unit="tỷ đồng"><figcaption>Hình 4.1. Khách xếp từ lãi cao xuống thấp, mỗi nhóm 20 % số khách. Ba nhóm đầu tạo 107, tức 134 % lợi nhuận cuối cùng là 80.</figcaption></figure>
+<p>Với nhóm lỗ, thứ tự xử lý: sửa điều khoản (đơn tối thiểu, phí giao, chiết khấu), chuyển sang kênh phục vụ rẻ hơn, rồi mới ngừng bán. Ngừng bán ngay chỉ đúng khi khoản lỗ tính bằng chi phí <b>tránh được</b>.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, Saylor Foundation, tr. 383–396.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Chọn và xếp hạng đòn bẩy</h2>
+<h3>5.1. Độ nhạy 1 %</h3>
+<p>Doanh nghiệp có doanh thu 100, biến phí 70, định phí 20, EBIT 10. Mỗi yếu tố cải thiện 1 %, các yếu tố khác không đổi.</p>
+<figure data-bars="Giá +1 %=10,0;Biến phí −1 %=7,0;Sản lượng +1 %=3,0;Định phí −1 %=2,0" data-unit="% EBIT tăng"><figcaption>Hình 5.1. Giá có tác động lớn nhất khi biên mỏng. Hình không cho biết khả năng thực hiện: tăng giá 1 % có thể làm mất sản lượng, xem sách Định giá và độ co giãn.</figcaption></figure>
+<h3>5.2. Đòn bẩy thường dùng</h3>
+<table class="small"><tr><th style="width:16%">Nhánh</th><th>Đòn bẩy</th><th>Phép kiểm tra trước khi đề xuất</th></tr>
+<tr><td>Giá</td><td>Siết chiết khấu, tăng giá chọn lọc, đổi điều khoản</td><td>Sản lượng được phép mất, phản ứng của kênh</td></tr>
+<tr><td>Lượng</td><td>Tỷ lệ có hàng, giữ chân khách, kênh mới</td><td>Công suất còn lại, dịch chuyển nội bộ</td></tr>
+<tr><td>Cơ cấu</td><td>Đẩy sản phẩm lãi cao trên nguồn lực khan hiếm</td><td>Lãi trên giờ máy, không phải trên sản phẩm</td></tr>
+<tr><td>Biến phí</td><td>Đấu thầu lại, đổi thông số, giảm hao hụt</td><td>Chất lượng, chi phí chuyển nhà cung cấp</td></tr>
+<tr><td>Định phí</td><td>Gộp kho, bỏ hoạt động trùng, thuê ngoài</td><td>Phần thật sự tránh được, chi phí một lần</td></tr></table>
+<h3>5.3. Chồng lấn và giá trị kỳ vọng</h3>
+<e>"Tác động ròng" = "Quy năm" * "Xác suất" - "Chi phí một lần" - "Phần trùng"</e>
+<div class="ex"><b class="t">Ví dụ 5.1. Cộng thẳng 40, thực tế 37,5</b><p>Doanh thu 500, chi phí mua 300 tỷ đồng. Ba biện pháp: tăng giá 2 % (+10), giảm giá mua 5 % (+15), bỏ nhóm sản phẩm lỗ chiếm 10 % doanh thu và 10 % chi phí mua (+15).</p><p>Sau khi bỏ nhóm sản phẩm, tăng giá chỉ còn áp dụng trên 450 (+9) và giảm giá mua trên 270 (+13,5). Tổng: 9 + 13,5 + 15 = <b>37,5</b>. Tính lần lượt từng biện pháp trên nền đã điều chỉnh, không cộng các con số tính riêng.</p></div>
+<p>Báo cáo hai số: <b>tiết kiệm quy năm</b> khi đã chạy đủ và <b>tác động trong năm tài chính</b>. Biện pháp tiết kiệm 12 mỗi năm bắt đầu từ tháng 7 chỉ đóng góp 6 trong năm đầu.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, tr. 313–335; MIT 15.810, Pricing, tr. 1–15.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Từ triệu chứng đến nguyên nhân</h2>
+<p>Cầu nối cho biết <b>ở đâu</b>, không cho biết <b>vì sao</b>. Mỗi giả thuyết cần một phép kiểm tra có thể bác bỏ nó.</p>
+<table class="small"><tr><th style="width:25%">Triệu chứng</th><th>Giả thuyết cạnh tranh</th><th>Dữ liệu phân biệt</th></tr>
+<tr><td>Giá thuần giảm</td><td>Đối thủ giảm giá · chiết khấu mất kiểm soát</td><td>Giá theo từng nhân viên, từng khách: chênh lớn trong cùng nhóm khách là lỗi nội bộ</td></tr>
+<tr><td>Sản lượng giảm</td><td>Ngành giảm · mất thị phần · hết hàng</td><td>Thị phần, tỷ lệ có hàng, tỷ lệ mua lại theo lứa</td></tr>
+<tr><td>Biến phí đơn vị tăng</td><td>Giá đầu vào · hao hụt · cơ cấu dung tích</td><td>Tách giá mua và định mức tiêu hao</td></tr>
+<tr><td>Định phí tăng nhanh</td><td>Đầu tư trước tăng trưởng · chi phí phình</td><td>Kế hoạch công suất, số người theo phòng ban</td></tr></table>
+<h4>Yếu tố ngoài hay trong</h4>
+<p>So với đối thủ gần nhất trên cùng chỉ tiêu. Toàn ngành cùng giảm biên: nguyên nhân ở đầu vào hoặc cầu, phản ứng là chuyển giá và giảm rủi ro. Chỉ doanh nghiệp giảm: nguyên nhân nội bộ, phản ứng là sửa vận hành hoặc danh mục. Biên giảm đột ngột trong một quý thường gắn với một sự kiện; giảm đều nhiều năm thường gắn với cơ cấu.</p>
+<span class="src">Nguồn tham khảo: Case Mastery, Sổ thực hành 24 dạng bài, mục 1 và 14.</span>
+</section>
+
+<section id="cc">
+<h2>Master Case. Mộc Lam và mục tiêu EBIT 140 tỷ đồng</h2>
+<p class="lead">Đề bài: doanh thu năm 2026 tăng 7,1 % nhưng EBIT giảm từ 125 xuống 120. Hội đồng quản trị yêu cầu EBIT năm 2027 đạt 140. Hãy xác định nguyên nhân và đề xuất kế hoạch. Đơn vị: tỷ đồng, trừ khi ghi khác.</p>
+<table class="small"><tr><th style="width:24%">2025 · 2026</th><th class="n">Lượng, triệu chai</th><th class="n">Giá, đồng</th><th class="n">Biến phí, đồng</th><th class="n">Số dư đảm phí</th></tr>
+<tr><td>Trà đóng chai</td><td class="n">76 · 75</td><td class="n">7.500 · 8.000</td><td class="n">4.500 · 4.800</td><td class="n">228,0 · 240</td></tr>
+<tr><td>Cà phê lon</td><td class="n">35 · 40</td><td class="n">10.000 · 10.000</td><td class="n">5.500 · 5.500</td><td class="n">157,5 · 180</td></tr>
+<tr><td>Nước trái cây</td><td class="n">16 · 16</td><td class="n">12.500 · 12.500</td><td class="n">8.500 · 8.750</td><td class="n">64,0 · 60</td></tr>
+<tr><td><b>Tổng</b></td><td class="n"><b>127 · 131</b></td><td class="n"></td><td class="n"></td><td class="n"><b>449,5 · 480</b></td></tr></table>
+<h3>C.1. Cầu nối EBIT</h3>
+<e>c_0 = {449,5 // 127} = 3,539 "nghìn đồng";; "Lượng" = 4 * 3,539 = 14,2;; "Cơ cấu" = 469 - 131 * 3,539 = 5,3;; "Giá" = 75 * 0,5 = 37,5;; "Biến phí" = -(22,5 + 4) = -26,5;; "Định phí" = 324,5 - 360 = -35,5</e>
+<figure><svg viewBox="0 0 640 214" width="92%"><g font-size="10.5" text-anchor="middle" fill="#17302b"><line x1="20" y1="180" x2="625" y2="180" stroke="#888"/>
+<rect x="30" y="80" width="56" height="100" fill="#0f3f63"/><text x="58" y="75">125,0</text><text x="58" y="195">EBIT 2025</text>
+<rect x="118" y="68.6" width="56" height="11.4" fill="#5b9a6b"/><text x="146" y="63">+14,2</text><text x="146" y="195">Lượng</text>
+<rect x="206" y="64.4" width="56" height="4.2" fill="#5b9a6b"/><text x="234" y="59">+5,3</text><text x="234" y="195">Cơ cấu</text>
+<rect x="294" y="34.4" width="56" height="30" fill="#5b9a6b"/><text x="322" y="29">+37,5</text><text x="322" y="195">Giá</text>
+<rect x="382" y="34.4" width="56" height="21.2" fill="#c0564a"/><text x="410" y="68">−26,5</text><text x="410" y="195">Biến phí</text>
+<rect x="470" y="55.6" width="56" height="28.4" fill="#c0564a"/><text x="498" y="97">−35,5</text><text x="498" y="195">Định phí</text>
+<rect x="558" y="84" width="56" height="96" fill="#0f3f63"/><text x="586" y="79">120,0</text><text x="586" y="195">EBIT 2026</text>
+<g stroke="#999" stroke-dasharray="3 3"><path d="M86 80H118M174 68.6H206M262 64.4H294M350 34.4H382M438 55.6H470M526 84H558"/></g>
+<text x="625" y="12" text-anchor="end" fill="#506a64" font-size="9.5">Đơn vị: tỷ đồng</text></g></svg><figcaption>Hình C.1. Cầu nối EBIT, tổng các nhánh bằng −5,0.</figcaption></figure>
+<p>Biến phí gồm trà 75 × 300 đồng = 22,5 và nước trái cây 16 × 250 đồng = 4. Hoạt động bán hàng tạo thêm 57,0 (lượng, cơ cấu, giá). Giá trà tăng đủ bù chi phí đầu vào. Nguyên nhân chính là <b>định phí tăng 10,9 %</b>, nhanh hơn doanh thu 3,8 điểm phần trăm. Nếu định phí chỉ tăng cùng tốc độ doanh thu thì bằng 347,7, thấp hơn thực tế 12,3.</p>
+<h3>C.2. Có nên bỏ Nước trái cây <span class="small">(Định phí trực tiếp là giả định bổ sung)</span></h3>
+<table class="small"><tr><th></th><th class="n">Trà</th><th class="n">Cà phê</th><th class="n">Nước trái cây</th><th class="n">Tổng</th></tr>
+<tr><td>Số dư đảm phí</td><td class="n">240,0</td><td class="n">180,0</td><td class="n">60,0</td><td class="n">480</td></tr>
+<tr><td>Định phí trực tiếp, tránh được</td><td class="n">90,0</td><td class="n">50,0</td><td class="n">38,0</td><td class="n">178</td></tr>
+<tr><td><b>Lãi trực tiếp</b></td><td class="n"><b>150,0</b></td><td class="n"><b>130,0</b></td><td class="n"><b>22,0</b></td><td class="n"><b>302</b></td></tr>
+<tr><td>Chi phí chung chia theo doanh thu</td><td class="n">91,0</td><td class="n">60,7</td><td class="n">30,3</td><td class="n">182</td></tr>
+<tr><td>Lãi sau phân bổ</td><td class="n">59,0</td><td class="n">69,3</td><td class="n">−8,3</td><td class="n">120</td></tr></table>
+<p>Nước trái cây lỗ 8,3 sau phân bổ nhưng bỏ đi làm EBIT <b>giảm 22,0</b>, còn 98. Chia chi phí chung theo sản lượng thì khoản lỗ chỉ còn 0,2. Kết luận: giữ dòng sản phẩm, sửa giá và biến phí.</p>
+<h3>C.3. Danh mục đòn bẩy năm 2027 <span class="small">(Giả định bổ sung)</span></h3>
+<table class="small"><tr><th style="width:43%">Đòn bẩy</th><th>Cách tính</th><th class="n">Tác động</th><th class="n">Xác suất</th><th class="n">Kỳ vọng</th></tr>
+<tr><td>1. Tăng giá Nước trái cây 4 %, mất 5 % lượng</td><td>15,2 × 4.250 đồng − 60</td><td class="n">4,6</td><td class="n">80 %</td><td class="n">3,7</td></tr>
+<tr><td>2. Giảm biến phí trà 2 %</td><td>75 × 96 đồng</td><td class="n">7,2</td><td class="n">70 %</td><td class="n">5,0</td></tr>
+<tr><td>3. Cắt chi bán hàng không tạo doanh số</td><td>4 % của 150</td><td class="n">6,0</td><td class="n">90 %</td><td class="n">5,4</td></tr>
+<tr><td>4. Thêm 3 triệu lon cà phê, chi 6 tỷ tủ mát</td><td>3 × 4.500 đồng − 6</td><td class="n">7,5</td><td class="n">60 %</td><td class="n">4,5</td></tr>
+<tr><td>5. Tiết kiệm năng lượng và bảo trì nhà máy</td><td>2,3 % của 130</td><td class="n">3,0</td><td class="n">80 %</td><td class="n">2,4</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td class="n"><b>28,3</b></td><td class="n"></td><td class="n"><b>21,0</b></td></tr></table>
+<p>Kiểm tra chồng lấn: đòn bẩy 3 chỉ cắt khoản hiện có, 6 tỷ của đòn bẩy 4 là khoản mới, nên chi bán hàng ròng không đổi. Sản lượng 131 + 3 − 0,8 = 133,2 triệu chai, trong công suất 150. Kỳ vọng 21,0 vượt mục tiêu 20 rất ít, chưa có đệm an toàn.</p>
+<h3>C.4. Kịch bản bất lợi: giá nguyên liệu trà tăng 3 %</h3>
+<p>Biến phí trà tăng 144 đồng mỗi chai, mất 75 × 144 = 10,8 tỷ đồng. EBIT kỳ vọng còn 120 + 21,0 − 10,8 = 130,2, không đạt 140. Biện pháp dự phòng là tăng giá trà: chỉ cần tăng giá thuần 144 đồng (1,8 %) khi sản lượng không đổi, hoặc khoảng 250 đồng nếu sản lượng giảm 3 %.</p>
+<div class="box"><b class="t">Khuyến nghị</b><ol><li>Giữ cả ba dòng sản phẩm và thực hiện <b>năm đòn bẩy</b>, EBIT kỳ vọng 2027 là 141 tỷ đồng.</li>
+<li>Làm trước đòn bẩy 3 và 1 trong quý I vì xác suất cao, không cần vốn. Ký lại hợp đồng nguyên liệu trà trong quý II.</li>
+<li>Đặt trần tăng định phí bằng tốc độ tăng doanh thu. Khoản vượt trần phải có lãi góp đi kèm.</li></ol></div>
+<div class="box warn"><b class="t">Rủi ro và điều kiện đảo chiều</b><ul><li>Bỏ đòn bẩy 4 nếu sản lượng cà phê tăng thêm dưới <b>1,33 triệu lon</b> (6 tỷ / 4.500 đồng).</li>
+<li>Hoàn lại giá Nước trái cây nếu sản lượng giảm quá <b>11,8 %</b>, vì lãi góp khi đó thấp hơn 60.</li>
+<li>Quyết định giữ Nước trái cây đảo chiều khi định phí tránh được cộng lãi góp chuyển sang Trà và Cà phê vượt 60 tỷ đồng, tức khách chuyển mang về trên 22 tỷ.</li>
+<li>Kích hoạt tăng giá trà khi giá nguyên liệu tăng quá 2 % trong hai tháng liên tiếp.</li></ul></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Tác động lượng</td><td>Δ tổng sản lượng × lãi bình quân kỳ gốc</td></tr>
+<tr><td>Tác động cơ cấu</td><td>Σ <i>Q</i><sub>1</sub> × CM<sub>0</sub> − tổng <i>Q</i><sub>1</sub> × lãi bình quân kỳ gốc</td></tr>
+<tr><td>Tác động giá · biến phí</td><td>Σ <i>Q</i><sub>1</sub> × Δ<i>P</i> · −Σ <i>Q</i><sub>1</sub> × Δ<i>V</i></td></tr>
+<tr><td>Kiểm tra cầu nối</td><td>Năm nhánh cộng lại bằng ΔEBIT; lệch nghĩa là trộn kỳ gốc</td></tr>
+<tr><td>Cùng cửa hàng</td><td>Chỉ gồm điểm hoạt động đủ hai kỳ; bằng (1 + Δ lượt khách) × (1 + Δ hóa đơn) − 1</td></tr>
+<tr><td>Giữ hay bỏ</td><td>So CM mất với định phí tránh được + lãi góp thu lại; bỏ qua phân bổ</td></tr>
+<tr><td>Độ nhạy 1 %</td><td>Doanh thu, biến phí, số dư đảm phí, định phí, mỗi khoản chia EBIT</td></tr>
+<tr><td>Đòn bẩy</td><td>Quy năm × xác suất − một lần − phần trùng</td></tr>
+<tr><td>Trong năm đầu</td><td>Quy năm × số tháng áp dụng / 12</td></tr></table>
+<h3>D.2. Luyện tập 8 câu</h3>
+<p class="small">Câu 1 đến 6 trả lời ngắn, câu 7 và 8 là mini case. Thời gian gợi ý: 40 phút.</p>
+<ol class="small">
+<li>Year 0: product X 200 units, contribution 10; product Y 100 units, contribution 25. Year 1: X 260 units, Y 100 units, unit contributions unchanged. Volume effect and mix effect.</li>
+<li>Giá thuần bình quân tăng 4 % dù không sản phẩm nào đổi giá. Nêu nguyên nhân và nhánh phải ghi.</li>
+<li>Same-store traffic falls 5 % and average ticket rises 2 %. Same-store sales growth.</li>
+<li>Chi nhánh có số dư đảm phí 18, định phí trực tiếp 11, chi phí chung phân bổ 10 (tỷ đồng); đóng cửa giảm được 2 tỷ chi phí chung. EBIT công ty đổi bao nhiêu khi đóng.</li>
+<li>Doanh thu 800, biến phí 520, định phí 230. Giá tăng 1 %, sản lượng giữ nguyên thì EBIT tăng bao nhiêu phần trăm.</li>
+<li>Tiết kiệm quy năm 24 tỷ bắt đầu từ ngày 1 tháng 9, chi phí một lần 5 tỷ, xác suất 75 % áp dụng cho khoản tiết kiệm. Tác động kỳ vọng trong năm.</li>
+<li><b>Mini case.</b> Doanh thu 1.000 → 1.080, biến phí 600 → 680, định phí 300 → 310. Sản lượng tăng 8 %, giá không đổi, một sản phẩm. Lập cầu nối, chỉ ra nhánh chính và hai giả thuyết.</li>
+<li><b>Mini case.</b> Chuỗi phòng tập muốn cắt 15 % chi phí trong 6 tháng mà không mất hội viên. Trình bày cấu trúc, dữ liệu và thứ tự ưu tiên.</li></ol>
+<table class="small ans"><tr><th style="width:7%">Câu</th><th>Đáp án và lời giải</th></tr>
+<tr><td>1</td><td><i>c</i><sub>0</sub> = 4.500 / 300 = 15. Lượng 60 × 15 = <b>+900</b>; cơ cấu (2.600 + 2.500) − 360 × 15 = <b>−300</b>; tổng +600 = 60 × 10</td></tr>
+<tr><td>2</td><td>Tỷ trọng sản phẩm giá cao tăng. Ghi vào <b>cơ cấu</b>, nhánh giá bằng 0</td></tr>
+<tr><td>3</td><td>0,95 × 1,02 − 1 = <b>−3,1 %</b></td></tr>
+<tr><td>4</td><td>−18 + 11 + 2 = <b>−5 tỷ đồng</b>. Lãi sau phân bổ −3 không phải căn cứ để đóng</td></tr>
+<tr><td>5</td><td>EBIT = 50; 8 / 50 = <b>16 %</b></td></tr>
+<tr><td>6</td><td>24 × 4 / 12 × 75 % − 5 = <b>+1 tỷ đồng</b></td></tr>
+<tr><td>7</td><td>EBIT 100 → 90. Lượng 8 % × 400 = +32; giá 0; biến phí −(680 − 648) = <b>−32</b>; định phí −10; tổng −10. Nhánh chính: biến phí đơn vị tăng 4,9 %. Giả thuyết: giá đầu vào tăng, hoặc hao hụt và tăng ca khi sản lượng tăng</td></tr>
+<tr><td>8</td><td>Tách chi phí theo: mặt bằng, lương, thiết bị, tiếp thị, chung. Phân loại theo mức hội viên nhận thấy và phần tránh được trong 6 tháng. Ưu tiên: đàm phán thuê, gộp giờ thấp điểm, giảm tiếp thị không tạo hội viên. Theo dõi tỷ lệ hủy theo tuần, dừng khi vượt mức nền</td></tr></table>
+<p class="small"><b>Thang điểm câu 7 và 8 (10 điểm mỗi câu):</b> cấu trúc đủ và không trùng 3; phép tính khớp tổng hoặc dữ liệu đúng 3; nguyên nhân có phép kiểm tra 2; ưu tiên và điều kiện dừng 2. Cầu nối không khớp tổng thì tối đa 5 điểm.</p>
+<h3>D.3. Khung trả lời trong hai phút</h3>
+<table class="small"><tr><th style="width:24%">Phần</th><th>Nội dung</th><th>Ví dụ với Mộc Lam</th></tr>
+<tr><td>Kết luận</td><td>Mục tiêu có đạt được không, bằng cách nào</td><td>Đạt 141 tỷ đồng EBIT, không bỏ sản phẩm nào</td></tr>
+<tr><td>Nguyên nhân</td><td>Nhánh lớn nhất của cầu nối và bằng chứng</td><td>Định phí tăng 10,9 % so với doanh thu 7,1 %</td></tr>
+<tr><td>Biện pháp</td><td>Hai đến ba đòn bẩy lớn nhất, có số tiền kỳ vọng</td><td>Chi bán hàng 5,4; biến phí trà 5,0; cà phê 4,5</td></tr>
+<tr><td>Rủi ro</td><td>Biến làm đảo kết luận và ngưỡng của biến đó</td><td>Nguyên liệu trà tăng 3 % lấy đi 10,8 tỷ đồng</td></tr>
+<tr><td>Bước tiếp theo</td><td>Việc làm trong 30 ngày, người chịu trách nhiệm</td><td>Giám đốc bán hàng rà soát 150 tỷ đồng chi phí</td></tr></table>
+<h3>D.4. Sơ đồ tư duy</h3>
+<figure data-mind="Tối ưu lợi nhuận|EBIT tăng thêm;Cầu nối|lượng, cơ cấu, giá, biến phí, định phí|cùng kỳ gốc, tổng phải khớp;Khoanh vùng|sản phẩm, kênh, khách, vùng|cùng cửa hàng;Phân đoạn|lãi trực tiếp để giữ hay bỏ|không dùng lãi sau phân bổ;Nguyên nhân|giả thuyết có phép bác bỏ|trong doanh nghiệp hay toàn ngành;Đòn bẩy|độ nhạy 1 %, xác suất|trừ chồng lấn, chi phí một lần;Khuyến nghị|mục tiêu, thứ tự, người làm|ngưỡng đảo chiều"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

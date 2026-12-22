@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Mở rộng công suất</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.sp{break-inside:auto!important}body{font-size:11.2pt}table{font-size:10.3pt}figure[data-bars] svg{width:80%}figure[data-xy] svg{width:74%}h3{margin-top:12pt}.run h2{margin-top:18pt}.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Mở rộng công suất</h1>
+<div class="en">CAPACITY EXPANSION</div>
+<p style="margin-top:18pt;max-width:122mm">Một dự án mở rộng có NPV dương vẫn có thể là lựa chọn sai nếu phương án thuê, tăng ca hoặc chờ cho giá trị cao hơn. Sách trình bày cách đo thiếu và thừa công suất, tính NPV khi sản lượng bị chặn bởi công suất, tìm điểm đổi phương án và định giá quyền mở rộng theo giai đoạn. Master Case lập ngưỡng đầu tư chuyền mới cho Mộc Lam.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> cầu bình quân và cầu đỉnh, đệm công suất, chi phí thiếu và thừa, đường chi phí theo quy mô, NPV có giới hạn công suất, độ nhạy, đầu tư theo giai đoạn, ngưỡng đầu tư.</p>
+<p><b>Ví dụ:</b> Công ty Cổ phần Đồ uống Mộc Lam, thị trường, đối thủ và mọi số liệu là hư cấu, do handbook tự đặt để học. Bài mẫu ở Chương 4 dùng đề thực hành về trung tâm hoàn tất đơn, cũng là số liệu giả định.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tách cầu bình quân, đỉnh ngắn hạn và xu hướng bền trước khi nói tới đầu tư.</li>
+<li>Tính mức công suất hợp lý từ chi phí thiếu hàng và chi phí nhàn rỗi.</li>
+<li>Tìm sản lượng chuyển đổi giữa thuê ngoài, công nghệ nhỏ và công nghệ lớn.</li>
+<li>Lập NPV theo kịch bản khi sản lượng không vượt công suất hữu dụng.</li>
+<li>Tính sản lượng, xác suất và tỷ lệ sử dụng tại đó quyết định đảo chiều.</li>
+<li>So đầu tư một lần với đầu tư theo giai đoạn và viết ngưỡng kích hoạt.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Dạng đề và tín hiệu</a></li>
+<li class="c"><a href="#c2">Chương 2. Cầu và mức công suất hợp lý</a><ol><li>2.1. Ba thành phần của cầu · 2.2. Công suất hữu dụng · 2.3. Chi phí thiếu và thừa</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Quy mô, công nghệ và địa điểm</a></li>
+<li class="c"><a href="#c4">Chương 4. NPV khi sản lượng bị chặn</a><ol><li>4.1. Mô hình · 4.2. Bài mẫu: thuê hay tự xây · 4.3. Tìm điểm đảo chiều</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Đầu tư theo giai đoạn</a></li>
+<li class="c"><a href="#cc">Master Case. Ngưỡng đầu tư chuyền mới của Mộc Lam</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Dạng đề và tín hiệu</h2>
+<table class="small"><tr><th style="width:39%">Cụm từ trong đề</th><th style="width:25%">Dạng</th><th>Việc phải làm trước</th></tr>
+<tr><td>running at 95 % utilisation</td><td>Có cần mở rộng</td><td>Hỏi mức sử dụng tính trên công suất nào, tháng nào</td></tr>
+<tr><td>seasonal peak, surge, stock-outs</td><td>Cầu đỉnh</td><td>Tính số ngày thiếu và lượng thiếu</td></tr>
+<tr><td>build, lease or outsource</td><td>So phương án</td><td>Đưa về cùng sản lượng, cùng chất lượng, cùng số năm</td></tr>
+<tr><td>low, base and high demand</td><td>Kịch bản</td><td>Chặn sản lượng ở công suất trong từng kịch bản</td></tr>
+<tr><td>phased, modular, option to expand</td><td>Giai đoạn</td><td>Xác định thông tin nhận được trước giai đoạn hai</td></tr>
+<tr><td>lead time to build</td><td>Thời điểm</td><td>So thời gian xây với thời điểm cầu vượt công suất</td></tr>
+<tr><td>centralise, second site</td><td>Địa điểm</td><td>So quy mô với chi phí vận chuyển</td></tr></table>
+<figure data-flow="1. Cầu|bình quân, đỉnh, xu hướng > 2. Công suất|hữu dụng, sau khi gỡ nút thắt > 3. Phương án|tăng ca, thuê tràn, từng phần, xây mới > 4. Giá trị|NPV theo kịch bản, có trần công suất > 5. Ngưỡng|mức cầu kích hoạt, điều kiện dừng"><figcaption>Hình 1.1. Trình tự xử lý. Gỡ nút thắt hiện có luôn đứng trước đầu tư mới.</figcaption></figure>
+<div class="box warn"><b class="t">Khi khung này dẫn sai</b><p>So NPV từng dự án với 0 là chưa đủ khi các phương án loại trừ nhau. Phải so với phương án tốt thứ hai, trong đó luôn có "chờ thêm một năm".</p></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Cầu và mức công suất hợp lý</h2>
+<h3>2.1. Ba thành phần của cầu</h3>
+<table class="small"><tr><th style="width:20%">Thành phần</th><th>Cách nhận biết</th><th>Biện pháp phù hợp</th></tr>
+<tr><td>Cầu bình quân</td><td>Trung bình 12 tháng, loại khuyến mãi</td><td>Công suất cố định</td></tr>
+<tr><td>Đỉnh ngắn hạn</td><td>Vài tuần đến vài tháng, lặp lại hằng năm</td><td>Tồn kho trước, tăng ca, thuê tràn, giá theo mùa</td></tr>
+<tr><td>Xu hướng bền</td><td>Tăng ở cùng tháng qua nhiều năm, cùng tập khách hàng</td><td>Mở rộng từng phần, xây mới</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 2.1. Đỉnh 60 ngày có đáng xây thêm</b><p>Công suất 12.000 đơn/ngày. Trong 60 ngày cao điểm cầu là 15.000 đơn/ngày. Tăng ca thêm được 2.000 đơn với phụ trội 8 nghìn đồng/đơn, phần còn lại thuê tràn với phụ trội 15 nghìn đồng/đơn.</p>
+<e>"Chi phí linh hoạt" = 60 * (2.000 * 8 + 1.000 * 15) = 1.860.000 "nghìn" = 1.860 "triệu đồng"</e>
+<p>Chuyền mới 3.000 đơn/ngày tốn 2.600 triệu đồng/năm gồm vốn và vận hành. Chưa nên xây. Điểm hòa là 2.600 / 31 = 84 ngày cao điểm mỗi năm.</p></div>
+<h3>2.2. Công suất hữu dụng và đệm</h3>
+<e>"Công suất hữu dụng" = "Công suất thiết kế" * "Hiệu suất thực đo";; "Đệm công suất" = 1 - {"Cầu dự kiến" // "Công suất hữu dụng"}</e>
+<p>Đệm công suất (CAPACITY CUSHION) cần lớn khi cầu biến động, khi hết hàng tốn kém hoặc khi khách không chờ. Đệm nhỏ phù hợp với sản phẩm lưu kho được và cầu ổn định. Dự án chỉ có lãi ở 100 % công suất thiết kế là dự án chưa khả thi.</p>
+<h3>2.3. Cân bằng chi phí thiếu và chi phí thừa</h3>
+<e>P(D ≤ K) = {C_u // C_u + C_o};; K = μ + z * σ</e>
+<p class="vars"><i>K</i>: công suất chọn; <i>D</i>: cầu; <i>C<sub>u</sub></i>: chi phí thiếu một đơn vị, thường là lãi góp mất đi; <i>C<sub>o</sub></i>: chi phí thừa một đơn vị công suất trong cùng kỳ; μ, σ: trung bình và độ lệch chuẩn của cầu; <i>z</i>: phân vị chuẩn. Dòng thứ hai cần cầu gần phân phối chuẩn.</p>
+<div class="ex"><b class="t">Ví dụ 2.2</b><p>Cầu năm μ = 500, σ = 80 nghìn sản phẩm. <i>C<sub>u</sub></i> = 60, <i>C<sub>o</sub></i> = 20 nghìn đồng.</p>
+<table class="small"><tr><th><i>C<sub>u</sub></i> / <i>C<sub>o</sub></i></th><th class="n">Tỷ lệ tối ưu</th><th class="n"><i>z</i></th><th class="n">Công suất, nghìn</th><th class="n">Đệm so với cầu bình quân</th></tr>
+<tr><td>20 / 20</td><td class="n">50 %</td><td class="n">0,00</td><td class="n">500</td><td class="n">0 %</td></tr>
+<tr><td>60 / 20</td><td class="n">75 %</td><td class="n">0,67</td><td class="n">554</td><td class="n">9,7 %</td></tr>
+<tr><td>180 / 20</td><td class="n">90 %</td><td class="n">1,28</td><td class="n">603</td><td class="n">17,0 %</td></tr></table>
+<p>Đệm tính theo công thức ở mục 2.2 với cầu dự kiến 500. Lãi góp càng cao so với chi phí công suất thì càng nên dư. Nếu khách chờ được hoặc thuê tràn được, <i>C<sub>u</sub></i> chỉ là phụ trội, không phải toàn bộ lãi góp.</p></div>
+<p class="src">Nguồn đọc: MIT 15.769 Operations Strategy, lec10, PDF 5–11.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Quy mô, công nghệ và địa điểm</h2>
+<h3>3.1. Sản lượng chuyển đổi giữa các công nghệ</h3>
+<e>Q_"chuyển đổi" = {F_2 - F_1 // v_1 - v_2}</e>
+<p class="vars"><i>F</i>: chi phí cố định mỗi năm, gồm vốn quy đều; <i>v</i>: biến phí đơn vị. Phương án 2 có định phí cao hơn và biến phí thấp hơn.</p>
+<div class="ex"><b class="t">Ví dụ 3.1</b><p>Thuê ngoài 20 nghìn đồng/sản phẩm. Công nghệ 1: <i>F</i> = 300 triệu, <i>v</i> = 12 nghìn. Công nghệ 2: <i>F</i> = 900 triệu, <i>v</i> = 6 nghìn. Thuê ngoài và công nghệ 1 bằng nhau tại 300 / 8 = 37,5 nghìn sản phẩm. Công nghệ 1 và 2 bằng nhau tại 600 / 6 = 100 nghìn sản phẩm.</p></div>
+<figure data-xy='[{"t":"Tổng chi phí năm theo sản lượng","x":"Q (0 đến 150 nghìn sản phẩm)","y":"C","l":[[0,0,64,96,"Thuê ngoài"],[0,15,90,96,"Công nghệ 1",1],[0,45,93,86.9,"Công nghệ 2"],[25,0,25,37.5,"",2],[66.7,0,66.7,75,"",2]],"p":[[25,37.5,""],[66.7,75,""]]}]'><figcaption>Hình 3.1. <i>C</i>: tổng chi phí, 0 đến 2.000 triệu đồng. Phương án rẻ nhất là đường thấp nhất tại sản lượng dự kiến.</figcaption></figure>
+<h3>3.2. Tập trung hay phân tán</h3>
+<table class="small"><tr><th style="width:26%">Yếu tố</th><th>Nghiêng về một nhà máy lớn</th><th>Nghiêng về nhiều địa điểm</th></tr>
+<tr><td>Kinh tế quy mô</td><td>Định phí lớn, chi phí đơn vị giảm mạnh theo sản lượng</td><td>Đường chi phí phẳng sau quy mô nhỏ</td></tr>
+<tr><td>Vận chuyển</td><td>Hàng nhẹ, giá trị cao</td><td>Hàng nặng, giá trị thấp như đồ uống</td></tr>
+<tr><td>Thời gian giao</td><td>Khách chờ được</td><td>Cần giao trong ngày</td></tr>
+<tr><td>Rủi ro</td><td>Kiểm soát chất lượng tập trung</td><td>Thiên tai, gián đoạn, tỷ giá</td></tr></table>
+<p>Cách làm khi có số liệu: cộng định phí, biến phí và vận chuyển đến từng vùng cho mỗi cấu hình, không so riêng giá thành tại cổng nhà máy.</p>
+<p class="src">Nguồn đọc: MIT 15.769 Operations Strategy, lec12, PDF 4–14, 21–22.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. NPV khi sản lượng bị chặn</h2>
+<h3>4.1. Mô hình</h3>
+<e>"NPV" = -I_0 + Σ_{t=1}^{n} {m * min(D_t;K) - F_t - Δ"VLĐ"_t // (1 + r)^t} + {"Thu hồi cuối kỳ" // (1 + r)^n}</e>
+<p class="vars"><i>I</i><sub>0</sub>: vốn đầu tư; <i>m</i>: lãi góp mỗi đơn vị; <i>D<sub>t</sub></i>: cầu; <i>K</i>: công suất hữu dụng; <i>F<sub>t</sub></i>: định phí bằng tiền; VLĐ: vốn lưu động; <i>r</i>: chi phí vốn. Chưa có thuế.</p>
+<p>Ba điểm kiểm tra: chỉ tính sản lượng <b>tăng thêm</b> so với không mở rộng; năm xây dựng chưa có sản lượng; vốn lưu động trừ khi tăng và cộng lại khi kết thúc.</p>
+<h3>4.2. Bài mẫu: thuê đối tác hay tự xây trung tâm hoàn tất đơn</h3>
+<p>Nhà bán lẻ xét ba năm, <i>r</i> = 12 %, đơn vị nghìn đồng, chưa xét thuế, vốn lưu động và thanh lý. Không mở có NPV tăng thêm bằng 0. Cả hai phương án phục vụ tối đa 32.000 đơn/năm với chất lượng ngang nhau. Hệ số hiện giá <i>A</i> = (1 − 1,12<sup>−3</sup>) / 0,12 = 2,40183.</p>
+<table class="small"><tr><th></th><th class="n">Vốn đầu kỳ</th><th class="n">Định phí mỗi năm</th><th class="n">Góp mỗi đơn</th><th class="n">Đơn hòa vốn NPV</th></tr>
+<tr><td>Thuê đối tác</td><td class="n">100.000</td><td class="n">60.000</td><td class="n">16</td><td class="n">6.353</td></tr>
+<tr><td>Tự xây</td><td class="n">700.000</td><td class="n">200.000</td><td class="n">30</td><td class="n">16.382</td></tr></table>
+<figure data-bars="16.000 đơn=370,8/-27,5;24.000 đơn=678,2/549,0;32.000 đơn=985,6/1.125,4" data-legend="Thuê đối tác/Tự xây" data-unit="NPV, triệu đồng, r 12 %"><figcaption>Hình 4.1. Ở 24.000 đơn cả hai NPV đều dương. Chọn tự xây vẫn bỏ mất 129,2 triệu đồng so với thuê.</figcaption></figure>
+<h3>4.3. Tìm điểm đảo chiều</h3>
+<p>Lấy hiệu hai phương án: thêm 600.000 vốn, thêm 140.000 định phí mỗi năm, đổi lấy 14 mỗi đơn.</p>
+<e>Δ"NPV" = -600.000 + (14 * Q - 140.000) * A;; Q_"hòa" = {600.000 / 2,40183 + 140.000 // 14} = 27.843,5 → 27.844 "đơn"</e>
+<p>Lấy 140.000 / 14 = 10.000 đơn là bỏ quên vốn đầu kỳ. Suất chiết khấu cao hơn làm ngưỡng tăng vì lợi ích của tự xây đến sau.</p>
+<table class="small"><tr><th>Tự xây trừ thuê, triệu đồng</th><th class="n">16.000 đơn</th><th class="n">24.000 đơn</th><th class="n">32.000 đơn</th><th class="n">Ngưỡng, đơn</th></tr>
+<tr><td><i>r</i> = 8 %</td><td class="n">−383,5</td><td class="n">−94,9</td><td class="n">+193,7</td><td class="n">26.631</td></tr>
+<tr><td><i>r</i> = 12 %</td><td class="n">−398,2</td><td class="n">−129,2</td><td class="n">+139,8</td><td class="n">27.844</td></tr>
+<tr><td><i>r</i> = 16 %</td><td class="n">−411,3</td><td class="n">−159,8</td><td class="n">+91,7</td><td class="n">29.083</td></tr></table>
+<h4>Bốn cách đọc cùng một ngưỡng</h4>
+<ul><li><b>Tỷ lệ sử dụng:</b> 27.844 / 32.000 = 87,0 %. Nếu công suất hữu dụng thực chỉ đạt 85 %, tức 27.200 đơn, tự xây không bao giờ vượt thuê.</li>
+<li><b>Tiết kiệm mỗi đơn:</b> tại 24.000 đơn cần (600.000 / <i>A</i> + 140.000) / 24.000 = 16,24, trong khi hiện có 14. Đàm phán giảm thêm 3 nghìn đồng/đơn chi phí tự xây là đủ đổi quyết định.</li>
+<li><b>Xác suất:</b> nếu chỉ còn hai mức 24.000 và 32.000, xác suất mức cao phải từ (27.843,5 − 24.000) / 8.000 = 48,0 % theo tiêu chí NPV kỳ vọng.</li>
+<li><b>Vốn lưu động:</b> tự xây cần thêm 100.000 đầu kỳ, thu hồi cuối năm 3, làm NPV giảm 100.000 − 100.000 / 1,12<sup>3</sup> = 28.822.</li></ul>
+<p>Đề chỉ cho ba kịch bản thì chưa có xác suất. Không tự gán mỗi kịch bản một phần ba. Khuyến nghị: thuê đối tác theo kịch bản cơ sở, đàm phán quyền tăng sản lượng và thời hạn thoát, chuyển sang tự xây khi số đơn đã ký hoặc đã chứng minh vượt 27.844 mỗi năm trong ba năm. Phương án "thuê một năm rồi xây" có dòng tiền riêng, phải lập lại từ đầu.</p>
+<p class="src">Nguồn đọc: Managerial Accounting (Saylor), PDF 472–486; bộ đề thực hành Mở rộng công suất, tệp sensitivity.csv.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Đầu tư theo giai đoạn</h2>
+<p>Mở rộng từng phần thường có chi phí mỗi đơn vị công suất cao hơn. Đổi lại doanh nghiệp giữ quyền chọn thực (REAL OPTION): xem cầu rồi mới quyết định phần tiếp theo.</p>
+<figure><svg viewBox="0 0 640 176" width="88%"><g font-size="10.5" fill="none" stroke="#1e5a86" stroke-width="1.4"><path d="M70 88 L200 44 M70 88 L200 134 M212 44 L360 24 M212 44 L360 64 M212 134 L360 114 M212 134 L360 154"/></g><rect x="58" y="78" width="20" height="20" fill="#0f3f63"/><circle cx="206" cy="44" r="8" fill="#e3a54a"/><circle cx="206" cy="134" r="8" fill="#e3a54a"/><g font-size="10.5" fill="#17302b"><text x="70" y="38">Xây toàn bộ ngay</text><text x="70" y="140">Xây một nửa trước</text><text x="262" y="24">p</text><text x="256" y="68">1 − p</text><text x="262" y="114">p</text><text x="256" y="158">1 − p</text><text x="368" y="28">Cầu cao: +150</text><text x="368" y="68">Cầu thấp: −90</text><text x="368" y="118">Cầu cao, mở phần hai: +90</text><text x="368" y="158">Cầu thấp, dừng: −10</text></g></svg><figcaption>Hình 5.1. Cây quyết định, NPV tính bằng tỷ đồng tại thời điểm hiện nay. Ô vuông: quyết định; ô tròn: cầu được biết.</figcaption></figure>
+<e>"NPV"_"ngay" = 150 * p - 90 * (1 - p);; "NPV"_"giai đoạn" = 90 * p - 10 * (1 - p);; p_"hòa" = {80 // 140} = 57,1%</e>
+<p>Với <i>p</i> = 50 %, xây ngay được 30, theo giai đoạn được 40. Xây ngay chỉ hơn khi xác suất cầu cao trên 57,1 %.</p>
+<table class="small"><tr><th style="width:36%">Quyền linh hoạt đáng giá khi</th><th>Quyền linh hoạt ít giá trị khi</th></tr>
+<tr><td>Cầu bất định lớn và sẽ rõ hơn trong một đến hai năm</td><td>Cầu đã có hợp đồng dài hạn</td></tr>
+<tr><td>Vốn không thu hồi được nếu dừng</td><td>Tài sản dễ bán lại hoặc cho thuê</td></tr>
+<tr><td>Có nguồn bù tạm như thuê tràn, tăng ca</td><td>Hết hàng làm mất khách vĩnh viễn</td></tr>
+<tr><td>Mô-đun nhỏ không đắt hơn nhiều</td><td>Đối thủ sẽ chiếm chỗ nếu chậm một năm</td></tr></table>
+<h4>Viết ngưỡng kích hoạt</h4>
+<p>Một ngưỡng dùng được có bốn phần: chỉ số, mức, thời gian duy trì và hành động. Ví dụ: "Dự báo cầu năm thứ hai vượt công suất trên 23 triệu chai trong hai kỳ cập nhật liên tiếp thì trình phê duyệt chuyền mới". Ngưỡng phải đi trước thời điểm thiếu hàng ít nhất bằng thời gian xây.</p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Ngưỡng đầu tư chuyền mới của Mộc Lam</h2>
+<p class="lead">Tỷ đồng nếu không ghi khác. Công ty là hư cấu.</p>
+<h3>C.1. Đề bài</h3>
+<p>Năm 2026 nhà máy sản xuất 131 triệu chai trên công suất 150. Hội đồng quản trị nhận đề nghị ký ngay hợp đồng mua một hoặc hai chuyền mới. Sản lượng năm 2026 tăng 3,1 % so với 127 triệu chai của năm 2025. Kế hoạch bán hàng giả định tăng 8 %/năm.</p>
+<table class="small"><tr><th>Giả định bổ sung của handbook</th><th class="n">Số liệu</th></tr>
+<tr><td>Kịch bản tăng trưởng thấp, cơ sở, cao</td><td class="n">3 %, 5 %, 8 %/năm</td></tr>
+<tr><td>Một chuyền 30 triệu chai: vốn, định phí tiền mặt mỗi năm</td><td class="n">90; 6</td></tr>
+<tr><td>Hai chuyền 60 triệu chai: vốn, định phí tiền mặt mỗi năm</td><td class="n">150; 9</td></tr>
+<tr><td>Thời gian xây; khấu hao đường thẳng</td><td class="n">12 tháng; 10 năm</td></tr>
+<tr><td>Gia công phần tràn: phụ trội; quản lý; tối đa</td><td class="n">700 đồng/chai; 1,5; 20 triệu chai/năm</td></tr>
+<tr><td>Lãi góp mỗi chai tăng thêm; giá bán</td><td class="n">3.200; 8.000 đồng</td></tr>
+<tr><td>Vốn lưu động trên doanh thu tăng thêm</td><td class="n">12 %</td></tr>
+<tr><td>Thuế; WACC; năm cuối của mô hình</td><td class="n">20 %; 12 %; 2036</td></tr></table>
+<p class="small">Cuối năm 2036 thu hồi vốn lưu động và giá trị còn lại theo sổ sách. Đầu tư cuối năm <i>t</i> thì chuyền chạy từ năm <i>t</i> + 2.</p>
+<h3>C.2. Cầu vượt công suất khi nào</h3>
+<figure data-xy='[{"t":"C\u1ea7u n\u0103m 2026 \u0111\u1ebfn 2036","x":"2026 \u0111\u1ebfn 2036","y":"D","l":[[0.0,15.5,8.6,17.5,"",0],[8.6,17.5,17.2,19.5,"",0],[17.2,19.5,25.8,21.6,"",0],[25.8,21.6,34.4,23.7,"",0],[34.4,23.7,43.0,25.9,"",0],[43.0,25.9,51.6,28.2,"",0],[51.6,28.2,60.2,30.6,"",0],[60.2,30.6,68.8,33.0,"",0],[68.8,33.0,77.4,35.5,"",0],[77.4,35.5,86.0,38.0,"3 %",0],[0.0,15.5,8.6,18.8,"",1],[8.6,18.8,17.2,22.2,"",1],[17.2,22.2,25.8,25.8,"",1],[25.8,25.8,34.4,29.6,"",1],[34.4,29.6,43.0,33.6,"",1],[43.0,33.6,51.6,37.8,"",1],[51.6,37.8,60.2,42.2,"",1],[60.2,42.2,68.8,46.8,"",1],[68.8,46.8,77.4,51.6,"",1],[77.4,51.6,86.0,56.7,"5 %",1],[0.0,15.5,8.6,20.7,"",0],[8.6,20.7,17.2,26.4,"",0],[17.2,26.4,25.8,32.5,"",0],[25.8,32.5,34.4,39.1,"",0],[34.4,39.1,43.0,46.2,"",0],[43.0,46.2,51.6,53.9,"",0],[51.6,53.9,60.2,62.3,"",0],[60.2,62.3,68.8,71.2,"",0],[68.8,71.2,77.4,80.9,"",0],[77.4,80.9,86.0,91.4,"8 %",0],[0,25,92,25,"150",2]],"p":[[43,25.9,""],[25.8,25.8,""],[17.2,26.4,""]]}]'><figcaption>Hình C.1. <i>D</i>: cầu, từ 100 đến 300 triệu chai. Đường đứt nét: công suất 150. Chấm đen là năm đầu tiên cầu vượt công suất: 2031 (tăng 3 %), 2029 (5 %) và 2028 (8 %). Năm 2036 cầu đạt 176, 213 và 283 triệu chai.</figcaption></figure>
+<p>Tốc độ thực tế 3,1 % gần kịch bản thấp. Kế hoạch 8 % chưa có bằng chứng, nên không thể là căn cứ duy nhất.</p>
+<h3>C.3. NPV của bốn phương án</h3>
+<table class="small"><tr><th>Phương án</th><th class="n">Thấp 3 %</th><th class="n">Cơ sở 5 %</th><th class="n">Cao 8 %</th><th class="n">Tiếc nuối lớn nhất</th></tr>
+<tr><td>1. Chỉ gia công phần tràn</td><td class="n">53,4</td><td class="n">105,4</td><td class="n">142,7</td><td class="n">180,6</td></tr>
+<tr><td>2. Một chuyền ngay cuối 2026, gia công phần vượt</td><td class="n">−22,6</td><td class="n">124,9</td><td class="n">256,6</td><td class="n">76,0</td></tr>
+<tr><td>3. Hai chuyền ngay cuối 2026, gia công phần vượt</td><td class="n">−86,4</td><td class="n">87,7</td><td class="n"><b>323,3</b></td><td class="n">139,8</td></tr>
+<tr><td>4. Gia công trước, đầu tư một chuyền theo ngưỡng</td><td class="n"><b>53,4</b></td><td class="n"><b>165,8</b></td><td class="n">276,2</td><td class="n"><b>47,1</b></td></tr></table>
+<p>Tiếc nuối (REGRET) là chênh lệch với phương án tốt nhất trong cùng kịch bản. Ở phương án 4, thời điểm đầu tư là cuối 2030 nếu cầu tăng 5 %, cuối 2028 nếu tăng 8 %, và không đầu tư trong kỳ nếu tăng 3 %. Phương án 4 không thua phương án 1 và 2 ở bất kỳ kịch bản nào, nên so hai phương án này không cần xác suất.</p>
+<h3>C.4. Dòng tiền phương án 4, kịch bản 5 %</h3>
+<table class="small"><tr><th></th><th class="n">2029</th><th class="n">2030</th><th class="n">2031</th><th class="n">2032</th><th class="n">2033</th><th class="n">2034</th><th class="n">2035</th><th class="n">2036</th></tr>
+<tr><td>Cầu vượt 150, triệu chai</td><td class="n">1,6</td><td class="n">9,2</td><td class="n">17,2</td><td class="n">25,6</td><td class="n">34,3</td><td class="n">43,5</td><td class="n">53,2</td><td class="n">63,4</td></tr>
+<tr><td>Chuyền mới</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">25,6</td><td class="n">30,0</td><td class="n">30,0</td><td class="n">30,0</td><td class="n">30,0</td></tr>
+<tr><td>Gia công</td><td class="n">1,6</td><td class="n">9,2</td><td class="n">17,2</td><td class="n">0</td><td class="n">4,3</td><td class="n">13,5</td><td class="n">20,0</td><td class="n">20,0</td></tr>
+<tr><td>EBIT tăng thêm</td><td class="n">2,6</td><td class="n">21,6</td><td class="n">41,5</td><td class="n">66,8</td><td class="n">90,3</td><td class="n">113,4</td><td class="n">129,5</td><td class="n">129,5</td></tr>
+<tr><td>Dòng tiền tự do</td><td class="n">0,5</td><td class="n">−80,0</td><td class="n">25,5</td><td class="n">54,4</td><td class="n">72,8</td><td class="n">90,9</td><td class="n">106,4</td><td class="n">205,6</td></tr></table>
+<p>Năm 2032: EBIT = 25,55 × 3,2 − 6 − 9 = 66,8. Dòng tiền = 66,8 × 0,8 + 9 − tăng vốn lưu động 8,0 = 54,4. Năm 2036 cộng 48,0 vốn lưu động và 45,0 giá trị còn lại. Năm 2027 và 2028 bằng 0.</p>
+<h3>C.5. Ngưỡng đầu tư</h3>
+<p>Một chuyền mới thay 20 triệu chai gia công và phục vụ thêm phần vượt 20 triệu. Vốn 90 quy đều 10 năm ở 12 % là 90 / 5,650 = 15,93 mỗi năm.</p>
+<e>"Lợi ích thay gia công" = (20 * 0,7 + 1,5 - 6) * 0,8 + 9 * 0,2 = 9,4;; "Mỗi triệu chai vượt 20" = 3,2 * 0,8 - 0,96 * 12% = 2,445;; "Phần tràn cần có" = 20 + {15,93 - 9,40 // 2,445} = 22,7 "triệu chai"</e>
+<p>Như vậy chỉ duyệt chuyền mới khi dự báo cho <b>năm chuyền bắt đầu chạy</b> đạt ít nhất 150 + 22,7 = 172,7 triệu chai. Quy tắc này cho đúng thời điểm đã tìm được khi chạy mô hình: năm 2032 ở kịch bản 5 % (175,6) và năm 2030 ở kịch bản 8 % (178,2).</p>
+<div class="box"><b class="t">Khuyến nghị: chưa mua chuyền mới. Ký hợp đồng gia công phần tràn và duyệt trước ngưỡng đầu tư.</b><ol>
+<li>Năm 2027: gỡ nút thắt hiện có, ký hợp đồng khung gia công tối đa 20 triệu chai, không cam kết tối thiểu.</li>
+<li>Cập nhật dự báo mỗi quý. Trình duyệt chuyền 30 triệu chai khi dự báo hai năm tới vượt 172,7 triệu chai trong hai quý liên tiếp.</li>
+<li>Hoàn tất trước thiết kế và báo giá để giữ thời gian xây 12 tháng.</li></ol></div>
+<table class="small"><tr><th style="width:36%">Điều kiện đảo chiều</th><th>Hệ quả</th></tr>
+<tr><td>Xác suất tăng 8 % trên 62,4 %, phần còn lại là tăng 5 %</td><td>Hai chuyền ngay có NPV kỳ vọng cao hơn: 78,1 / (78,1 + 47,1) = 62,4 %</td></tr>
+<tr><td>Không tìm được bên gia công đạt chuẩn</td><td>Phải đầu tư sớm hơn: cuối 2028 nếu tăng 5 %, cuối 2027 nếu tăng 8 %</td></tr>
+<tr><td>Giá thiết bị dự kiến tăng trên khoảng 34 % trong hai năm</td><td>Ở kịch bản 8 %, lợi ích của việc chờ mất hết</td></tr>
+<tr><td>Hết hàng làm mất điểm bán, không chỉ mất một lần mua</td><td>Chi phí thiếu cao hơn 3.200 đồng/chai, ngưỡng thấp hơn 22,7</td></tr></table>
+<p><b>Rủi ro của mô hình.</b> Tăng trưởng được giữ đều mỗi năm nên hai năm đầu đã cho biết kịch bản. Thực tế có thể tăng rồi chững, vì vậy ngưỡng cần hai quý liên tiếp và hợp đồng đã ký với kênh hiện đại làm bằng chứng.</p>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Đệm công suất</td><td>1 − cầu / công suất hữu dụng</td></tr>
+<tr><td>Mức công suất tối ưu</td><td>P(<i>D</i> ≤ <i>K</i>) = <i>C<sub>u</sub></i> / (<i>C<sub>u</sub></i> + <i>C<sub>o</sub></i>); <i>K</i> = μ + <i>z</i>σ</td></tr>
+<tr><td>Phân vị <i>z</i></td><td>75 %: 0,67 · 84 %: 1,00 · 90 %: 1,28 · 95 %: 1,64 · 99 %: 2,33</td></tr>
+<tr><td>Sản lượng chuyển đổi</td><td>Chênh lệch định phí / chênh lệch biến phí</td></tr>
+<tr><td>Số ngày cao điểm hòa</td><td>Chi phí năm của công suất mới / chi phí linh hoạt mỗi ngày</td></tr>
+<tr><td>Sản lượng trong NPV</td><td>min(cầu; công suất hữu dụng), chỉ phần tăng thêm</td></tr>
+<tr><td>Ngưỡng hai phương án</td><td>(Δ vốn / <i>A</i> + Δ định phí) / Δ lãi góp mỗi đơn vị</td></tr>
+<tr><td>Xác suất hòa</td><td>Thiệt khi cầu thấp / (thiệt khi cầu thấp + lợi khi cầu cao)</td></tr></table>
+<h3>D.2. Luyện đề 8 câu</h3>
+<p class="small">Câu do handbook tự soạn. Câu 1 đến 6: 15 phút. Câu 7 và 8: 20 phút.</p>
+<ol class="small">
+<li>Design capacity 40.000 units, measured efficiency 75 %. A 10 % cushion on usable capacity is required. Highest demand that can be planned: A. 36.000 · B. 27.000 · C. 30.000 · D. 26.000.</li>
+<li>Cầu bình quân 200, độ lệch chuẩn 30 nghìn. Chi phí thiếu 45, chi phí thừa 15. Công suất nên chọn, nghìn: A. 200 · B. 210 · C. 220 · D. 238.</li>
+<li>Thuê ngoài 25 nghìn đồng/sản phẩm. Tự làm: 600 triệu đồng định phí, 10 nghìn đồng biến phí. Tự làm rẻ hơn khi sản lượng trên: A. 24.000 · B. 40.000 · C. 60.000 · D. 17.143.</li>
+<li>Capex 500 triệu, công suất 20.000, góp 15 nghìn/sản phẩm, định phí 80 triệu/năm, 4 năm, 10 % (hệ số 3,1699). Cầu 26.000 mỗi năm. NPV, triệu đồng: A. 482,7 · B. 197,4 · C. 380,0 · D. 451,0.</li>
+<li>Tiếp câu 4, sản lượng làm NPV bằng 0: A. 5.333 · B. 13.667 · C. 15.850 · D. 20.000.</li>
+<li>Build now: NPV +120 if demand is high, −60 if low. Phased: +70 or −5. Probability of high demand above which building now is better: A. 33,3 % · B. 40,0 % · C. 52,4 % · D. 60,0 %.</li>
+<li><b>Trả lời ngắn.</b> "Utilisation reached 95 % last month. Management wants to build a second plant." Nêu những gì phải kiểm tra trước khi đồng ý.</li>
+<li><b>Mini case.</b> Công ty thực phẩm thiếu kho lạnh: 500, 2.000 hoặc 5.000 pallet/năm theo ba kịch bản. Thuê ngoài 3,0 triệu đồng/pallet/năm. Tự xây kho 4.000 pallet: vốn 18 tỷ, định phí 1,0 tỷ/năm, biến phí 0,8 triệu đồng/pallet, dùng 5 năm, chi phí vốn 10 % (hệ số 3,7908), không giá trị thu hồi. Khuyến nghị và nêu ngưỡng.</li></ol>
+<table class="small"><tr><th style="width:8%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>40.000 × 0,75 × 0,90</td></tr>
+<tr><td>2</td><td>C</td><td>45 / 60 = 75 %, <i>z</i> = 0,67; 200 + 20</td></tr>
+<tr><td>3</td><td>B</td><td>600.000 / (25 − 10)</td></tr>
+<tr><td>4</td><td>B</td><td>Chặn ở 20.000: (300 − 80) × 3,1699 − 500. Phương án A dùng 26.000</td></tr>
+<tr><td>5</td><td>C</td><td>(500 / 3,1699 + 80) / 15 = 15,85 nghìn</td></tr>
+<tr><td>6</td><td>C</td><td>55 / (55 + 50)</td></tr></table>
+<div class="box keep"><b class="t">Câu 7. Đáp án mẫu và thang điểm (10 điểm)</b><p>Một tháng chưa đủ căn cứ. Kiểm tra: mẫu số là công suất thiết kế hay hữu dụng (2 điểm); tháng này là đỉnh mùa hay xu hướng, so cùng kỳ (2 điểm); nút thắt có gỡ được bằng giảm dừng máy, đổi ca (2 điểm); phương án tăng ca, thuê tràn, chuyền nhỏ (2 điểm); thời gian xây, NPV theo kịch bản và ngưỡng kích hoạt (2 điểm).</p></div>
+<div class="box keep"><b class="t">Câu 8. Đáp án mẫu và thang điểm (10 điểm)</b><p>So tự xây với thuê, tiết kiệm mỗi pallet 2,2 triệu đồng (1 điểm). Sản lượng chặn ở 4.000 trong kịch bản cao, 1.000 pallet còn lại vẫn thuê (2 điểm).</p>
+<table class="small"><tr><th>Kịch bản</th><th>Tiết kiệm ròng mỗi năm, tỷ đồng</th><th class="n">NPV, tỷ đồng</th></tr>
+<tr><td>500</td><td>0,5 × 2,2 − 1,0 = 0,1</td><td class="n">−17,6</td></tr><tr><td>2.000</td><td>2,0 × 2,2 − 1,0 = 3,4</td><td class="n">−5,1</td></tr><tr><td>5.000</td><td>4,0 × 2,2 − 1,0 = 7,8</td><td class="n">+11,6</td></tr></table>
+<p>Tính đúng bảng (3 điểm). Ngưỡng (18 / 3,7908 + 1,0) / 2,2 = 2,61 nghìn pallet/năm (2 điểm). Khuyến nghị thuê ngoài, xét xây khi nhu cầu đã chứng minh vượt 2.610 pallet hoặc có kho mô-đun nhỏ hơn (2 điểm).</p></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Mở rộng công suất|so với phương án tốt thứ hai;Cầu|bình quân, đỉnh, xu hướng|bằng chứng, không dùng kế hoạch;Công suất|hữu dụng, có đệm|gỡ nút thắt trước;Chi phí thiếu và thừa|tỷ lệ tối ưu Cu trên Cu + Co|thuê tràn làm Cu giảm;Giá trị|chặn sản lượng ở công suất|tính cả vốn lưu động;Giai đoạn|quyền chờ có giá trị|xác suất hòa;Khuyến nghị|ngưỡng cầu, thời gian xây|điều kiện đảo chiều"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

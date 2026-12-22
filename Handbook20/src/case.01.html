@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cấu trúc một business case</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>/*c4*/body{font-size:10.9pt;line-height:1.36}h2{font-size:17.5pt;margin-bottom:6pt}.run h2{margin-top:16pt}h3{font-size:13pt;margin:11pt 0 4pt}table{font-size:10pt;margin:4pt 0 6pt}th,td{padding:2.2pt 5pt}.ex,.box{padding:5pt 9pt;margin:6pt 0}.eq{padding:3pt 8pt;margin:5pt 0}math[display=block]{margin:4pt auto}.fig svg{width:90%}.toc>ol{columns:2}.toc .c{margin:0 0 2pt}.br{break-inside:auto!important}.src{display:inline-block;margin-top:2pt}.p{border-left:3pt solid #1e5a86;padding:2pt 0 2pt 9pt;margin:5pt 0;font-size:10.6pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Cấu trúc một business case</h1>
+<div class="en">BUSINESS CASE STRUCTURE</div>
+<p style="margin-top:18pt;max-width:122mm">Sách trình bày quy trình đi từ một đề bài mơ hồ đến một quyết định có thể kiểm tra: viết khung quyết định, dựng cây vấn đề, đặt giả thuyết, chọn dữ liệu, so sánh phương án và viết khuyến nghị kèm điều kiện đảo chiều.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> Khung quyết định · Cây vấn đề · Kiểm tra MECE · Giả thuyết và giá trị thông tin · SWOT và vấn đề chiến lược · Chọn phương án · Bố cục bài giải 30 phút.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu. Mọi ví dụ và số liệu do handbook tự đặt.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Viết lại một đề bài thành câu hỏi quyết định trung lập với sáu yếu tố.</li>
+<li>Dựng cây vấn đề đúng loại và kiểm tra tính không trùng, không sót bằng số.</li>
+<li>Loại nhánh không đáng làm bằng giới hạn trên và giá trị thông tin.</li>
+<li>So sánh phương án với phương án cơ sở, có ràng buộc bắt buộc và điểm hòa vốn.</li>
+<li>Trình bày khuyến nghị kèm rủi ro và điều kiện làm khuyến nghị đảo chiều.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Từ đề bài đến khung quyết định</a></li>
+<li class="c"><a href="#c2">Chương 2. Cây vấn đề</a></li>
+<li class="c"><a href="#c3">Chương 3. Giả thuyết và thứ tự kiểm tra</a></li>
+<li class="c"><a href="#c4">Chương 4. Dùng khung phân tích đúng chỗ</a></li>
+<li class="c"><a href="#c5">Chương 5. So sánh phương án và ra quyết định</a></li>
+<li class="c"><a href="#c6">Chương 6. Bố cục bài giải và cách chấm</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam và ứng dụng đặt hàng</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+<figure data-flow="Khung quyết định|ai chọn, chọn gì, khi nào > Cây vấn đề|tách kết quả thành phần > Giả thuyết|nhánh nào đủ lớn > Phương án|so với không làm > Khuyến nghị|rủi ro, điều kiện đảo"><figcaption>Hình 0.1. Quy trình của cả sách. Phát hiện mới ở bước sau có thể buộc viết lại bước trước.</figcaption></figure>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Từ đề bài đến khung quyết định</h2>
+<h3>1.1. Bốn loại việc và từ khóa tiếng Anh</h3>
+<p>Động từ trong đề quyết định loại việc phải làm. Tên ngành chỉ cho biết bối cảnh. Một đề có thể chứa nhiều loại việc; khi đó làm theo thứ tự chẩn đoán, ước lượng, lựa chọn, triển khai.</p>
+<table class="small"><tr><th style="width:15%">Loại việc</th><th style="width:38%">Từ khóa trong đề</th><th>Sản phẩm phải nộp</th></tr>
+<tr><td>Chẩn đoán</td><td>why has … declined; what is driving; identify the root cause</td><td>Phần chênh lệch được giải thích bằng từng nguyên nhân, cộng lại đúng tổng</td></tr>
+<tr><td>Ước lượng</td><td>estimate; size the opportunity; how much would it take</td><td>Khoảng kết quả, giả định và phép đối chiếu thứ hai</td></tr>
+<tr><td>Lựa chọn</td><td>should the client; which option; evaluate whether; go or no-go</td><td>Phương án cơ sở, tiêu chí, xếp hạng, điểm hòa vốn</td></tr>
+<tr><td>Triển khai</td><td>how would you roll out; design a plan; next steps</td><td>Đầu việc, người chịu trách nhiệm, mốc, ngưỡng dừng</td></tr></table>
+<h3>1.2. Sáu yếu tố của khung quyết định (DECISION FRAME)</h3>
+<table class="small"><tr><th style="width:21%">Yếu tố</th><th style="width:36%">Nội dung</th><th>Hậu quả khi thiếu</th></tr>
+<tr><td>Người quyết định</td><td>Người duyệt vốn, người vận hành, người chịu ảnh hưởng</td><td>Tối ưu theo tiêu chí của người không có quyền duyệt</td></tr>
+<tr><td>Hành động và hạn chót</td><td>Mở toàn bộ, thử một vùng, thuê ngoài, hoãn; chọn vào ngày nào</td><td>Phân tích đúng nhưng nộp sau khi quyết định đã chốt</td></tr>
+<tr><td>Phương án cơ sở (BASE CASE)</td><td>Điều sẽ xảy ra nếu không hành động</td><td>Nhận nhầm tăng trưởng thị trường là công của dự án</td></tr>
+<tr><td>Chỉ tiêu đích</td><td>Đại lượng, mẫu số, kỳ đo, mức cần đạt</td><td>Hai thành viên dùng hai định nghĩa của cùng một từ</td></tr>
+<tr><td>Ràng buộc bắt buộc</td><td>Vốn, pháp lý, công suất, mức dịch vụ tối thiểu</td><td>Chọn phương án điểm cao nhưng không được phép làm</td></tr>
+<tr><td>Điều kiện đổi ý</td><td>Ngưỡng cụ thể làm người duyệt chọn khác</td><td>Khuyến nghị không kiểm chứng được</td></tr></table>
+<h3>1.3. Gỡ giải pháp ra khỏi đề bài</h3>
+<p>Đề "Doanh số giảm, hãy đề xuất chiến lược số" ghép một triệu chứng với một giải pháp. Đề "Hãy làm ứng dụng cho khách hàng" chỉ có giải pháp. Cách xử lý: hỏi giải pháp đó cải thiện tác vụ nào, cho ai, rồi đưa giải pháp gốc về vị trí một trong nhiều phương án, cạnh tranh với sửa quy trình và dùng kênh sẵn có.</p>
+<div class="ex"><b class="t">Ví dụ 1.1. Viết lại đề và chọn phương án cơ sở</b>
+<p>Đề gốc: <i>"Our regional sales are up 5%. Recommend how to scale the programme."</i> Thị trường khu vực cùng kỳ tăng 8 %.</p>
+<e>"Thay đổi thị phần" = {1 + 5% // 1 + 8%} - 1 = -2,8%</e>
+<p>Doanh số tăng nhưng thị phần giảm 2,8 % tương đối, nên chưa có bằng chứng chương trình tạo thêm doanh số. Câu hỏi viết lại: "Trước ngày 31/3, giám đốc khu vực nên mở rộng, sửa hay dừng chương trình, để số dư đảm phí tăng thêm so với kịch bản không có chương trình là dương, trong giới hạn ngân sách đã duyệt?"</p></div>
+<h3>1.4. Câu hỏi làm rõ có giá trị</h3>
+<p><b>Phép thử hai câu trả lời:</b> với mỗi câu hỏi định đặt cho người ra đề, viết hai câu trả lời trái ngược. Nếu cả hai dẫn đến cùng một phép tính thì hoãn câu hỏi đó. Ba câu thường vượt qua phép thử:</p>
+<ul><li><i>"Is the objective absolute profit or a minimum margin?"</i> Thay đổi hàm mục tiêu.</li>
+<li><i>"Is the decline measured on the same stores or on the whole network?"</i> Thay đổi tập dữ liệu.</li>
+<li><i>"Which costs can actually change within the decision period?"</i> Thay đổi phần chi phí liên quan.</li></ul>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Tự đặt giả định rồi trình bày như yêu cầu của đề. Mọi giả định phải được gọi tên và nêu mức ảnh hưởng.</li><li>Đếm số người tải ứng dụng khi mục tiêu là giảm tải quầy. Đại lượng đúng là số lượt đến quầy được thay thế.</li></ul></div>
+<p><span class="src">Đọc thêm: VT Strategic Management, tr. 130–133; bộ ghi chép Case Mastery, chuyên đề 01</span></p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Cây vấn đề</h2>
+<h3>2.1. Ba loại cây, ba công việc</h3>
+<table class="small"><tr><th style="width:20%">Loại</th><th style="width:34%">Quan hệ giữa các nhánh</th><th>Ví dụ nút hợp lệ</th></tr>
+<tr><td>Cây đẳng thức</td><td>Cộng, trừ, nhân ra đúng nút cha</td><td>Lợi nhuận = số dư đảm phí − định phí</td></tr>
+<tr><td>Cây nguyên nhân</td><td>Nguyên nhân làm nút cha thay đổi</td><td>Tỷ lệ hủy đơn tăng vì chờ duyệt hạn mức lâu</td></tr>
+<tr><td>Cây phương án</td><td>Các hành động thay thế nhau hoặc kết hợp được</td><td>Sửa quy trình, làm ứng dụng, thuê đối tác</td></tr></table>
+<p>Ba nhánh ngang hàng "doanh thu", "đối thủ", "tăng quảng cáo" là lỗi trộn loại: một kết quả, một tác nhân, một hành động. Thứ tự đúng là dùng cây đẳng thức để định vị chỗ lệch, cây nguyên nhân để giải thích, cây phương án để xử lý.</p>
+<figure><svg viewBox="0 0 640 218" width="97%"><g font-size="10.5" text-anchor="middle" fill="#0f3f63">
+<g stroke="#8aa" stroke-width="1.3" fill="none"><path d="M126 109 H150 V51 H172 M150 109 V167 H172"/><path d="M296 51 H322 V24 H346 M322 51 V78 H346"/><path d="M296 167 H322 V140 H346 M322 167 V194 H346"/><path d="M470 24 H506 M470 78 H506 M470 140 H506 M470 194 H506"/></g>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="4" y="90" width="122" height="38" rx="6"/><rect x="172" y="32" width="124" height="38" rx="6"/><rect x="172" y="148" width="124" height="38" rx="6"/><rect x="346" y="8" width="124" height="32" rx="6"/><rect x="346" y="62" width="124" height="32" rx="6"/><rect x="346" y="124" width="124" height="32" rx="6"/><rect x="346" y="178" width="124" height="32" rx="6"/></g>
+<g fill="#fff6e8" stroke="#d08a1d"><rect x="506" y="8" width="130" height="32" rx="6"/><rect x="506" y="62" width="130" height="32" rx="6"/><rect x="506" y="124" width="130" height="32" rx="6"/><rect x="506" y="178" width="130" height="32" rx="6"/></g>
+<text x="65" y="113" font-weight="700">Lợi nhuận hoạt động</text><text x="234" y="55" font-weight="700">Số dư đảm phí</text><text x="234" y="171" font-weight="700">Định phí</text>
+<text x="408" y="28">Khối lượng, cơ cấu</text><text x="408" y="82">Giá − biến phí đơn vị</text><text x="408" y="144">Nhà máy</text><text x="408" y="198">Bán hàng, quản lý</text>
+<g fill="#8a5a00" font-size="9.8"><text x="571" y="28">Hủy đơn, mất điểm bán</text><text x="571" y="82">Giá nguyên liệu, chiết khấu</text><text x="571" y="144">Dây chuyền mới, bảo trì</text><text x="571" y="198">Tuyển thêm, thuê kho</text></g></g></svg>
+<figcaption>Hình 2.1. Ô xanh là cây đẳng thức, cộng trừ được. Ô vàng là giả thuyết nguyên nhân, phải kiểm chứng bằng dữ liệu.</figcaption></figure>
+<h3>2.2. Không trùng, không sót (MECE – MUTUALLY EXCLUSIVE, COLLECTIVELY EXHAUSTIVE)</h3>
+<p>MECE là tính chất kiểm tra được bằng phép cộng: tổng các nhánh bằng tổng gốc, và mỗi bản ghi chỉ mang một nhãn. Phải nêu đơn vị đếm trước khi chia: khách, đơn hàng hay khách-tháng.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Phát hiện chia trùng bằng số</b><p>Báo cáo chia 4.300 khách thành: khách mới 1.200, khách cũ 3.100, khách online 900.</p>
+<e>1.200 + 3.100 + 900 = 5.200;; "Phần trùng" = 5.200 - 4.300 = 900</e>
+<p>Phần trùng đúng bằng số khách online, vì "online" là chiều kênh, còn "mới, cũ" là chiều thời gian. Cách sửa: chia một chiều trước, chiều kia nằm ở tầng dưới, thành bốn ô mới-online, mới-trực tiếp, cũ-online, cũ-trực tiếp.</p></div>
+<h3>2.3. Tách chênh lệch theo giá và lượng</h3>
+<e>ΔR = (Q_1 - Q_0) * P_0 + (P_1 - P_0) * Q_1</e>
+<p class="vars">R là doanh thu; Q là lượng; P là giá; chỉ số 0 là kỳ gốc, 1 là kỳ sau. Số hạng đầu là tác động lượng, số hạng sau là tác động giá.</p>
+<div class="ex"><b class="t">Ví dụ 2.2. Hai cách tách cùng đúng</b><p>Giá từ 50 xuống 46, lượng từ 200 lên 240. Doanh thu từ 10.000 lên 11.040, tăng 1.040.</p>
+<table class="small"><tr><th>Quy ước</th><th class="n">Tác động lượng</th><th class="n">Tác động giá</th><th class="n">Tổng</th></tr>
+<tr><td>Đổi lượng trước, giá sau</td><td class="n">+2.000</td><td class="n">−960</td><td class="n">+1.040</td></tr>
+<tr><td>Đổi giá trước, lượng sau</td><td class="n">+1.840</td><td class="n">−800</td><td class="n">+1.040</td></tr>
+<tr><td>Bình quân hai cách</td><td class="n">+1.920</td><td class="n">−880</td><td class="n">+1.040</td></tr></table>
+<p>Chênh lệch 160 giữa hai cách là phần tương tác (−4) × 40. Ghi rõ quy ước trước khi giao trách nhiệm cho đội bán hàng và đội giá.</p></div>
+<div class="box warn"><b class="t">Khi nào cây đẳng thức gây hiểu nhầm</b><p>Đẳng thức kế toán không chứng minh các biến độc lập. Tăng giá làm giảm lượng, nên không được giữ nguyên lượng khi tính lợi ích của việc tăng giá. Đối thủ giảm giá có thể vừa kéo giảm lượng vừa buộc công ty tăng khuyến mãi; cộng "tác động đối thủ" với hai hậu quả này là đếm hai lần.</p></div>
+<p><span class="src">Đọc thêm: bộ ghi chép Case Mastery, chuyên đề 02; Harvard PDIA Toolkit, tr. 14–19</span></p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Giả thuyết và thứ tự kiểm tra</h2>
+<h3>3.1. Giả thuyết phải có khả năng sai</h3>
+<p>"Khách không hài lòng" không kiểm tra được. Một giả thuyết dùng được gồm bốn phần: cơ chế, nơi tác động mạnh, nơi tác động yếu và quan sát sẽ bác bỏ nó.</p>
+<table class="small"><tr><th style="width:18%">Phần</th><th>Ví dụ: đơn đặt hàng của đại lý bị hủy nhiều hơn</th></tr>
+<tr><td>Cơ chế</td><td>Đơn chờ duyệt hạn mức quá lâu, đại lý mua hàng của nơi khác</td></tr>
+<tr><td>Mạnh ở đâu</td><td>Đơn gửi cuối tuần, đại lý có nợ sát hạn mức</td></tr>
+<tr><td>Yếu ở đâu</td><td>Đại lý trả tiền trước, không cần duyệt</td></tr>
+<tr><td>Bị bác bỏ khi</td><td>Đại lý trả trước cũng có tỷ lệ hủy tăng tương đương</td></tr></table>
+<p>Luôn viết thêm ít nhất một giải thích cạnh tranh có dự đoán khác. Nếu nguyên nhân là hết hàng, tỷ lệ hủy tập trung theo mã sản phẩm, không theo tình trạng nợ.</p>
+<h3>3.2. Giới hạn trên của một nhánh</h3>
+<e>"Tỷ lệ giải thích tối đa" = {"Lợi ích nếu sửa hết nhánh đó" // "Khoảng thiếu cần bù"}</e>
+<div class="ex"><b class="t">Ví dụ 3.1. Nhánh nhỏ không khép được khoảng thiếu</b><p>Lợi nhuận hụt 6 tỷ đồng. Một kênh mất 15.000 đơn, số dư đảm phí cũ 60.000 đồng/đơn.</p>
+<e>15.000 * 60.000 = 0,9 "tỷ đồng";; {0,9 // 6} = 15%</e>
+<p>Khôi phục toàn bộ kênh này chỉ bù 15 %. Kênh vẫn đáng sửa nếu chi phí rất thấp, nhưng thời gian phân tích phải dành cho 85 % còn lại.</p></div>
+<h3>3.3. Giá trị kỳ vọng của thông tin hoàn hảo (EXPECTED VALUE OF PERFECT INFORMATION)</h3>
+<e>"Giá trị thông tin" = E("chọn sau khi biết") - E("chọn ngay")</e>
+<div class="ex"><b class="t">Ví dụ 3.2. Trần chi phí cho khảo sát</b><p>Dự án lãi 9 tỷ đồng khi cầu cao (xác suất 45 %) và lỗ 4 tỷ đồng khi cầu thấp (55 %). Không làm thì bằng 0.</p>
+<e>E("làm ngay") = 0,45 * 9 - 0,55 * 4 = 1,85;; E("biết trước") = 0,45 * 9 + 0,55 * 0 = 4,05;; "Giá trị thông tin" = 4,05 - 1,85 = 2,20 "tỷ đồng"</e>
+<p>Khảo sát không hoàn hảo đáng giá dưới 2,2 tỷ đồng, chưa trừ thiệt hại do chậm. Phép tính giả định người quyết định trung lập với rủi ro; khi tiền mặt mỏng, khoản lỗ 4 tỷ đồng nặng hơn con số kỳ vọng.</p></div>
+<h3>3.4. Yêu cầu dữ liệu và điểm dừng</h3>
+<ul><li><b>Yêu cầu dữ liệu</b> phải ghi: mỗi dòng là gì, kỳ nào, định nghĩa trạng thái, tổng dùng để đối chiếu.</li>
+<li><b>Chỉ có số tổng hợp theo tháng</b> thì kết luận dừng ở mức mô tả, chưa nói được nguyên nhân.</li>
+<li><b>Dừng phân tích</b> khi điều chưa biết không còn đảo được thứ hạng phương án trong khoảng giả định hợp lý. Nếu vẫn đảo được, đề xuất một thử nghiệm nhỏ để đo đúng biến đó.</li></ul>
+<p><span class="src">Đọc thêm: bộ ghi chép Case Mastery, chuyên đề 03; Harvard PDIA Toolkit, tr. 20–29</span></p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Dùng khung phân tích đúng chỗ</h2>
+<h3>4.1. Từ SWOT đến vấn đề chiến lược (STRATEGIC ISSUE)</h3>
+<p>SWOT là bảng tổng hợp sau phân tích bên trong và bên ngoài. Sản phẩm cần có tiếp theo là vấn đề chiến lược: điều công ty phải giải quyết để đạt mục tiêu. Mỗi ô SWOT chỉ được giữ lại khi chuyển được thành một mệnh đề đo được và liên quan đến quyết định.</p>
+<table class="small"><tr><th style="width:27%">Nhận xét SWOT</th><th style="width:40%">Mệnh đề kiểm chứng được</th><th>Giữ khi quyết định là</th></tr>
+<tr><td>Thương hiệu mạnh</td><td>Khách mua lại 60 % sau khi hết khuyến mãi, đối thủ 45 %</td><td>Tăng giá, mở kênh mới</td></tr>
+<tr><td>Quy trình chậm</td><td>34 trong 60 giờ xử lý đơn là chờ duyệt</td><td>Chọn giữa ứng dụng và sửa quy trình</td></tr>
+<tr><td>Kinh tế tăng trưởng</td><td>Nhu cầu của phân khúc tăng 8 % mỗi năm</td><td>Mở công suất. Bỏ khi chỉ sửa quy trình nội bộ</td></tr></table>
+<h3>4.2. Chọn khung theo câu hỏi</h3>
+<table class="small"><tr><th style="width:29%">Câu hỏi</th><th style="width:27%">Khung chính</th><th>Khi nào gây hiểu nhầm</th></tr>
+<tr><td>Vì sao lợi nhuận đổi</td><td>Cây giá, lượng, cơ cấu, chi phí</td><td>Định phí được phân bổ lại, chi phí thật không đổi</td></tr>
+<tr><td>Có nên vào thị trường</td><td>Quy mô, ngành, năng lực, kinh tế đơn vị, cách vào</td><td>Thị trường lớn nhưng phần giành được nhỏ</td></tr>
+<tr><td>Môi trường vĩ mô tác động gì</td><td>PESTEL</td><td>Liệt kê sáu ô mà không nối tới giá, lượng, chi phí</td></tr>
+<tr><td>Ngành có hấp dẫn không</td><td>Năm áp lực cạnh tranh</td><td>Phân tích ngành quá rộng, sai địa bàn</td></tr>
+<tr><td>Có nên đầu tư</td><td>Dòng tiền tăng thêm và NPV</td><td>Đưa chi phí chìm hoặc chi phí chung vào dự án</td></tr></table>
+<p>Quy tắc: viết câu hỏi trước, chọn khung sau, rồi xóa mọi nhánh mà câu trả lời không làm đổi quyết định. Trong PESTEL, xếp một yếu tố vào đúng ô kém quan trọng hơn việc không bỏ sót yếu tố đó. Cùng một yếu tố có thể là cơ hội với công ty này và nguy cơ với công ty khác. Chi tiết từng khung có trong các sách Phân tích ngành, Gia nhập thị trường và Tối ưu lợi nhuận.</p>
+<p><span class="src">Đọc thêm: VT Strategic Management, tr. 126–133; VT Fundamentals of Business, tr. 37–43</span></p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. So sánh phương án và ra quyết định</h2>
+<h3>5.1. Bốn quy tắc</h3>
+<ol><li><b>Phương án phải khác nhau thật.</b> Không làm, sửa quy trình, thử giới hạn, hợp tác, tự xây khác nhau về vốn và khả năng quay lại. Ba phiên bản của một ý tưởng vẫn là một phương án.</li>
+<li><b>Loại trước, chấm sau.</b> Phương án vi phạm ràng buộc bắt buộc bị loại, không được bù bằng điểm cao ở tiêu chí khác.</li>
+<li><b>Chỉ tính phần tăng thêm.</b> So với phương án cơ sở, bỏ chi phí chìm (SUNK COST) và chi phí không tránh được.</li>
+<li><b>Tìm điểm hòa vốn.</b> Nêu giá trị của biến quan trọng nhất làm hai phương án ngang nhau.</li></ol>
+<e>"NPV" = -I + Σ_{t=1}^{n} {CF_t // {(1 + r)}^t}</e>
+<p class="vars">I là vốn đầu tư ban đầu; CF<sub>t</sub> là dòng tiền sau thuế tăng thêm năm t; r là chi phí vốn; n là số năm. Điều kiện: các phương án loại trừ nhau phải có vòng đời tương đương hoặc được quy về cùng kỳ.</p>
+<div class="ex"><b class="t">Ví dụ 5.1. Ngân sách 40 tỷ đồng</b>
+<table class="small"><tr><th>Phương án</th><th class="n">Vốn</th><th class="n">NPV</th><th class="n">NPV / vốn</th><th>Kiểm tra</th></tr>
+<tr><td>A</td><td class="n">50</td><td class="n">12</td><td class="n">0,24</td><td>Vượt ngân sách, bị loại</td></tr>
+<tr><td>B</td><td class="n">28</td><td class="n">9</td><td class="n">0,32</td><td>Đạt</td></tr>
+<tr><td>C</td><td class="n">10</td><td class="n">4</td><td class="n">0,40</td><td>Đạt</td></tr></table>
+<p>B và C không loại trừ nhau: vốn 38, NPV 13. Chọn B + C. Nếu ngân sách tăng lên 50, A một mình (12) vẫn kém B + C (13). Kết luận chỉ đảo khi ngân sách đạt 60: A + C có NPV 16.</p></div>
+<h3>5.2. Bảng điểm có trọng số</h3>
+<p>Chỉ dùng cho tiêu chí khó quy ra tiền. Ba lỗi thường gặp: chấm "tăng trưởng" và "doanh thu" như hai lợi ích riêng; đặt trọng số sau khi đã biết phương án nào thắng; cộng điểm cho NPV rồi lại cộng điểm cho từng thành phần của NPV. Mô tả bằng chứng cho mức 1 và mức 5 trước khi chấm. Cách kiểm tra độ nhạy của trọng số có trong sách Thảo luận nhóm.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Bố cục bài giải và cách chấm</h2>
+<h3>6.1. Phân bổ 30 phút</h3>
+<table class="small"><tr><th class="n" style="width:12%">Phút</th><th style="width:26%">Việc</th><th>Kết quả trên giấy</th></tr>
+<tr><td class="n">0–3</td><td>Khung quyết định</td><td>Một câu hỏi, chỉ tiêu đích, ràng buộc</td></tr>
+<tr><td class="n">3–7</td><td>Cây vấn đề, giả thuyết</td><td>Tối đa ba tầng, đánh dấu nhánh lớn nhất</td></tr>
+<tr><td class="n">7–20</td><td>Tính toán</td><td>Phép tính có đơn vị, một phép đối chiếu tổng</td></tr>
+<tr><td class="n">20–25</td><td>So sánh phương án</td><td>Bảng phương án, điểm hòa vốn</td></tr>
+<tr><td class="n">25–30</td><td>Khuyến nghị</td><td>Quyết định, ba lý do, rủi ro, điều kiện đảo, bước đầu tiên</td></tr></table>
+<h3>6.2. Tài liệu business case viết</h3>
+<p>Phần tóm tắt điều hành (EXECUTIVE SUMMARY) đứng đầu và tự đứng một mình được: hiện trạng, trở ngại, khuyến nghị và số tiền cần duyệt. Đây không phải lời giới thiệu cho phần sau. Thân bài gồm phương án, phép tính, rủi ro và kế hoạch. Phụ lục giữ giả định, nguồn và bảng chi tiết.</p>
+<h3>6.3. Thang chấm tham khảo của handbook</h3>
+<table class="small"><tr><th style="width:26%">Tiêu chí</th><th class="n">Điểm</th><th>Bài đạt mức cao</th></tr>
+<tr><td>Khung quyết định</td><td class="n">20</td><td>Tách được giải pháp cài sẵn, có phương án cơ sở và ràng buộc</td></tr>
+<tr><td>Cấu trúc</td><td class="n">20</td><td>Nhánh cộng lại đúng tổng, có ưu tiên theo độ lớn</td></tr>
+<tr><td>Phân tích số</td><td class="n">25</td><td>Đúng đơn vị, có đối chiếu, nêu giả định</td></tr>
+<tr><td>Quyết định</td><td class="n">25</td><td>Rõ hành động, có điểm hòa vốn và điều kiện đảo</td></tr>
+<tr><td>Trình bày</td><td class="n">10</td><td>Kết luận trước, mỗi ý một bằng chứng</td></tr></table>
+<p><span class="src">Đọc thêm: Saylor Business Information Systems, tr. 193–209; HM Treasury Developing Business Cases, tr. 12–19</span></p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Mộc Lam và ứng dụng đặt hàng</h2>
+<p class="lead">Đơn vị: tỷ đồng, trừ khi ghi khác. Số tài chính là dữ liệu chung của bộ sách Business Case. Các mục ghi "giả định thêm" chỉ dùng trong sách này.</p>
+<h3>C.1. Đề bài</h3>
+<p class="p">Revenue grew in 2026 but operating profit fell. The sales director proposes a 24-billion ordering app for traditional-trade dealers. Management wants operating profit of 140 billion in 2027. Should the board approve the app?</p>
+<table class="small"><tr><th></th><th class="n">2025</th><th class="n">2026</th><th class="n">Thay đổi</th></tr>
+<tr><td>Doanh thu</td><td class="n">1.120</td><td class="n">1.200</td><td class="n">+80</td></tr>
+<tr><td>Số dư đảm phí: Trà đóng chai</td><td class="n">228</td><td class="n">240</td><td class="n">+12</td></tr>
+<tr><td>Số dư đảm phí: Cà phê lon</td><td class="n">157,5</td><td class="n">180</td><td class="n">+22,5</td></tr>
+<tr><td>Số dư đảm phí: Nước trái cây</td><td class="n">64</td><td class="n">60</td><td class="n">−4</td></tr>
+<tr><td>Định phí</td><td class="n">324,5</td><td class="n">360</td><td class="n">+35,5</td></tr>
+<tr><td><b>Lợi nhuận hoạt động (EBIT)</b></td><td class="n"><b>125</b></td><td class="n"><b>120</b></td><td class="n"><b>−5</b></td></tr></table>
+<p><b>Giả định thêm.</b> Thời gian từ đặt hàng đến giao hàng ở kênh truyền thống là 60 giờ: nhập đơn 2, chờ duyệt hạn mức nợ 34, soạn hàng 8, giao hàng 16. Đại lý hủy 4 % giá trị đơn vì giao chậm. Doanh thu kênh truyền thống 720, biên số dư đảm phí bằng mức bình quân 40 %.</p>
+<h3>C.2. Khung quyết định và cây vấn đề</h3>
+<p>Câu hỏi viết lại: "Trong kế hoạch 2027, hội đồng quản trị nên chọn những biện pháp nào để đưa EBIT từ 120 lên 140, và ứng dụng có thuộc nhóm đó không?" Khoảng thiếu là 20. Phương án cơ sở: giữ nguyên quy trình và giá.</p>
+<figure data-bars="EBIT 2025=125;Trà=12;Cà phê=22,5;Nước trái cây=−4;Định phí=−35,5;EBIT 2026=120" data-unit="tỷ đồng"><figcaption>Hình C.1. Bốn cột giữa là thay đổi, cộng lại bằng −5. Số dư đảm phí tăng 30,5 nhưng định phí tăng 35,5.</figcaption></figure>
+<p>Định phí tăng 10,9 % trong khi sản lượng chỉ tăng 3,1 % (127 lên 131 triệu chai). Đây là nhánh lớn nhất và đề chưa giải thích. Ứng dụng tác động vào nhánh lượng, không vào nhánh định phí.</p>
+<h3>C.3. Kiểm tra cơ chế của ứng dụng</h3>
+<figure data-bars="Nhập đơn=2/0,5/2;Chờ duyệt=34/34/6;Soạn hàng=8/8/8;Giao hàng=16/16/16" data-legend="Hiện tại/Có ứng dụng/Duyệt tự động" data-unit="giờ"><figcaption>Hình C.2. Ứng dụng rút 1,5 giờ nhập đơn. Duyệt tự động đơn trong hạn mức rút 28 giờ chờ.</figcaption></figure>
+<e>"Giá trị đơn đặt" = {720 // 1 - 4%} = 750;; "Doanh thu bị hủy" = 750 - 720 = 30;; "Giới hạn trên" = 30 * 40% = 12 "tỷ đồng mỗi năm"</e>
+<p>Giả định thêm: tỷ lệ hủy giảm tương ứng với tỷ lệ giảm thời gian. Mức này phải được đo lại trong thử nghiệm.</p>
+<table class="small"><tr><th></th><th class="n">Ứng dụng</th><th class="n">Duyệt tự động</th></tr>
+<tr><td>Vốn đầu tư (giả định thêm)</td><td class="n">24</td><td class="n">3</td></tr>
+<tr><td>Chi phí vận hành mỗi năm (giả định thêm)</td><td class="n">6</td><td class="n">1</td></tr>
+<tr><td>Thời gian rút ngắn</td><td class="n">1,5 giờ · 2,5 %</td><td class="n">28 giờ · 46,7 %</td></tr>
+<tr><td>Số dư đảm phí lấy lại mỗi năm</td><td class="n">0,3</td><td class="n">5,6</td></tr>
+<tr><td>Lợi ích ròng trước thuế mỗi năm</td><td class="n">−5,7</td><td class="n">4,6</td></tr></table>
+<h3>C.4. Kiểm tra theo con số của giám đốc bán hàng</h3>
+<p>Giám đốc bán hàng dự báo ứng dụng làm doanh thu kênh truyền thống tăng 5 %, tức 36. Tính với chi phí vốn 12 %, thuế 20 %, vòng đời 3 năm, hệ số niên kim 2,4018, bỏ qua lá chắn thuế của khấu hao:</p>
+<e>"Lợi ích ròng" = 36 * 40% - 6 = 8,4;; "NPV ứng dụng" = 8,4 * 0,8 * 2,4018 - 24 = -7,9;; "NPV duyệt tự động" = 4,6 * 0,8 * 2,4018 - 3 = 5,8</e>
+<p>Tính cả lá chắn thuế khấu hao 24 / 3 × 20 % = 1,6 mỗi năm, NPV ứng dụng là −4,0, vẫn âm. Để NPV bằng 0 (không tính lá chắn thuế):</p>
+<e>"Lợi ích ròng cần có" = {24 // 2,4018 * 0,8} = 12,5;; "Doanh thu tăng thêm cần có" = {12,5 + 6 // 40%} = 46,2 = 6,4% "của 720"</e>
+<h3>C.5. Khép khoảng thiếu 20</h3>
+<table class="small"><tr><th style="width:33%">Biện pháp</th><th class="n">EBIT tăng thêm</th><th>Điều kiện</th></tr>
+<tr><td>Duyệt tự động đơn trong hạn mức</td><td class="n">4,6</td><td>Chưa trừ khấu hao 3 / 3 = 1 mỗi năm</td></tr>
+<tr><td>Tăng giá Nước trái cây 250 đồng, bù biến phí tăng</td><td class="n">Tối đa 4,0</td><td>Hòa vốn khi sản lượng giảm 1 − 3.750 / 4.000 = 6,25 %</td></tr>
+<tr><td>Rà soát định phí</td><td class="n">12,4</td><td>Tương đương 3,4 % của 360, chưa có dữ liệu để khẳng định</td></tr></table>
+<p>Sau khấu hao, hai biện pháp đầu cho tối đa 3,6 + 4,0 = 7,6, tức 38 % khoảng thiếu. Phần 12,4 còn lại phải đến từ định phí. Vì vậy yêu cầu dữ liệu số một là bảng định phí 2025 và 2026 theo khoản mục và trung tâm chi phí.</p>
+<div class="box"><b class="t">Khuyến nghị cho hội đồng quản trị</b><ol>
+<li>Chưa duyệt ứng dụng 24 tỷ đồng. Với chính dự báo tăng 5 % của người đề xuất, NPV ba năm là −7,9 tỷ đồng.</li>
+<li>Duyệt 3 tỷ đồng cho duyệt tự động đơn trong hạn mức, thử tại một vùng trong 8 tuần, có vùng so sánh.</li>
+<li>Giao giám đốc tài chính giải thích mức tăng 35,5 của định phí trong 4 tuần, trước khi chốt mục tiêu 140.</li></ol></div>
+<table class="small"><tr><th style="width:36%">Rủi ro</th><th>Cách kiểm soát</th></tr>
+<tr><td>Duyệt tự động làm tăng nợ xấu</td><td>Chỉ áp dụng khi không có nợ quá hạn và còn hạn mức; đơn ngoài điều kiện vẫn duyệt tay</td></tr>
+<tr><td>Tỷ lệ hủy không giảm theo thời gian</td><td>NPV hòa vốn khi lấy lại 2,6 thay vì 5,6. Dừng nếu thử nghiệm đạt dưới 46 % kỳ vọng</td></tr>
+<tr><td>Đại lý bỏ Nước trái cây khi tăng giá</td><td>Thử giá ở một tỉnh, dừng khi sản lượng giảm quá 6,25 % so với tỉnh đối chứng</td></tr></table>
+<p><b>Điều kiện đảo khuyến nghị.</b> Ứng dụng được xem lại khi có bằng chứng từ thử nghiệm rằng doanh thu tăng thêm vượt 6,4 % trong vòng đời 3 năm, hoặc khi ứng dụng dùng được 5 năm: với mức tăng 5 %, NPV là 8,4 × 0,8 × 3,6048 − 24 = 0,2, gần hòa vốn. Mức tăng này phải là đơn hàng mới, vì toàn bộ doanh thu bị hủy vì giao chậm chỉ là 30, tương đương 4,2 % của 720.</p>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Quy tắc và công thức</h3>
+<table class="small"><tr><th style="width:27%">Bước</th><th>Công thức hoặc phép thử</th></tr>
+<tr><td>Khung quyết định</td><td>Ai, chọn gì, khi nào, so với gì, đo bằng gì, ràng buộc, điều kiện đổi ý</td></tr>
+<tr><td>Câu hỏi làm rõ</td><td>Hai câu trả lời trái ngược phải dẫn đến hai phép tính khác nhau</td></tr>
+<tr><td>Thị phần</td><td>(1 + g công ty) / (1 + g thị trường) − 1</td></tr>
+<tr><td>MECE</td><td>Tổng nhánh = tổng gốc; mỗi bản ghi một nhãn; một tầng một chiều chia</td></tr>
+<tr><td>Giá và lượng</td><td>ΔR = (Q<sub>1</sub> − Q<sub>0</sub>) × P<sub>0</sub> + (P<sub>1</sub> − P<sub>0</sub>) × Q<sub>1</sub></td></tr>
+<tr><td>Giới hạn trên</td><td>Lợi ích nếu sửa hết nhánh / khoảng thiếu</td></tr>
+<tr><td>Giá trị thông tin</td><td>E(chọn sau khi biết) − E(chọn ngay); là trần chi phí nghiên cứu</td></tr>
+<tr><td>Phương án</td><td>Loại theo ràng buộc, so NPV tăng thêm, tìm điểm hòa vốn</td></tr>
+<tr><td>Tăng giá</td><td>Mức giảm lượng hòa vốn = 1 − số dư đảm phí cũ / số dư đảm phí mới (đơn vị)</td></tr>
+<tr><td>Khuyến nghị</td><td>Hành động + quy mô + thời hạn + lợi ích + điều kiện đảo</td></tr></table>
+<h3>D.2. Luyện tập</h3>
+<ol class="small">
+<li>Đề: <i>"Branch traffic is falling. Recommend a digital marketing plan."</i> Việc đầu tiên: A. Chọn kênh quảng cáo · B. Xác định vì sao lượt khách giảm và mục tiêu là lượt khách hay lợi nhuận · C. Lập ngân sách · D. Phân tích SWOT.</li>
+<li>Doanh số công ty tăng 6 %, thị trường tăng 10 %. Thị phần đổi: A. −4,0 % · B. −3,6 % · C. +0,6 % · D. +6,0 %.</li>
+<li>Bốn nhánh cùng tầng dưới "Lợi nhuận": doanh thu, biến phí, định phí, đối thủ giảm giá. Nhánh sai loại: A. Doanh thu · B. Biến phí · C. Định phí · D. Đối thủ giảm giá.</li>
+<li>Lợi nhuận hụt 10 tỷ đồng. Mất 8.000 khách, số dư đảm phí 250.000 đồng/khách. Lấy lại hết khách bù được: A. 2 % · B. 20 % · C. 25 % · D. 80 %.</li>
+<li>Dự án lãi 6 hoặc lỗ 5 (tỷ đồng), xác suất bằng nhau. Khảo sát chính xác tuyệt đối giá 3 tỷ đồng: A. Nên mua, giá trị 3,0 · B. Nên mua, giá trị 5,5 · C. Không nên, giá trị tối đa 2,5 · D. Không nên, giá trị tối đa 0,5.</li>
+<li>Ngân sách 30. X: vốn 30, NPV 7. Y: vốn 18, NPV 5. Z: vốn 12, NPV 3. Y và Z làm cùng nhau được. Chọn: A. X · B. Y · C. Y + Z · D. Z.</li>
+<li><b>Bài mở 1.</b> Chuỗi phòng tập Sao Khỏe có 10.000 hội viên, phí 400.000 đồng/tháng. Tỷ lệ rời bỏ mỗi tháng tăng từ 4 % lên 6 %. Phỏng vấn người rời đi: 70 % nêu phòng quá đông từ 17 đến 20 giờ, 12 % nêu khó đặt lịch lớp. Tổng giám đốc muốn làm ứng dụng đặt lịch. Viết khung quyết định, ước lượng quy mô vấn đề và khuyến nghị trong 10 phút.</li>
+<li><b>Bài mở 2.</b> Viết khung sáu yếu tố cho đề: <i>"Mộc Lam's juice line is becoming less profitable. What should we do?"</i></li></ol>
+<table class="small br"><tr><th style="width:7%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>Đề ghép triệu chứng với giải pháp. Phải tách trước khi thiết kế</td></tr>
+<tr><td>2</td><td>B</td><td>1,06 / 1,10 − 1 = −3,6 %</td></tr>
+<tr><td>3</td><td>D</td><td>Nguyên nhân đặt lẫn vào cây đẳng thức</td></tr>
+<tr><td>4</td><td>B</td><td>8.000 × 250.000 = 2 tỷ đồng; 2 / 10 = 20 %</td></tr>
+<tr><td>5</td><td>C</td><td>Làm ngay: 0,5; biết trước: 3,0; giá trị thông tin 2,5 &lt; 3</td></tr>
+<tr><td>6</td><td>C</td><td>Vốn 30, NPV 8 &gt; 7</td></tr></table>
+<div class="ex" style="break-inside:auto"><b class="t">Lời giải mẫu bài mở 1</b>
+<p><b>Khung:</b> chọn biện pháp trong quý tới để đưa tỷ lệ rời bỏ về 4 %, giữ doanh thu trên hội viên, chưa mở phòng mới.</p>
+<p><b>Quy mô:</b> 2 % × 10.000 = 200 hội viên mất thêm trong tháng đầu, tương đương 80 triệu đồng doanh thu tháng, và cộng dồn qua các tháng sau.</p>
+<p><b>Cơ chế:</b> ứng dụng đặt lịch chạm trực tiếp 12 % lý do; giờ cao điểm chiếm 70 %. Lý do tự khai có thể chồng nhau nên đây là giới hạn gần đúng.</p>
+<p><b>Khuyến nghị:</b> thử giá thấp hơn cho gói ngoài giờ cao điểm tại hai phòng trong 8 tuần, có phòng đối chứng. Ứng dụng để sau.</p>
+<p><b>Đảo khi:</b> dữ liệu quẹt thẻ cho thấy giờ cao điểm không quá tải, hoặc hội viên không chuyển giờ dù giá giảm.</p></div>
+<div class="ex" style="break-inside:auto"><b class="t">Lời giải mẫu bài mở 2</b><ul>
+<li><b>Người quyết định:</b> tổng giám đốc; người chịu ảnh hưởng: đội bán hàng, đại lý.</li>
+<li><b>Hành động:</b> giữ, tăng giá, đổi công thức hoặc ngừng dòng Nước trái cây, chốt trước kế hoạch 2027.</li>
+<li><b>Cơ sở:</b> giữ giá 12.500 và biến phí 8.750 đồng/chai, số dư đảm phí 60 tỷ đồng/năm.</li>
+<li><b>Chỉ tiêu:</b> số dư đảm phí trừ định phí tránh được, theo năm.</li>
+<li><b>Ràng buộc:</b> tổng sản lượng không vượt 150 triệu chai; tuân thủ hợp đồng với kênh hiện đại.</li>
+<li><b>Đổi ý khi:</b> định phí tránh được vượt 60 tỷ đồng, hoặc sản lượng giảm quá 6,25 % sau khi tăng giá 250 đồng.</li></ul></div>
+<table class="small"><tr><th style="width:26%">Chấm bài mở (10 điểm)</th><th>Điều kiện được điểm</th></tr>
+<tr><td>Khung quyết định, 3</td><td>Đủ người chọn, hạn, phương án cơ sở, chỉ tiêu có đơn vị</td></tr>
+<tr><td>Số liệu, 3</td><td>Có quy mô vấn đề và đối chiếu với giới hạn trên của giải pháp</td></tr>
+<tr><td>Quyết định, 2</td><td>Một hành động cụ thể, không liệt kê ba hướng ngang nhau</td></tr>
+<tr><td>Điều kiện đảo, 2</td><td>Có ngưỡng hoặc quan sát kiểm chứng được</td></tr></table>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Business case|đề mơ hồ → quyết định;Khung quyết định|ai, chọn gì, khi nào, so với gì|chỉ tiêu, ràng buộc, điều kiện đổi ý;Cây vấn đề|đẳng thức · nguyên nhân · phương án|MECE: cộng lại đúng tổng;Giả thuyết|cơ chế, mạnh, yếu, bị bác bỏ khi|giới hạn trên, giá trị thông tin;Khung phân tích|câu hỏi trước, khung sau|SWOT → mệnh đề đo được;Phương án|loại theo ràng buộc|NPV tăng thêm, điểm hòa vốn;Khuyến nghị|hành động, quy mô, thời hạn|rủi ro, điều kiện đảo"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

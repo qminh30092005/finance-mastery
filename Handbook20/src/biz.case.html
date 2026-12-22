@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Phân tích case kinh doanh và ra quyết định</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css">
+<style>@page{margin:16mm 17mm 16mm 19mm}body{font-size:10.7pt;line-height:1.38}h2{font-size:17.5pt;margin-bottom:8pt}h3{font-size:13pt;margin:11pt 0 4pt}h4{font-size:11.3pt;margin:9pt 0 3pt}table{margin:5pt 0 6pt}th,td{padding:2pt 6pt}table,table.small{font-size:9.6pt}.eq{padding:3pt 8pt;margin:5pt 0}math[display=block]{margin:4pt auto}.box,.ex{padding:5pt 9pt;margin:6pt 0}.fig svg{max-width:88%}figure[data-bars] svg{max-width:74%}figure[data-mind] svg{max-width:82%}.small{font-size:9.8pt}.vars{font-size:9.8pt}.p{border-left:3pt solid #1e5a86;padding:2pt 0 2pt 9pt;margin:5pt 0;font-size:10.2pt}.go{font-size:10pt;color:#0f3f63;margin:6pt 0}.src{margin:4pt 0 0}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Phân tích case kinh doanh và ra quyết định</h1>
+<div class="en">BUSINESS CASE ANALYSIS AND DECISION MAKING</div>
+<p style="margin-top:18pt;max-width:125mm">Sách tổng quan của bộ Business Case, đọc độc lập được. Nội dung đi trọn một đường: đề mơ hồ, câu hỏi quyết định, cây vấn đề, giả thuyết, đọc số liệu, thị trường, lợi nhuận, đầu tư, thương vụ, rủi ro, thực thi, thảo luận nhóm và trình bày khuyến nghị. Mỗi chương chỉ ra sách chuyên đề cần đọc khi muốn đi sâu.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> các dạng case trong vòng thi quản trị viên tập sự, phỏng vấn case và cuộc thi case sinh viên.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu. Ví dụ và câu luyện tập do handbook tự đặt. Chương 10 dùng bộ dữ liệu mô phỏng của bài thực hành khuyến mãi, mọi con số được tính lại từ tệp gốc.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Viết lại một đề mơ hồ thành câu hỏi quyết định có chỉ tiêu, mốc so sánh, thời hạn và ràng buộc.</li>
+<li>Dựng cây vấn đề theo cơ chế, chọn nhánh cần kiểm tra trước bằng giới hạn trên của tác động.</li>
+<li>Đọc bảng số và biểu đồ mà không nhầm mẫu số, cơ cấu và nhân quả.</li>
+<li>Tính nhanh quy mô thị trường, cầu nối lợi nhuận, điểm hòa vốn, NPV và giá mua tối đa.</li>
+<li>Nêu khuyến nghị kèm rủi ro, điều kiện đảo chiều, kế hoạch thực thi và bảo vệ trước phản biện.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Từ đề mơ hồ đến câu hỏi quyết định</a></li>
+<li class="c"><a href="#c2">Chương 2. Cây vấn đề và giả thuyết</a></li>
+<li class="c"><a href="#c3">Chương 3. Đọc số liệu, báo cáo tài chính và biểu đồ</a></li>
+<li class="c"><a href="#c4">Chương 4. Thị trường, ngành và khách hàng</a></li>
+<li class="c"><a href="#c5">Chương 5. Lợi nhuận, giá, chi phí và vận hành</a></li>
+<li class="c"><a href="#c6">Chương 6. Đầu tư, định giá và mua bán, sáp nhập</a></li>
+<li class="c"><a href="#c7">Chương 7. Rủi ro, thử nghiệm và thực thi</a></li>
+<li class="c"><a href="#c8">Chương 8. Thảo luận nhóm và trình bày khuyến nghị</a></li>
+<li class="c"><a href="#c9">Chương 9. Các dạng đề case trong bài thi quản trị viên tập sự</a></li>
+<li class="c"><a href="#c10">Chương 10. Case giải mẫu từ dữ liệu thô: mã giảm giá</a></li>
+<li class="c"><a href="#cc">Master Case. Mộc Lam 2027 – 2029</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+<h4>Đường đi tới 24 sách chuyên đề</h4>
+<table class="small"><tr><th style="width:31%">Câu hỏi trong case</th><th>Sách đọc sâu</th></tr>
+<tr><td>Vấn đề là gì, chứng cứ nói gì</td><td>Cấu trúc một business case · Đọc báo cáo tài chính · Đọc biểu đồ và so sánh</td></tr>
+<tr><td>Thị trường có đáng vào không</td><td>Ước lượng quy mô thị trường · Phân tích ngành · Lợi thế cạnh tranh · Gia nhập thị trường</td></tr>
+<tr><td>Bán cho ai, bằng cách nào</td><td>Phân khúc và định vị · Hành vi người mua · Ra mắt sản phẩm mới · Truyền thông thương hiệu · Kênh phân phối và bán hàng</td></tr>
+<tr><td>Kiếm tiền ra sao</td><td>Định giá và độ co giãn · Tối ưu lợi nhuận · Hòa vốn và quyết định chi phí</td></tr>
+<tr><td>Vận hành có đáp ứng không</td><td>Chuỗi giá trị và thuê ngoài · Năng suất và nút thắt · Mở rộng công suất</td></tr>
+<tr><td>Có nên bỏ vốn không</td><td>Dòng tiền và hiệu quả đầu tư · Định giá doanh nghiệp · Mua bán và sáp nhập</td></tr>
+<tr><td>Làm thế nào để xảy ra</td><td>Tổ chức thực thi · Thảo luận nhóm · Trình bày khuyến nghị</td></tr></table>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Từ đề mơ hồ đến câu hỏi quyết định</h2>
+<h3>1.1. Tám bước của một case</h3>
+<figure data-flow="1. Làm rõ đề|người quyết định, chỉ tiêu, thời hạn > 2. Chia cấu trúc|cây theo cơ chế > 3. Đặt giả thuyết|dự đoán có thể bị bác > 4. Chọn dữ liệu|nhánh lớn nhất trước > 5. Tính và đối soát|đơn vị, tổng, bậc độ lớn > 6. So phương án|cùng mốc, cùng kỳ > 7. Thử giả định|điều kiện đảo chiều > 8. Khuyến nghị|hành động, rủi ro, bước đầu" data-per="4"><figcaption>Hình 1.1. Kết quả ở bước 5 có thể đưa người giải trở lại bước 2: số liệu bác giả thuyết thì đổi nhánh, không cố giữ câu trả lời ban đầu.</figcaption></figure>
+<p>Case không chấm độ dài của phần phân tích. Case chấm ba việc: hiểu đúng quyết định cần chốt, dùng số để phân biệt các phương án, và nêu được điều gì sẽ làm khuyến nghị sai.</p>
+<h3>1.2. Phiếu làm rõ đề</h3>
+<table class="small"><tr><th style="width:20%">Dòng</th><th>Nội dung phải viết</th><th style="width:36%">Lỗi khi bỏ qua</th></tr>
+<tr><td>Người quyết định</td><td>Ai duyệt, ai vận hành, ai chịu ảnh hưởng</td><td>Đề xuất vượt thẩm quyền người nghe</td></tr>
+<tr><td>Quyết định</td><td>Chọn hành động nào, chậm nhất ngày nào</td><td>Bài làm chỉ mô tả tình hình</td></tr>
+<tr><td>Mốc so sánh</td><td>Kết quả nếu không làm gì (BASELINE)</td><td>Ghi công cho dự án phần tăng vốn tự xảy ra</td></tr>
+<tr><td>Chỉ tiêu</td><td>Đại lượng, mẫu số, kỳ đo</td><td>Tối ưu doanh thu khi mục tiêu là lợi nhuận</td></tr>
+<tr><td>Điều kiện bắt buộc</td><td>Ngân sách, pháp lý, chất lượng tối thiểu</td><td>Phương án vi phạm vẫn được điểm trung bình cao</td></tr>
+<tr><td>Ngưỡng đổi ý</td><td>Biến nào, mức nào thì chọn khác</td><td>Không trả lời được phản biện</td></tr></table>
+<div class="ex"><b class="t">Ví dụ 1.1. Viết lại đề</b>
+<p class="p">Sales are falling. The CEO wants a digital strategy.</p>
+<p>Đề đã gộp triệu chứng (doanh số giảm) với giải pháp (chiến lược số). Bản viết lại: <i>"Giám đốc bán lẻ cần chọn tối đa hai biện pháp, trước ngày 31/03, để đưa số dư đảm phí (CONTRIBUTION MARGIN) của kênh cửa hàng về mức năm trước trong bốn quý, ngân sách 10 tỷ đồng, không giảm mức phục vụ."</i> Kênh số chỉ là một trong các biện pháp được so sánh.</p></div>
+<h3>1.3. Câu hỏi làm rõ có giá trị</h3>
+<p>Một câu hỏi đáng hỏi khi hai câu trả lời trái ngược dẫn tới hai phép tính khác nhau. Trước khi hỏi, viết nháp cả hai câu trả lời. Cả hai đều dẫn tới cùng một bước tiếp theo thì hoãn câu hỏi lại. Ba câu thường có giá trị:</p>
+<ul><li>Mục tiêu là lợi nhuận tuyệt đối, biên lợi nhuận hay thị phần, trong bao lâu.</li><li>Mức giảm đo trên cùng một tập cửa hàng hay toàn mạng lưới.</li><li>Khoản chi nào không thể thay đổi trong thời hạn quyết định.</li></ul>
+<h3>1.4. Loại đề và từ tín hiệu tiếng Anh</h3>
+<table class="small"><tr><th style="width:17%">Loại đề</th><th style="width:36%">Từ tín hiệu</th><th>Đầu ra phải có</th></tr>
+<tr><td>Chẩn đoán</td><td>what is driving, root cause, why has … declined</td><td>Phân rã chênh lệch và nguyên nhân có chứng cứ</td></tr>
+<tr><td>Ước lượng</td><td>estimate, how large, size the market</td><td>Con số, giả định, khoảng sai số, phép đối chiếu</td></tr>
+<tr><td>Chọn có hoặc không</td><td>should the client enter, launch, acquire</td><td>Có, không hoặc có điều kiện, kèm ngưỡng</td></tr>
+<tr><td>So phương án</td><td>which option, prioritise, trade-off</td><td>Bảng so sánh cùng tiêu chí, phương án đứng thứ hai</td></tr>
+<tr><td>Thiết kế</td><td>how would you, roadmap, go-to-market</td><td>Bước, người phụ trách, mốc, chỉ số</td></tr>
+<tr><td>Đọc dữ liệu</td><td>based on the exhibit, can be inferred, not supported</td><td>Chỉ kết luận trong phạm vi bảng</td></tr></table>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li><i>Net sales, revenue, gross merchandise value</i> là ba đại lượng khác nhau. Giá trị hàng giao dịch qua sàn không phải doanh thu của sàn.</li><li><i>Per cent</i> khác <i>percentage point</i>. Từ 20 % lên 25 % là tăng 5 điểm phần trăm, tăng tương đối 25 %.</li><li><i>First step</i> hỏi hành động đầu tiên, không hỏi giải pháp cuối cùng.</li></ul></div>
+<p class="go">Đọc sâu: <b>Cấu trúc một business case</b>.</p>
+<p class="src">Nguồn tham khảo: Strategic Management (Virginia Tech, 2020) tr. 126–133; Fundamentals of Business (Virginia Tech, 2023) tr. 34–43; PDIA Toolkit (Harvard, 2018) tr. 8–29.</p>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Cây vấn đề và giả thuyết</h2>
+<h3>2.1. Ba loại cây</h3>
+<table class="small"><tr><th style="width:19%">Loại</th><th>Trả lời</th><th style="width:40%">Dùng khi</th></tr>
+<tr><td>Cây đẳng thức</td><td>Phần nào của con số thay đổi</td><td>Lợi nhuận, doanh thu, thời gian: các nhánh cộng hoặc nhân lại đúng bằng gốc</td></tr>
+<tr><td>Cây nguyên nhân</td><td>Vì sao phần đó thay đổi</td><td>Sau khi cây đẳng thức đã chỉ ra nhánh lớn</td></tr>
+<tr><td>Cây phương án</td><td>Có thể làm gì</td><td>Khi nguyên nhân đủ rõ</td></tr></table>
+<p>Không trộn ba loại ở cùng một tầng. "Doanh thu, đối thủ, tăng quảng cáo" gồm một kết quả, một tác nhân và một hành động.</p>
+<figure><svg viewBox="0 0 640 236" width="97%"><g font-size="10.5" text-anchor="middle">
+<g stroke="#8aa" stroke-width="1.4" fill="none"><path d="M112 118 H132 V58 H150 M132 118 V178 H150"/><path d="M262 58 H282 V26 H300 M282 58 V90 H300"/><path d="M262 178 H282 V146 H300 M282 178 V210 H300"/><path d="M412 26 H450 M412 90 H450 M412 146 H450 M412 210 H450"/></g>
+<rect x="4" y="100" width="108" height="36" rx="6" fill="#0f3f63"/><text x="58" y="122" fill="#fff" font-weight="700">Lợi nhuận</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="150" y="40" width="112" height="36" rx="6"/><rect x="150" y="160" width="112" height="36" rx="6"/><rect x="300" y="8" width="112" height="36" rx="6"/><rect x="300" y="72" width="112" height="36" rx="6"/><rect x="300" y="128" width="112" height="36" rx="6"/><rect x="300" y="192" width="112" height="36" rx="6"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="206" y="62">Số dư đảm phí</text><text x="206" y="182">Định phí</text><text x="356" y="30">Sản lượng</text><text x="356" y="94">Số dư mỗi đơn vị</text><text x="356" y="150">Tránh được</text><text x="356" y="214">Không tránh được</text></g>
+<g text-anchor="start" fill="#3e5a55" font-size="9.8"><text x="456" y="22">Khách × tần suất × lượng mỗi lần</text><text x="456" y="35">Thị trường × thị phần</text><text x="456" y="86">Giá thực nhận − biến phí</text><text x="456" y="99">Cơ cấu sản phẩm, kênh</text><text x="456" y="142">Thuê mặt bằng, quảng cáo,</text><text x="456" y="155">nhân sự theo hợp đồng ngắn</text><text x="456" y="206">Khấu hao, chi phí chung phân bổ,</text><text x="456" y="219">chi phí chìm</text></g></g></svg>
+<figcaption>Hình 2.1. Cây đẳng thức của lợi nhuận. Nhánh định phí tách theo khả năng tránh được, vì chỉ phần này làm thay đổi quyết định.</figcaption></figure>
+<h3>2.2. Kiểm tra không trùng, không sót (MECE – MUTUALLY EXCLUSIVE, COLLECTIVELY EXHAUSTIVE)</h3>
+<ol><li>Cộng hoặc nhân các nhánh, đối chiếu với gốc. Lệch thì còn sót hoặc đếm hai lần.</li>
+<li>Thử một giao dịch bất kỳ: giao dịch chỉ rơi vào một nhánh.</li>
+<li>Đối tượng thiếu thông tin đưa vào nhóm "chưa xác định", không ép vào nhóm khách mới.</li>
+<li>Xóa nhánh không thể làm đổi quyết định trong thời hạn của đề.</li></ol>
+<p>Khung có sẵn như SWOT, 4P, năm áp lực chỉ là danh sách gợi nhớ. Khung gây sai khi được chép nguyên thành cây cho một đề cụ thể, vì các nhánh không gắn với chỉ tiêu cần chốt.</p>
+<h3>2.3. Giả thuyết có thể bị bác</h3>
+<p>Một giả thuyết dùng được gồm bốn phần: cơ chế, dự đoán, dữ liệu kiểm tra, dấu hiệu bác bỏ. Luôn đặt cạnh một giải thích cạnh tranh có dự đoán khác.</p>
+<table class="small"><tr><th style="width:23%">Giả thuyết</th><th>Dự đoán</th><th>Dấu hiệu bác bỏ</th></tr>
+<tr><td>Phí giao hàng mới làm khách bỏ giỏ</td><td>Tỷ lệ bỏ tăng ngay sau bước báo phí, mạnh nhất ở giỏ nhỏ</td><td>Tỷ lệ bỏ đã tăng trước ngày đổi phí, hoặc vùng miễn phí cũng tăng tương tự</td></tr>
+<tr><td>Lỗi cổng thanh toán</td><td>Lỗi tập trung ở một ngân hàng hoặc một phiên bản ứng dụng</td><td>Mức giảm đều ở mọi phương thức trả tiền</td></tr>
+<tr><td>Đo sai</td><td>Số sự kiện giảm nhưng giao dịch đối soát không giảm</td><td>Tiền thực thu cũng giảm</td></tr></table>
+<h3>2.4. Kiểm tra nhánh nào trước</h3>
+<p><b>Giới hạn trên.</b> Tính phần tối đa mà một nhánh có thể giải thích.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Nhánh nhỏ và khoảng hụt lớn</b><p>Công ty hụt 3 tỷ đồng số dư đảm phí. Kênh điện thoại mất 5.000 đơn, mỗi đơn góp 90.000 đồng.</p>
+<e>"Mức bù tối đa" = 5.000 * 90.000 = 450 "triệu đồng";; {450 // 3.000} = 15%</e>
+<p>Khôi phục toàn bộ kênh này vẫn để lại 85 % khoảng hụt. Kênh đáng sửa nếu rẻ, nhưng không phải câu trả lời của case.</p></div>
+<p><b>Giá trị của thông tin.</b> Thông tin chỉ đáng mua khi có thể làm đổi quyết định.</p>
+<e>EVPI = "Kỳ vọng khi biết trước" - "Kỳ vọng tốt nhất khi chưa biết"</e>
+<p class="vars"><b>EVPI</b> (EXPECTED VALUE OF PERFECT INFORMATION): giá trị kỳ vọng của thông tin hoàn hảo, là mức trả tối đa cho khảo sát.</p>
+<div class="ex"><b class="t">Ví dụ 2.2. Mức chi tối đa cho khảo sát</b><p>Dự án lãi 6 tỷ đồng nếu cầu cao (xác suất 35 %), lỗ 3 tỷ đồng nếu cầu thấp. Không làm thì bằng 0.</p>
+<e>"Làm ngay" = 0,35 * 6 - 0,65 * 3 = 0,15;; "Biết trước" = 0,35 * 6 + 0,65 * 0 = 2,10;; EVPI = 2,10 - 0,15 = 1,95 "tỷ đồng"</e>
+<p>Khảo sát thật có sai số nên giá trị thấp hơn 1,95. Phép tính giả định trung lập rủi ro.</p></div>
+<p>Dừng phân tích khi phần chưa biết không còn khả năng đổi thứ hạng phương án trong khoảng giả định hợp lý.</p>
+<p class="go">Đọc sâu: <b>Cấu trúc một business case</b>, <b>Tối ưu lợi nhuận</b>.</p>
+<p class="src">Nguồn tham khảo: PDIA Toolkit tr. 14–29; Systems Thinking Toolkit (GO-Science, 2022) tr. 24–42.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Đọc số liệu, báo cáo tài chính và biểu đồ</h2>
+<h3>3.1. Năm điểm kiểm tra trước khi kết luận</h3>
+<table class="small"><tr><th style="width:18%">Điểm</th><th>Kiểm tra</th><th style="width:38%">Sai thường gặp</th></tr>
+<tr><td>Đơn vị</td><td>Tỷ hay triệu, năm hay quý, chỉ số hay giá trị</td><td>Đọc "Chỉ số 2023 = 100" như số tiền</td></tr>
+<tr><td>Mẫu số</td><td>Tỷ lệ tính trên ai</td><td>Tỷ lệ mua theo lượt truy cập bị dùng thay tỷ lệ theo khách</td></tr>
+<tr><td>Mốc</td><td>Cùng kỳ, cùng tập cửa hàng</td><td>So quý IV với quý III trong ngành có mùa vụ</td></tr>
+<tr><td>Trục</td><td>Gốc 0, hai trục, thang logarit</td><td>Trục cắt ngắn phóng đại chênh lệch</td></tr>
+<tr><td>Mẫu</td><td>Số quan sát, ai bị thiếu</td><td>Khảo sát khách còn ở lại để giải thích khách đã rời</td></tr></table>
+<h3>3.2. Hiệu ứng cơ cấu (MIX EFFECT)</h3>
+<div class="ex"><b class="t">Ví dụ 3.1. Mọi nhóm tăng, tổng giảm</b>
+<table class="small"><tr><th>Kênh</th><th class="n">Khách kỳ 1</th><th class="n">Mua kỳ 1</th><th class="n">Khách kỳ 2</th><th class="n">Mua kỳ 2</th></tr>
+<tr><td>Giới thiệu</td><td class="n">200</td><td class="n">60 (30 %)</td><td class="n">75</td><td class="n">24 (32 %)</td></tr>
+<tr><td>Quảng cáo</td><td class="n">100</td><td class="n">10 (10 %)</td><td class="n">300</td><td class="n">36 (12 %)</td></tr>
+<tr><td><b>Tổng</b></td><td class="n">300</td><td class="n">70 (23,3 %)</td><td class="n">375</td><td class="n">60 (16,0 %)</td></tr></table>
+<p>Giữ cơ cấu kỳ 1 và dùng tỷ lệ kỳ 2:</p>
+<e>{200 * 32% + 100 * 12% // 300} = 25,3%</e>
+<p>Thay đổi trong nhóm +2,0 điểm phần trăm, thay đổi cơ cấu −9,3, tổng −7,3. Từ bảng này chưa kết luận được chuyển ngân sách sang kênh giới thiệu sẽ giữ tỷ lệ 32 %, vì kênh có thể không mở rộng được.</p></div>
+<h3>3.3. Đọc nhanh báo cáo tài chính</h3>
+<p>Thứ tự đọc: tăng trưởng, biên, dòng tiền, vốn, nợ. Mỗi tỷ số phải dẫn đến một câu hỏi hành động.</p>
+<table class="small"><tr><th style="width:33%">Dấu hiệu</th><th>Cách hiểu và dữ liệu cần xin</th></tr>
+<tr><td>Doanh thu tăng, EBIT giảm</td><td>Số dư đảm phí tăng chậm hơn định phí. Xin cơ cấu giá, lượng, biến phí và danh mục định phí mới</td></tr>
+<tr><td>Lợi nhuận dương, dòng tiền hoạt động giảm</td><td>Phải thu, tồn kho tăng. Xin tuổi nợ, điều khoản, hàng tồn theo mã</td></tr>
+<tr><td>Phải thu tăng cùng tốc độ doanh thu</td><td>Kỷ luật thu nợ chưa xấu đi. So số ngày, không so số dư</td></tr>
+<tr><td>ROE tăng, ROIC giảm</td><td>ROE tăng nhờ đòn bẩy, hoạt động kinh doanh kém hơn</td></tr>
+<tr><td>ROIC giảm nhưng trên WACC</td><td>Vẫn tạo giá trị, nhưng khoản đầu tư mới sinh lời thấp hơn khoản cũ</td></tr></table>
+<e>"Số ngày thu tiền" = {"Phải thu" // "Doanh thu"} * 365;; ROIC = {EBIT * (1 - t) // "Nợ vay" + "Vốn chủ" - "Tiền"}</e>
+<p class="vars"><i>t</i>: thuế suất. ROIC (RETURN ON INVESTED CAPITAL): tỷ suất sinh lời trên vốn đầu tư. Dùng số dư cuối kỳ hoặc bình quân, nhưng phải thống nhất giữa các năm.</p>
+<h3>3.4. Tương quan và tác động</h3>
+<p>Khách nhận ưu đãi mua nhiều hơn chưa chứng minh ưu đãi có tác dụng, vì khách trung thành có thể được chọn để nhận ưu đãi. Kết luận nhân quả cần nhóm so sánh tương đương: phân nhóm ngẫu nhiên, hoặc chênh lệch kép (DIFFERENCE IN DIFFERENCES).</p>
+<e>"Tác động" = (T_{"sau"} - T_{"trước"}) - (C_{"sau"} - C_{"trước"})</e>
+<p class="vars"><i>T</i>: nhóm được can thiệp. <i>C</i>: nhóm so sánh. Điều kiện: khi không can thiệp, hai nhóm đi song song. Kiểm tra bằng nhiều kỳ trước can thiệp.</p>
+<p class="go">Đọc sâu: <b>Đọc báo cáo tài chính</b>, <b>Đọc biểu đồ và so sánh</b>.</p>
+<p class="src">Nguồn tham khảo: Fundamentals of Business tr. 364–389; Financial Accounting (Saylor) tr. 62–73; Impact Evaluation in Practice (World Bank, 2016) tr. 159–172.</p>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Thị trường, ngành và khách hàng</h2>
+<h3>4.1. Ước lượng quy mô thị trường</h3>
+<e>"Phía cầu" = "Người đủ điều kiện" * "Tỷ lệ mua" * "Số lần mua mỗi năm" * "Giá trị mỗi lần";; "Phía cung" = "Điểm bán hoạt động" * "Lượng bán mỗi ngày" * "Số ngày" * "Giá"</e>
+<div class="ex"><b class="t">Ví dụ 4.1. Bữa trưa giao tận nơi trong một khu công nghệ</b>
+<p>Phía cầu: 50.000 nhân viên, 45 % không mang cơm, 2,5 bữa giao mỗi tuần, 50 tuần, 55.000 đồng mỗi bữa.</p>
+<e>50.000 * 45% * 2,5 * 50 * 55.000 = 154,7 "tỷ đồng"</e>
+<p>Phía cung: 120 quán có giao, 90 suất mỗi ngày, 250 ngày.</p>
+<e>120 * 90 * 250 * 55.000 = 148,5 "tỷ đồng"</e>
+<p>Hai kết quả lệch khoảng 4 %, đủ tin cho một case. Một bếp mới làm tối đa 600 suất mỗi ngày đạt 8,25 tỷ đồng mỗi năm (600 × 250 × 55.000), tức khoảng 5 % thị trường. Giới hạn của doanh nghiệp là công suất, không phải quy mô thị trường.</p></div>
+<p>Phân biệt ba tầng: thị trường toàn phần (TAM), phần phục vụ được (SAM), phần có thể giành được (SOM). Khi hai cách tính lệch trên hai lần, kiểm tra giá sỉ với giá lẻ, khách trùng kênh và định nghĩa thị trường. Không lấy trung bình hai đại lượng khác nhau.</p>
+<h3>4.2. Ngành và lợi thế</h3>
+<p>Mỗi áp lực trong mô hình năm áp lực phải nối tới giá, chi phí hoặc vốn. Ngành tăng nhanh vẫn có thể lãi mỏng.</p>
+<table class="small"><tr><th style="width:23%">Áp lực</th><th style="width:33%">Số cần xem</th><th>Đi vào kết quả qua</th></tr>
+<tr><td>Đối thủ hiện tại</td><td>Tăng trưởng ngành, công suất thừa</td><td>Giá bán, chi phí khuyến mãi</td></tr>
+<tr><td>Người mới</td><td>Vốn tối thiểu, thời gian xin phép</td><td>Trần của giá trong dài hạn</td></tr>
+<tr><td>Hàng thay thế</td><td>Giá trên mỗi lần đáp ứng nhu cầu</td><td>Độ co giãn của cầu</td></tr>
+<tr><td>Người mua</td><td>Tỷ trọng ba khách lớn nhất</td><td>Chiết khấu, thời hạn thanh toán</td></tr>
+<tr><td>Nhà cung cấp</td><td>Số nguồn thay thế, chi phí chuyển đổi</td><td>Biến phí</td></tr></table>
+<p>Lợi thế cạnh tranh được chứng minh bằng chuỗi: hoạt động khác biệt → khách trả cao hơn hoặc chi phí thấp hơn → đối thủ khó chép. Khách chỉ ở lại khi còn trợ giá là dấu hiệu chưa có lợi thế.</p>
+<h3>4.3. Chọn phân khúc và người mua</h3>
+<e>"Lãi góp phân khúc" = "Khách tiếp cận được" * "Tỷ lệ mua" * "Số dư mỗi khách" - "Chi phí tiếp cận"</e>
+<div class="ex"><b class="t">Ví dụ 4.2. Phân khúc lớn chưa chắc đáng chọn</b>
+<table class="small"><tr><th></th><th class="n">Tiếp cận</th><th class="n">Tỷ lệ mua</th><th class="n">Số dư mỗi khách</th><th class="n">Chi phí</th><th class="n">Lãi góp</th></tr>
+<tr><td>Sinh viên</td><td class="n">200.000</td><td class="n">3 %</td><td class="n">250.000 đồng</td><td class="n">1,10 tỷ</td><td class="n">0,40 tỷ</td></tr>
+<tr><td>Nhân viên văn phòng</td><td class="n">60.000</td><td class="n">8 %</td><td class="n">420.000 đồng</td><td class="n">0,90 tỷ</td><td class="n">1,12 tỷ</td></tr></table>
+<p>Nhóm nhỏ hơn 3,3 lần về số người nhưng lãi góp gấp gần 2,8 lần.</p></div>
+<p>Tách bốn vai: người dùng, người trả tiền, người ảnh hưởng, người phê duyệt. Thông điệp cho phụ huynh khác thông điệp cho học sinh, dù sản phẩm là một. Phân khúc phải nhận diện được trước khi khách mua; không chia nhóm bằng doanh số tương lai.</p>
+<h3>4.4. Gia nhập và ra mắt</h3>
+<table class="small"><tr><th style="width:22%">Cách vào</th><th>Chọn khi</th><th>Bất lợi chính</th></tr>
+<tr><td>Bán qua nhà phân phối</td><td>Chưa chắc cầu, vốn ít</td><td>Ít dữ liệu người dùng, biên bị chia</td></tr>
+<tr><td>Liên doanh, nhượng quyền</td><td>Cần giấy phép, mạng lưới, hiểu biết địa phương</td><td>Kiểm soát kém, tranh chấp lợi ích</td></tr>
+<tr><td>Tự đầu tư</td><td>Cầu chắc, lợi thế nằm ở quy trình</td><td>Vốn lớn, khó rút</td></tr>
+<tr><td>Mua công ty có sẵn</td><td>Thời gian quan trọng, tài sản khó tự xây</td><td>Giá mua, tích hợp</td></tr></table>
+<p>Sản phẩm mới phải trừ phần khách chuyển từ sản phẩm cũ (CANNIBALIZATION):</p>
+<e>"Số dư tăng thêm mỗi đơn vị" = m_{"mới"} - k * m_{"cũ"}</e>
+<p class="vars"><i>m</i>: số dư đảm phí đơn vị. <i>k</i>: tỷ lệ sản lượng mới lấy từ sản phẩm cũ. Hòa vốn khi <i>k</i> = <i>m</i><sub>mới</sub> / <i>m</i><sub>cũ</sub>, trước định phí ra mắt.</p>
+<h3>4.5. Truyền thông và kênh</h3>
+<p>Tìm điểm nghẽn trên chuỗi nhận biết → cân nhắc → dùng thử → mua lại rồi mới chọn công cụ. Nhận biết 80 % mà dùng thử 5 % thì thêm quảng cáo phủ rộng không chạm điểm nghẽn. Với kênh, tách bán vào kênh (SELL-IN) và bán đến người dùng (SELL-OUT).</p>
+<e>"Doanh số kênh" = "Điểm bán hoạt động" * "Tỷ lệ có hàng" * "Lượng bán mỗi điểm" * "Giá thực nhận"</e>
+<div class="box warn"><b class="t">Bẫy trong đề</b><ul><li>Bán vào kênh tăng 30 % còn bán đến người dùng tăng 5 %: hàng đang nằm ở đại lý, kỳ sau đơn đặt sẽ giảm.</li><li>Đơn được nền tảng quảng cáo ghi nhận khác đơn tăng thêm. Nhiều kênh có thể cùng nhận một đơn.</li><li>Kết quả ở điểm bán thử tốt nhất không đại diện cho toàn mạng lưới.</li></ul></div>
+<p class="go">Đọc sâu: <b>Ước lượng quy mô thị trường</b>, <b>Phân tích ngành</b>, <b>Lợi thế cạnh tranh</b>, <b>Gia nhập thị trường</b>, <b>Phân khúc và định vị</b>, <b>Hành vi người mua</b>, <b>Ra mắt sản phẩm mới</b>, <b>Truyền thông thương hiệu</b>, <b>Kênh phân phối và bán hàng</b>.</p>
+<p class="src">Nguồn tham khảo: Strategic Management tr. 63–125, 231–268; Principles of Marketing (Saylor) tr. 137–155, 208–254; Fundamentals of Business tr. 294–319.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Lợi nhuận, giá, chi phí và vận hành</h2>
+<h3>5.1. Cầu nối lợi nhuận (PROFIT BRIDGE)</h3>
+<e>"Hiệu ứng lượng" = (Q_1 - Q_0) * (P_0 - V_0);; "Hiệu ứng giá" = Q_1 * (P_1 - P_0);; "Hiệu ứng biến phí" = -Q_1 * (V_1 - V_0);; "Hiệu ứng định phí" = -(F_1 - F_0)</e>
+<p class="vars"><i>Q</i>: sản lượng. <i>P</i>: giá. <i>V</i>: biến phí đơn vị. <i>F</i>: định phí. Chỉ số 0: kỳ gốc, 1: kỳ này. Bốn hiệu ứng cộng đúng bằng thay đổi EBIT.</p>
+<p>Đổi thứ tự thay thế thì phần của từng hiệu ứng đổi, tổng không đổi. Ghi quy ước một lần và giữ nguyên cho mọi dòng sản phẩm. Hiệu ứng giá là phép kế toán, chưa chứng minh tăng giá không làm mất lượng.</p>
+<h3>5.2. Giảm giá và sản lượng cần bù</h3>
+<e>"Mức tăng lượng tối thiểu" = {d // m - d}</e>
+<p class="vars"><i>d</i>: mức giảm giá, tính bằng % giá cũ. <i>m</i>: biên số dư đảm phí trước giảm giá. Điều kiện: biến phí đơn vị và định phí không đổi, còn công suất. Khi tăng giá <i>d</i>, mức mất lượng chịu được là <i>d</i> / (<i>m</i> + <i>d</i>).</p>
+<table class="small"><tr><th>Biên số dư đảm phí</th><th class="n">Giảm giá 5 %</th><th class="n">Giảm giá 10 %</th><th class="n">Giảm giá 15 %</th></tr>
+<tr><td>30 %</td><td class="n">+20,0 %</td><td class="n">+50,0 %</td><td class="n">+100,0 %</td></tr>
+<tr><td>40 %</td><td class="n">+14,3 %</td><td class="n">+33,3 %</td><td class="n">+60,0 %</td></tr>
+<tr><td>50 %</td><td class="n">+11,1 %</td><td class="n">+25,0 %</td><td class="n">+42,9 %</td></tr></table>
+<p>Giá được chọn giữa sàn là biến phí tăng thêm và trần là giá trị khách nhận so với phương án thay thế. Độ co giãn đo từ một đợt khuyến mãi trùng mùa cao điểm sẽ bị phóng đại.</p>
+<h3>5.3. Hòa vốn có định phí theo nấc</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Điểm hòa vốn vượt công suất</b><p>Định phí 240 triệu đồng mỗi tháng, số dư 40.000 đồng mỗi đơn. Từ đơn thứ 5.001 phải thêm một ca, định phí tăng 60 triệu đồng. Công suất tối đa 7.000 đơn.</p>
+<e>{240 // 0,04} = 6.000 > 5.000;; {240 + 60 // 0,04} = 7.500 > 7.000</e>
+<p>Điểm 6.000 không hợp lệ vì nằm ngoài khoảng định phí đã dùng. Điểm 7.500 không làm được. Phải đổi giá, biến phí hoặc cách tổ chức ca.</p></div>
+<h3>5.4. Chi phí liên quan: bỏ sản phẩm, tự làm hay thuê ngoài</h3>
+<p>Chỉ tính khoản thay đổi khi quyết định thay đổi. Chi phí chung phân bổ ở lại sau khi bỏ sản phẩm.</p>
+<p>Bỏ sản phẩm có lợi khi:</p><e>"Định phí tránh được " > " Số dư đảm phí mất đi"</e>
+<div class="ex"><b class="t">Ví dụ 5.2. Báo giá thấp hơn giá thành</b><p>Giá thành tự làm 52.000 đồng: biến phí 38.000, định phí tránh được 6.000, chi phí chung phân bổ 8.000. Nhà cung cấp báo 47.000, vận chuyển và kiểm tra thêm 2.000. Nhu cầu 100.000 đơn vị mỗi năm.</p>
+<e>"Tự làm, phần tránh được" = 38.000 + 6.000 = 44.000;; "Thuê ngoài" = 47.000 + 2.000 = 49.000</e>
+<p>Thuê ngoài làm tăng chi phí 5.000 × 100.000 = 500 triệu đồng mỗi năm, dù báo giá thấp hơn giá thành. Kết luận đảo khi phần công suất được giải phóng tạo ra trên 500 triệu đồng số dư.</p></div>
+<h3>5.5. Nút thắt (BOTTLENECK)</h3>
+<p>Sản lượng của chuỗi bằng công suất thấp nhất sau khi quy về <b>thành phẩm đạt</b>. Ví dụ bốn bước 120, 90, 110, 100 đơn vị mỗi giờ, 10 % hàng của bước 2 bị loại. Đầu ra là 90 × 0,9 = 81. Nâng bước 2 lên 130 thì bước 1 giới hạn đầu vào ở 120, tạo 108 sản phẩm đạt, nhưng bước 4 chỉ làm được 100. Đầu ra tăng 19, không phải 40 × 0,9 = 36. Khi nút thắt đã kín, xếp ưu tiên sản phẩm theo số dư trên một giờ nút thắt, không theo số dư trên một đơn vị.</p>
+<p class="go">Đọc sâu: <b>Tối ưu lợi nhuận</b>, <b>Định giá và độ co giãn</b>, <b>Hòa vốn và quyết định chi phí</b>, <b>Chuỗi giá trị và thuê ngoài</b>, <b>Năng suất và nút thắt</b>.</p>
+<p class="src">Nguồn tham khảo: Managerial Accounting (Saylor) tr. 246–259, 313–335, 383–403; Fundamentals of Business tr. 220–242, 322–334.</p>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Đầu tư, định giá và mua bán, sáp nhập</h2>
+<h3>6.1. Dòng tiền tăng thêm và NPV</h3>
+<e>CF_t = (ΔR_t - ΔC_t - ΔD_t) * (1 - T) + ΔD_t - ΔNWC_t - Capex_t;; NPV = Σ_{t=0}^{n} {CF_t // (1 + r)^{t}}</e>
+<p class="vars"><i>R</i>: doanh thu. <i>C</i>: chi phí bằng tiền. <i>D</i>: khấu hao. <i>T</i>: thuế suất. <i>NWC</i>: vốn lưu động ròng. <i>r</i>: tỷ suất chiết khấu. Δ: chênh lệch giữa có và không có dự án.</p>
+<ul><li>Loại chi phí chìm và lãi vay. Lãi vay đã nằm trong WACC.</li><li>Tính chi phí cơ hội của tài sản đang có, phần bán trùng và vốn lưu động thu hồi cuối kỳ.</li><li>Các phương án loại trừ nhau thì chọn NPV cao nhất. Không chọn theo IRR hay thời gian hoàn vốn.</li><li>Vốn bị giới hạn thì xếp theo chỉ số sinh lời (PROFITABILITY INDEX), rồi thử lại các tổ hợp.</li></ul>
+<h3>6.2. Chọn mức công suất khi cầu chưa chắc</h3>
+<div class="ex"><b class="t">Ví dụ 6.1. Thuê kho hay tự xây</b><p>Đời dự án 4 năm, <i>r</i> = 12 %, hệ số hiện giá 3,0373, bỏ qua thuế. Thuê: vốn 2 tỷ đồng, định phí 1,0 tỷ mỗi năm, góp 20.000 đồng mỗi đơn. Tự xây: vốn 9, định phí 2,6, góp 38.000 đồng mỗi đơn. <i>Q</i> tính bằng nghìn đơn mỗi năm.</p>
+<e>-7 + (0,018 * Q - 1,6) * 3,0373 = 0;; Q = 216,9 "nghìn đơn"</e></div>
+<figure data-bars="140=3,47/−0,74;180=5,90/3,88;220=8,33/8,50;260=10,76/13,11" data-legend="Thuê/Tự xây" data-unit="NPV, tỷ đồng"><figcaption>Hình 6.1. NPV theo số đơn mỗi năm (trục ngang, nghìn đơn). Ở 180, tự xây có NPV dương nhưng vẫn kém thuê 2,02 tỷ đồng.</figcaption></figure>
+<p>Nếu cầu chỉ có hai mức 180 và 260, tự xây có NPV kỳ vọng cao hơn khi xác suất mức cao vượt (216,9 − 180) / 80 = 46 %. Dưới ngưỡng này, thuê trước rồi xây khi cầu đã rõ là phương án tốt hơn, với điều kiện hợp đồng cho phép thoát.</p>
+<h3>6.3. Định giá doanh nghiệp</h3>
+<e>EV = Σ_{t=1}^{n} {FCF_t // (1 + WACC)^{t}} + {FCF_{n+1} // (WACC - g) * (1 + WACC)^{n}};; "Giá trị vốn chủ" = EV - "Nợ vay" + "Tiền dư"</e>
+<p class="vars">EV: giá trị hoạt động doanh nghiệp (ENTERPRISE VALUE). <i>g</i>: tăng trưởng dài hạn, phải nhỏ hơn WACC. Dòng tiền doanh nghiệp đi với WACC, dòng tiền cổ đông đi với chi phí vốn chủ.</p>
+<p>Bội số EV/EBITDA dùng để đối chiếu, không thay phép chiết khấu. Bội số sai khi hai công ty khác nhau về tăng trưởng, nhu cầu đầu tư hoặc rủi ro. Khi ROIC của đầu tư mới bằng WACC, tăng trưởng không làm giá trị tăng.</p>
+<h3>6.4. Giá mua tối đa</h3>
+<e>P_{max} = V_{"độc lập"} + p * PV("cộng hưởng") - "Chi phí tích hợp"</e>
+<p class="vars"><i>V</i><sub>độc lập</sub>: giá trị vốn chủ khi không có thương vụ. <i>p</i>: xác suất đạt cộng hưởng (SYNERGY). Trả đúng <i>P</i><sub>max</sub> nghĩa là toàn bộ cộng hưởng thuộc về bên bán.</p>
+<ul><li>Bỏ khoản tiết kiệm mà bên bán có thể tự làm. Khoản đó đã nằm trong giá trị độc lập.</li><li>EPS tăng sau thương vụ không chứng minh thương vụ tạo giá trị.</li><li>So với tự xây và liên minh. Mua công ty chỉ hợp lý khi thời gian hoặc tài sản khó sao chép bù được phần trả thêm.</li></ul>
+<p class="go">Đọc sâu: <b>Dòng tiền và hiệu quả đầu tư</b>, <b>Mở rộng công suất</b>, <b>Định giá doanh nghiệp</b>, <b>Mua bán và sáp nhập</b>.</p>
+<p class="src">Nguồn tham khảo: MIT OpenCourseWare 15.414 (Lewellen, 2003), bài Valuation; MIT OpenCourseWare 15.769 (2010), bài 10; Managerial Accounting tr. 472–493; Strategic Management tr. 193–219.</p>
+</section>
+
+<section id="c7" class="run">
+<h2>Chương 7. Rủi ro, thử nghiệm và thực thi</h2>
+<h3>7.1. Từ danh sách rủi ro đến điều kiện đảo chiều</h3>
+<ol><li>Liệt kê giả định đi vào phép tính, không liệt kê rủi ro chung chung.</li>
+<li>Đổi từng giả định trong khoảng hợp lý, giữ các giả định khác. Xếp theo mức thay đổi NPV.</li>
+<li>Tính giá trị tại đó NPV bằng 0 hoặc hai phương án ngang nhau. Đây là điều kiện đảo chiều.</li>
+<li>Thử hai giả định xấu cùng lúc, vì trong thực tế chúng thường đi cùng nhau.</li>
+<li>Gắn mỗi điều kiện đảo chiều với một tín hiệu đo được và một hành động.</li></ol>
+<p>Ba kịch bản không tự mang xác suất một phần ba. Chưa có căn cứ cho xác suất thì nêu ngưỡng xác suất làm đổi quyết định như ví dụ 6.1.</p>
+<h3>7.2. Thử nghiệm trước khi mở rộng</h3>
+<table class="small"><tr><th style="width:24%">Phải chốt trước</th><th>Nội dung</th></tr>
+<tr><td>Đơn vị phân nhóm</td><td>Khách, cửa hàng hay vùng. Phân theo cửa hàng thì cỡ mẫu là số cửa hàng, không phải số hóa đơn</td></tr>
+<tr><td>Chỉ tiêu chính</td><td>Số dư đảm phí trên mỗi đơn vị được phân nhóm, sau hoàn trả</td></tr>
+<tr><td>Chỉ tiêu bảo vệ</td><td>Tỷ lệ hoàn, khiếu nại, bán trùng sản phẩm cũ</td></tr>
+<tr><td>Ngưỡng</td><td>Mức đạt để mở rộng, mức phải dừng, khoảng giữa thì thử tiếp</td></tr>
+<tr><td>Thời điểm đọc</td><td>Ghi trước ngày đọc. Không dừng vào ngày có kết quả đẹp</td></tr></table>
+<h3>7.3. Kế hoạch thực thi</h3>
+<figure data-flow="Khuyến nghị|một hành động > Đầu việc|người chịu trách nhiệm duy nhất > Mốc|ngày, đầu ra nghiệm thu > Tín hiệu sớm|đo hằng tuần > Ngưỡng|mở rộng, sửa, dừng"><figcaption>Hình 7.1. Mỗi khuyến nghị đi hết năm ô. Thiếu ô cuối thì không ai có quyền dừng dự án.</figcaption></figure>
+<ul><li>Chỉ số sớm (LEADING INDICATOR) đo hành vi, ví dụ tỷ lệ điểm bán có hàng. Chỉ số kết quả (LAGGING INDICATOR) đo hệ quả, ví dụ lợi nhuận quý.</li><li>Tỷ lệ áp dụng thấp thì kết luận là triển khai chưa đạt, chưa phải ý tưởng sai. Không chỉ giữ lại người tuân thủ để tính tác động.</li><li>Người phụ trách phải có quyền với nguồn lực của đầu việc. Hai người cùng chịu trách nhiệm tương đương không ai chịu trách nhiệm.</li></ul>
+<p class="go">Đọc sâu: <b>Tổ chức thực thi</b>, <b>Dòng tiền và hiệu quả đầu tư</b>.</p>
+<p class="src">Nguồn tham khảo: Impact Evaluation in Practice tr. 77–118, 291–320; Strategic Management tr. 269–288; Principles of Management (Saylor) tr. 233–249.</p>
+</section>
+
+<section id="c8" class="run">
+<h2>Chương 8. Thảo luận nhóm và trình bày khuyến nghị</h2>
+<h3>8.1. Tiến trình một bài 40 phút</h3>
+<table class="small"><tr><th class="n" style="width:12%">Phút</th><th style="width:25%">Việc</th><th>Sản phẩm phải có</th></tr>
+<tr><td class="n">0 – 5</td><td>Đọc riêng</td><td>Ba dữ kiện quan trọng, một điểm mâu thuẫn</td></tr>
+<tr><td class="n">5 – 10</td><td>Thống nhất đề</td><td>Câu hỏi quyết định, tiêu chí, điều kiện bắt buộc, đơn vị tiền</td></tr>
+<tr><td class="n">10 – 25</td><td>Phân tích theo nhánh</td><td>Mỗi nhánh: một phát hiện, một số, mức tin cậy</td></tr>
+<tr><td class="n">25 – 33</td><td>So phương án</td><td>Phương án chọn, phương án thứ hai, biến làm đổi hạng</td></tr>
+<tr><td class="n">33 – 40</td><td>Chốt và tập nói</td><td>Câu mở đầu, người trình bày, câu trả lời cho phản biện chính</td></tr></table>
+<p>Thời lượng thật khác nhau giữa các đơn vị tổ chức. Giữ tỷ lệ: khoảng một phần tư thời gian để thống nhất đề, một phần năm cuối để chốt.</p>
+<h3>8.2. Hành vi được chấm</h3>
+<table class="small"><tr><th style="width:21%">Năng lực</th><th>Biểu hiện tốt</th><th>Biểu hiện yếu</th></tr>
+<tr><td>Phân tích</td><td>Chỉ ra dữ kiện quyết định, hỏi nguồn của con số</td><td>Bám chi tiết không đổi được kết luận</td></tr>
+<tr><td>Phối hợp</td><td>Mời người chưa nói, xây trên ý trước</td><td>Ngắt lời, nhắc lại ý người khác như của mình</td></tr>
+<tr><td>Dẫn dắt</td><td>Nhắc mục tiêu, tóm tắt, chuyển phần đúng lúc</td><td>Áp đặt, tranh vai trưởng nhóm</td></tr>
+<tr><td>Quyết đoán</td><td>Đề nghị chốt kèm điều kiện</td><td>Đổi ý theo số đông mà không nêu lý do</td></tr></table>
+<p><b>Khi bất đồng:</b> hỏi biến nào làm hai phương án đổi hạng. Biến đo được thì tính. Biến chưa đo được thì ghi cả hai điều kiện. Không bỏ phiếu để quyết định một sự thật.</p>
+<table class="small"><tr><th style="width:30%">Tình huống</th><th>Câu dùng được</th></tr>
+<tr><td>Thống nhất tiêu chí</td><td><i>Before we compare options, can we agree on the two criteria that matter most?</i></td></tr>
+<tr><td>Phản biện</td><td><i>I see the upside. The result depends on the 15% share, so what supports that figure?</i></td></tr>
+<tr><td>Kéo về trọng tâm</td><td><i>This will not change our choice. Shall we park it and return to cost?</i></td></tr>
+<tr><td>Mời ý kiến</td><td><i>We have not heard the operations view yet. What do you see?</i></td></tr>
+<tr><td>Chốt</td><td><i>We recommend B, unless volume stays below 180 thousand. Is anyone unable to support that?</i></td></tr></table>
+<h3>8.3. Cấu trúc khuyến nghị</h3>
+<figure><svg viewBox="0 0 640 176" width="97%"><g font-size="10.5" text-anchor="middle"><g stroke="#8aa" stroke-width="1.4" fill="none"><path d="M320 46 V60 M110 72 V60 H530 V72 M320 60 V72"/><path d="M110 112 V130 M320 112 V130 M530 112 V130"/></g>
+<rect x="130" y="6" width="380" height="40" rx="8" fill="#0f3f63"/><text x="320" y="23" fill="#fff" font-weight="700">Khuyến nghị</text><text x="320" y="38" fill="#fff" font-size="9.8">Hành động, quy mô, thời hạn, điều kiện</text>
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="10" y="72" width="200" height="40" rx="6"/><rect x="220" y="72" width="200" height="40" rx="6"/><rect x="430" y="72" width="200" height="40" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="110" y="96">Có nhu cầu đủ lớn</text><text x="320" y="96">Tạo giá trị sau chi phí</text><text x="530" y="96">Tổ chức làm được</text></g>
+<g fill="#f7faf4" stroke="#c9d7c2"><rect x="10" y="130" width="200" height="40" rx="6"/><rect x="220" y="130" width="200" height="40" rx="6"/><rect x="430" y="130" width="200" height="40" rx="6"/></g>
+<g fill="#3e5a55" font-size="9.8"><text x="110" y="147">Quy mô, phân khúc</text><text x="110" y="161">hai cách ước lượng khớp nhau</text><text x="320" y="147">NPV, điểm hòa vốn</text><text x="320" y="161">phương án đứng thứ hai</text><text x="530" y="147">Công suất, người, tiền mặt</text><text x="530" y="161">mốc và ngưỡng dừng</text></g></g></svg><figcaption>Hình 8.1. Kết luận đứng trước, ba luận cứ độc lập đứng sau, mỗi luận cứ có một bằng chứng bằng số.</figcaption></figure>
+<ul><li>Tiêu đề trang là một kết luận có số: "Thuê kho tốt hơn 2 tỷ đồng ở mức 180 nghìn đơn", không phải "Phân tích chi phí".</li><li>Mỗi trang một luận điểm. Phép tính và nguồn đặt trong phụ lục.</li><li>Khung nói 60 giây: khuyến nghị (10 giây), ba lý do có số (30 giây), rủi ro lớn nhất và điều kiện đảo chiều (10 giây), bước tiếp theo (10 giây).</li></ul>
+<h3>8.4. Trả lời phản biện</h3>
+<table class="small"><tr><th style="width:36%">Câu hỏi thường gặp</th><th>Cấu trúc trả lời</th></tr>
+<tr><td><i>What if your key assumption is wrong?</i></td><td>Nêu ngưỡng đảo chiều, khoảng cách tới giả định cơ sở, tín hiệu theo dõi</td></tr>
+<tr><td><i>Why not the other option?</i></td><td>Nêu điểm mạnh của phương án thứ hai, rồi con số làm nó đứng sau</td></tr>
+<tr><td><i>Would this happen anyway?</i></td><td>Nêu mốc không làm gì và phần tăng thêm</td></tr>
+<tr><td><i>What don't you know?</i></td><td>Nêu một điều chưa biết, vì sao chưa làm đổi quyết định, cách kiểm tra</td></tr></table>
+<p class="go">Đọc sâu: <b>Thảo luận nhóm</b>, <b>Trình bày khuyến nghị</b>.</p>
+<p class="src">Nguồn tham khảo: Organizational Behavior (Saylor) tr. 452–466; Business Communication for Success (Saylor) tr. 461–479, 721–736; hướng dẫn thảo luận nhóm của AssessmentDay (2016), phần tiêu chí.</p>
+</section>
+
+<section id="c9" class="run">
+<h2>Chương 9. Các dạng đề case trong bài thi quản trị viên tập sự</h2>
+<h3>9.1. Bảy dạng</h3>
+<table class="small"><tr><th style="width:21%">Dạng</th><th style="width:39%">Cách nhận biết</th><th>Chiến thuật</th></tr>
+<tr><td>1. Trắc nghiệm theo tập dữ liệu</td><td>Một bộ bảng, đoạn văn, sơ đồ; 5 – 10 câu, có câu chọn nhiều đáp án</td><td>Đọc câu hỏi trước, đánh dấu bảng cần dùng. Câu chọn nhiều đáp án: xét từng phương án đúng hoặc sai riêng</td></tr>
+<tr><td>2. Case tương tác trực tuyến</td><td>Hội thoại với hệ thống, dữ liệu mở dần, thường không quay lại câu trước, có thể kết thúc bằng câu trả lời viết hoặc quay hình</td><td>Ghi mọi số vào nháp có đơn vị. Cập nhật câu khuyến nghị sau mỗi câu</td></tr>
+<tr><td>3. Phỏng vấn, người phỏng vấn dẫn</td><td>Các câu hỏi rời: cấu trúc, tính, ý tưởng, kết luận</td><td>Trả lời đúng câu đang hỏi, nối về mục tiêu chung bằng một câu</td></tr>
+<tr><td>4. Phỏng vấn, ứng viên dẫn</td><td>Đề một câu, dữ liệu chỉ có khi được hỏi</td><td>Trình bày cây, chọn nhánh, xin dữ liệu kèm lý do</td></tr>
+<tr><td>5. Case viết</td><td>Tập tài liệu 10 – 30 trang, đầu ra là báo cáo ngắn hoặc trang trình bày</td><td>Đọc lướt mục lục và bảng, viết câu kết luận nháp ở một phần ba thời gian</td></tr>
+<tr><td>6. Case nhóm</td><td>Mỗi người có thể giữ thông tin khác nhau</td><td>Chia sẻ thông tin riêng ngay đầu buổi, dùng một bảng giả định chung</td></tr>
+<tr><td>7. Cuộc thi case nhiều vòng</td><td>Đề dài, vài ngày đến vài tuần, nộp bản trình bày và mô hình</td><td>Một người giữ phiên bản số liệu, chốt mốc ghép bài, tập phản biện</td></tr></table>
+<h3>9.2. Phân bổ thời gian</h3>
+<table class="small"><tr><th>Dạng</th><th class="n">Đọc và làm rõ</th><th class="n">Cấu trúc</th><th class="n">Tính và phân tích</th><th class="n">Kết luận, soát</th></tr>
+<tr><td>Trắc nghiệm, tương tác</td><td class="n">20 %</td><td class="n">5 %</td><td class="n">60 %</td><td class="n">15 %</td></tr>
+<tr><td>Phỏng vấn</td><td class="n">10 %</td><td class="n">15 %</td><td class="n">60 %</td><td class="n">15 %</td></tr>
+<tr><td>Case viết</td><td class="n">30 %</td><td class="n">10 %</td><td class="n">30 %</td><td class="n">30 %</td></tr>
+<tr><td>Nhóm</td><td class="n">15 %</td><td class="n">10 %</td><td class="n">55 %</td><td class="n">20 %</td></tr></table>
+<p>Tỷ lệ trên là mức luyện tập của handbook. Quy chế ghi trong thư mời thi luôn được ưu tiên.</p>
+<h3>9.3. Mẫu dạng 1: tập dữ liệu ngắn</h3>
+<div class="ex"><b class="t">Ví dụ 9.1. Chuỗi quán Hạt Mai (hư cấu)</b>
+<table class="small"><tr><th>Tỷ đồng, trừ khi ghi khác</th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>Số quán cuối năm</td><td class="n">40</td><td class="n">50</td></tr><tr><td>Doanh thu</td><td class="n">96,0</td><td class="n">108,0</td></tr>
+<tr><td>Biên số dư đảm phí</td><td class="n">62 %</td><td class="n">60 %</td></tr><tr><td>Định phí</td><td class="n">45,0</td><td class="n">53,0</td></tr></table>
+<p><i>Which statements are supported by the data? Select all that apply.</i></p>
+<ul class="opt"><li class="ok">A. Operating profit fell by about 19% in 2026.</li><li>B. Sales at existing stores fell by 10%.</li><li class="ok">C. Fixed cost per year-end store declined.</li><li>D. The new stores are unprofitable and should be closed.</li></ul>
+<e>EBIT_{2025} = 96 * 62% - 45 = 14,52;; EBIT_{2026} = 108 * 60% - 53 = 11,80;; {11,80 // 14,52} - 1 = -18,7%</e>
+<p>A đúng. C đúng: 45 / 40 = 1,125 giảm còn 53 / 50 = 1,06. B sai: doanh thu trên số quán cuối năm giảm từ 2,40 xuống 2,16, đúng 10 %, nhưng quán mới có thể mở giữa năm, nên con số không nói về quán cũ. D thêm nguyên nhân và khuyến nghị mà bảng không có.</p></div>
+<div class="box warn"><b class="t">Từ khóa làm phương án sai</b><p><i>Never, only, all, must, the main reason, because</i>. Bảng của một năm không chứng minh "chưa từng". Tỷ trọng 9,8 % không chứng minh "dưới hai chữ số trong mọi năm". Phương án đúng thường hẹp hơn và khớp đúng kỳ, đúng đơn vị của dữ liệu.</p></div>
+<h3>9.4. Mẫu dạng 4: xin dữ liệu</h3>
+<p>Câu xin dữ liệu gồm ba phần: nhánh đang kiểm tra, bảng cần xin, cách hai kết quả khác nhau dẫn tới hai hướng khác nhau. Ví dụ: <i>"I would like to test whether the decline comes from volume or price. Do we have units and average price by product for the last two years? If volume is stable, I will move to cost."</i> Khi không có dữ liệu, đặt giả định tròn số, nói rõ đó là giả định và tiếp tục tính.</p>
+<h3>9.5. Tính nhẩm trong case</h3>
+<ul><li>Viết đơn vị trước khi nhân: triệu × nghìn đồng = tỷ đồng.</li><li>Làm tròn hai thừa số ngược chiều: 48 × 21 ≈ 50 × 20 = 1.000, sai số dưới 1 %.</li><li>Đối chiếu bậc độ lớn: doanh thu mỗi quán, mỗi nhân viên, mỗi ngày.</li><li>Dừng làm tròn khi các phương án trả lời cách nhau dưới 5 %.</li></ul>
+<p class="src">Nguồn tham khảo: các tài liệu luyện tập trong bộ nguồn Case Mastery (đề tập dữ liệu, mô phỏng case trực tuyến, bài thảo luận nhóm); ví dụ do handbook tự đặt.</p>
+</section>
+
+<section id="c10">
+<h2>Chương 10. Case giải mẫu từ dữ liệu thô: mã giảm giá</h2>
+<p class="lead">Dữ liệu mô phỏng của bài thực hành khuyến mãi: 4.000 khách, 1.200 đơn, 180 dòng hoàn tiền. Đơn vị: nghìn đồng, trừ khi ghi khác.</p>
+<h3>10.1. Đề</h3>
+<p>Một sàn bán lẻ thử mã giảm 40 nghìn đồng trong 14 ngày. Hai tầng khách mới và khách quay lại, mỗi tầng 2.000 người, chia ngẫu nhiên đều vào nhóm C (không nhận mã) và nhóm T (nhận mã). Mỗi khách có tối đa một đơn. Khoản hoàn đã khóa sau 30 ngày, giá vốn của hàng hoàn không thu hồi. Chi phí gửi mã chưa tính. Giám đốc muốn mở rộng cho 100.000 khách có cơ cấu như mẫu.</p>
+<h3>10.2. Bước 1: chốt chỉ tiêu</h3>
+<p>Chỉ tiêu quyết định là số dư đảm phí sau hoàn trên <b>mỗi khách được phân nhóm</b>, kể cả khách không mua. Tỷ lệ mua và doanh thu chỉ dùng để giải thích. Không so số dư trên mỗi người mua, vì mã làm đổi thành phần người mua.</p>
+<e>"Một đơn trước hoàn:  C" = 300 - 170 - 25 = 105;; "T" = 300 - 40 - 170 - 25 = 65</e>
+<h3>10.3. Bước 2: kiểm tra bảng trước khi nối</h3>
+<figure data-flow="users|4.000 dòng, mỗi dòng một khách > orders|1.200 dòng, mỗi dòng một đơn > refunds|180 dòng cho 90 đơn, mỗi đơn hai dòng > Gom hoàn tiền|về một dòng mỗi đơn > Nối trái|về đủ 4.000 khách, ô trống bằng 0"><figcaption>Hình 10.1. Mã khách và mã đơn không trùng, không có đơn hoặc khoản hoàn thiếu bảng cha.</figcaption></figure>
+<table class="small"><tr><th style="width:40%">Doanh thu sau giảm giá, trước hoàn</th><th class="n">C</th><th class="n">T</th></tr>
+<tr><td>Tính đúng</td><td class="n">162.000</td><td class="n">171.600</td></tr><tr><td>Nối thẳng orders với refunds rồi cộng</td><td class="n">171.900</td><td class="n">186.420</td></tr>
+<tr><td>Phần đếm trùng</td><td class="n">9.900</td><td class="n">14.820</td></tr></table>
+<p>Phần đếm trùng bằng 33 đơn × 300 ở C và 57 đơn × 260 ở T. Không sửa bằng cách bỏ giá trị trùng, vì nhiều đơn khác nhau có cùng số tiền.</p>
+<h3>10.4. Bước 3: kết quả bốn ô</h3>
+<table class="small"><tr><th>Mỗi ô 1.000 khách</th><th class="n">Đơn</th><th class="n">Đơn có hoàn</th><th class="n">Doanh thu sau hoàn</th><th class="n">Số dư đảm phí</th><th class="n">Trên mỗi khách</th></tr>
+<tr><td>Khách mới, C</td><td class="n">120</td><td class="n">12</td><td class="n">34.800</td><td class="n">11.400</td><td class="n">11,40</td></tr>
+<tr><td>Khách mới, T</td><td class="n">210</td><td class="n">21</td><td class="n">52.500</td><td class="n">11.550</td><td class="n">11,55</td></tr>
+<tr><td>Quay lại, C</td><td class="n">420</td><td class="n">21</td><td class="n">123.900</td><td class="n">42.000</td><td class="n">42,00</td></tr>
+<tr><td>Quay lại, T</td><td class="n">450</td><td class="n">36</td><td class="n">113.400</td><td class="n">25.650</td><td class="n">25,65</td></tr>
+<tr><td><b>Tổng C</b></td><td class="n">540</td><td class="n">33</td><td class="n">158.700</td><td class="n">53.400</td><td class="n">26,70</td></tr>
+<tr><td><b>Tổng T</b></td><td class="n">660</td><td class="n">57</td><td class="n">165.900</td><td class="n">37.200</td><td class="n">18,60</td></tr></table>
+<p>Tỷ lệ mua tăng từ 27 % lên 33 %, tức 6 điểm phần trăm, tương đối 22,2 %. Doanh thu sau hoàn tăng 7.200. Số dư đảm phí giảm 16.200.</p>
+<figure data-bars="Số dư nhóm C=53,4;120 đơn tăng thêm × 105=12,6;Giảm giá 660 đơn × 40=−26,4;Hoàn tăng thêm 24 đơn × 100=−2,4;Số dư nhóm T=37,2" data-unit="triệu đồng"><figcaption>Hình 10.2. Cầu nối 53,4 + 12,6 − 26,4 − 2,4 = 37,2. Đơn tăng thêm chỉ bù 48 % tiền giảm giá, vì 540 đơn tương ứng mức mua của nhóm C cũng được giảm.</figcaption></figure>
+<h3>10.5. Bước 4: độ bất định</h3>
+<e>SE^2 = {s_T^2 // n_T} + {s_C^2 // n_C};; "Khoảng 95%" = (x_T - x_C) ± 1,96 * SE</e>
+<p class="vars"><i>x</i>, <i>s</i>, <i>n</i>: trung bình, độ lệch chuẩn, số khách của mỗi nhóm. Toàn mẫu: hai tầng có trọng số 0,5, phương sai mỗi tầng nhân 0,25.</p>
+<figure><svg viewBox="0 0 640 142" width="94%"><g font-size="10.5"><line x1="150" y1="104" x2="620" y2="104" stroke="#444"/><line x1="550" y1="12" x2="550" y2="104" stroke="#c0392b" stroke-dasharray="4 3"/>
+<g text-anchor="middle" font-size="9.8" fill="#17302b"><text x="170" y="118">−20</text><text x="265" y="118">−15</text><text x="360" y="118">−10</text><text x="455" y="118">−5</text><text x="550" y="118">0</text><text x="385" y="136" font-style="italic">Chênh lệch T − C, nghìn đồng mỗi khách</text></g>
+<g stroke="#444"><path d="M170 104v4M265 104v4M360 104v4M455 104v4M550 104v4"/></g>
+<g stroke="#1e5a86" stroke-width="2.4"><path d="M503.5 28H602.2M167 56H311.7M352.3 84H439.9"/></g><g fill="#0f3f63"><circle cx="552.9" cy="28" r="4"/><circle cx="239.4" cy="56" r="4"/><circle cx="396.1" cy="84" r="4"/></g>
+<g fill="#17302b"><text x="4" y="32">Khách mới</text><text x="4" y="60">Khách quay lại</text><text x="4" y="88">Toàn mẫu</text></g></g></svg><figcaption>Hình 10.3. Khách mới +0,15 (từ −2,45 đến +2,75). Khách quay lại −16,35 (từ −20,16 đến −12,54). Toàn mẫu −8,10 (từ −10,40 đến −5,80).</figcaption></figure>
+<ul><li>Khách quay lại: toàn bộ khoảng nằm dưới 0, mã làm giảm số dư trong cửa sổ đo.</li><li>Khách mới: chưa phân biệt được với 0. Điểm ước lượng dương 150 đồng không đủ trả chi phí gửi 500 đồng mỗi khách nếu có.</li><li>Mở rộng cho 100.000 khách: −8,1 × 100.000 = −810 triệu đồng, khoảng từ −1.040 đến −580 triệu đồng. Chỉ đúng cho cùng cửa sổ thời gian và cùng cơ cấu khách. Không nhân lên theo năm.</li></ul>
+<h3>10.6. Bước 5: điểm hòa vốn của mã</h3>
+<p>Để nhóm T bằng nhóm C, giữ nguyên tỷ lệ hoàn của T:</p>
+<e>"Tỷ lệ mua cần có" = {26,70 // 37.200 / 660} = {26,70 // 56,36} = 47,4%</e>
+<p>Mức thực tế là 33 %. Riêng khách mới, tỷ lệ hoàn 10 % ở cả hai nhóm, số dư mỗi đơn sau hoàn là 105 − 10 − <i>d</i>:</p>
+<table class="small"><tr><th>Mức giảm <i>d</i> cho khách mới</th><th class="n">Số dư mỗi đơn</th><th class="n">Tỷ lệ mua hòa vốn</th><th>So sánh</th></tr>
+<tr><td>0 (nhóm C)</td><td class="n">95</td><td class="n">12,0 %</td><td>Mức quan sát của C</td></tr>
+<tr><td>20</td><td class="n">75</td><td class="n">15,2 %</td><td>Cần thêm 3,2 điểm phần trăm</td></tr>
+<tr><td>30</td><td class="n">65</td><td class="n">17,5 %</td><td>Cần thêm 5,5 điểm phần trăm</td></tr>
+<tr><td>40</td><td class="n">55</td><td class="n">20,7 %</td><td>Quan sát 21,0 %, gần như hòa vốn</td></tr></table>
+<h3>10.7. Khuyến nghị</h3>
+<div class="box"><b class="t">Bản ghi quyết định</b><ol><li>Không mở rộng mã 40 nghìn đồng. Dừng mã cho khách quay lại.</li><li>Thử mã 20 nghìn đồng cho khách mới, có nhóm không nhận mã. Chỉ tiêu chính: số dư sau hoàn trên mỗi khách được phân nhóm. Theo dõi thêm mua lại trong 60 ngày.</li><li>Cỡ mẫu: để phát hiện chênh lệch 2 nghìn đồng mỗi khách (kiểm định hai phía 5 %, lực kiểm định 80 %), cần khoảng 3.440 khách mỗi nhóm, tính theo phương sai của lần thử này.</li><li>Điều kiện mở rộng: cận dưới của khoảng 95 % cao hơn chi phí gửi. Điều kiện dừng: tỷ lệ hoàn trên 15 % (ngưỡng đề xuất).</li></ol>
+<p><b>Điều kiện đảo chiều:</b> mua lại sau 60 ngày của khách mới nhóm T tạo thêm giá trị đủ bù chi phí. Dữ liệu 14 ngày chưa trả lời được điểm này.</p></div>
+<p class="small"><b>Đối chiếu:</b> các con số ở mục 10.3 đến 10.5 và ngưỡng 47,4 % được tính lại từ ba tệp CSV và trùng với lời giải đi kèm bài thực hành. Bảng mức giảm 20 và 30, cỡ mẫu và ngưỡng hoàn 15 % là phần handbook bổ sung.</p>
+<p class="src">Nguồn tham khảo: bài thực hành khuyến mãi trong bộ nguồn Case Mastery; OpenIntro Statistics tr. 249–302; Impact Evaluation in Practice tr. 77–118.</p>
+</section>
+
+<section id="cc" class="run">
+<h2>Master Case. Mộc Lam 2027 – 2029</h2>
+<p class="lead">Công ty Cổ phần Đồ uống Mộc Lam và thị trường là hư cấu. Đơn vị: tỷ đồng, trừ khi ghi khác. Sản lượng tính bằng triệu chai.</p>
+<h3>C.1. Đề và viết lại đề</h3>
+<p class="p">Our revenue is growing, but we feel stuck. Competitors are expanding. We need a growth plan for the next three years.</p>
+<p>Bản viết lại: Hội đồng quản trị cần chọn, trước ngày 31/01/2027, tổ hợp phương án sử dụng vốn cho 2027 – 2029 nhằm tối đa hóa NPV ở WACC 12 %, so với mốc tiếp tục vận hành như 2026. Điều kiện bắt buộc: nợ ròng / EBITDA không quá 2,0 lần (giả định bổ sung).</p>
+<table class="small"><tr><th></th><th class="n">2025</th><th class="n">2026</th><th></th><th class="n">2025</th><th class="n">2026</th></tr>
+<tr><td>Doanh thu</td><td class="n">1.120</td><td class="n">1.200</td><td>Tiền</td><td class="n">70</td><td class="n">60</td></tr>
+<tr><td>Số dư đảm phí</td><td class="n">449,5</td><td class="n">480</td><td>Phải thu</td><td class="n">120</td><td class="n">150</td></tr>
+<tr><td>Định phí</td><td class="n">324,5</td><td class="n">360</td><td>Tồn kho</td><td class="n">90</td><td class="n">120</td></tr>
+<tr><td>EBIT</td><td class="n">125</td><td class="n">120</td><td>Phải trả</td><td class="n">115</td><td class="n">130</td></tr>
+<tr><td>Lợi nhuận ròng</td><td class="n">88</td><td class="n">80</td><td>Nợ vay</td><td class="n">200</td><td class="n">250</td></tr>
+<tr><td>Sản lượng</td><td class="n">127</td><td class="n">131</td><td>Vốn chủ</td><td class="n">465</td><td class="n">500</td></tr></table>
+<h3>C.2. Chẩn đoán lợi nhuận</h3>
+<table class="small"><tr><th>Hiệu ứng</th><th class="n">Trà</th><th class="n">Cà phê</th><th class="n">Nước trái cây</th><th class="n">Tổng</th></tr>
+<tr><td>Lượng, theo số dư đơn vị 2025</td><td class="n">−3,0</td><td class="n">+22,5</td><td class="n">0,0</td><td class="n">+19,5</td></tr>
+<tr><td>Giá</td><td class="n">+37,5</td><td class="n">0,0</td><td class="n">0,0</td><td class="n">+37,5</td></tr>
+<tr><td>Biến phí đơn vị</td><td class="n">−22,5</td><td class="n">0,0</td><td class="n">−4,0</td><td class="n">−26,5</td></tr>
+<tr><td><b>Số dư đảm phí</b></td><td class="n">+12,0</td><td class="n">+22,5</td><td class="n">−4,0</td><td class="n">+30,5</td></tr>
+<tr><td>Định phí</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">−35,5</td></tr>
+<tr><td><b>EBIT</b></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"><b>−5,0</b></td></tr></table>
+<figure data-bars="EBIT 2025=125;Lượng=19,5;Giá=37,5;Biến phí=−26,5;Định phí=−35,5;EBIT 2026=120" data-unit="tỷ đồng"><figcaption>Hình C.1. Cầu nối EBIT. Biên số dư đảm phí gần như không đổi (40,1 % và 40,0 %). Định phí tăng 10,9 % trong khi số dư đảm phí tăng 6,8 %.</figcaption></figure>
+<p>Kết luận 1: Mộc Lam không thiếu doanh thu. Khoản làm EBIT giảm là định phí tăng 35,5. Dữ liệu 2025 chưa tách định phí theo khoản mục, nên bảng định phí 2025 là yêu cầu dữ liệu đầu tiên.</p>
+<h3>C.3. Chẩn đoán tiền và vốn</h3>
+<e>"Dòng tiền hoạt động" = 80 + 50 - 30 - 30 + 15 = 85</e>
+<table class="small"><tr><th>Chỉ tiêu</th><th class="n">2025</th><th class="n">2026</th><th>Ý nghĩa</th></tr>
+<tr><td>Số ngày phải thu</td><td class="n">39,1</td><td class="n">45,6</td><td>Trả về mức 2025 giải phóng 21,4</td></tr>
+<tr><td>Tồn kho theo ngày doanh thu</td><td class="n">29,3</td><td class="n">36,5</td><td>Trả về mức 2025 giải phóng 23,6</td></tr>
+<tr><td>ROIC, vốn cuối năm</td><td class="n">16,8 %</td><td class="n">13,9 %</td><td>Vẫn trên WACC 12 %, nhưng khoảng cách hẹp lại</td></tr>
+<tr><td>Nợ ròng / EBITDA</td><td class="n">–</td><td class="n">1,12</td><td>190 / 170, còn dư địa vay</td></tr></table>
+<p>Kết luận 2: 45,0 tỷ đồng đang nằm trong vốn lưu động do số ngày tăng, bằng đúng cổ tức một năm. Khoản này rẻ hơn mọi nguồn vốn mới.</p>
+<h3>C.4. Bẫy phân bổ: đề xuất bỏ nước trái cây</h3>
+<p>Kế toán phân bổ định phí theo doanh thu: 360 × 200 / 1.200 = 60, bằng đúng số dư 60 của nước trái cây, nên dòng này "lãi bằng 0". Giả định bổ sung: chỉ 25 định phí mất đi khi dừng dòng hàng. Bỏ nước trái cây làm EBIT giảm 60 − 25 = 35. Giữ dòng hàng. Kết luận đảo khi định phí tránh được vượt 60, hoặc khi công suất kín và có sản phẩm khác tạo số dư mỗi chai trên 3.750 đồng.</p>
+<h3>C.5. Bốn phương án (giả định bổ sung của sách này)</h3>
+<table class="small"><tr><th style="width:20%">Phương án</th><th>Nội dung</th></tr>
+<tr><td>0. Sửa nền</td><td>Đưa số ngày vốn lưu động về mức 2025. Cắt 15 định phí mỗi năm từ 2027, chi một lần 10</td></tr>
+<tr><td>A. Trà không đường</td><td>Vốn 30, khấu hao đều 5 năm. Giá 9.000, biến phí 5.200 đồng mỗi chai. Sản lượng 6,0; 10,0; 13,5 rồi giữ 13,5. 30 % lấy từ trà hiện có. Chi phí bán thêm 16 năm đầu, 14 các năm sau. Vốn lưu động 10 % doanh thu tăng thêm</td></tr>
+<tr><td>B. Dây chuyền mới</td><td>Vốn 160, thêm 40 triệu chai, chạy từ 2028, đời 10 năm, định phí tiền mặt 20 mỗi năm</td></tr>
+<tr><td>C. Mua Suối Xanh</td><td>Hãng nước ép: EBITDA 18, EBIT 12, nợ ròng 20, giá chào vốn chủ 130. Cộng hưởng 10 mỗi năm trước thuế, năm đầu đạt một nửa, xác suất 70 %. Chi phí tích hợp 12 sau thuế</td></tr></table>
+<h4>Phương án A: thị trường</h4>
+<e>"Phía cầu" = 12 "triệu người" * 40% * 25% * 75 "chai" = 90 "triệu chai";; "Phía cung" = 60.000 "điểm bán" * 4 "chai" * 365 = 87,6 "triệu chai"</e>
+<p>Hai cách lệch 2,7 %. Mục tiêu 13,5 triệu chai ứng với 15 % thị phần vào năm thứ ba.</p>
+<h4>Phương án A: giá trị</h4>
+<e>"Số dư tăng thêm" = 3.800 - 30% * 3.200 = 2.840 "đồng mỗi chai"</e>
+<table class="small"><tr><th></th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th><th class="n">2031</th></tr>
+<tr><td>Số dư tăng thêm</td><td class="n">17,04</td><td class="n">28,40</td><td class="n">38,34</td><td class="n">38,34</td><td class="n">38,34</td></tr>
+<tr><td>Chi phí bán thêm và khấu hao</td><td class="n">−22,00</td><td class="n">−20,00</td><td class="n">−20,00</td><td class="n">−20,00</td><td class="n">−20,00</td></tr>
+<tr><td>Sau thuế 20 %</td><td class="n">−3,97</td><td class="n">6,72</td><td class="n">14,67</td><td class="n">14,67</td><td class="n">14,67</td></tr>
+<tr><td>Cộng khấu hao</td><td class="n">6,00</td><td class="n">6,00</td><td class="n">6,00</td><td class="n">6,00</td><td class="n">6,00</td></tr>
+<tr><td>Vốn lưu động</td><td class="n">−3,96</td><td class="n">−2,64</td><td class="n">−2,31</td><td class="n">0,00</td><td class="n">+8,91</td></tr>
+<tr><td><b>Dòng tiền</b></td><td class="n"><b>−1,93</b></td><td class="n"><b>10,08</b></td><td class="n"><b>18,36</b></td><td class="n"><b>20,67</b></td><td class="n"><b>29,58</b></td></tr></table>
+<e>NPV_A = -30 + 49,3 = +19,3</e>
+<figure data-bars="Cơ sở=19,3;Sản lượng −20 %=1,9;Bán trùng 40 %=9,6;Bán trùng 50 %=−0,2;Số dư giảm 500 đồng=3,6;Lượng −20 %, bán trùng 40 %=−5,9" data-unit="NPV, tỷ đồng"><figcaption>Hình C.2. Độ nhạy của phương án A. NPV bằng 0 khi sản lượng chỉ đạt 77,8 % kế hoạch (thị phần 11,7 % từ năm thứ ba) hoặc bán trùng 49,8 %.</figcaption></figure>
+<h4>Phương án B: công suất</h4>
+<p>Công suất hiện tại 150. Nhu cầu gồm sản lượng lõi (131 năm 2026) và phần tăng ròng của trà không đường (70 % × 13,5 = 9,45).</p>
+<table class="small"><tr><th>Tăng trưởng lõi mỗi năm</th><th class="n">Mức sử dụng 2028</th><th class="n">Mức sử dụng 2029</th><th class="n">NPV của B, quy về cuối 2026</th></tr>
+<tr><td>1 % (cơ sở)</td><td class="n">93,8 %</td><td class="n">96,3 %</td><td class="n">−194</td></tr>
+<tr><td>2 %</td><td class="n">95,5 %</td><td class="n">99,0 %</td><td class="n">−106</td></tr>
+<tr><td>3 %</td><td class="n">97,3 %</td><td class="n">101,7 %</td><td class="n">+11</td></tr>
+<tr><td>4 %</td><td class="n">99,1 %</td><td class="n">104,5 %</td><td class="n">+105</td></tr></table>
+<p>Dây chuyền chỉ có giá trị ở phần sản lượng vượt 150. Với số dư bình quân 480 / 131 = 3,664 nghìn đồng mỗi chai, B cần ít nhất 14,0 triệu chai vượt công suất mỗi năm để hòa vốn NPV. B cũng đưa nợ ròng / EBITDA lên (190 + 160) / 170 = 2,06, vượt điều kiện bắt buộc.</p>
+<h4>Phương án C: thương vụ</h4>
+<p>Giả định đầu tư mới của Suối Xanh sinh lời đúng bằng WACC, nên giá trị hoạt động độc lập là NOPAT / WACC.</p>
+<e>EV_{"độc lập"} = {12 * (1 - 20%) // 12%} = 80;; "Vốn chủ độc lập" = 80 - 20 = 60</e>
+<e>PV("cộng hưởng") = {4 // 1,12} + {8 / 12% // 1,12} = 63,1;; P_{max} = 60 + 70% * 63,1 - 12 = 92,2</e>
+<p>Giá chào 130 cao hơn 37,8. Ngay cả khi cộng hưởng chắc chắn đạt 100 %, giá tối đa là 60 + 63,1 − 12 = 111,1, vẫn dưới 130. EPS có thể tăng sau thương vụ nhưng không làm đổi kết luận này.</p>
+<h3>C.6. So sánh và khuyến nghị</h3>
+<table class="small"><tr><th style="width:21%">Phương án</th><th class="n">NPV cơ sở</th><th class="n">Nợ ròng / EBITDA</th><th>Điều kiện đảo chiều</th><th style="width:17%">Quyết định</th></tr>
+<tr><td>0. Sửa nền: định phí</td><td class="n">+35,3</td><td class="n">Giảm</td><td>Tiết kiệm dưới 2,8 mỗi năm</td><td>Làm ngay</td></tr>
+<tr><td>A. Trà không đường</td><td class="n">+19,3</td><td class="n">Gần như không đổi</td><td>Thị phần dưới 11,7 % hoặc bán trùng trên 50 %</td><td>Làm theo giai đoạn</td></tr>
+<tr><td>B. Dây chuyền</td><td class="n">−194</td><td class="n">2,06</td><td>Lõi tăng khoảng 3 % mỗi năm trở lên</td><td>Chờ tín hiệu</td></tr>
+<tr><td>C. Suối Xanh</td><td class="n">−37,8</td><td class="n">1,81</td><td>Giá vốn chủ từ 92 trở xuống</td><td>Từ chối giá 130</td></tr></table>
+<p class="vars">NPV sửa nền tính 5 năm: 15 × (1 − 20 %) × 3,6048 − 10 × (1 − 20 %) = 35,3, chưa gồm 45,0 vốn lưu động giải phóng. Tỷ lệ nợ của C: (190 + 150) / (170 + 18), giả định vay toàn bộ giá mua.</p>
+<div class="box"><b class="t">Khuyến nghị trình Hội đồng quản trị</b><ol><li>Sửa nền trong 2027: thu hồi 45,0 từ phải thu và tồn kho, cắt 15 định phí mỗi năm.</li>
+<li>Ra mắt trà không đường ở hai vùng trong hai quý đầu, mở toàn quốc khi đạt ngưỡng.</li>
+<li>Chưa xây dây chuyền. Chuẩn bị thiết kế và báo giá để rút ngắn thời gian khi có tín hiệu.</li>
+<li>Không mua Suối Xanh ở giá 130. Có thể mở lại đàm phán dưới 92, ưu tiên trả một phần theo kết quả (EARN-OUT).</li></ol>
+<p>Mục tiêu EBIT 2028, chưa tính lạm phát: 120 + 9,6 (lõi tăng 1 % mỗi năm) + 15 (định phí) + 8,4 (trà không đường) = 153.</p></div>
+<h3>C.7. Kiểm tra liên kết giữa các phần</h3>
+<ul><li><b>Vốn:</b> 45,0 giải phóng lớn hơn 30 vốn của phương án A. Nợ ròng cuối 2027 còn khoảng 142, từ 190, nếu lợi nhuận và khấu hao giữ như 2026, đầu tư duy trì 50, cổ tức 45. Con số đã gồm vốn của phương án A, chưa tính phần cắt định phí.</li>
+<li><b>Công suất:</b> khi nhà máy kín, xếp ưu tiên theo số dư mỗi chai công suất: cà phê 4.500; trà không đường 2.840 / 0,7 = 4.057; nước trái cây 3.750; trà 3.200 đồng. Trà cũ là dòng nhường chỗ trước.</li>
+<li><b>Tăng trưởng:</b> nếu lõi tăng trên 2,4 % mỗi năm, nhu cầu vượt 150 ngay trong 2029. Đây là tín hiệu của phương án B, đồng thời là giới hạn của phương án A.</li></ul>
+<h3>C.8. Thực thi và ngưỡng</h3>
+<table class="small"><tr><th style="width:21%">Đầu việc</th><th style="width:16%">Phụ trách</th><th>Tín hiệu sớm</th><th>Ngưỡng và hành động</th></tr>
+<tr><td>Thu nợ, giảm tồn</td><td>Giám đốc tài chính</td><td>Số ngày phải thu, tồn theo mã hàng, hằng tháng</td><td>Quý II trên 42 ngày: dừng giao thêm cho đại lý quá hạn</td></tr>
+<tr><td>Cắt định phí</td><td>Tổng giám đốc</td><td>Bảng định phí theo khoản mục, tháng 2</td><td>Dưới 7,5 mỗi năm đã ký: soát lại chi bán hàng</td></tr>
+<tr><td>Trà không đường</td><td>Giám đốc marketing</td><td>Bán đến người dùng, tỷ lệ mua lại, bán trùng tại hai vùng thử</td><td>Quy đổi trên 13 % thị phần và bán trùng dưới 40 %: mở rộng. Dưới 11,7 % hoặc trên 50 %: dừng</td></tr>
+<tr><td>Dây chuyền</td><td>Giám đốc nhà máy</td><td>Mức sử dụng, tăng trưởng lõi theo quý</td><td>Trên 95 % hai quý liền và lõi tăng từ 3 %: trình đầu tư</td></tr></table>
+<h3>C.9. Kịch bản bất lợi và phản biện</h3>
+<p>Sản lượng trà không đường đạt 80 % kế hoạch, bán trùng 40 %, chỉ cắt được một nửa định phí (7,5). NPV của A là −5,9, NPV cắt định phí còn 13,6. Tổng vẫn dương khoảng 7,8, nhưng phần A làm mất giá trị. Vì vậy A phải chia giai đoạn, còn sửa nền thì không cần chờ.</p>
+<table class="small"><tr><th style="width:36%">Phản biện</th><th>Trả lời</th></tr>
+<tr><td>Đối thủ mở rộng, chậm là mất thị phần</td><td>Công ty còn 19 triệu chai công suất trống. Tốc độ đang bị giới hạn bởi sản phẩm và kênh, chưa phải bởi nhà máy</td></tr>
+<tr><td>Vì sao không tăng giá trà tiếp</td><td>Giá trà tăng 6,7 % trong 2026 và lượng giảm 1,3 %, nhưng chưa có nhóm so sánh. Tăng 5 % nữa chịu được mất lượng tối đa 400 / 3.600 = 11,1 %. Thử ở một vùng trước</td></tr>
+<tr><td>Cắt định phí có làm hại bán hàng</td><td>Ngưỡng hòa vốn của chương trình chỉ 2,8 mỗi năm, nên có thể bỏ khoản nào ảnh hưởng đến độ phủ điểm bán</td></tr></table>
+<div class="ex"><b class="t">Bản nói 60 giây</b><p>Đề nghị Hội đồng quản trị duyệt ba việc trong năm 2027: thu hồi 45 tỷ đồng vốn lưu động, cắt 15 tỷ đồng định phí mỗi năm, và ra mắt trà không đường với vốn 30 tỷ đồng theo hai giai đoạn. Lý do thứ nhất, EBIT giảm 5 tỷ vì định phí tăng 35,5 tỷ, không phải vì thiếu doanh thu. Lý do thứ hai, trà không đường có NPV 19,3 tỷ và dùng công suất đang trống. Lý do thứ ba, dây chuyền mới và thương vụ Suối Xanh đều có NPV âm ở giả định hiện tại. Rủi ro lớn nhất là thị phần trà không đường dưới 11,7 %, nên cần thử ở hai vùng trước khi mở rộng. Bước tiếp theo là nhận bảng định phí chi tiết trong tháng 2.</p></div>
+</section>
+
+<section id="cd" class="run">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức</h3>
+<table class="small"><thead><tr><th style="width:29%">Đại lượng</th><th style="width:43%">Công thức</th><th>Điều kiện, lưu ý</th></tr></thead>
+<tr><td>Hiệu ứng lượng</td><td>(Q₁ − Q₀) × (P₀ − V₀)</td><td>Theo từng dòng hàng</td></tr>
+<tr><td>Hiệu ứng giá · biến phí</td><td>Q₁ × (P₁ − P₀) · −Q₁ × (V₁ − V₀)</td><td>Giữ một thứ tự thay thế</td></tr>
+<tr><td>Bù giảm giá</td><td>d / (m − d)</td><td>Định phí không đổi, còn công suất</td></tr>
+<tr><td>Chịu mất lượng khi tăng giá</td><td>d / (m + d)</td><td>Như trên</td></tr>
+<tr><td>Hòa vốn</td><td>Định phí / số dư đơn vị</td><td>Kiểm tra nấc định phí và công suất</td></tr>
+<tr><td>Bỏ sản phẩm</td><td>Định phí tránh được − số dư mất đi</td><td>Dương thì bỏ</td></tr>
+<tr><td>Quy mô thị trường</td><td>Người × tỷ lệ mua × tần suất × giá</td><td>Đối chiếu phía cung</td></tr>
+<tr><td>Sản phẩm mới</td><td>m mới − k × m cũ</td><td>k: tỷ lệ bán trùng</td></tr>
+<tr><td>Số ngày thu tiền</td><td>Phải thu / doanh thu × 365</td><td>Cùng cách lấy số dư</td></tr>
+<tr><td>ROIC</td><td>EBIT × (1 − t) / (nợ vay + vốn chủ − tiền)</td><td>So với WACC</td></tr>
+<tr><td>NPV</td><td>Tổng dòng tiền tăng thêm / (1 + r)<sup>t</sup></td><td>Không gồm lãi vay, chi phí chìm</td></tr>
+<tr><td>Hệ số hiện giá đều</td><td>(1 − (1 + r)<sup>−n</sup>) / r</td><td>12 %: 3 năm 2,4018 · 5 năm 3,6048 · 10 năm 5,6502</td></tr>
+<tr><td>Giá mua tối đa</td><td>Vốn chủ độc lập + p × PV cộng hưởng − tích hợp</td><td>Chỉ tính cộng hưởng nhờ thương vụ</td></tr>
+<tr><td>Ưu đãi</td><td>(p₁ − p₀) × m − p₁ × d − c</td><td>p₀, p₁: xác suất mua khi không có, có ưu đãi; c: chi phí gửi mỗi khách</td></tr>
+<tr><td>EVPI</td><td>Kỳ vọng khi biết trước − kỳ vọng tốt nhất hiện tại</td><td>Trần chi cho thông tin</td></tr></table>
+<h3>D.2. Mười lỗi làm mất điểm</h3>
+<div class="two small"><ol><li>Trả lời giải pháp có sẵn trong đề.</li><li>Chép khung thay cho cây riêng.</li><li>Dùng doanh thu thay lợi nhuận.</li><li>So với năm trước thay vì so với mốc không làm.</li><li>Quên người vốn đã mua cũng nhận ưu đãi.</li></ol><ol start="6"><li>Coi chi phí phân bổ là chi phí tránh được.</li><li>Cộng doanh thu sau khi nối bảng một – nhiều.</li><li>NPV dương thì chọn, không so phương án khác.</li><li>Tính cộng hưởng đã nằm trong giá trị độc lập.</li><li>Kết luận không có điều kiện đảo chiều.</li></ol></div>
+<h3>D.3. Luyện tập</h3>
+<ol class="small">
+<li><i>Revenue rose 10% but profit was flat. The CEO asks for a new mobile app.</i> Bước đầu phù hợp nhất: A. So giá các nhà làm ứng dụng · B. Phân rã lợi nhuận theo số dư đảm phí và định phí · C. Khảo sát mức hài lòng · D. Tăng quảng cáo.</li>
+<li>Biên số dư đảm phí 25 %, giảm giá 5 %. Sản lượng phải tăng: A. 5 % · B. 20 % · C. 25 % · D. 33 %.</li>
+<li>Tỷ lệ chốt đơn tăng ở cả hai kênh nhưng tỷ lệ chung giảm. Giải thích phù hợp: A. Nhập sai số · B. Kênh có tỷ lệ thấp tăng tỷ trọng · C. Khách kém trung thành · D. Giá tăng.</li>
+<li>2 triệu hộ, 60 % mua, 4 lần mỗi năm, 45.000 đồng mỗi lần. Quy mô thị trường: A. 21,6 tỷ · B. 108 tỷ · C. 216 tỷ · D. 360 tỷ đồng.</li>
+<li>Dòng hàng có số dư 18, định phí phân bổ 22, trong đó 10 tránh được. Bỏ dòng hàng làm lợi nhuận: A. Tăng 4 · B. Giảm 8 · C. Tăng 10 · D. Giảm 18.</li>
+<li>Vốn chủ độc lập 200, PV cộng hưởng 60 với xác suất 50 %, chi phí tích hợp 10. Giá mua tối đa: A. 210 · B. 220 · C. 230 · D. 250.</li>
+<li>Vốn 50, dòng tiền sau thuế 15 mỗi năm, 5 năm, 12 %. NPV: A. −4,1 · B. 4,1 · C. 9,2 · D. 25,0.</li>
+<li>Xác suất mua 10 % không mã, 14 % có mã; số dư mỗi đơn 90 nghìn đồng, mã giảm 20 nghìn đồng, chi phí gửi 1 nghìn đồng mỗi khách. Lợi ích mỗi khách: A. +2,6 · B. +0,8 · C. −0,2 · D. −1,2 nghìn đồng.</li>
+<li><b>Case ngắn.</b> Chuỗi phòng tập Nhịp Khỏe (hư cấu) đầu năm có 24.000 hội viên, cuối năm còn 21.000. Đăng ký mới 9.000, bằng năm trước. Số người rời tăng từ 9.000 lên 12.000; 70 % phần tăng nằm ở 6 trong 20 phòng tập, nơi thời gian chờ máy trên 15 phút. Mỗi hội viên góp 2,4 triệu đồng mỗi năm. Ban điều hành muốn chi 6 tỷ đồng làm ứng dụng tích điểm. Bổ sung máy cho 6 phòng tốn 3 tỷ đồng. Viết khuyến nghị tối đa 120 từ.</li>
+<li><b>Thảo luận nhóm.</b> Dùng ví dụ 6.1. Một bạn nói: <i>"Building has a positive NPV, so we should build."</i> Bạn khác cho xác suất cầu 260 nghìn đơn là 35 %, còn lại 180 nghìn. Viết câu phản hồi và kết luận của nhóm.</li></ol>
+<table class="small"><tr><th style="width:7%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>B</td><td>Chưa biết nguyên nhân thì chưa chọn giải pháp</td></tr>
+<tr><td>2</td><td>C</td><td>5 / (25 − 5) = 25 %</td></tr>
+<tr><td>3</td><td>B</td><td>Hiệu ứng cơ cấu</td></tr>
+<tr><td>4</td><td>C</td><td>2 × 60 % × 4 × 45 = 216 tỷ đồng</td></tr>
+<tr><td>5</td><td>B</td><td>Mất 18, tránh được 10</td></tr>
+<tr><td>6</td><td>B</td><td>200 + 30 − 10 = 220</td></tr>
+<tr><td>7</td><td>B</td><td>15 × 3,6048 − 50 = 4,07</td></tr>
+<tr><td>8</td><td>C</td><td>4 % × 90 − 14 % × 20 − 1 = 3,6 − 2,8 − 1 = −0,2</td></tr></table>
+<h4>Bài mẫu câu 9 và thang điểm</h4>
+<p class="small"><b>Bài mẫu:</b> Đề nghị bổ sung máy ở 6 phòng tập, chưa làm ứng dụng. Đăng ký mới không đổi, nên mức giảm 3.000 hội viên đến từ người rời. 2.100 người trong phần tăng tập trung ở 6 phòng quá tải. Nếu giữ được một nửa, tức 1.050 người, số dư tăng 2,52 tỷ đồng mỗi năm, hoàn vốn khoảng 1,2 năm. Ứng dụng phải giữ thêm 2.500 người, bằng 83 % toàn bộ phần tăng, mới hòa vốn sau một năm. Rủi ro: thời gian chờ có thể không phải nguyên nhân. Thử ở 2 phòng trong 3 tháng, so với 2 phòng tương tự. Đổi hướng nếu tỷ lệ rời không giảm.</p>
+<table class="small"><tr><th>Tiêu chí</th><th class="n" style="width:12%">Điểm</th><th>Mức đạt</th></tr>
+<tr><td>Đúng vấn đề</td><td class="n">20</td><td>Chỉ ra người rời, không phải đăng ký mới</td></tr>
+<tr><td>Khoanh vùng</td><td class="n">20</td><td>Dùng 70 % × 3.000 = 2.100</td></tr>
+<tr><td>Lượng hóa</td><td class="n">25</td><td>So hai phương án cùng thước đo, nêu giả định giữ lại</td></tr>
+<tr><td>Khuyến nghị</td><td class="n">15</td><td>Câu đầu tiên là hành động</td></tr>
+<tr><td>Rủi ro, thử nghiệm</td><td class="n">20</td><td>Có nhóm so sánh và điều kiện đổi hướng</td></tr></table>
+<h4>Bài mẫu câu 10 và thang điểm</h4>
+<p class="small"><i>"A positive NPV means building beats doing nothing. It does not mean it beats renting. At 180 thousand orders, renting is better by about 2 billion. Building needs at least a 46% chance of high demand, and our estimate is 35%."</i> Nhóm chọn thuê, xem lại khi có bằng chứng xác suất vượt 46 %. NPV kỳ vọng: thuê 0,35 × 10,76 + 0,65 × 5,90 = 7,60; tự xây 0,35 × 13,11 + 0,65 × 3,88 = 7,11 tỷ đồng. Thang điểm: so với phương án thay thế 40, dùng ngưỡng xác suất 30, giọng xây dựng 15, chốt có điều kiện 15.</p>
+<h3>D.4. Sơ đồ tư duy</h3>
+<figure data-mind="Case kinh doanh|đề → quyết định;Làm rõ đề|người quyết định, chỉ tiêu, mốc|điều kiện bắt buộc, ngưỡng đổi ý;Cây và giả thuyết|đẳng thức → nguyên nhân → phương án|giới hạn trên, EVPI;Số liệu|đơn vị, mẫu số, mốc, trục, mẫu|cơ cấu, vốn lưu động, nhóm so sánh;Thị trường|cầu đối chiếu cung|phân khúc, cách vào, bán trùng;Lợi nhuận|lượng, giá, biến phí, định phí|chi phí tránh được, nút thắt;Đầu tư|NPV tăng thêm, công suất|giá mua tối đa;Rủi ro và thực thi|điều kiện đảo chiều|thử nghiệm, tín hiệu sớm, ngưỡng dừng;Nhóm và trình bày|biến làm đổi hạng|kết luận trước, ba luận cứ, 60 giây"><figcaption>Hình D.1. Sơ đồ tư duy của sách.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

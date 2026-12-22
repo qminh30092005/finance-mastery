@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Hòa vốn và quyết định chi phí</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}figure[data-xy] svg{width:66%}figure[data-bars] svg{width:78%}#cc figure[data-bars] svg{width:90%}th,td{padding:2.3pt 6pt}p{orphans:2;widows:2}body{font-size:11pt;line-height:1.37}h3{margin:12pt 0 4pt}h4{margin:8pt 0 3pt}table{margin:5pt 0 6pt}table.small{font-size:9.9pt}.run h2{margin-top:15pt}.box,.ex{margin:6pt 0;padding:5pt 9pt}.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 24pt;padding:3pt 8pt}.eq math[display=block]{margin:4pt 0;width:auto}table.ans{break-inside:auto!important}figure[data-xy] svg{width:84%}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Hòa vốn và quyết định chi phí</h1>
+<div class="en">BREAK-EVEN AND COST DECISIONS</div>
+<p style="margin-top:18pt;max-width:122mm">Điểm hòa vốn chỉ có nghĩa trong một khoảng công suất, một cơ cấu sản phẩm và một kỳ hạn. Sách đặt phép tính hòa vốn vào đúng ba giới hạn đó, xử lý định phí tăng theo nấc, rồi dùng chi phí thích hợp để quyết định nhận đơn hàng, thuê ngoài, thay thiết bị và chọn cấu trúc chi phí.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> phân loại chi phí, hòa vốn và lợi nhuận mục tiêu, biên an toàn, định phí theo nấc, nhiều sản phẩm, chi phí thích hợp, điểm bàng quan; Master Case.</p>
+<p><b>Ví dụ:</b> mọi số liệu do handbook tự đặt để học. Công ty Cổ phần Đồ uống Mộc Lam, thị trường và đối thủ của công ty là hư cấu.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Tách định phí, biến phí và định phí theo nấc từ số liệu của đề.</li>
+<li>Tính hòa vốn kế toán, hòa vốn tiền mặt và sản lượng cho lợi nhuận sau thuế mục tiêu.</li>
+<li>Tìm mọi điểm hòa vốn khi định phí tăng theo nấc và kiểm tra với công suất.</li>
+<li>Tính doanh thu hòa vốn của nhiều sản phẩm và tác động khi cơ cấu thay đổi.</li>
+<li>Lọc chi phí thích hợp cho đơn hàng riêng, tự làm hay thuê ngoài, thay thiết bị, chế biến tiếp.</li>
+<li>Chọn giữa hai cấu trúc chi phí theo mức cầu và rủi ro.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Nhận diện đề và phân loại chi phí</a><ol><li>1.1. Dạng đề · 1.2. Phân loại · 1.3. Từ khóa tiếng Anh</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Hòa vốn, mục tiêu và biên an toàn</a></li>
+<li class="c"><a href="#c3">Chương 3. Định phí theo nấc và giới hạn công suất</a><ol><li>3.1. Thuật toán theo khoảng · 3.2. Điểm hòa vốn không khả thi</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Hòa vốn của nhiều sản phẩm</a></li>
+<li class="c"><a href="#c5">Chương 5. Quyết định bằng chi phí thích hợp</a><ol><li>5.1. Bộ lọc · 5.2. Tự làm hay thuê ngoài · 5.3. Thay thiết bị · 5.4. Bán ngay hay chế biến tiếp</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Chọn cấu trúc chi phí và độ nhạy</a><ol><li>6.1. Điểm bàng quan · 6.2. Độ nhạy của điểm hòa vốn</li></ol></li>
+<li class="c"><a href="#cc">Master Case. Đơn hàng nhãn riêng của Mộc Lam</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện tập, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1" class="run">
+<h2>Chương 1. Nhận diện đề và phân loại chi phí</h2>
+<h3>1.1. Dạng đề</h3>
+<table class="small"><tr><th style="width:36%">Dạng đề</th><th>Câu hỏi thực chất</th></tr>
+<tr><td>Dự án cần bán bao nhiêu để không lỗ</td><td>Sản lượng hòa vốn có thấp hơn cả công suất và cầu không</td></tr>
+<tr><td>Nhận đơn giá thấp hơn giá thành</td><td>Giá đơn hàng có vượt chi phí tăng thêm và chi phí cơ hội không</td></tr>
+<tr><td>Báo giá thuê ngoài thấp hơn giá thành</td><td>Phần nào của giá thành thật sự mất đi</td></tr>
+<tr><td>Mở thêm ca, thêm xe, thêm kho</td><td>Sản lượng thêm có bù nấc định phí mới không</td></tr>
+<tr><td>Mua máy hay thuê, lương cố định hay hoa hồng</td><td>Cầu dự kiến nằm bên nào của điểm bàng quan</td></tr></table>
+<h3>1.2. Phân loại chi phí</h3>
+<table class="small"><tr><th style="width:27%">Loại</th><th>Đặc điểm</th><th>Xử lý trong case</th></tr>
+<tr><td>Biến phí (VARIABLE COST)</td><td>Tổng tăng theo sản lượng</td><td>Tính theo đơn vị; gồm cả hoa hồng và phí theo % giá bán</td></tr>
+<tr><td>Định phí (FIXED COST)</td><td>Tổng không đổi trong một khoảng</td><td>Ghi rõ khoảng công suất áp dụng</td></tr>
+<tr><td>Định phí theo nấc (STEP COST)</td><td>Nhảy khi vượt một mức sản lượng</td><td>Tính riêng từng khoảng</td></tr>
+<tr><td>Chi phí hỗn hợp (MIXED COST)</td><td>Có phần cố định và phần biến đổi</td><td>Tách bằng hai mức sản lượng hoặc hồi quy</td></tr>
+<tr><td>Chi phí chìm (SUNK COST)</td><td>Đã chi, không thu hồi được</td><td>Loại khỏi mọi quyết định</td></tr></table>
+<h4>Tách chi phí hỗn hợp theo điểm cao và điểm thấp (HIGH-LOW METHOD)</h4>
+<e>V = {C_"cao" - C_"thấp" // Q_"cao" - Q_"thấp"};; F = C_"cao" - V * Q_"cao"</e>
+<p>Sản lượng 40 nghìn có chi phí 920 triệu, 70 nghìn có 1.340 triệu: <i>V</i> = 420 / 30 = 14 nghìn đồng, <i>F</i> = 1.340 − 980 = 360 triệu. Chọn điểm theo <b>sản lượng</b> cao và thấp nhất, không theo chi phí. Bỏ tháng bất thường như đình công, và không dùng khi giữa hai điểm có một nấc định phí.</p>
+<h3>1.3. Từ khóa tiếng Anh</h3>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th>Nghĩa và hệ quả</th></tr>
+<tr><td>breakeven volume / breakeven revenue</td><td>Sản lượng hòa vốn · doanh thu hòa vốn</td></tr>
+<tr><td>margin of safety</td><td>Biên an toàn, phần doanh thu vượt hòa vốn</td></tr>
+<tr><td>relevant range, up to 60 units</td><td>Khoảng áp dụng của định phí</td></tr>
+<tr><td>additional shift above 60 units</td><td>Có nấc định phí mới</td></tr>
+<tr><td>fully absorbed cost, unit cost</td><td>Giá thành đầy đủ, có phân bổ định phí; không dùng thẳng để quyết định ngắn hạn</td></tr>
+<tr><td>avoidable · incremental · opportunity cost</td><td>Tránh được · tăng thêm · chi phí cơ hội</td></tr>
+<tr><td>indifference point</td><td>Mức sản lượng hai phương án có chi phí bằng nhau</td></tr></table>
+<span class="src">Nguồn tham khảo: Managerial Accounting, Saylor Foundation, tr. 313–333.</span>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Hòa vốn, mục tiêu và biên an toàn</h2>
+<e>Q_"hòa vốn" = {F // P - V};; R_"hòa vốn" = {F // "CMR"};; Q_"mục tiêu" = {F + "LNST" / (1 - t) // P - V}</e>
+<p class="vars"><i>P</i>, <i>V</i>: giá thuần và biến phí đơn vị; <i>F</i>: định phí trong kỳ; <i>R</i>: doanh thu; CMR: tỷ lệ số dư đảm phí, bằng (<i>P</i> − <i>V</i>) / <i>P</i>; LNST: lợi nhuận sau thuế; <i>t</i>: thuế suất. Điều kiện: <i>P</i> &gt; <i>V</i>, một sản phẩm, <i>F</i> không đổi trong khoảng đang xét.</p>
+<e>"Hòa vốn tiền mặt" = {F - "Khấu hao" // P - V};; "Biên an toàn" = {R - R_"hòa vốn" // R};; "DOL" = {"Tổng CM" // "EBIT"} = {1 // "Biên an toàn"}</e>
+<div class="ex"><b class="t">Ví dụ 2.1. Bốn con số từ một bộ dữ liệu</b><p>Giá 25, biến phí 15 nghìn đồng, định phí 360 triệu (khấu hao 90), bán 50.000 sản phẩm, thuế suất 20 %.</p>
+<table class="small"><tr><th>Chỉ tiêu</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Hòa vốn kế toán</td><td>360.000 / 10</td><td class="n">36.000</td></tr>
+<tr><td>Hòa vốn tiền mặt</td><td>(360.000 − 90.000) / 10</td><td class="n">27.000</td></tr>
+<tr><td>Sản lượng cho lợi nhuận sau thuế 96 triệu</td><td>(360.000 + 96.000 / 0,8) / 10</td><td class="n">48.000</td></tr>
+<tr><td>Biên an toàn · DOL</td><td>14 / 50 · 500 / 140</td><td class="n">28 % · 3,6</td></tr></table>
+<p>Sản lượng giảm 10 % làm EBIT giảm 35,7 %. Giữa 27.000 và 36.000 sản phẩm, doanh nghiệp lỗ kế toán nhưng chưa âm tiền từ hoạt động, trước thay đổi vốn lưu động.</p></div>
+<p><b>Khi hòa vốn dẫn sai.</b> Hòa vốn không tính giá trị thời gian của tiền, không cho biết xác suất đạt sản lượng và coi hàng sản xuất đều bán hết. Dự án nhiều năm phải dùng giá trị hiện tại thuần, xem sách Dòng tiền và hiệu quả đầu tư.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, tr. 313–325; Fundamentals of Business 4e, tr. 322–334.</span>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Định phí theo nấc và giới hạn công suất</h2>
+<h3>3.1. Thuật toán theo khoảng</h3>
+<figure data-flow="Chia khoảng|theo ngưỡng tăng định phí > Tính từng khoảng|F của khoảng / CM > Kiểm tra|kết quả có nằm trong khoảng không > Nhận hoặc loại|ngoài khoảng: loại > So công suất, cầu|vượt: không khả thi"><figcaption>Hình 3.1. Một hàm chi phí có nấc có thể cho nhiều điểm hòa vốn, hoặc không có điểm nào.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 3.1. Hai điểm hòa vốn</b><p>Số dư đảm phí 3 triệu đồng mỗi đơn vị, định phí 150 triệu cho 60 đơn vị đầu. Từ đơn vị 61 phải thuê thêm một tổ, định phí thêm 60 triệu. Công suất tối đa 90.</p>
+<table class="small"><tr><th>Khoảng</th><th class="n">Định phí</th><th class="n">F / CM</th><th>Kết luận</th></tr>
+<tr><td>1 đến 60</td><td class="n">150</td><td class="n">50</td><td>Nằm trong khoảng: hòa vốn thứ nhất. Tại 60, lãi 30 triệu</td></tr>
+<tr><td>61 đến 90</td><td class="n">210</td><td class="n">70</td><td>Nằm trong khoảng: hòa vốn thứ hai. Tại 90, lãi 60 triệu</td></tr></table>
+<p>Từ 61 đến 69 đơn vị doanh nghiệp lỗ trở lại. Muốn vượt mức lãi 30 triệu tại 60, phải bán trên (210 + 30) / 3 = <b>80 đơn vị</b>. Cầu dự báo 75 thì dừng ở 60.</p></div>
+<figure data-xy='[{"t":"Tổng số dư đảm phí và định phí theo nấc","x":"Q, đơn vị (0 đến 90)","y":"T","l":[[0,0,100,90,"CM"],[0,50,66.7,50,"",1],[66.7,50,66.7,70,"",1],[66.7,70,100,70,"F",1],[55.6,50,55.6,0,"50",2],[77.8,70,77.8,0,"70",2]],"p":[[55.6,50,""],[77.8,70,""]]}]'><figcaption>Hình 3.2. T tính bằng triệu đồng (0 đến 300); CM: tổng số dư đảm phí; <i>F</i>: định phí. Hai điểm cắt tại 50 và 70 đơn vị, vùng lỗ nằm giữa 61 và 69.</figcaption></figure>
+<h3>3.2. Điểm hòa vốn không khả thi</h3>
+<p>Cùng định phí trên nhưng số dư đảm phí chỉ 2 triệu. Khoảng đầu cho 75, vượt 60 nên loại. Khoảng sau cho 105, vượt công suất 90 nên loại. Không tồn tại điểm hòa vốn khả thi, dù công thức vẫn trả về một con số.</p>
+<e>"CM"_"tối thiểu" = {F_"của khoảng" // Q_"tối đa của khoảng"} = {210 // 90} = 2,33 "triệu đồng"</e>
+<p>Ba hướng sửa: tăng số dư đảm phí lên ít nhất 2,33 triệu, giảm định phí xuống dưới 180 triệu ở mức 90 đơn vị, hoặc chuyển nấc cố định thành thuê theo ca để chi phí đi theo sản lượng.</p>
+<span class="src">Nguồn tham khảo: Case Mastery, Sổ thực hành 24 dạng bài, mục 15.</span>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Hòa vốn của nhiều sản phẩm</h2>
+<e>R_"hòa vốn" = {F // Σ w_i * "CMR"_i};; Q_"hòa vốn" = {F // Σ s_i * "CM"_i}</e>
+<p class="vars"><i>w<sub>i</sub></i>: tỷ trọng <b>doanh thu</b>, dùng với CMR; <i>s<sub>i</sub></i>: tỷ trọng <b>sản lượng</b>, dùng với số dư đảm phí đơn vị. Trộn hai loại tỷ trọng là lỗi thường gặp nhất.</p>
+<div class="ex"><b class="t">Ví dụ 4.1. Cơ cấu làm dời điểm hòa vốn</b><p>Nhóm A chiếm 60 % doanh thu, CMR 30 %; nhóm B chiếm 40 %, CMR 55 %; định phí 320 tỷ đồng.</p>
+<e>"CMR"_"bình quân" = 18% + 22% = 40%;; R_"hòa vốn" = {320 // 40%} = 800</e>
+<p>Nếu tỷ trọng A tăng lên 75 %, CMR bình quân còn 36,3 % và doanh thu hòa vốn tăng lên 883. Doanh nghiệp đang bán 850 chuyển từ lãi 20 sang lỗ 11,9 dù doanh thu và định phí không đổi.</p></div>
+<p>Khi cơ cấu chưa chắc chắn, trình bày hòa vốn theo hai cơ cấu biên thay vì một con số. Nếu sản phẩm dùng chung máy đã đầy tải, hòa vốn theo cơ cấu không đủ, phải xếp hạng theo số dư đảm phí trên giờ máy, xem sách Năng suất và nút thắt.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, tr. 326–333.</span>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Quyết định bằng chi phí thích hợp</h2>
+<h3>5.1. Bộ lọc</h3>
+<p>Khoản mục thích hợp (RELEVANT ITEM) phải phát sinh trong tương lai <b>và</b> khác nhau giữa các phương án.</p>
+<table class="small"><tr><th style="width:36%">Khoản mục trong đề</th><th>Thích hợp</th><th>Lý do</th></tr>
+<tr><td>Chi phí nghiên cứu đã trả</td><td>Không</td><td>Chi phí chìm</td></tr>
+<tr><td>Giá trị sổ sách máy cũ</td><td>Không</td><td>Chìm; chỉ tác động qua thuế khi thanh lý</td></tr>
+<tr><td>Giá bán lại máy cũ</td><td>Có</td><td>Chỉ thu được nếu thay máy</td></tr>
+<tr><td>Quản lý chung phân bổ theo giờ công</td><td>Không</td><td>Tổng không đổi</td></tr>
+<tr><td>Tiền cho thuê mặt bằng bị bỏ lỡ</td><td>Có</td><td>Chi phí cơ hội</td></tr>
+<tr><td>Lãi góp của hàng thường bị thay chỗ</td><td>Có, khi hết công suất</td><td>Chi phí cơ hội</td></tr></table>
+<e>"Giá tối thiểu của đơn riêng" = V + {"Chi phí riêng" + "Nấc định phí" + "CM bị mất" // Q_"đơn"}</e>
+<h3>5.2. Tự làm hay thuê ngoài</h3>
+<div class="ex"><b class="t">Ví dụ 5.1. Chi phí cơ hội đảo quyết định</b><p>Cần 5.000 chi tiết. Tự làm: biến phí 64 nghìn đồng, định phí tránh được 60 triệu, định phí phân bổ 100 triệu. Giá mua 78 nghìn. Nếu thuê ngoài, mặt bằng cho thuê được 25 triệu.</p>
+<table class="small"><tr><th>Triệu đồng</th><th class="n">Tự làm</th><th class="n">Thuê ngoài</th><th class="n">Thuê ngoài lợi hơn</th></tr>
+<tr><td>Chưa xét mặt bằng</td><td class="n">320 + 60 = 380</td><td class="n">390</td><td class="n">−10</td></tr>
+<tr><td>Có xét mặt bằng</td><td class="n">380</td><td class="n">390 − 25 = 365</td><td class="n"><b>+15</b></td></tr></table>
+<p>Lấy giá thành đầy đủ (320 + 60 + 100) / 5.000 = 96 nghìn so với 78 sẽ cho khoản lợi ảo 90 triệu.</p></div>
+<h3>5.3. Thay thiết bị</h3>
+<div class="ex"><b class="t">Ví dụ 5.2</b><p>Máy cũ: giá trị sổ sách 300, bán được 60, chi phí vận hành 420 mỗi năm trong 3 năm. Máy mới: giá 540, vận hành 210 mỗi năm, không có giá trị cuối kỳ. Đơn vị triệu đồng, bỏ qua thuế.</p>
+<e>"Chưa chiết khấu": 3 * 210 + 60 - 540 = +150;; "Chiết khấu 12%": 210 * 2,402 + 60 - 540 = +24,4</e>
+<p>Đưa khoản lỗ sổ sách 240 vào phép tính cho −90 và dẫn tới giữ máy cũ, sai. Khoản lợi sau chiết khấu nhỏ, nên quyết định nhạy với mức tiết kiệm: hòa tại (540 − 60) / 2,402 = 200 triệu mỗi năm.</p></div>
+<h3>5.4. Bán ngay hay chế biến tiếp</h3>
+<p>Chi phí chung trước điểm tách (JOINT COST) không thích hợp. Bán ngay 10.000 kg giá 40 nghìn được 400 triệu. Chế biến thêm tốn 90 triệu, còn 9.200 kg, giá 55 nghìn được 506 triệu. Chênh lệch: 506 − 400 − 90 = <b>+16 triệu đồng</b>, nên chế biến tiếp. Mức giá hòa là 490 / 9.200 = 53,3 nghìn đồng.</p>
+<span class="src">Nguồn tham khảo: Managerial Accounting, tr. 383–396; MIT 15.414, Evaluating Projects, tr. 7–13.</span>
+</section>
+
+<section id="c6" class="run">
+<h2>Chương 6. Chọn cấu trúc chi phí và độ nhạy</h2>
+<h3>6.1. Điểm bàng quan</h3>
+<e>Q_"bàng quan" = {F_B - F_A // V_A - V_B}</e>
+<p>Phương án A có định phí thấp, biến phí cao; B ngược lại. Dưới điểm bàng quan chọn A, trên điểm này chọn B, với điều kiện giá bán như nhau.</p>
+<table class="small"><tr><th>Giá 45 nghìn đồng</th><th class="n">A: thuê ngoài một phần</th><th class="n">B: tự động hóa</th></tr>
+<tr><td>Định phí, triệu · biến phí, nghìn</td><td class="n">200 · 30</td><td class="n">500 · 18</td></tr>
+<tr><td>Hòa vốn</td><td class="n">13.333</td><td class="n">18.519</td></tr>
+<tr><td>EBIT tại 35.000 · DOL</td><td class="n">325 · 1,6</td><td class="n"><b>445</b> · 2,1</td></tr>
+<tr><td>EBIT tại 20.000</td><td class="n"><b>100</b></td><td class="n">40</td></tr></table>
+<p>Điểm bàng quan 300.000 / 12 = <b>25.000 sản phẩm</b>. B có lợi khi cầu chắc chắn trên mức này. Nếu hai mức cầu 35.000 và 20.000 có xác suất <i>p</i> và 1 − <i>p</i>, B hơn A khi 120<i>p</i> &gt; 60(1 − <i>p</i>), tức <i>p</i> &gt; <b>33,3 %</b>. Doanh nghiệp vay nhiều vẫn có thể chọn A để giảm biến động dòng tiền trả nợ.</p>
+<h3>6.2. Độ nhạy của điểm hòa vốn</h3>
+<p>Lấy lại Ví dụ 2.1: giá 25, biến phí 15 nghìn đồng, định phí 360 triệu, đang bán 50.000 sản phẩm. Mỗi yếu tố xấu đi 5 %, rồi cả ba cùng xấu đi.</p>
+<table class="small"><tr><th>Thay đổi</th><th class="n">CM, nghìn đồng</th><th class="n">Định phí, triệu</th><th class="n">Hòa vốn</th><th class="n">Tăng</th><th class="n">Biên an toàn</th></tr>
+<tr><td>Cơ sở</td><td class="n">10,00</td><td class="n">360</td><td class="n">36.000</td><td class="n"></td><td class="n">28,0 %</td></tr>
+<tr><td>Định phí +5 %</td><td class="n">10,00</td><td class="n">378</td><td class="n">37.800</td><td class="n">5,0 %</td><td class="n">24,4 %</td></tr>
+<tr><td>Biến phí +5 %</td><td class="n">9,25</td><td class="n">360</td><td class="n">38.919</td><td class="n">8,1 %</td><td class="n">22,2 %</td></tr>
+<tr><td>Giá −5 %</td><td class="n">8,75</td><td class="n">360</td><td class="n">41.143</td><td class="n">14,3 %</td><td class="n">17,7 %</td></tr>
+<tr><td><b>Cả ba</b></td><td class="n">8,00</td><td class="n">378</td><td class="n"><b>47.250</b></td><td class="n"><b>31,3 %</b></td><td class="n"><b>5,5 %</b></td></tr></table>
+<figure data-bars="Cơ sở=36,0;Định phí +5 %=37,8;Biến phí +5 %=38,9;Giá −5 %=41,1;Cả ba=47,3" data-ref="50:Sản lượng hiện tại 50" data-unit="nghìn sản phẩm"><figcaption>Hình 6.1. Tác động cộng dồn lớn hơn tổng từng yếu tố (31,3 % so với 27,4 %) vì định phí cao hơn được chia cho số dư đảm phí nhỏ hơn.</figcaption></figure>
+<p>Trong case, nêu yếu tố nhạy nhất và mức thay đổi làm hết biên an toàn. Ở đây giá chỉ được giảm đến 15 + 360 / 50 = 22,2 nghìn đồng, tức 11,2 %. Biến phí được tăng đến 17,8 nghìn đồng, tức 18,7 %.</p><span class="src">Nguồn tham khảo: Managerial Accounting, tr. 313–333; Case Mastery, Sổ thực hành 24 dạng bài, mục 15.</span>
+</section>
+
+<section id="cc">
+<h2>Master Case. Đơn hàng nhãn riêng của Mộc Lam</h2>
+<p class="lead">Đề bài: một chuỗi siêu thị muốn đặt 12 triệu chai trà nhãn riêng với giá 5.900 đồng, thấp hơn giá bán 8.000 đồng của Mộc Lam. Cùng lúc, một nhà máy khác chào nhận gia công Nước trái cây. Đơn vị: tỷ đồng, trừ khi ghi khác.</p>
+<h3>C.1. Vị trí hòa vốn năm 2026</h3>
+<table class="small"><tr><th>Số liệu 2026</th><th class="n">Giá trị</th><th>Chỉ tiêu</th><th>Cách tính</th><th class="n">Kết quả</th></tr>
+<tr><td>Doanh thu</td><td class="n">1.200</td><td>Doanh thu hòa vốn</td><td>360 / 40 %</td><td class="n">900</td></tr>
+<tr><td>Số dư đảm phí (40 %)</td><td class="n">480</td><td>Biên an toàn · DOL</td><td>300 / 1.200 · 480 / 120</td><td class="n">25 % · 4,0</td></tr>
+<tr><td>Định phí · khấu hao</td><td class="n">360 · 50</td><td>Hòa vốn tiền mặt</td><td>(360 − 50) / 40 %</td><td class="n">775</td></tr>
+<tr><td>EBIT · lãi vay</td><td class="n">120 · 20</td><td>Hòa vốn sau lãi vay</td><td>(360 + 20) / 40 %</td><td class="n">950</td></tr>
+<tr><td>Sản lượng · công suất, triệu chai</td><td class="n">131 · 150</td><td>Hòa vốn theo sản lượng</td><td>360 / 3.664 đồng</td><td class="n">98,25 triệu</td></tr></table>
+<p>Lợi nhuận sau thuế mục tiêu 96 cần doanh thu (360 + 20 + 96 / 0,8) / 40 % = 1.250, tương đương 136,5 triệu chai ở cơ cấu hiện tại, trong công suất. So với năm 2025, doanh thu hòa vốn tăng từ 808,5 lên 900 và biên an toàn giảm từ 27,8 % xuống 25,0 %.</p>
+<h3>C.2. Đơn hàng nhãn riêng <span class="small">(Giả định bổ sung)</span></h3>
+<p>Biến phí 4.800 đồng cộng 150 đồng nhãn riêng, không tốn chi phí bán hàng. Chi phí thiết lập 4 tỷ. Khi tổng sản lượng vượt <b>140 triệu chai</b>, nhà máy phải mở ca ba, định phí thêm 6 tỷ.</p>
+<e>"CM"_"đơn" = 5.900 - 4.950 = 950 "đồng";; "Lợi ích" (12) = 11,4 - 4 - 6 = +1,4;; "Lợi ích" (9) = 8,55 - 4 = +4,55</e>
+<figure><svg viewBox="0 0 640 218" width="86%"><g font-size="10.5" fill="#17302b"><path d="M60 14V196" stroke="#444" stroke-width="1.2" fill="none"/><path d="M60 130H610" stroke="#444" stroke-width="1.2"/><text x="66" y="20" font-size="9.5" fill="#506a64">Lợi ích, tỷ đồng</text><text x="610" y="210" text-anchor="end" font-size="9.5" fill="#506a64">Quy mô đơn hàng, triệu chai</text>
+<path d="M60 170L307.5 84.5" stroke="#1e5a86" stroke-width="2.2"/><path d="M307.5 84.5V144.5" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1.3"/><path d="M307.5 144.5L582.5 49.5" stroke="#1e5a86" stroke-width="2.2"/><path d="M307.5 84.5H582.5" stroke="#888" stroke-dasharray="3 3"/>
+<g text-anchor="middle"><circle cx="307.5" cy="84.5" r="3.5"/><text x="300" y="75" font-weight="700">9 triệu: +4,55</text><circle cx="390" cy="116" r="3.5"/><text x="428" y="123" font-weight="700">12 triệu: +1,4</text><circle cx="481.2" cy="84.5" r="3.5"/><text x="478" y="75" font-weight="700">15,3 triệu</text><circle cx="582.5" cy="49.5" r="3.5"/><text x="566" y="41" font-weight="700">19 triệu: +8,05</text><circle cx="175.8" cy="130" r="3.5"/><text x="196" y="146">Hòa vốn 4,2</text><text x="337" y="166" fill="#c0392b">Mở ca ba: −6</text>
+<text x="60" y="210">0</text><text x="225" y="210">6</text><text x="390" y="210">12</text><text x="50" y="134">0</text><text x="48" y="174">−4</text></g></g></svg><figcaption>Hình C.1. Lợi ích không tăng đều theo quy mô. Đơn 12 triệu chai kém đơn 9 triệu vì vượt ngưỡng ca ba.</figcaption></figure>
+<p>Đơn hàng phải đạt (4,55 + 10) / 0,95 = 15,3 triệu chai mới hơn mức 9 triệu. Mức tối đa 19 triệu cho 8,05 nhưng dùng hết công suất, không còn chỗ cho mùa cao điểm.</p>
+<p><b>Dịch chuyển khách.</b> Mỗi chai trà Mộc Lam bị nhãn riêng thay thế làm mất 3.200 đồng. Đơn 9 triệu chai hết lợi ích khi mất 4,55 / 3,2 = 1,42 triệu chai, bằng 15,8 % quy mô đơn. Đơn 12 triệu chai chỉ chịu được 0,44 triệu chai.</p>
+<h3>C.3. Gia công Nước trái cây <span class="small">(Giả định bổ sung)</span></h3>
+<p>Báo giá trọn gói 9.400 đồng mỗi chai, biến phí tự làm 8.750. Dừng dây chuyền tiết kiệm 12 tỷ định phí nhà máy, thuộc phần định phí trực tiếp của dòng này. Dây chuyền không dùng được cho trà.</p>
+<e>"Chi phí thêm" = 16 * 0,65 = 10,4;; "Lợi ích" = 12 - 10,4 = +1,6;; Q_"bàng quan" = {12 // 0,65} = 18,5 "triệu chai"</e>
+<p>Thuê ngoài lợi 1,6 tỷ đồng ở mức 16 triệu chai, bằng 1,3 % EBIT. Sản lượng chỉ cần tăng 15 % là tự làm rẻ hơn. Lợi ích quá nhỏ so với rủi ro chất lượng và phụ thuộc nhà cung cấp.</p>
+<h3>C.4. Kịch bản bất lợi</h3>
+<figure data-bars="Hiện trạng=120;Lượng −10 %=72;Lượng −10 % có đơn 9 triệu=76,6;Lượng −25 %=0" data-unit="tỷ đồng EBIT"><figcaption>Hình C.2. Sản lượng giảm 10 % làm EBIT giảm 40 %, đúng bằng DOL 4,0 × 10 %. Giảm 25 % là hết biên an toàn.</figcaption></figure>
+<p>Khi sản lượng thường giảm 10 % còn 117,9 triệu chai, đơn 12 triệu không còn vượt ngưỡng 140 và cho 11,4 − 4 = 7,4 tỷ đồng, hơn đơn 9 triệu. Quy mô tối ưu của đơn riêng phụ thuộc sản lượng nền.</p>
+<div class="box"><b class="t">Khuyến nghị</b><ol><li><b>Nhận đơn nhãn riêng 9 triệu chai</b> với giá 5.900 đồng, lợi ích 4,55 tỷ đồng. Giao trong mùa thấp điểm, công thức và dung tích khác Trà Mộc Lam.</li>
+<li>Ký quyền chọn mua thêm 3 triệu chai, chỉ kích hoạt khi tổng sản lượng còn dưới 140 triệu.</li>
+<li><b>Tiếp tục tự làm Nước trái cây</b>, dùng báo giá 9.400 đồng để đàm phán giảm chi phí chai và nhãn.</li></ol></div>
+<div class="box warn"><b class="t">Rủi ro và điều kiện đảo chiều</b><ul><li>Chuyển sang nhận 12 triệu chai khi giá từ <b>6.950 đồng</b>: khi đó 12 × (<i>P</i> − 4,95) − 10 bằng 9 × (<i>P</i> − 4,95) − 4.</li>
+<li>Từ chối đơn nếu thử nghiệm cho thấy trên <b>15,8 %</b> lượng nhãn riêng thay thế trà Mộc Lam.</li>
+<li>Từ chối đơn 9 triệu chai khi biến phí trà tăng quá 506 đồng (4,55 / 9), trừ khi hợp đồng có điều khoản điều chỉnh theo nguyên liệu.</li>
+<li>Thuê ngoài Nước trái cây khi sản lượng dự kiến dưới 14 triệu chai, vì lợi ích khi đó đạt gần 3 tỷ đồng mỗi năm.</li></ul></div>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:31%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Tách chi phí hỗn hợp</td><td><i>V</i> = Δ chi phí / Δ sản lượng; <i>F</i> = chi phí − <i>V</i> × <i>Q</i></td></tr>
+<tr><td>Hòa vốn</td><td><i>F</i> / CM · <i>F</i> / CMR; làm tròn lên</td></tr>
+<tr><td>Hòa vốn tiền mặt</td><td>(<i>F</i> − khấu hao) / CM</td></tr>
+<tr><td>Mục tiêu sau thuế</td><td>[<i>F</i> + lãi vay + LNST / (1 − <i>t</i>)] / CM</td></tr>
+<tr><td>Biên an toàn</td><td>1 − hòa vốn / thực tế, bằng 1 / DOL</td></tr>
+<tr><td>Định phí theo nấc</td><td>Tính từng khoảng, chỉ nhận kết quả nằm trong khoảng và dưới công suất</td></tr>
+<tr><td>CM tối thiểu khả thi</td><td><i>F</i> của khoảng / sản lượng tối đa của khoảng</td></tr>
+<tr><td>Nhiều sản phẩm</td><td>Tỷ trọng doanh thu đi với CMR; tỷ trọng sản lượng đi với CM</td></tr>
+<tr><td>Giá tối thiểu đơn riêng</td><td><i>V</i> + (chi phí riêng + nấc định phí + CM bị mất) / số lượng</td></tr>
+<tr><td>Thay thiết bị</td><td>Tiết kiệm vận hành + giá bán máy cũ − giá máy mới; bỏ giá trị sổ sách</td></tr>
+<tr><td>Bàng quan</td><td>Δ<i>F</i> / Δ<i>V</i>; trên điểm này chọn định phí cao</td></tr></table>
+<h3>D.2. Luyện tập 8 câu</h3>
+<p class="small">Câu 1 đến 6 trả lời ngắn, câu 7 và 8 là mini case. Thời gian gợi ý: 35 phút.</p>
+<ol class="small">
+<li>Fixed costs 240 million, contribution 4 million per unit up to 50 units. Above 50 units fixed costs rise by 60 million; capacity 100. Find all feasible break-even points.</li>
+<li>Tổng chi phí 610 triệu ở 20.000 sản phẩm và 850 triệu ở 32.000. Biến phí đơn vị và định phí.</li>
+<li>Doanh thu 900, hòa vốn 720 tỷ đồng. Doanh thu giảm 12 % thì EBIT giảm bao nhiêu phần trăm.</li>
+<li>Nhóm X chiếm 70 % doanh thu, CMR 25 %; nhóm Y 30 %, CMR 50 %; định phí 130 tỷ đồng. Doanh thu hòa vốn.</li>
+<li>An old machine has book value 180, resale value 40; a new one costs 400 and saves 150 a year for 3 years. Net benefit, undiscounted, no tax.</li>
+<li>Phương án A: định phí 120 triệu, biến phí 22 nghìn. Phương án B: định phí 300 triệu, biến phí 13 nghìn. Cầu 18.000 sản phẩm thì chọn phương án nào.</li>
+<li><b>Mini case.</b> Xưởng còn 2.000 giờ máy. Đơn riêng 3.000 sản phẩm, mỗi sản phẩm 1 giờ, giá 90, biến phí 62 nghìn đồng, chi phí khuôn 30 triệu. Hàng thường có số dư đảm phí 45 nghìn đồng mỗi giờ. Có nhận đủ 3.000 không, và quy mô nào tốt nhất.</li>
+<li><b>Mini case.</b> Quán cà phê đang bán 120 ly mỗi ngày, muốn mở đến 24 giờ. Nêu cách tính hòa vốn của giờ mở thêm, dữ liệu cần xin và điều kiện dừng.</li></ol>
+<table class="small ans"><tr><th style="width:7%">Câu</th><th>Đáp án và lời giải</th></tr>
+<tr><td>1</td><td>240 / 4 = 60 &gt; 50, loại. 300 / 4 = <b>75</b>, nằm trong 51 đến 100. Một điểm hòa vốn</td></tr>
+<tr><td>2</td><td><i>V</i> = 240 / 12 = <b>20 nghìn đồng</b>; <i>F</i> = 610 − 400 = <b>210 triệu</b></td></tr>
+<tr><td>3</td><td>Biên an toàn 20 %, DOL 5: giảm <b>60 %</b></td></tr>
+<tr><td>4</td><td>CMR = 17,5 % + 15 % = 32,5 %; 130 / 32,5 % = <b>400 tỷ đồng</b></td></tr>
+<tr><td>5</td><td>450 + 40 − 400 = <b>+90</b>; giá trị sổ sách 180 không tính</td></tr>
+<tr><td>6</td><td>Bàng quan 180.000 / 9 = 20.000. Cầu 18.000 thấp hơn: chọn <b>A</b></td></tr>
+<tr><td>7</td><td>Đủ 3.000: 3.000 × 28 − 30.000 − 1.000 × 45 = <b>+9 triệu</b>. Chỉ nhận 2.000: 56 − 30 = <b>+26 triệu</b>. Nhận 2.000, vì từ giờ thứ 2.001 đơn riêng lãi 28 nhưng mất 45 nghìn đồng</td></tr>
+<tr><td>8</td><td>Định phí tăng thêm (lương, điện, bảo vệ theo ca) / CM mỗi ly = số ly tăng thêm cần có. Trừ khách dời giờ từ buổi tối. Dữ liệu: khách qua lại theo giờ, CM mỗi ly, lương ca đêm, giấy phép. Tiền thuê nhà không tính. Dừng sau 6 tuần nếu số ly ròng dưới hòa vốn</td></tr></table>
+<p class="small"><b>Thang điểm câu 7 và 8 (10 điểm mỗi câu):</b> lọc đúng khoản thích hợp 3; phép tính hoặc công thức đúng 3; xét công suất, dịch chuyển hoặc chi phí cơ hội 2; kết luận có ngưỡng đảo chiều 2. Tính cả tiền thuê nhà cố định ở câu 8 bị trừ 3 điểm.</p>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Hòa vốn và chi phí|khoảng, cơ cấu, kỳ hạn;Phân loại|định phí, biến phí, nấc|chi phí chìm loại bỏ;Hòa vốn|F / CM, F / CMR|tiền mặt, sau lãi vay, sau thuế;Nấc và công suất|tính từng khoảng|có thể nhiều điểm hoặc không có;Nhiều sản phẩm|tỷ trọng đi đúng cặp|cơ cấu làm dời hòa vốn;Chi phí thích hợp|tương lai và khác biệt|thêm chi phí cơ hội;Cấu trúc chi phí|điểm bàng quan, DOL|xác suất của từng mức cầu"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Năng suất và nút thắt</title>
+<link rel="stylesheet" href="hb.css"><link rel="stylesheet" href="hb2.css"><style>.sp{break-inside:auto!important}body{font-size:11.2pt}table{font-size:10.3pt}figure[data-bars] svg{width:80%}figure[data-xy] svg{width:82%}h3{margin-top:12pt}.run h2{margin-top:18pt}.toc .c ol{font-weight:400;color:#3e5a55;font-size:10.8pt}</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · BUSINESS CASE</div>
+<h1>Năng suất và nút thắt</h1>
+<div class="en">PRODUCTIVITY AND BOTTLENECKS</div>
+<p style="margin-top:18pt;max-width:122mm">Đầu ra của một quy trình do bước hạn chế quyết định. Sách trình bày cách vẽ luồng, quy đổi công suất về thành phẩm tốt, đo thời gian chờ, định giá một giờ tại nút thắt và chọn thứ tự cải tiến trước khi mua máy. Master Case tìm lý do Mộc Lam thiếu hàng mùa cao điểm trong khi nhà máy mới dùng 87,3 % công suất.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> luồng công việc, công suất hữu dụng, tỷ lệ đạt, làm lại, định luật Little, hàng đợi, cỡ lô, cân bằng chuyền, năng suất lao động, tự động hóa.</p>
+<p><b>Ví dụ:</b> Công ty Cổ phần Đồ uống Mộc Lam, thị trường, đối thủ và mọi số liệu là hư cấu, do handbook tự đặt để học.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026.</p></div>
+</section>
+
+<section>
+<h2>Mục tiêu và mục lục</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Vẽ luồng quy trình có nhánh làm lại và điểm chờ.</li>
+<li>Quy đổi công suất từng bước về thành phẩm tốt trên giờ và chỉ ra nút thắt.</li>
+<li>Tính thời gian lưu trình, hiệu suất luồng và thời gian chờ khi mức sử dụng tăng.</li>
+<li>Định giá một giờ tại nút thắt và so các biện pháp cải tiến.</li>
+<li>Nhận ra khi nào nút thắt nằm ở cầu thị trường, không nằm ở nhà máy.</li>
+<li>Đánh giá đề xuất tự động hóa bằng đầu ra tăng thêm và chi phí tránh được.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Dạng đề và tín hiệu</a></li>
+<li class="c"><a href="#c2">Chương 2. Luồng công việc và thước đo</a><ol><li>2.1. Ba loại công việc · 2.2. Định luật Little · 2.3. Công suất hữu dụng</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Tìm nút thắt</a><ol><li>3.1. Bước nối tiếp · 3.2. Hao hụt · 3.3. Làm lại · 3.4. Nhiều sản phẩm</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Hàng đợi và mức sử dụng</a></li>
+<li class="c"><a href="#c5">Chương 5. Khai thác nút thắt</a><ol><li>5.1. Năm bước · 5.2. Cỡ lô · 5.3. Cân bằng chuyền · 5.4. Năng suất lao động · 5.5. Tự động hóa</li></ol></li>
+<li class="c"><a href="#cc">Master Case. Chuyền chai của Mộc Lam</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, luyện đề, sơ đồ tư duy</a></li></ol></div>
+</section>
+
+<section id="c1">
+<h2>Chương 1. Dạng đề và tín hiệu</h2>
+<table class="small"><tr><th style="width:38%">Cụm từ trong đề</th><th style="width:25%">Dạng</th><th>Việc phải làm trước</th></tr>
+<tr><td>bottleneck, constraint, limiting step</td><td>Tìm nút thắt</td><td>Quy đổi mọi bước về cùng đơn vị</td></tr>
+<tr><td>throughput, output per hour</td><td>Đầu ra thực</td><td>Trừ hao hụt và thời gian dừng</td></tr>
+<tr><td>lead time, turnaround, backlog</td><td>Thời gian lưu trình</td><td>Đếm số việc đang nằm trong quy trình</td></tr>
+<tr><td>first-pass yield, scrap, rework</td><td>Chất lượng</td><td>Xác định lỗi xảy ra trước hay sau nút thắt</td></tr>
+<tr><td>changeover, setup, batch size</td><td>Cỡ lô</td><td>Tính công suất theo lô</td></tr>
+<tr><td>utilisation close to 100 %, long queues</td><td>Hàng đợi</td><td>Tách biến động khỏi mức tải bình quân</td></tr>
+<tr><td>takt time, idle workers</td><td>Cân bằng chuyền</td><td>So thời gian từng trạm với nhịp cầu</td></tr>
+<tr><td>automation, new machine, robot</td><td>Đầu tư</td><td>Kiểm tra máy mới có nằm tại nút thắt</td></tr></table>
+<figure data-flow="1. Vẽ luồng|bước, nhánh làm lại, điểm chờ > 2. Quy đổi|thành phẩm tốt trên giờ > 3. So với cầu|bình quân và đỉnh > 4. Khai thác|giảm dừng, giảm lỗi, đổi lô > 5. Đầu tư|khi biện pháp rẻ đã hết"><figcaption>Hình 1.1. Trình tự xử lý. Đề xuất mua máy ngay ở bước 1 là lỗi phổ biến nhất.</figcaption></figure>
+<div class="box warn"><b class="t">Khi khung này dẫn sai</b><p>Nếu mọi bước đều dư công suất so với cầu, nút thắt là <b>thị trường</b>. Nâng năng suất khi đó chỉ tạo tồn kho hoặc giảm giờ làm. Lợi ích duy nhất là chi phí tránh được, không phải doanh thu thêm.</p></div>
+</section>
+
+<section id="c2" class="run">
+<h2>Chương 2. Luồng công việc và thước đo</h2>
+<h3>2.1. Ba loại công việc</h3>
+<table class="small"><tr><th style="width:25%">Loại</th><th>Dấu hiệu</th><th>Xử lý</th></tr>
+<tr><td>Tạo giá trị</td><td>Khách sẵn sàng trả tiền: chiết rót, thẩm định khoản vay</td><td>Làm nhanh hơn, ít lỗi hơn</td></tr>
+<tr><td>Cần nhưng khách không trả</td><td>Đối soát, ghi sổ, kiểm tra theo quy định</td><td>Đơn giản hóa, tự động hóa, gộp vào bước chính</td></tr>
+<tr><td>Lãng phí</td><td>Làm lại, chờ duyệt, nhập trùng dữ liệu</td><td>Loại bỏ nguyên nhân</td></tr></table>
+<p>Thiết kế lại quy trình ưu tiên giảm số lần chuyển giao giữa các bộ phận, ghi dữ liệu một lần tại nơi phát sinh, đặt quyền quyết định tại nơi làm việc và tách luồng việc khó khỏi luồng việc thường.</p>
+<h3>2.2. Định luật Little</h3>
+<e>"WIP" = "TH" * "LT";; "Hiệu suất luồng" = {"Thời gian xử lý thực" // "LT"}</e>
+<p class="vars">WIP: số việc đang nằm trong quy trình (WORK IN PROCESS); TH: đầu ra trên một đơn vị thời gian (THROUGHPUT); LT: thời gian lưu trình (LEAD TIME). Dùng số bình quân, quy trình ở trạng thái ổn định, TH và LT cùng đơn vị thời gian.</p>
+<div class="ex"><b class="t">Ví dụ 2.1. Phòng xử lý hồ sơ vay</b><p>Mỗi ngày hoàn tất 120 hồ sơ, tồn 600 hồ sơ. LT = 600 / 120 = 5 ngày làm việc, tức 2.400 phút với ngày 8 giờ. Thời gian xử lý thực là 45 phút, hiệu suất luồng 45 / 2.400 = 1,9 %. Rút ngắn thao tác từ 45 xuống 30 phút gần như không làm khách nhận kết quả sớm hơn. Phần cần giảm là thời gian chờ.</p></div>
+<h3>2.3. Công suất hữu dụng</h3>
+<e>"Đầu ra tốt mỗi giờ" = "Tốc độ thiết kế" * A * E * q</e>
+<p class="vars"><i>A</i>: tỷ lệ thời gian máy chạy trên thời gian kế hoạch; <i>E</i>: tốc độ thực trên tốc độ thiết kế; <i>q</i>: tỷ lệ đạt. Tích <i>A</i> × <i>E</i> × <i>q</i> là hiệu suất thiết bị tổng hợp (OEE – OVERALL EQUIPMENT EFFECTIVENESS).</p>
+<p>Máy thiết kế 1.000 sản phẩm/giờ, <i>A</i> = 85 %, <i>E</i> = 90 %, <i>q</i> = 96 % chỉ cho 734 sản phẩm tốt/giờ, OEE 73,4 %. Dùng số thiết kế để kết luận còn dư công suất sẽ sai 36 %.</p>
+<p class="src">Nguồn đọc: MIT 15.769 Operations Strategy, lec08, PDF 2–11; Fundamentals of Business, 4e, PDF 220–242.</p>
+</section>
+
+<section id="c3" class="run">
+<h2>Chương 3. Tìm nút thắt</h2>
+<h3>3.1. Các bước nối tiếp</h3>
+<e>"Đầu ra hệ thống" = min("Công suất quy đổi từng bước";"Cầu")</e>
+<p>Ba bước 100, 80, 120 đơn/giờ cho đầu ra 80. Nâng bước cuối lên 160 vẫn là 80. Nâng bước hai lên 110 thì đầu ra là 100 và nút thắt chuyển sang bước một, nên 10 đơn công suất mua thêm không dùng được.</p>
+<h3>3.2. Có hao hụt ở từng bước</h3>
+<p>Công suất ghi theo <b>đầu vào</b> của từng bước. Muốn so với nhau phải quy về thành phẩm tốt ở cuối luồng.</p>
+<e>"Công suất quy đổi"_i = C_i * q_i * q_{i+1} * ... * q_n</e>
+<div class="ex"><b class="t">Ví dụ 3.1. Nút thắt không phải bước có số nhỏ nhất</b>
+<table class="small"><tr><th>Bước</th><th class="n">Công suất đầu vào/giờ</th><th class="n">Tỷ lệ đạt</th><th class="n">Quy đổi thành phẩm</th><th class="n">Khi B đạt 98 %</th></tr>
+<tr><td>A</td><td class="n">120</td><td class="n">95 %</td><td class="n">120 × 0,95 × 0,90 = 102,6</td><td class="n">111,7</td></tr>
+<tr><td>B</td><td class="n">100</td><td class="n">90 %</td><td class="n"><b>90,0</b></td><td class="n">98,0</td></tr>
+<tr><td>C</td><td class="n">95</td><td class="n">100 %</td><td class="n">95,0</td><td class="n"><b>95,0</b></td></tr></table>
+<p>C có công suất danh nghĩa nhỏ nhất nhưng B mới là nút thắt. Giảm lỗi tại B nâng đầu ra từ 90 lên 95, sau đó C trở thành nút thắt.</p></div>
+<p>Lỗi phát sinh <b>trước</b> nút thắt chỉ tốn nguyên liệu, miễn là bước trước còn dư công suất. Lỗi phát sinh <b>tại hoặc sau</b> nút thắt làm mất cả một đơn vị đầu ra. Vì vậy đặt điểm kiểm tra ngay trước nút thắt.</p>
+<h3>3.3. Có nhánh làm lại</h3>
+<e>"Công suất nhận việc mới" = {C // 1 + r};; "Làm lại đến khi đạt" = C * (1 - r)</e>
+<p class="vars"><i>r</i>: tỷ lệ việc phải quay lại bước đó. Dòng đầu áp dụng khi việc làm lại một lần là đạt. Dòng sau áp dụng khi lần làm lại vẫn có tỷ lệ hỏng <i>r</i>.</p>
+<p>Bước có công suất 100 việc/giờ, 20 % quay lại: còn 83,3 việc mới/giờ nếu làm lại một lần, 80 nếu phải lặp. Tỷ lệ làm lại tăng có thể tạo nút thắt mới dù không máy nào chậm đi.</p>
+<h3>3.4. Nhiều sản phẩm dùng chung nguồn lực</h3>
+<e>"Mức tải của nguồn lực" = {Σ "Số lượng"_j * "Thời gian mỗi đơn vị"_j // "Thời gian sẵn có"}</e>
+<div class="ex"><b class="t">Ví dụ 3.2. Nút thắt chuyển theo cơ cấu sản phẩm</b><p>Mỗi máy có 420 phút/ngày. X cần 2 phút M1 và 4 phút M2. Y cần 5 phút M1 và 2 phút M2.</p>
+<table class="small"><tr><th>Kế hoạch ngày</th><th class="n">Tải M1</th><th class="n">Tải M2</th><th>Nút thắt</th></tr>
+<tr><td>60 X và 70 Y</td><td class="n">470 phút, 112 %</td><td class="n">380 phút, 90 %</td><td>M1</td></tr>
+<tr><td>90 X và 40 Y</td><td class="n">380 phút, 90 %</td><td class="n">440 phút, 105 %</td><td>M2</td></tr></table>
+<p>Cùng 130 sản phẩm, hai cơ cấu cho hai nút thắt khác nhau. Đề đổi cơ cấu bán thì phải tính lại, không dùng nút thắt của kỳ trước.</p></div>
+</section>
+
+<section id="c4" class="run">
+<h2>Chương 4. Hàng đợi và mức sử dụng</h2>
+<p>Khi khách đến và thời gian phục vụ biến động, hàng đợi xuất hiện dù công suất bình quân lớn hơn cầu. Với một quầy phục vụ:</p>
+<e>W_q = {ρ // 1 - ρ} * {c_a^2 + c_s^2 // 2} * τ</e>
+<p class="vars"><i>W<sub>q</sub></i>: thời gian chờ bình quân; ρ: mức sử dụng, bằng cầu / công suất, nhỏ hơn 1; τ: thời gian phục vụ một việc; <i>c<sub>a</sub></i>, <i>c<sub>s</sub></i>: hệ số biến thiên của khoảng cách đến và của thời gian phục vụ. Đây là công thức xấp xỉ, chính xác khi cả hai phân phối là phân phối mũ (<i>c</i> = 1).</p>
+<figure data-bars="ρ 70 %=14;ρ 80 %=24;ρ 90 %=54;ρ 95 %=114" data-unit="phút chờ bình quân, τ 6 phút, c bằng 1"><figcaption>Hình 4.1. Tăng mức sử dụng từ 90 % lên 95 % làm thời gian chờ tăng hơn gấp đôi.</figcaption></figure>
+<p>Hệ quả cho khuyến nghị: mục tiêu "sử dụng 100 % nhân viên" mâu thuẫn với mục tiêu phục vụ nhanh. Ngoài việc thêm người, có thể giảm biến động: hẹn giờ, tách luồng việc khó, chuẩn hóa hồ sơ. Khi <i>c<sub>s</sub></i> giảm từ 1 xuống 0,5, thời gian chờ còn 62,5 % mức cũ.</p>
+</section>
+
+<section id="c5" class="run">
+<h2>Chương 5. Khai thác nút thắt</h2>
+<h3>5.1. Năm bước theo lý thuyết ràng buộc</h3>
+<p>Lý thuyết ràng buộc (TOC – THEORY OF CONSTRAINTS) xếp thứ tự hành động từ rẻ đến đắt.</p>
+<figure data-flow="Xác định|bước quy đổi nhỏ nhất > Khai thác|không để dừng, không đưa hàng lỗi vào > Phụ thuộc|các bước khác chạy theo nhịp nút thắt > Nâng công suất|thêm ca, thêm máy > Lặp lại|tìm nút thắt mới"><figcaption>Hình 5.1. Hai bước giữa thường không cần vốn đầu tư.</figcaption></figure>
+<e>"Giá trị một giờ tại nút thắt" = "Đầu ra tốt mỗi giờ của hệ thống" * "Lãi góp đơn vị"</e>
+<p>Công thức chỉ đúng khi còn cầu chưa phục vụ. Một giờ tiết kiệm được ở bước không phải nút thắt có giá trị bằng 0 về doanh thu.</p>
+<h3>5.2. Cỡ lô tại nút thắt</h3>
+<e>"Công suất" = {B // S + B * t};; B_"tối thiểu" = {S * R // 1 - R * t}</e>
+<p class="vars"><i>B</i>: cỡ lô; <i>S</i>: thời gian chuyển đổi; <i>t</i>: thời gian mỗi sản phẩm; <i>R</i>: nhịp đầu ra cần đạt.</p>
+<div class="ex"><b class="t">Ví dụ 5.1</b><p><i>S</i> = 30 phút, <i>t</i> = 0,5 phút. Lô 60 cho 60 / 60 = 1,00 sản phẩm/phút, lô 120 cho 1,33, lô 240 cho 1,60. Cần <i>R</i> = 80 sản phẩm/giờ, tức 1,333 mỗi phút, thì lô tối thiểu là 120. Nếu giảm thời gian chuyển đổi còn 15 phút, lô 60 đã đủ và tồn kho bình quân giảm một nửa.</p></div>
+<h3>5.3. Cân bằng chuyền</h3>
+<e>"Nhịp cầu" = {"Thời gian làm việc" // "Cầu"};; "Số trạm tối thiểu" = {"Tổng thời gian công việc" // "Nhịp cầu"};; "Hiệu suất chuyền" = {"Tổng thời gian công việc" // "Số trạm" * "Nhịp chuyền"}</e>
+<div class="ex"><b class="t">Ví dụ 5.2</b><p>Ca 27.000 giây, cầu 450 sản phẩm, nhịp cầu (TAKT TIME) 60 giây. Bốn trạm 50, 55, 60, 45 giây, tổng 210 giây. Số trạm tối thiểu 3,5, làm tròn lên 4. Hiệu suất chuyền 210 / (4 × 60) = 87,5 %. Nếu cầu lên 500 sản phẩm, nhịp cầu là 54 giây: hai trạm 55 và 60 giây không kịp. Phải chuyển việc từ hai trạm này sang trạm 45 và 50 giây. Tổng thời gian trống của bốn trạm khi đó chỉ 6 giây.</p></div>
+<h3>5.4. Phân rã năng suất lao động</h3>
+<e>{"Sản lượng" // "Lao động"} = {"Sản lượng" // "Giờ công"} * {"Giờ công" // "Lao động"}</e>
+<p>Tháng 1: 1.000 sản phẩm, 50 người, 160 giờ/người. Tháng 2: 1.150 sản phẩm, 52 người, 176 giờ/người. Sản lượng mỗi người tăng 10,6 %, nhưng sản lượng mỗi giờ chỉ tăng 0,5 %. Phần tăng đến từ tăng ca, không từ cải tiến.</p>
+<h3>5.5. Khi nào nên tự động hóa</h3>
+<table class="small"><tr><th style="width:27%">Yếu tố</th><th>Thuận lợi</th><th>Bất lợi</th></tr>
+<tr><td>Vị trí</td><td>Tại nút thắt, còn cầu chưa phục vụ</td><td>Bước dư công suất, nhân công vẫn giữ nguyên</td></tr>
+<tr><td>Độ ổn định sản phẩm</td><td>Ít mẫu, thiết kế ổn định</td><td>Đổi mẫu liên tục</td></tr>
+<tr><td>Sản lượng</td><td>Lớn, đủ chia định phí</td><td>Nhỏ hoặc theo mùa ngắn</td></tr>
+<tr><td>Quy trình</td><td>Đã đơn giản hóa và chuẩn hóa</td><td>Nhiều ngoại lệ, dữ liệu sai</td></tr>
+<tr><td>Yêu cầu</td><td>Độ chính xác lặp lại, an toàn, truy xuất</td><td>Cần xử lý tình huống linh hoạt</td></tr></table>
+<p class="src">Nguồn đọc: MIT 15.769 Operations Strategy, lec09, PDF 1–8; Managerial Accounting (Saylor), PDF 246–259.</p>
+</section>
+
+<section id="cc">
+<h2>Master Case. Chuyền chai của Mộc Lam</h2>
+<p class="lead">Số liệu năm 2026, tỷ đồng nếu không ghi khác. Công ty là hư cấu.</p>
+<h3>C.1. Đề bài</h3>
+<p>Nhà máy có công suất 150 triệu chai, sản lượng 131 triệu, mức sử dụng 87,3 %. Phòng kinh doanh vẫn báo thiếu trà và nước trái cây từ tháng 4 đến tháng 8. Phòng kỹ thuật đề nghị mua rô-bốt đóng thùng 25 tỷ đồng. Cần xác định nguyên nhân và chọn biện pháp.</p>
+<h4>Giả định bổ sung của handbook</h4>
+<ul><li>Công suất 150 gồm chuyền chai 104 (trà 75, nước trái cây 16, tổng 91) và chuyền lon 46 (cà phê 40).</li>
+<li>Chuyền chai chạy 6.500 giờ/năm, 541,7 giờ/tháng. Đơn đặt hàng tháng 4 đến 8 là 47,0 triệu chai.</li>
+<li>Máy thanh trùng thiết kế 20.000 chai/giờ, mỗi năm dừng 650 giờ chuyển mẻ và 433 giờ sự cố.</li>
+<li>Lãi góp mỗi chai thiếu tính theo trà, 3.200 đồng. Mỗi chai hỏng tại thanh trùng mất 3.600 đồng nguyên liệu và bao bì.</li></ul>
+<h3>C.2. Công suất từng bước</h3>
+<table class="small"><tr><th>Bước</th><th class="n">Đầu vào thực, chai/giờ</th><th class="n">Tỷ lệ đạt</th><th class="n">Quy đổi thành phẩm, chai/giờ</th></tr>
+<tr><td>Pha chế</td><td class="n">22.000</td><td class="n">99 %</td><td class="n">20.491</td></tr>
+<tr><td>Chiết rót</td><td class="n">20.000</td><td class="n">98 %</td><td class="n">18.816</td></tr>
+<tr><td><b>Thanh trùng, kiểm tra</b></td><td class="n">16.667</td><td class="n">96 %</td><td class="n"><b>16.000</b></td></tr>
+<tr><td>Dán nhãn</td><td class="n">21.000</td><td class="n">100 %</td><td class="n">21.000</td></tr>
+<tr><td>Đóng thùng</td><td class="n">24.000</td><td class="n">100 %</td><td class="n">24.000</td></tr></table>
+<p>Đầu vào thực của thanh trùng: 20.000 × (6.500 − 650 − 433) / 6.500 = 16.667. Nút thắt là thanh trùng, 16.000 × 6.500 = 104 triệu chai/năm. Đóng thùng dư 50 % so với nút thắt, nên rô-bốt không làm tăng một chai nào.</p>
+<h3>C.3. Bình quân năm che khuất mùa cao điểm</h3>
+<figure data-bars="Năm tháng cao điểm=47,0/43,3;Bảy tháng còn lại=47,7/60,7" data-legend="Đơn đặt hàng/Công suất chuyền chai" data-unit="triệu chai"><figcaption>Hình C.1. Cao điểm thiếu 3,67 triệu chai, bằng 11,7 tỷ đồng lãi góp. Bảy tháng còn lại dư 13 triệu chai.</figcaption></figure>
+<p>Ngoài cao điểm, nút thắt là cầu thị trường. Mọi biện pháp chỉ được tính doanh thu thêm cho phần thiếu 3,67 triệu chai, không tính cho toàn bộ công suất mới.</p>
+<h3>C.4. So các biện pháp</h3>
+<table class="small"><tr><th>Biện pháp</th><th class="n">Vốn</th><th class="n">Chai thêm ở cao điểm, triệu</th><th>Lợi ích mỗi năm, tỷ đồng</th><th class="n">Lợi ích ròng/năm</th></tr>
+<tr><td>A. Giảm nửa thời gian chuyển mẻ</td><td class="n">4,0</td><td class="n">2,60</td><td>8,32 lãi góp − 0,5 chi phí duy trì</td><td class="n">7,8</td></tr>
+<tr><td>B. Rô-bốt đóng thùng</td><td class="n">25,0</td><td class="n">0,00</td><td>3,0 tiền lương tránh được</td><td class="n">3,0</td></tr>
+<tr><td>C. Máy thanh trùng phụ 4.000 chai/giờ</td><td class="n">40,0</td><td class="n">3,67 dùng được, 7,63 lắp thêm</td><td>11,73 − 2,0 vận hành</td><td class="n">9,7</td></tr>
+<tr><td>D. Nâng tỷ lệ đạt 96 % lên 98 %</td><td class="n">9,0</td><td class="n">0,90</td><td>2,89 + 6,96 hàng hỏng tránh được − 1,0</td><td class="n">8,9</td></tr>
+<tr><td>E. Sản xuất trước, lưu kho</td><td class="n">vốn lưu động</td><td class="n">3,67</td><td>11,73 − 0,53 vốn − 1,10 kho</td><td class="n">10,1</td></tr></table>
+<p><b>Biện pháp C</b> chuyển nút thắt sang chiết rót: công suất chuyền chỉ lên 18.816, không phải 20.667 × 0,96 = 19.840. <b>Biện pháp D</b> tiết kiệm nguyên liệu trên cả năm: 91 × (1 / 0,96 − 1 / 0,98) = 1,93 triệu chai hỏng × 3.600 đồng = 6,96. <b>Biện pháp E</b> giữ 3,67 triệu chai × 4.800 đồng = 17,6 tỷ trong ba tháng bình quân với chi phí vốn 12 %, cộng 300 đồng/chai phí kho.</p>
+<h3>C.5. Kết hợp A và D</h3>
+<e>"Đầu ra" = 20.000 * {6.500 - 325 - 433 // 6.500} * 98% = 17.313 "chai/giờ";; "Cao điểm" = 17.313 * 2.708 "giờ" = 46,9 "triệu chai"</e>
+<p>Chỉ còn thiếu 0,1 triệu chai, bù bằng tồn kho sản xuất trước. Lợi ích ròng: 11,73 + 6,96 − 1,5 = 17,2 tỷ đồng/năm trên vốn 13 tỷ đồng, hoàn vốn chưa tới 10 tháng. Mua thêm máy C sau đó không còn chai thiếu để bán, lợi ích bằng 0.</p>
+<div class="box"><b class="t">Khuyến nghị: làm A và D trước tháng 4/2027, dùng E cho phần thiếu còn lại, từ chối B và hoãn C.</b><ol>
+<li>Tháng 1: đo lại thời gian dừng theo từng ca, chốt danh mục thao tác chuyển mẻ làm được khi máy còn chạy.</li>
+<li>Tháng 2 và 3: chạy thử trên một ca, nghiệm thu khi thời gian chuyển mẻ giảm ít nhất 40 %.</li>
+<li>Tháng 3: nếu A hoặc D chậm, sản xuất trước 3,7 triệu chai trà có hạn dùng dài nhất.</li></ol></div>
+<p><b>Rủi ro.</b> Số liệu dừng máy tự khai có thể thấp hơn thực tế. Rút ngắn chuyển mẻ quá mức làm tăng lỗi vệ sinh thiết bị, nên theo dõi tỷ lệ đạt cùng lúc. Hàng sản xuất trước có rủi ro cận hạn.</p>
+<p><b>Điều kiện đảo chiều.</b> Sau A và D, chuyền chai đạt 112,5 triệu chai/năm so với nhu cầu 94,7. Nhu cầu tăng trên 18,9 %, tức khoảng ba năm với tốc độ 6 %/năm, thì sản xuất trước không còn đủ và biện pháp C cần xét lại cùng chiết rót. Rô-bốt chỉ đáng xét khi giá giảm hoặc tiền lương tránh được tăng: vốn 25 cần 8,3 năm để hoàn lại.</p>
+</section>
+
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Công thức và quy tắc</h3>
+<table class="small"><tr><th style="width:30%">Nội dung</th><th>Công thức hoặc quy tắc</th></tr>
+<tr><td>Đầu ra hệ thống</td><td>Nhỏ nhất của công suất quy đổi các bước và cầu</td></tr>
+<tr><td>Quy đổi có hao hụt</td><td>Công suất đầu vào × tỷ lệ đạt của bước đó và mọi bước sau</td></tr>
+<tr><td>Làm lại</td><td><i>C</i> / (1 + <i>r</i>) khi làm lại một lần; <i>C</i>(1 − <i>r</i>) khi lặp đến lúc đạt</td></tr>
+<tr><td>Định luật Little</td><td>WIP = TH × LT</td></tr>
+<tr><td>OEE</td><td>Thời gian chạy × tốc độ × tỷ lệ đạt</td></tr>
+<tr><td>Thời gian chờ</td><td>ρ / (1 − ρ) × (<i>c<sub>a</sub></i>² + <i>c<sub>s</sub></i>²) / 2 × τ</td></tr>
+<tr><td>Công suất theo lô</td><td><i>B</i> / (<i>S</i> + <i>Bt</i>)</td></tr>
+<tr><td>Nhịp cầu, số trạm</td><td>Thời gian / cầu; tổng thời gian việc / nhịp cầu, làm tròn lên</td></tr>
+<tr><td>Giá trị giờ nút thắt</td><td>Đầu ra mỗi giờ × lãi góp, chỉ khi còn cầu chưa phục vụ</td></tr></table>
+<h3>D.2. Luyện đề 8 câu</h3>
+<p class="small">Câu do handbook tự soạn. Câu 1 đến 6: 14 phút. Câu 7 và 8: 20 phút.</p>
+<ol class="small">
+<li>Four serial steps can process 90, 75, 110 and 85 orders per hour. Raising step 2 to 100 gives an output of: A. 100 · B. 90 · C. 85 · D. 75.</li>
+<li>Bước 1: 200 đơn vị/giờ, đạt 90 %. Bước 2: 170 đơn vị/giờ, đạt 95 %. Đầu ra tốt mỗi giờ: A. 171,0 · B. 161,5 · C. 170,0 · D. 153,9.</li>
+<li>A clinic has 45 patients inside on average and serves 30 per hour. Average time in the clinic: A. 40 phút · B. 67 phút · C. 90 phút · D. 135 phút.</li>
+<li>Mức sử dụng tăng từ 80 % lên 90 %, các yếu tố khác không đổi. Thời gian chờ bình quân gấp: A. 1,13 lần · B. 2,00 lần · C. 2,25 lần · D. 4,00 lần.</li>
+<li>Setup 40 phút, 0,25 phút mỗi sản phẩm. Lô 480 cho công suất mỗi giờ: A. 180 · B. 240 · C. 120 · D. 160.</li>
+<li>Nút thắt chạy 50 sản phẩm tốt/giờ, lãi góp 80 nghìn đồng. Máy ở bước không phải nút thắt giảm được 10 giờ dừng mỗi tháng. Lãi góp tăng thêm mỗi tháng: A. 40 triệu · B. 0 · C. 4 triệu · D. 20 triệu.</li>
+<li><b>Trả lời ngắn.</b> Chi nhánh ngân hàng muốn mua phần mềm quét hồ sơ 2 tỷ đồng để rút ngắn thời gian duyệt vay từ 6 ngày. Nhập liệu mất 20 phút, thẩm định 90 phút, hồ sơ chờ ký duyệt bình quân 3,5 ngày. Đánh giá đề xuất.</li>
+<li><b>Mini case.</b> Xưởng bánh: trộn 400 kg/giờ, nướng 300 kg/giờ, đóng gói 360 kg/giờ, tỷ lệ đạt sau nướng 90 %, hai bước kia 100 %. Cầu 290 kg/giờ, 4.000 giờ/năm, lãi góp 20 nghìn đồng/kg. Chọn giữa lò phụ 60 kg/giờ, vốn 2,4 tỷ, và chương trình nâng tỷ lệ đạt lên 96 %, vốn 1,0 tỷ. Mỗi kg hỏng mất 15 nghìn đồng nguyên liệu.</li></ol>
+<table class="small"><tr><th style="width:8%">Câu</th><th style="width:11%">Đáp án</th><th>Lời giải ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>Nút thắt chuyển sang bước 4</td></tr>
+<tr><td>2</td><td>B</td><td>Bước 1 quy đổi 200 × 0,9 × 0,95 = 171; bước 2: 170 × 0,95 = 161,5</td></tr>
+<tr><td>3</td><td>C</td><td>45 / 30 = 1,5 giờ</td></tr>
+<tr><td>4</td><td>C</td><td>(0,9 / 0,1) / (0,8 / 0,2) = 9 / 4</td></tr>
+<tr><td>5</td><td>A</td><td>480 / (40 + 120) = 3 sản phẩm/phút</td></tr>
+<tr><td>6</td><td>B</td><td>Đầu ra hệ thống không đổi</td></tr></table>
+<div class="box keep"><b class="t">Câu 7. Đáp án mẫu và thang điểm (10 điểm)</b><p>Chưa nên mua. Thao tác thực 110 phút trong 6 ngày làm việc 480 phút, hiệu suất luồng 3,8 % (3 điểm). Phần mềm chỉ tác động 20 phút, chờ ký chiếm 58 % thời gian (3 điểm). Đề xuất: phân cấp thẩm quyền theo giá trị khoản vay, ký điện tử, hạn xử lý trong ngày (2 điểm). Nêu dữ liệu cần kiểm tra: phân phối thời gian chờ, tỷ lệ hồ sơ trả lại (1 điểm). Điều kiện đổi ý: nhập sai là nguyên nhân chính làm hồ sơ quay lại (1 điểm).</p></div>
+<div class="box keep"><b class="t">Câu 8. Đáp án mẫu và thang điểm (10 điểm)</b><p>Quy đổi: trộn 400 × 0,9 = 360; nướng 270; đóng gói 360. Nút thắt là nướng, thiếu 20 kg/giờ (3 điểm). Lò phụ: 360 × 0,9 = 324, nhưng cầu giới hạn ở 290, thêm 20 × 4.000 × 20 nghìn = 1,60 tỷ/năm (2 điểm). Nâng tỷ lệ đạt: 300 × 0,96 = 288, thêm 18 kg/giờ = 1,44 tỷ/năm. Hàng hỏng giảm từ 30 xuống 12 kg/giờ, tiết kiệm 18 × 4.000 × 15 nghìn = 1,08 tỷ/năm, tổng 2,52 tỷ (3 điểm). Chọn nâng tỷ lệ đạt: vốn thấp hơn, lợi ích cao hơn (1 điểm). Đảo chiều khi cầu vượt xa 288 kg/giờ (1 điểm).</p></div>
+<h3>D.3. Sơ đồ tư duy</h3>
+<figure data-mind="Năng suất, nút thắt|đầu ra bằng bước nhỏ nhất hoặc cầu;Đo luồng|WIP = TH × LT|công suất thực, không dùng thiết kế;Tìm nút thắt|quy về thành phẩm tốt|tính lại khi đổi cơ cấu, tỷ lệ lỗi;Hàng đợi|ρ gần 1 thì chờ tăng vọt|giảm biến động trước khi thêm người;Khai thác|giảm dừng, giảm lỗi, cỡ lô|giờ nút thắt × lãi góp;Đầu tư|chỉ tại nút thắt, còn cầu|kiểm tra nút thắt kế tiếp;Khuyến nghị|tách cao điểm khỏi bình quân|nêu mức cầu làm đảo chiều"><figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+<script src="hb.js"></script></body></html>
