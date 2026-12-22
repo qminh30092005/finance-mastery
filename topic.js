@@ -40,7 +40,7 @@ async function programPage(){
  const sub={theory:hb+' handbook',practice:total+' câu',solutions:total+' lời giải',analysis:'theo topic'}
  screenEl.innerHTML='<main class="desk20 fm21"><a href="#home">← Góc học</a><div class="head21"><div><h1>'+esc(roomNames[goal]||prog?.name||goal)+'</h1><p>'+esc(roomInfo[goal]||'')+'</p></div><p class="links21">'+links.map(([h,v])=>'<a href="'+h+'">'+v+'</a>').join('')+'</p></div>'
   +'<nav class="tabs21 big21" role="tablist" aria-label="Chế độ học">'+TABS21.map(([k,v])=>'<a role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" href="#room?goal='+goal+'&tab='+k+'"><b>'+v+'</b><small>'+sub[k]+'</small></a>').join('')+'</nav><div id="pg21"></div></main>'
- const box=document.getElementById('pg21')
+ const box=document.getElementById('pg21');if(EXAM21.includes(goal))fm22Card(goal,list,box,tab)
  if(!list.length){box.innerHTML='<p>Chưa có chủ đề cho lộ trình này.</p>';return}
  let stats=null
  if(tab==='analysis'){
@@ -182,18 +182,6 @@ async function topicSolutions(box,t,goal,p){
   const b=fm.closest('.qb21');b.innerHTML=fm21Solution(qs.find(q=>q.id===id),docs)})
  f.onchange=s.oninput=run;more.onclick=page;run()
  if(focus){const d=document.getElementById('q21-'+focus);if(d){d.open=true;d.scrollIntoView({block:'start'})}}
-}
-async function topicAnalysis(box,t,goal){
- box.innerHTML='<p>Đang tổng hợp…</p>'
- const qs=await fm21Questions(t.chapters,goal);if(!box.isConnected)return;const ids=new Set(qs.map(q=>q.id)),st=fm21Store(goal)
- const att=(st.attempts||[]).filter(a=>a.picked&&ids.has(a.qid)),last=new Map();for(const a of att)last.set(a.qid,a)
- const done=[...last.values()],ok=done.filter(a=>a.ok).length,wrong=done.filter(a=>!a.ok).map(a=>a.qid)
- const by=new Map();for(const q of qs){const r=by.get(q.chapter)||{n:0,d:0,ok:0};r.n++;const a=last.get(q.id);if(a){r.d++;if(a.ok)r.ok++}by.set(q.chapter,r)}
- if(goal==='cma'){by.clear();for(const q of qs){const r=by.get(q.subtopic)||{n:0,d:0,ok:0};r.n++;const a=last.get(q.id);if(a){r.d++;if(a.ok)r.ok++}by.set(q.subtopic,r)}}const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',lastAt=att.length?new Date(Math.max(...att.map(a=>a.at))).toLocaleDateString('vi-VN'):'–'
- box.innerHTML='<div class="kpi21"><div><b>'+done.length+'/'+qs.length+'</b><small>Câu đã làm</small></div><div><b>'+pct(ok,done.length)+'</b><small>Tỷ lệ đúng (lần gần nhất)</small></div><div><b>'+att.length+'</b><small>Lượt trả lời</small></div><div><b>'+lastAt+'</b><small>Lần làm gần nhất</small></div></div>'
-  +'<section class="card21"><h2>'+(goal==='cma'?'Theo dạng câu':'Theo chương')+'</h2><div class="tbl21"><table><tr><th>'+(goal==='cma'?'Dạng câu':'Chương')+'</th><th>Số câu</th><th>Đã làm</th><th>Đúng</th></tr>'+[...by].map(([c,r])=>'<tr><td>'+esc(c)+'</td><td>'+r.n+'</td><td>'+r.d+'</td><td>'+pct(r.ok,r.d)+'</td></tr>').join('')+'</table></div></section>'
-  +'<section class="card21"><h2>Câu sai cần xem lại</h2>'+(wrong.length?wrong.slice(0,30).map(id=>{const q=qs.find(x=>x.id===id);return '<div class="doc17"><a href="#topic?goal='+goal+'&id='+encodeURIComponent(t.id)+'&tab=solutions&q='+encodeURIComponent(id)+'"><span>'+esc(String(q.stem).replace(/\s+/g,' ').slice(0,140))+'</span></a></div>'}).join('')+(EXAM21.includes(goal)?'<p><a class="go" href="'+fm21Drill(goal,t,{ids:wrong.slice(0,30),title:t.title+' · câu sai'})+'">Làm lại '+Math.min(30,wrong.length)+' câu sai</a></p>':''):'<p>Chưa có câu sai trong topic này.</p>')+'</section>'
-  +'<p class="note21">Thời gian làm từng câu và lịch ôn lại sẽ có ở Giai đoạn 6.</p>'
 }
 function archivePage(){
  const goal=fm21Params().get('goal')||target.value

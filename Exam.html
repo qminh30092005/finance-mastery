@@ -1852,8 +1852,27 @@ function scoreSession(session) {
   return { correct, wrong, blank, unverified, total: session.qids.length, graded, earnedPts, totalPts, pct };
 }
 
+// Thời gian từng câu: cộng dồn mỗi giây khi câu đang hiện, trang đang mở và có thao tác trong 5 phút
+let fmTickAt = Date.now();
+let fmActiveAt = Date.now();
+function trackTime() {
+  const now = Date.now();
+  const d = now - fmTickAt;
+  fmTickAt = now;
+  if (document.hidden || d <= 0 || d > 5000 || now - fmActiveAt > 300_000 || route.page !== 'exam') return;
+  const s = findSession(route.programId, route.sessionId);
+  const id = s && !s.submittedAt && s.qids[examUiState.index];
+  if (!id) return;
+  if (!s.times) s.times = {};
+  s.times[id] = (s.times[id] || 0) + d;
+}
+setInterval(trackTime, 1000);
+for (const ev of ['pointerdown', 'keydown', 'pointermove', 'scroll']) addEventListener(ev, () => { fmActiveAt = Date.now(); }, { passive: true, capture: true });
+addEventListener('pagehide', () => { if (route.page === 'exam') { trackTime(); saveState(); } });
+
 function submitSession(session) {
   if (session.submittedAt) return session;
+  trackTime();
   const now = Date.now();
   session.submittedAt = now;
   session.elapsedMs = Math.max(1000, now - (session.startedAt || now));
@@ -1866,7 +1885,7 @@ function submitSession(session) {
     const picked = session.answers[qid] || null;
     const ok = picked === q.answer;
     if(picked && q.verification!=='disputed') rewards.push(['q:'+qid,ok?5*(Math.min(4,Math.max(1,Math.round(Number(q.difficulty)||2)))):0]);
-    ps.attempts.push({ qid, picked, ok, at: now, kind: session.kind });
+    ps.attempts.push({ qid, picked, ok, at: now, kind: session.kind, ms: Math.round(session.times?.[qid] || 0) });
 
     const prev = ps.mistakes[qid];
     if (!ok && picked !== null) {
@@ -3899,6 +3918,7 @@ function renderReviewView(session) {
                 ${isFlagged ? '<span class="tag tag-warn">Cắm cờ</span>' : ''}
                 ${q.sourceTag ? `<span class="tag tag-primary">${esc(q.sourceTag)}</span>` : ''}
                 ${q.subtopic ? `<span class="xs muted">${esc(q.subtopic)}</span>` : ''}
+                ${session.times?.[q.id] ? `<span class="xs muted mono">${Math.round(session.times[q.id] / 1000)} giây${q.estTime ? ` / chuẩn ${q.estTime}` : ''}</span>` : ''}
               </div>
               <div class="row">
                 ${
