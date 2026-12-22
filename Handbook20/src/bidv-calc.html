@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>BIDV – Bài tập lãi vay, hạn mức và chiết khấu</title>
+<link rel="stylesheet" href="hb.css">
+<style>
+.ex{border:1px solid #c9d7c2;background:#f7faf4;border-radius:6pt;padding:6pt 10pt;margin:7pt 0;break-inside:avoid}
+.ex b.t{display:block;color:#3f5a1c;margin-bottom:2pt}
+.ex .eq{background:#eef3ea}
+.sym td:first-child{width:16%;font-weight:700}
+.cal td,.cal th{text-align:center;padding:2pt 4pt}
+</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH BIDV</div>
+<h1>Bài tập lãi vay, hạn mức và chiết khấu</h1>
+<div class="en">LENDING CALCULATIONS</div>
+<p style="margin-top:18pt;max-width:122mm">Handbook thứ ba của lộ trình BIDV. Đây là sách kỹ thuật tính: mỗi dạng bài có công thức, một ví dụ giải từng dòng và một bẫy hay gặp. Các khái niệm thẩm định (chu kỳ tiền mặt, nhu cầu vốn lưu động, DSCR, NPV) đã giảng trong "Quy trình và thẩm định tín dụng"; ở đây chỉ nhắc lại công thức. Master Case theo Công ty CP Bao bì Minh Phát qua năm vận hành đầu tiên của dây chuyền in.</p></div>
+<div class="small">
+<p><b>Căn cứ pháp lý đã đối chiếu toàn văn:</b></p>
+<ul>
+<li>Thông tư 39/2016/TT-NHNN về hoạt động cho vay, bản đọc là Văn bản hợp nhất 86/VBHN-NHNN ngày 30/6/2026, gồm các sửa đổi đến Thông tư 29/2026/TT-NHNN (hiệu lực 15/8/2026): Điều 13, Điều 27.</li>
+<li>Thông tư 81/2025/TT-NHNN về hoạt động chiết khấu, ký 31/12/2025, hiệu lực 02/3/2026, đăng Công báo số 32 ngày 21/01/2026: Điều 3, 9, 10, 17.</li></ul>
+<p><b>Đối chiếu qua bản tóm tắt của Bảo hiểm tiền gửi Việt Nam, chưa đọc được toàn văn:</b> Thông tư 14/2017/TT-NHNN về phương pháp tính lãi, Điều 4 và Điều 5. Chưa thấy văn bản sửa đổi hoặc thay thế.</p>
+<p><b>Dẫn chiếu theo tên:</b> Thông tư 18/2024/TT-NHNN về hoạt động thẻ ngân hàng, thay Thông tư 19/2016/TT-NHNN từ 01/7/2024.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Các ví dụ, lãi suất, phí và mọi số liệu Minh Phát là giả định để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu, mục lục và ký hiệu</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol>
+<li>Đếm đúng số ngày tính lãi và tính lãi theo tích số khi dư nợ, lãi suất thay đổi trong kỳ.</li>
+<li>Tính lãi chậm trả gốc và lãi chậm trả tiền lãi theo đúng trần của Thông tư 39.</li>
+<li>Lập lịch trả nợ gốc đều và niên kim, tách gốc và lãi của kỳ bất kỳ, tính dư nợ còn lại.</li>
+<li>Xác định mức cho vay từng lần và hạn mức tín dụng khi có nhiều giới hạn chồng nhau.</li>
+<li>Tính số tiền chiết khấu, số tiền khách nhận và chi phí thực của chiết khấu; giải các bài toán ngược.</li>
+<li>Tính các chỉ tiêu dự án dùng trong bài tập: nguồn trả nợ, thời hạn cho vay, NPV, IRR, thời gian hoàn vốn, lãi trong thời gian xây dựng.</li>
+<li>Tính lãi thấu chi, lãi thẻ tín dụng và lợi suất tiền gửi.</li>
+</ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Nền tảng tính lãi</a><ol><li>1.1. Phương pháp tính lãi</li><li>1.2. Lãi chậm trả</li><li>1.3. Lãi suất danh nghĩa và lãi suất thực</li></ol></li>
+<li class="c"><a href="#c2">Chương 2. Lịch trả nợ</a><ol><li>2.1. Trả gốc đều</li><li>2.2. Niên kim</li><li>2.3. Ân hạn gốc và trả theo quý</li><li>2.4. So sánh gốc đều và niên kim</li></ol></li>
+<li class="c"><a href="#c3">Chương 3. Cho vay từng lần</a><ol><li>3.1. Mức cho vay theo nhu cầu</li><li>3.2. Các giới hạn chồng nhau</li><li>3.3. Lập nhu cầu vốn từ phương án</li><li>3.4. Nhiều lần giải ngân và nguồn trả nợ</li></ol></li>
+<li class="c"><a href="#c4">Chương 4. Cho vay theo hạn mức</a><ol><li>4.1. Vòng quay và kỳ luân chuyển vốn lưu động</li><li>4.2. Xác định hạn mức</li><li>4.3. Theo dõi hạn mức và lãi tích số</li></ol></li>
+<li class="c"><a href="#c5">Chương 5. Chiết khấu giấy tờ có giá</a><ol><li>5.1. Khung pháp lý</li><li>5.2. Hai phương pháp tính</li><li>5.3. Phí và chi phí thực</li><li>5.4. Giấy tờ có lãi</li><li>5.5. Bài toán ngược</li></ol></li>
+<li class="c"><a href="#c6">Chương 6. Bài tập dự án</a><ol><li>6.1. Nguồn trả nợ</li><li>6.2. Thời hạn cho vay và thời gian trả nợ</li><li>6.3. Mức cho vay dự án</li><li>6.4. NPV, IRR, thời gian hoàn vốn</li><li>6.5. DSCR và lãi trong thời gian xây dựng</li></ol></li>
+<li class="c"><a href="#c7">Chương 7. Thấu chi, thẻ tín dụng, tiền gửi</a><ol><li>7.1. Lãi thấu chi</li><li>7.2. Thẻ tín dụng</li><li>7.3. Tiền gửi</li></ol></li>
+<li class="c"><a href="#cc">Master Case. Minh Phát, năm vận hành đầu tiên</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp và sơ đồ tư duy</a></li>
+</ol></div>
+<h4>Ký hiệu dùng chung</h4>
+<table class="sym small">
+<tr><th>Ký hiệu</th><th>Nghĩa</th><th>Ký hiệu</th><th>Nghĩa</th></tr>
+<tr><td>P</td><td>Gốc, số tiền vay ban đầu</td><td>A</td><td>Khoản trả mỗi kỳ của niên kim</td></tr>
+<tr><td>r</td><td>Lãi suất năm (%/năm)</td><td>i</td><td>Lãi suất một kỳ (tháng, quý)</td></tr>
+<tr><td>n</td><td>Số ngày tính lãi, hoặc số kỳ trả nợ</td><td>D<sub>t</sub></td><td>Dư nợ tại thời điểm t</td></tr>
+<tr><td>d</td><td>Lãi suất chiết khấu (%/năm)</td><td>F</td><td>Giá trị đến hạn của giấy tờ có giá</td></tr></table>
+<p class="small"><b>Quy ước làm tròn:</b> giữ đủ số lẻ khi tính, chỉ làm tròn ở dòng kết quả. Đơn vị ở Chương 1–7 là triệu đồng, trừ khi ghi khác.</p>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section id="c1">
+<h2>Chương 1. Nền tảng tính lãi</h2>
+<h3>1.1. Phương pháp tính lãi</h3>
+<h4>1.1.1. Lãi ngày và lãi kỳ</h4>
+<p>Thông tư 14/2017/TT-NHNN thống nhất cách tính lãi giữa tổ chức tín dụng và khách hàng. Lãi suất quy đổi theo %/năm, một năm là 365 ngày. Lãi của một ngày tính trên số dư thực tế của ngày đó; lãi của kỳ bằng tổng lãi các ngày trong kỳ.</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi ngày</mtext><mo>=</mo><mfrac><mrow><mtext>Số dư thực tế</mtext><mo>×</mo><mi>r</mi></mrow><mn>365</mn></mfrac><mspace width="2em"/><mtext>Lãi kỳ</mtext><mo>=</mo><mo>∑</mo><mtext>Lãi ngày</mtext></mrow></math></div>
+<p>Khi số dư giữ nguyên nhiều ngày, dùng công thức rút gọn theo số ngày duy trì số dư:</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mfrac><mrow><mo>∑</mo><mo>(</mo><msub><mi>D</mi><mi>k</mi></msub><mo>×</mo><msub><mi>n</mi><mi>k</mi></msub><mo>×</mo><msub><mi>r</mi><mi>k</mi></msub><mo>)</mo></mrow><mn>365</mn></mfrac></mrow></math></div>
+<p class="vars"><i>D<sub>k</sub></i>: số dư thực tế của đoạn <i>k</i>; <i>n<sub>k</sub></i>: số ngày duy trì số dư đó; <i>r<sub>k</sub></i>: lãi suất áp dụng cho đoạn. Tích <i>D<sub>k</sub></i> × <i>n<sub>k</sub></i> gọi là tích số.</p>
+<div class="box law"><b class="t">Hai cách xác định thời hạn tính lãi (Điều 4 Thông tư 14/2017)</b>
+<ul><li>Cách 1: từ ngày tiếp theo ngày giải ngân đến hết ngày trả nợ (bỏ ngày đầu, tính ngày cuối). Số dư tính lãi là số dư đầu mỗi ngày.</li>
+<li>Cách 2: từ ngày giải ngân đến hết ngày liền trước ngày trả nợ (tính ngày đầu, bỏ ngày cuối). Số dư tính lãi là số dư cuối mỗi ngày.</li>
+<li>Tổ chức tín dụng thỏa thuận với khách hàng chọn một trong hai cách. Khoản dưới một ngày thì thời hạn tính lãi không quá một ngày.</li></ul></div>
+<span class="src">Nguồn: Thông tư 14/2017/TT-NHNN, Điều 4, 5, theo bản tóm tắt của Bảo hiểm tiền gửi Việt Nam · truy cập 22/12/2026</span>
+
+<h4>1.1.2. Đếm số ngày</h4>
+<p>Cả hai cách đều cho cùng số ngày: <b>n = ngày trả − ngày giải ngân</b>. Chỉ khác nhau ở ngày nào bị bỏ. Đề thi thường ghi "tính ngày đầu, không tính ngày cuối", tức cách 2. Cách đếm nhanh: lấy số thứ tự ngày trong năm của hai ngày rồi trừ nhau (bảng ở Tờ tổng hợp).</p>
+<figure class="fig">
+<svg viewBox="0 0 640 128" width="90%">
+<g font-size="11">
+<line x1="60" y1="40" x2="580" y2="40" stroke="#999"/>
+<g fill="#17302b" text-anchor="middle"><text x="80" y="28">12/03</text><text x="560" y="28">12/06</text><text x="320" y="28">92 ngày</text></g>
+<circle cx="80" cy="40" r="4" fill="#0f3f63"/><circle cx="560" cy="40" r="4" fill="#0f3f63"/>
+<rect x="96" y="58" width="480" height="18" fill="#7fa7c9"/><rect x="80" y="58" width="16" height="18" fill="#fff" stroke="#c0392b" stroke-dasharray="3 2"/>
+<rect x="80" y="92" width="480" height="18" fill="#1e5a86"/><rect x="560" y="92" width="16" height="18" fill="#fff" stroke="#c0392b" stroke-dasharray="3 2"/>
+<g font-size="10.5"><text x="590" y="71">Cách 1</text><text x="590" y="105">Cách 2</text></g>
+<g fill="#fff" font-size="10"><text x="110" y="71">bỏ ngày giải ngân, tính ngày trả nợ</text><text x="96" y="105">tính ngày giải ngân, bỏ ngày trả nợ</text></g>
+</g></svg>
+<figcaption>Hình 1.1. Hai cách xác định thời hạn tính lãi cho khoản giải ngân 12/03, trả 12/06. Ô viền đỏ là ngày bị bỏ. Số ngày như nhau.</figcaption></figure>
+<div class="ex"><b class="t">Ví dụ 1.1. Lãi theo số ngày thực tế</b>
+<p>Vay 800, lãi suất 9,6 %/năm, giải ngân 12/03/2027, trả cả gốc và lãi 12/06/2027.</p>
+<div class="eq"><math display="block"><mrow><mi>n</mi><mo>=</mo><mo>(</mo><mn>151</mn><mo>+</mo><mn>12</mn><mo>)</mo><mo>−</mo><mo>(</mo><mn>59</mn><mo>+</mo><mn>12</mn><mo>)</mo><mo>=</mo><mn>92</mn></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mn>800</mn><mo>×</mo><mn>9,6</mn><mi>%</mi><mo>×</mo><mfrac><mn>92</mn><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mn>19,36</mn></mrow></math></div></div>
+
+<h4>1.1.3. Lãi trên dư nợ thực tế khi trả trước một phần</h4>
+<div class="ex"><b class="t">Ví dụ 1.2. Tích số</b>
+<p>Vay 1.500, lãi suất 9 %/năm, giải ngân 05/04/2027. Ngày 20/05/2027 trả trước 500 gốc. Ngày 05/07/2027 trả hết.</p>
+<div class="eq"><math display="block"><mrow><mtext>Tích số</mtext><mo>=</mo><mn>1.500</mn><mo>×</mo><mn>45</mn><mo>+</mo><mn>1.000</mn><mo>×</mo><mn>46</mn><mo>=</mo><mn>113.500</mn></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mfrac><mrow><mn>113.500</mn><mo>×</mo><mn>9</mn><mi>%</mi></mrow><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mn>27,99</mn></mrow></math></div>
+<p class="small">Đoạn 1: 05/04 đến 20/05 là 45 ngày ở dư nợ 1.500. Đoạn 2: 20/05 đến 05/07 là 46 ngày ở dư nợ 1.000. Ngày trả trước thuộc đoạn sau.</p></div>
+
+<h4>1.1.4. Năm 360 ngày và năm 365 ngày</h4>
+<p>Trước 2018, Quyết định 652/2001/QĐ-NHNN dùng năm 360 ngày. Đề thi vẫn hỏi chênh lệch giữa hai quy ước.</p>
+<div class="eq"><math display="block"><mrow><mtext>Chênh lệch</mtext><mo>=</mo><mi>P</mi><mo>×</mo><mi>r</mi><mo>×</mo><mi>n</mi><mo>×</mo><mo>(</mo><mfrac><mn>1</mn><mn>360</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>365</mn></mfrac><mo>)</mo></mrow></math></div>
+<p>Vay 2.000, 9 %/năm, 180 ngày: lãi năm 365 ngày là 88,77; năm 360 ngày là 90,00; chênh 1,23, tức lãi theo năm 360 ngày cao hơn 365/360 − 1 = 1,39 %.</p>
+
+<h4>1.1.5. Lãi suất thay đổi trong kỳ</h4>
+<p>Chia kỳ thành các đoạn theo ngày lãi suất mới có hiệu lực. Theo khoản 5 Điều 13 Thông tư 39, khi lãi suất điều chỉnh, hai bên phải thỏa thuận nguyên tắc, các yếu tố xác định và thời điểm điều chỉnh. Nếu các yếu tố dẫn đến nhiều mức lãi suất, tổ chức tín dụng áp dụng mức thấp nhất.</p>
+<div class="ex"><b class="t">Ví dụ 1.3. Hai mức lãi suất</b>
+<p>Vay 1.600 ngày 10/06/2027, trả 10/09/2027. Lãi suất 8,5 % đến hết 30/06, từ 01/07 là 9 %.</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mfrac><mrow><mn>1.600</mn><mo>×</mo><mo>(</mo><mn>8,5</mn><mi>%</mi><mo>×</mo><mn>21</mn><mo>+</mo><mn>9</mn><mi>%</mi><mo>×</mo><mn>71</mn><mo>)</mo></mrow><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mn>35,84</mn></mrow></math></div></div>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Đếm cả ngày đầu và ngày cuối, được n + 1 ngày. Hai cách của Thông tư 14 đều bỏ một đầu.</li>
+<li>Tháng 2 năm nhuận có 29 ngày nhưng lãi suất vẫn chia 365. Năm 2028 là năm nhuận.</li>
+<li>Khi đề cho "lãi suất tháng 0,8 %" và trả theo tháng, đề đang dùng quy ước kỳ đều nhau, không đếm ngày. Làm theo quy ước của đề.</li></ul></div>
+
+<h3>1.2. Lãi chậm trả</h3>
+<h4>1.2.1. Ba khoản lãi khi khách hàng không trả đúng hạn</h4>
+<p>Khoản 4 Điều 13 Thông tư 39 quy định: khi đến hạn mà khách hàng không trả hoặc trả không đủ gốc, lãi, khách hàng phải trả:</p>
+<table>
+<tr><th style="width:30%">Khoản lãi</th><th>Tính trên</th><th>Lãi suất</th></tr>
+<tr><td>a) Lãi trong hạn</td><td>Nợ gốc, tương ứng thời hạn vay đã đến hạn mà chưa trả</td><td>Lãi suất cho vay đã thỏa thuận</td></tr>
+<tr><td>b) Lãi chậm trả tiền lãi</td><td>Số dư lãi chậm trả, theo thời gian chậm trả</td><td>Thỏa thuận, không vượt 10 %/năm</td></tr>
+<tr><td>c) Lãi trên dư nợ gốc quá hạn</td><td>Dư nợ gốc bị chuyển quá hạn, theo thời gian chậm trả</td><td>Không vượt 150 % lãi suất trong hạn tại thời điểm chuyển nợ quá hạn</td></tr></table>
+<span class="src">Nguồn: Thông tư 39/2016/TT-NHNN, khoản 4 Điều 13 (sửa đổi bởi Thông tư 06/2023/TT-NHNN), VBHN 86/VBHN-NHNN ngày 30/6/2026</span>
+<div class="ex"><b class="t">Ví dụ 1.4. Chậm trả một kỳ</b>
+<p>Kỳ đến hạn 15/09/2027 gồm 400 gốc và 6 lãi, khách hàng không trả, ngân hàng chuyển nợ quá hạn ngay. Lãi suất trong hạn 10 %. Hợp đồng áp mức trần. Khách hàng trả đủ ngày 05/10/2027, chậm 20 ngày.</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi gốc quá hạn</mtext><mo>=</mo><mn>400</mn><mo>×</mo><mn>15</mn><mi>%</mi><mo>×</mo><mfrac><mn>20</mn><mn>365</mn></mfrac><mo>=</mo><mn>3,29</mn></mrow></math>
+<math display="block"><mrow><mtext>Lãi chậm trả lãi</mtext><mo>=</mo><mn>6</mn><mo>×</mo><mn>10</mn><mi>%</mi><mo>×</mo><mfrac><mn>20</mn><mn>365</mn></mfrac><mo>=</mo><mn>0,0329</mn></mrow></math>
+<math display="block"><mrow><mtext>Phải trả ngày 05/10</mtext><mo>=</mo><mn>400</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>3,29</mn><mo>+</mo><mn>0,03</mn><mo>=</mo><mn>409,32</mn></mrow></math></div>
+<p class="small">Lãi chậm trả lãi là 32.877 đồng. Phần gốc chưa đến hạn vẫn chịu lãi trong hạn bình thường và trả ở kỳ sau.</p></div>
+<h4>1.2.2. Chậm trả nhiều kỳ</h4>
+<p>Dựng bảng theo đoạn ngày. Mỗi đoạn ghi: dư nợ trong hạn, dư nợ gốc quá hạn, tiền lãi chậm trả đang treo. Mỗi kỳ chậm mới cộng thêm vào dư nợ quá hạn và lãi treo kể từ ngày đến hạn của kỳ đó. Tổng phải trả = gốc đến hạn + lãi trong hạn của từng kỳ + lãi gốc quá hạn + lãi chậm trả lãi.</p>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Nhân 150 % vào số tiền lãi thay vì vào lãi suất. Đúng: 150 % × 10 % = 15 %/năm áp lên dư nợ gốc quá hạn.</li>
+<li>Áp 150 % cho cả tiền lãi chậm trả. Tiền lãi chậm trả có trần riêng 10 %/năm, không liên quan lãi suất cho vay.</li>
+<li>Tính lãi quá hạn trên toàn bộ dư nợ. Chỉ phần gốc đã đến hạn mà chưa trả mới bị chuyển quá hạn, trừ khi ngân hàng thu hồi trước hạn toàn bộ khoản vay.</li></ul></div>
+
+<h3>1.3. Lãi suất danh nghĩa và lãi suất thực</h3>
+<p>Khi tiền lãi được nhập gốc nhiều lần trong năm, lãi suất thực hiệu dụng (EAR – EFFECTIVE ANNUAL RATE) cao hơn lãi suất danh nghĩa.</p>
+<div class="eq"><math display="block"><mrow><mi>EAR</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>r</mi><mi>m</mi></mfrac><mo>)</mo></mrow><mi>m</mi></msup><mo>−</mo><mn>1</mn></mrow></math></div>
+<p class="vars"><i>m</i>: số lần ghép lãi trong năm.</p>
+<p>Lãi suất 6 %/năm, ghép quý: EAR = 1,015<sup>4</sup> − 1 = 6,14 %. Lãi suất 12 %/năm, ghép tháng: EAR = 1,01<sup>12</sup> − 1 = 12,68 %. Ví dụ tiền gửi tái tục theo ngày thực tế ở mục 7.3.</p>
+<div class="box warn"><b class="t">Bẫy</b><p>Nhầm EAR với lãi suất danh nghĩa khi so sánh hai sản phẩm có tần suất trả lãi khác nhau. Phải quy về cùng EAR rồi mới so sánh.</p></div>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section id="c2">
+<h2>Chương 2. Lịch trả nợ</h2>
+<p class="lead">Ví dụ chung của chương: vay 1.200, 12 tháng, lãi suất 9,6 %/năm, quy ước lãi tháng i = 0,8 %, trả cuối mỗi tháng.</p>
+<h3>2.1. Trả gốc đều</h3>
+<p>Gốc mỗi kỳ bằng P/n. Lãi tính trên dư nợ đầu kỳ, nên khoản trả giảm dần.</p>
+<div class="eq"><math display="block"><mrow><msub><mtext>Lãi</mtext><mi>k</mi></msub><mo>=</mo><mi>P</mi><mo>×</mo><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo>)</mo><mo>×</mo><mi>i</mi><mspace width="2em"/><mtext>Tổng lãi</mtext><mo>=</mo><mi>P</mi><mo>×</mo><mi>i</mi><mo>×</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></mrow></math></div>
+<div class="ex"><b class="t">Ví dụ 2.1</b>
+<div class="eq"><math display="block"><mrow><msub><mtext>Trả</mtext><mn>1</mn></msub><mo>=</mo><mn>100</mn><mo>+</mo><mn>1.200</mn><mo>×</mo><mn>0,8</mn><mi>%</mi><mo>=</mo><mn>109,60</mn></mrow></math>
+<math display="block"><mrow><msub><mtext>Trả</mtext><mn>12</mn></msub><mo>=</mo><mn>100</mn><mo>+</mo><mn>100</mn><mo>×</mo><mn>0,8</mn><mi>%</mi><mo>=</mo><mn>100,80</mn></mrow></math>
+<math display="block"><mrow><mtext>Tổng lãi</mtext><mo>=</mo><mn>1.200</mn><mo>×</mo><mn>0,8</mn><mi>%</mi><mo>×</mo><mfrac><mn>13</mn><mn>2</mn></mfrac><mo>=</mo><mn>62,40</mn></mrow></math></div></div>
+
+<h3>2.2. Niên kim</h3>
+<h4>2.2.1. Khoản trả mỗi kỳ</h4>
+<div class="eq"><math display="block"><mrow><mi>A</mi><mo>=</mo><mi>P</mi><mo>×</mo><mfrac><mi>i</mi><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<div class="ex"><b class="t">Ví dụ 2.2</b>
+<div class="eq"><math display="block"><mrow><mi>A</mi><mo>=</mo><mn>1.200</mn><mo>×</mo><mfrac><mn>0,008</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>1,008</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mi>A</mi><mo>=</mo><mn>105,28</mn></mrow></math>
+<math display="block"><mrow><mtext>Tổng lãi</mtext><mo>=</mo><mn>12</mn><mo>×</mo><mn>105,28</mn><mo>−</mo><mn>1.200</mn><mo>=</mo><mn>63,31</mn></mrow></math></div>
+<p class="small">Kỳ 1: lãi = 1.200 × 0,8 % = 9,60; gốc = 105,28 − 9,60 = 95,68.</p></div>
+<h4>2.2.2. Tách gốc và lãi của kỳ thứ k</h4>
+<p>Phần gốc của niên kim tăng theo cấp số nhân với công bội (1 + i). Không cần lập cả bảng.</p>
+<div class="eq"><math display="block"><mrow><msub><mtext>Gốc</mtext><mi>k</mi></msub><mo>=</mo><mo>(</mo><mi>A</mi><mo>−</mo><mi>P</mi><mo>×</mo><mi>i</mi><mo>)</mo><mo>×</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="2em"/><msub><mtext>Lãi</mtext><mi>k</mi></msub><mo>=</mo><mi>A</mi><mo>−</mo><msub><mtext>Gốc</mtext><mi>k</mi></msub></mrow></math></div>
+<p>Kỳ 5 của ví dụ: gốc = 95,68 × 1,008<sup>4</sup> = 98,77; lãi = 105,28 − 98,77 = 6,51.</p>
+<h4>2.2.3. Dư nợ còn lại</h4>
+<p>Dư nợ ngay sau kỳ k bằng giá trị hiện tại của (n − k) kỳ còn lại. Đây là số tiền khách hàng phải trả để tất toán, chưa kể phí trả nợ trước hạn.</p>
+<div class="eq"><math display="block"><mrow><msub><mi>D</mi><mi>k</mi></msub><mo>=</mo><mi>A</mi><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mrow><mo>−</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow></msup></mrow><mi>i</mi></mfrac></mrow></math></div>
+<p>Sau kỳ 6 của ví dụ: D<sub>6</sub> = 105,28 × (1 − 1,008<sup>−6</sup>) / 0,008 = 614,34. Khách hàng đã trả 6 kỳ nhưng mới trả được 585,66 gốc, ít hơn một nửa.</p>
+
+<h3>2.3. Ân hạn gốc và trả theo quý</h3>
+<ul><li><b>Ân hạn gốc:</b> trong thời gian ân hạn chỉ trả lãi trên toàn bộ gốc. Sau ân hạn, gốc chia đều cho số kỳ còn lại. Vay 2.400, 24 tháng, ân hạn 6 tháng, lãi tháng 0,75 %: 6 tháng đầu trả lãi 18,00 mỗi tháng; từ tháng 7 trả gốc 2.400 / 18 = 133,33 cộng lãi trên dư nợ đầu kỳ.</li>
+<li><b>Trả theo quý với ngày thực tế:</b> vay 4.000 ngày 01/01/2027, 2 năm, 10 %/năm, gốc 8 kỳ quý mỗi kỳ 500. Lãi kỳ 1 (01/01 đến 01/04, 90 ngày) = 4.000 × 10 % × 90 / 365 = 98,63. Các quý có số ngày khác nhau (90, 91, 92, 92), nên lãi không giảm đều.</li></ul>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Chia gốc cho tổng số kỳ thay vì số kỳ sau ân hạn.</li>
+<li>Dùng lãi suất quý = 10 % / 4 khi đề yêu cầu tính theo ngày thực tế.</li></ul></div>
+
+<h3>2.4. So sánh gốc đều và niên kim</h3>
+<table>
+<tr><th>Tiêu chí</th><th>Gốc đều</th><th>Niên kim</th></tr>
+<tr><td>Khoản trả kỳ đầu</td><td>Cao nhất, rồi giảm dần</td><td>Bằng nhau mọi kỳ</td></tr>
+<tr><td>Tổng lãi</td><td>Thấp hơn</td><td>Cao hơn, vì gốc trả chậm hơn</td></tr>
+<tr><td>Áp lực dòng tiền</td><td>Lớn ở đầu kỳ</td><td>Đều, hợp với thu nhập ổn định</td></tr>
+<tr><td>Ví dụ 1.200 / 12 tháng</td><td>Kỳ 1: 109,60; tổng lãi 62,40</td><td>Mọi kỳ: 105,28; tổng lãi 63,31</td></tr>
+<tr><td>Vay nhà 3.390 / 240 tháng, 0,75 %/tháng</td><td>Kỳ 1: 39,55; tổng lãi 3.063,71</td><td>Mọi kỳ: 30,50; tổng lãi 3.930,17</td></tr></table>
+<figure class="fig">
+<svg viewBox="0 0 640 250" width="88%">
+<g font-size="11">
+<line x1="60" y1="220" x2="580" y2="220" stroke="#999"/><line x1="60" y1="20" x2="60" y2="220" stroke="#999"/>
+<g fill="#506a64" text-anchor="end" font-size="10"><text x="54" y="224">0</text><text x="54" y="129">1.695</text><text x="54" y="34">3.390</text></g>
+<g fill="#506a64" text-anchor="middle" font-size="10"><text x="60" y="236">0</text><text x="185" y="236">5</text><text x="310" y="236">10</text><text x="435" y="236">15</text><text x="560" y="236">20 năm</text></g>
+<line x1="60" y1="30" x2="560" y2="220" stroke="#e3a54a" stroke-width="2.5"/>
+<polyline fill="none" stroke="#1e5a86" stroke-width="2.5" points="60,30 110,37.5 160,46.4 210,57 260,69.8 310,85 360,103.3 410,125.2 460,151.3 510,182.6 560,220"/>
+<line x1="310" y1="85" x2="310" y2="125" stroke="#c0392b" stroke-dasharray="3 2"/>
+<g font-size="10"><text x="316" y="80" fill="#1e5a86">Niên kim: 2.408</text><text x="316" y="162" fill="#8a5a00">Gốc đều: 1.695</text>
+<rect x="400" y="22" width="10" height="10" fill="#1e5a86"/><text x="414" y="31">Niên kim</text><rect x="480" y="22" width="10" height="10" fill="#e3a54a"/><text x="494" y="31">Gốc đều</text></g>
+</g></svg>
+<figcaption>Hình 2.1. Dư nợ khoản vay 3.390 triệu đồng, 20 năm, lãi tháng 0,75 %. Sau 10 năm, niên kim còn nợ 2.408, gốc đều còn 1.695.</figcaption></figure>
+<p>Hệ quả thẩm định: với cùng trần trả nợ 30,5 mỗi tháng, niên kim cho vay được 3.390, còn gốc đều chỉ được 30,5 / (1/240 + 0,75 %) = 2.614, vì kỳ đầu của gốc đều nặng nhất.</p>
+<div class="box warn"><b class="t">Bẫy</b><p>Kết luận "niên kim rẻ hơn vì khoản trả thấp hơn". Khoản trả kỳ đầu thấp hơn nhưng tổng lãi cao hơn.</p></div>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section id="c3">
+<h2>Chương 3. Cho vay từng lần</h2>
+<div class="box law"><b class="t">Căn cứ</b><p>Cho vay từng lần: mỗi lần cho vay, tổ chức tín dụng và khách hàng thực hiện thủ tục và ký thỏa thuận cho vay riêng (khoản 1 Điều 27 Thông tư 39). Mức cho vay do tổ chức tín dụng xác định căn cứ phương án sử dụng vốn, khả năng tài chính của khách hàng và nguồn vốn của mình (Điều 12).</p>
+<span class="src">Nguồn: Thông tư 39/2016/TT-NHNN, Điều 12, khoản 1 Điều 27, VBHN 86/VBHN-NHNN</span></div>
+<h3>3.1. Mức cho vay theo nhu cầu</h3>
+<div class="eq"><math display="block"><mrow><mtext>Mức cho vay theo nhu cầu</mtext><mo>=</mo><mtext>Tổng nhu cầu vốn</mtext><mo>−</mo><mtext>Vốn tự có</mtext><mo>−</mo><mtext>Vốn khác</mtext></mrow></math></div>
+<p class="vars">Vốn khác: mua chịu nhà cung cấp, người mua ứng trước, vay nơi khác.</p>
+<h3>3.2. Các giới hạn chồng nhau</h3>
+<p>Mức cho vay là số nhỏ nhất trong các giới hạn:</p>
+<ol><li>Nhu cầu còn thiếu theo mục 3.1.</li>
+<li>Tỷ lệ cho vay tối đa trên tổng nhu cầu, hoặc yêu cầu vốn tự có tối thiểu, theo quy định nội bộ.</li>
+<li>Giá trị tài sản bảo đảm × tỷ lệ cho vay tối đa của từng tài sản, cộng lại.</li></ol>
+<div class="ex"><b class="t">Ví dụ 3.1</b>
+<p>Tổng nhu cầu 6.000; vốn tự có 1.500; người mua ứng trước 400. Quy định nội bộ giả định: vốn tự có tối thiểu 20 % tổng nhu cầu. Tài sản bảo đảm: quyền sử dụng đất định giá 5.000, tỷ lệ cho vay 70 %.</p>
+<div class="eq"><math display="block"><mrow><mtext>Theo nhu cầu</mtext><mo>=</mo><mn>6.000</mn><mo>−</mo><mn>1.500</mn><mo>−</mo><mn>400</mn><mo>=</mo><mn>4.100</mn></mrow></math>
+<math display="block"><mrow><mtext>Theo tài sản bảo đảm</mtext><mo>=</mo><mn>5.000</mn><mo>×</mo><mn>70</mn><mi>%</mi><mo>=</mo><mn>3.500</mn></mrow></math>
+<math display="block"><mrow><mtext>Mức cho vay</mtext><mo>=</mo><mo>min</mo><mo>(</mo><mn>4.100</mn><mo>;</mo><mn>3.500</mn><mo>)</mo><mo>=</mo><mn>3.500</mn></mrow></math></div>
+<p class="small">Vốn tự có 1.500 / 6.000 = 25 %, đạt tối thiểu 20 %. Khách hàng phải bổ sung 600 vốn hoặc thêm tài sản bảo đảm.</p></div>
+
+<h3>3.3. Lập nhu cầu vốn từ phương án</h3>
+<ul><li><b>Phương án sản xuất:</b> tổng chi phí của đơn hàng (nguyên vật liệu, nhân công, chi phí chung bằng tiền). Không cộng khấu hao, vì khấu hao không cần tiền.</li>
+<li><b>Phương án nhập khẩu:</b> giá CIF quy đổi theo tỷ giá + thuế nhập khẩu + thuế giá trị gia tăng khâu nhập khẩu + chi phí thông quan, vận chuyển. Thuế giá trị gia tăng được khấu trừ sau, nhưng phải nộp trước khi nhận hàng, nên vẫn là nhu cầu vốn. Ví dụ đầy đủ ở Master Case C.3.</li></ul>
+<div class="ex"><b class="t">Ví dụ 3.2. Phương án sản xuất</b>
+<p>Đơn hàng có chi phí nguyên vật liệu 4.000, nhân công 800, chi phí chung bằng tiền 400. Nhà cung cấp cho mua chịu 30 % nguyên vật liệu. Vốn tự có 1.000.</p>
+<div class="eq"><math display="block"><mrow><mtext>Tổng nhu cầu</mtext><mo>=</mo><mn>4.000</mn><mo>+</mo><mn>800</mn><mo>+</mo><mn>400</mn><mo>=</mo><mn>5.200</mn></mrow></math>
+<math display="block"><mrow><mtext>Cần vay</mtext><mo>=</mo><mn>5.200</mn><mo>−</mo><mn>4.000</mn><mo>×</mo><mn>30</mn><mi>%</mi><mo>−</mo><mn>1.000</mn><mo>=</mo><mn>3.000</mn></mrow></math></div></div>
+
+<h3>3.4. Nhiều lần giải ngân và nguồn trả nợ</h3>
+<p>Mỗi lần giải ngân có số ngày tính lãi riêng đến ngày trả nợ. Kiểm tra nguồn trả nợ: tiền thu của phương án phải đủ trả gốc cộng lãi vào ngày đến hạn.</p>
+<div class="ex"><b class="t">Ví dụ 3.3</b>
+<p>Khoản vay 2.000, lãi suất 9,2 %, giải ngân 1.200 ngày 10/03/2027 và 800 ngày 25/03/2027, trả hết ngày 10/06/2027.</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mfrac><mrow><mo>(</mo><mn>1.200</mn><mo>×</mo><mn>92</mn><mo>+</mo><mn>800</mn><mo>×</mo><mn>77</mn><mo>)</mo><mo>×</mo><mn>9,2</mn><mi>%</mi></mrow><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mn>43,35</mn></mrow></math></div>
+<p class="small">Nếu tiền bán hàng thu về trước 10/06 là 2.600, nguồn trả nợ đủ cho 2.043,35.</p></div>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Áp một tỷ lệ cho vay chung cho tổng tài sản bảo đảm khi đề cho tỷ lệ riêng từng tài sản.</li>
+<li>Quên trừ phần mua chịu, ứng trước vì nghĩ chỉ trừ vốn tự có.</li>
+<li>Hộ kinh doanh: vốn tự có và vốn khác tính như doanh nghiệp, nhưng tài sản bảo đảm thường là tài sản cá nhân của chủ hộ, cần đủ chữ ký đồng sở hữu.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section id="c4">
+<h2>Chương 4. Cho vay theo hạn mức</h2>
+<div class="box law"><b class="t">Căn cứ</b><p>Cho vay theo hạn mức: tổ chức tín dụng xác định và thỏa thuận hạn mức cho vay tối đa duy trì trong một khoảng thời gian. Ít nhất một năm một lần phải xem xét xác định lại hạn mức và thời gian duy trì (khoản 4 Điều 27 Thông tư 39). Hạn mức thấu chi duy trì tối đa 01 năm (khoản 6 Điều 27).</p>
+<span class="src">Nguồn: Thông tư 39/2016/TT-NHNN, khoản 4, 6 Điều 27, VBHN 86/VBHN-NHNN</span></div>
+<h3>4.1. Vòng quay và kỳ luân chuyển vốn lưu động</h3>
+<div class="eq"><math display="block"><mrow><mtext>Vòng quay</mtext><mo>=</mo><mfrac><mtext>Doanh thu thuần</mtext><mtext>VLĐ bình quân</mtext></mfrac><mspace width="2em"/><mtext>Kỳ luân chuyển</mtext><mo>=</mo><mfrac><mn>365</mn><mtext>Vòng quay</mtext></mfrac></mrow></math></div>
+<p>VLĐ bình quân theo hai thời điểm = (đầu kỳ + cuối kỳ) / 2. Theo nhiều thời điểm cách đều nhau:</p>
+<div class="eq"><math display="block"><mrow><mover><mi>V</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>/</mo><mn>2</mn><mo>+</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>V</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>V</mi><mi>n</mi></msub><mo>/</mo><mn>2</mn></mrow><mi>n</mi></mfrac></mrow></math></div>
+<div class="ex"><b class="t">Ví dụ 4.1</b>
+<p>Doanh thu bán hàng 50.000, giảm trừ doanh thu 2.000. VLĐ cuối các quý: đầu năm 10.000; quý 1: 12.000; quý 2: 13.000; quý 3: 11.000; cuối năm 14.000.</p>
+<div class="eq"><math display="block"><mrow><mover><mi>V</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>5.000</mn><mo>+</mo><mn>12.000</mn><mo>+</mo><mn>13.000</mn><mo>+</mo><mn>11.000</mn><mo>+</mo><mn>7.000</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mn>12.000</mn></mrow></math>
+<math display="block"><mrow><mtext>Vòng quay</mtext><mo>=</mo><mfrac><mn>48.000</mn><mn>12.000</mn></mfrac><mo>=</mo><mn>4</mn><mspace width="1em"/><mtext>vòng</mtext></mrow></math>
+<math display="block"><mrow><mtext>Kỳ luân chuyển</mtext><mo>=</mo><mfrac><mn>365</mn><mn>4</mn></mfrac><mo>=</mo><mn>91,25</mn><mspace width="1em"/><mtext>ngày</mtext></mrow></math></div></div>
+
+<h3>4.2. Xác định hạn mức</h3>
+<div class="eq"><math display="block"><mrow><mtext>Nhu cầu VLĐ</mtext><mo>=</mo><mfrac><mtext>Chi phí cần tài trợ</mtext><mtext>Vòng quay kế hoạch</mtext></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Hạn mức</mtext><mo>=</mo><mtext>Nhu cầu VLĐ</mtext><mo>−</mo><mtext>Vốn chủ tham gia VLĐ</mtext><mo>−</mo><mtext>Vốn khác</mtext></mrow></math></div>
+<p>Bài tập thường dùng giá vốn làm chi phí cần tài trợ. Handbook thẩm định dùng giá vốn cộng chi phí bán hàng, quản lý trừ khấu hao. Làm theo quy ước của đề. Các biến thể:</p>
+<ul><li>Từ kỳ luân chuyển: vòng quay = 365 / kỳ luân chuyển.</li>
+<li>Vòng quay kế hoạch tăng x % so với năm trước: vòng quay kế hoạch = vòng quay năm trước × (1 + x %).</li>
+<li>Từ bảng cân đối: vốn chủ tham gia VLĐ = vốn chủ sở hữu − tài sản dài hạn (phần vốn chủ còn lại sau khi tài trợ tài sản dài hạn), hoặc theo định nghĩa trong đề.</li>
+<li>Cuối cùng so với giới hạn tài sản bảo đảm như mục 3.2.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.2</b>
+<p>Kế hoạch: giá vốn 54.000, vòng quay 4,5. Vốn chủ tham gia VLĐ 3.500; vốn khác 1.500. Tài sản bảo đảm 9.000, tỷ lệ cho vay 70 %.</p>
+<div class="eq"><math display="block"><mrow><mtext>Nhu cầu VLĐ</mtext><mo>=</mo><mfrac><mn>54.000</mn><mn>4,5</mn></mfrac><mo>=</mo><mn>12.000</mn></mrow></math>
+<math display="block"><mrow><mtext>Theo nhu cầu</mtext><mo>=</mo><mn>12.000</mn><mo>−</mo><mn>3.500</mn><mo>−</mo><mn>1.500</mn><mo>=</mo><mn>7.000</mn></mrow></math>
+<math display="block"><mrow><mtext>Hạn mức</mtext><mo>=</mo><mo>min</mo><mo>(</mo><mn>7.000</mn><mo>;</mo><mn>9.000</mn><mo>×</mo><mn>70</mn><mi>%</mi><mo>)</mo><mo>=</mo><mn>6.300</mn></mrow></math></div></div>
+
+<h3>4.3. Theo dõi hạn mức và lãi tích số</h3>
+<ul><li><b>Hạn mức khả dụng</b> = hạn mức − dư nợ hiện tại. Mỗi lần trả nợ làm hạn mức khả dụng tăng lại.</li>
+<li>Đề nghị rút vượt hạn mức khả dụng: ngân hàng chỉ giải ngân phần trong hạn mức, hoặc từ chối cả món, tùy quy ước đề.</li>
+<li><b>Lãi tích số</b> = Σ (dư nợ cuối ngày × số ngày duy trì) × lãi suất / 365. Lãi suất đổi giữa tháng thì tách tích số theo từng mức.</li>
+<li><b>Dư nợ bình quân</b> = tổng tích số / số ngày trong kỳ.</li></ul>
+<div class="ex"><b class="t">Ví dụ 4.3</b>
+<p>Hạn mức 7.000, lãi suất 8,8 %. Dư nợ cuối 31/08/2027 là 2.000. Tháng 9: ngày 08 rút 3.000; ngày 15 trả 1.500; ngày 22 rút 2.500; ngày 28 đề nghị rút 1.500.</p>
+<table class="small"><tr><th>Ngày</th><th class="n">Dư nợ cuối ngày</th><th class="n">Số ngày</th><th class="n">Tích số</th></tr>
+<tr><td>01–07</td><td class="n">2.000</td><td class="n">7</td><td class="n">14.000</td></tr>
+<tr><td>08–14</td><td class="n">5.000</td><td class="n">7</td><td class="n">35.000</td></tr>
+<tr><td>15–21</td><td class="n">3.500</td><td class="n">7</td><td class="n">24.500</td></tr>
+<tr><td>22–27</td><td class="n">6.000</td><td class="n">6</td><td class="n">36.000</td></tr>
+<tr><td>28–30</td><td class="n">7.000</td><td class="n">3</td><td class="n">21.000</td></tr>
+<tr><th>Cộng</th><th></th><th class="n">30</th><th class="n">130.500</th></tr></table>
+<div class="eq"><math display="block"><mrow><mtext>Lãi tháng 9</mtext><mo>=</mo><mfrac><mrow><mn>130.500</mn><mo>×</mo><mn>8,8</mn><mi>%</mi></mrow><mn>365</mn></mfrac><mo>=</mo><mn>31,46</mn></mrow></math>
+<math display="block"><mrow><mtext>Dư nợ bình quân</mtext><mo>=</mo><mfrac><mn>130.500</mn><mn>30</mn></mfrac><mo>=</mo><mn>4.350</mn></mrow></math></div>
+<p class="small">Ngày 28, hạn mức khả dụng = 7.000 − 6.000 = 1.000, nên ngân hàng chỉ giải ngân 1.000.</p></div>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Dùng doanh thu bán hàng thay cho doanh thu thuần khi tính vòng quay.</li>
+<li>Tính lãi trên hạn mức thay vì trên dư nợ thực tế.</li>
+<li>Chia tổng tích số cho 365 để ra dư nợ bình quân. Chia cho số ngày của kỳ.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section id="c5">
+<h2>Chương 5. Chiết khấu giấy tờ có giá</h2>
+<h3>5.1. Khung pháp lý</h3>
+<div class="box law"><b class="t">Thông tư 81/2025/TT-NHNN, hiệu lực 02/3/2026</b><ul>
+<li>Thay Thông tư 04/2013/TT-NHNN và Thông tư 21/2016/TT-NHNN (Điều 17).</li>
+<li>Hai phương thức (Điều 9): mua có kỳ hạn, khách hàng cam kết mua lại sau thời gian xác định; mua có bảo lưu quyền truy đòi, khách hàng hoàn trả số tiền chiết khấu, lãi, phí nếu ngân hàng không thu đủ từ người có trách nhiệm thanh toán.</li>
+<li>Thời hạn chiết khấu tính từ ngày tiếp theo ngày nhận chiết khấu đến ngày mua lại hoặc ngày đến hạn thanh toán (khoản 3 Điều 3). Không vượt thời hạn còn lại của giấy tờ; giấy tờ do tổ chức tín dụng khác phát hành thì dưới 01 năm (khoản 2 Điều 10).</li>
+<li>Giá chiết khấu, lãi suất chiết khấu và phí do hai bên thỏa thuận. Lãi suất trên số tiền chiết khấu quá hạn không vượt 150 % lãi suất chiết khấu; lãi suất trên tiền lãi chậm trả không vượt 10 %/năm (khoản 1, 3, 4 Điều 10).</li></ul>
+<span class="src">Nguồn: Thông tư 81/2025/TT-NHNN, Điều 3, 9, 10, 17, Công báo số 32 ngày 21/01/2026</span></div>
+<p>Thông tư không quy định công thức tính. Các công thức dưới đây là quy ước nghiệp vụ, đề thi luôn nêu quy ước áp dụng.</p>
+
+<h3>5.2. Hai phương pháp tính</h3>
+<div class="eq"><math display="block"><mrow><mtext>Chiết khấu thương mại:</mtext><mspace width="0.6em"/><mtext>Tiền chiết khấu</mtext><mo>=</mo><mi>F</mi><mo>×</mo><mi>d</mi><mo>×</mo><mfrac><mi>n</mi><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Hiện giá:</mtext><mspace width="0.6em"/><mtext>Số tiền trả</mtext><mo>=</mo><mfrac><mi>F</mi><mrow><mn>1</mn><mo>+</mo><mi>d</mi><mo>×</mo><mi>n</mi><mo>/</mo><mn>365</mn></mrow></mfrac></mrow></math></div>
+<p class="vars"><i>F</i>: giá trị đến hạn; <i>n</i>: số ngày còn lại, bằng ngày đến hạn − ngày chiết khấu. Chiết khấu thương mại (BANK DISCOUNT) tính lãi trên giá trị đến hạn; hiện giá (PRESENT VALUE) tính lãi trên số tiền giải ngân.</p>
+<div class="ex"><b class="t">Ví dụ 5.1</b>
+<p>Hối phiếu mệnh giá 1.000, còn 90 ngày, lãi suất chiết khấu 8 %/năm, không phí.</p>
+<div class="eq"><math display="block"><mrow><mtext>Tiền chiết khấu</mtext><mo>=</mo><mn>1.000</mn><mo>×</mo><mn>8</mn><mi>%</mi><mo>×</mo><mfrac><mn>90</mn><mn>365</mn></mfrac><mo>=</mo><mn>19,73</mn></mrow></math>
+<math display="block"><mrow><mtext>Khách nhận</mtext><mo>=</mo><mn>1.000</mn><mo>−</mo><mn>19,73</mn><mo>=</mo><mn>980,27</mn></mrow></math>
+<math display="block"><mrow><mtext>Theo hiện giá</mtext><mo>=</mo><mfrac><mn>1.000</mn><mrow><mn>1</mn><mo>+</mo><mn>8</mn><mi>%</mi><mo>×</mo><mn>90</mn><mo>/</mo><mn>365</mn></mrow></mfrac><mo>=</mo><mn>980,66</mn></mrow></math></div>
+<p class="small">Phương pháp chiết khấu thương mại cho khách nhận ít hơn, vì lãi tính trên số lớn hơn.</p></div>
+
+<h3>5.3. Phí và chi phí thực</h3>
+<p>Lãi suất thực là lãi đơn trên số tiền khách thực nhận:</p>
+<div class="eq"><math display="block"><mrow><msub><mi>r</mi><mtext>thực</mtext></msub><mo>=</mo><mfrac><mrow><mtext>Tiền chiết khấu</mtext><mo>+</mo><mtext>Phí</mtext></mrow><mtext>Số tiền khách nhận</mtext></mfrac><mo>×</mo><mfrac><mn>365</mn><mi>n</mi></mfrac></mrow></math></div>
+<div class="ex"><b class="t">Ví dụ 5.2</b>
+<p>Như ví dụ 5.1, thêm phí 0,1 % mệnh giá, tối thiểu 0,5, thu ngay.</p>
+<div class="eq"><math display="block"><mrow><mtext>Phí</mtext><mo>=</mo><mo>max</mo><mo>(</mo><mn>1.000</mn><mo>×</mo><mn>0,1</mn><mi>%</mi><mo>;</mo><mn>0,5</mn><mo>)</mo><mo>=</mo><mn>1,00</mn></mrow></math>
+<math display="block"><mrow><mtext>Khách nhận</mtext><mo>=</mo><mn>1.000</mn><mo>−</mo><mn>19,73</mn><mo>−</mo><mn>1,00</mn><mo>=</mo><mn>979,27</mn></mrow></math>
+<math display="block"><mrow><msub><mi>r</mi><mtext>thực</mtext></msub><mo>=</mo><mfrac><mn>20,73</mn><mn>979,27</mn></mfrac><mo>×</mo><mfrac><mn>365</mn><mn>90</mn></mfrac><mo>=</mo><mn>8,58</mn><mi>%</mi></mrow></math></div>
+<p class="small">Không phí thì lãi suất thực là 8,16 %. Phí 0,1 % đẩy chi phí thực thêm 0,42 điểm phần trăm vì kỳ hạn chỉ 90 ngày.</p></div>
+
+<h3>5.4. Giấy tờ có lãi</h3>
+<p>Giá trị đến hạn của kỳ phiếu, trái phiếu trả lãi cuối kỳ = mệnh giá + tiền lãi. Chiết khấu tính trên giá trị đến hạn.</p>
+<p>Kỳ phiếu mệnh giá 500, lãi 6 %, kỳ hạn 1 năm, trả gốc lãi cuối kỳ: F = 530. Còn 60 ngày, lãi suất chiết khấu 7 %: tiền chiết khấu = 530 × 7 % × 60 / 365 = 6,10; khách nhận 523,90.</p>
+
+<h3>5.5. Bài toán ngược</h3>
+<table>
+<tr><th style="width:34%">Đề hỏi</th><th>Công thức (chiết khấu thương mại, không phí)</th></tr>
+<tr><td>Lãi suất chiết khấu từ số tiền nhận <i>S</i></td><td>d = (F − S) / F × 365 / n</td></tr>
+<tr><td>Mệnh giá cần có để nhận đúng <i>S</i></td><td>F = S / (1 − d × n / 365)</td></tr>
+<tr><td>Lãi suất chiết khấu tương đương lợi suất thực <i>r</i></td><td>d = r / (1 + r × n / 365)</td></tr>
+<tr><td>Lợi suất thực từ lãi suất chiết khấu <i>d</i></td><td>r = d / (1 − d × n / 365)</td></tr></table>
+<p>Cần nhận 2.000 từ thương phiếu còn 120 ngày, d = 9 %: F = 2.000 / (1 − 9 % × 120 / 365) = 2.060,98. Ngân hàng muốn lợi suất thực 10 % cho giấy tờ còn 180 ngày: d = 10 % / (1 + 10 % × 180 / 365) = 9,53 %.</p>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Tính chiết khấu trên mệnh giá của giấy tờ có lãi, quên cộng tiền lãi để ra giá trị đến hạn.</li>
+<li>Phí tối thiểu áp cho từng tờ, không phải cho cả bộ.</li>
+<li>Đếm cả ngày chiết khấu và ngày đến hạn. Thời hạn chiết khấu bắt đầu từ ngày tiếp theo ngày nhận chiết khấu.</li>
+<li>Chiết khấu qua năm: tháng 2 năm nhuận có 29 ngày.</li></ul></div>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section id="c6">
+<h2>Chương 6. Bài tập dự án</h2>
+<p class="lead">Khái niệm và cách đọc kết quả đã có ở Chương 5 handbook "Quy trình và thẩm định tín dụng". Chương này chỉ giữ kỹ thuật tính trong bài tập.</p>
+<h3>6.1. Nguồn trả nợ</h3>
+<div class="eq"><math display="block"><mrow><mtext>Nguồn trả nợ gốc</mtext><mo>=</mo><mtext>LNST dành trả nợ</mtext><mo>+</mo><mtext>Khấu hao</mtext><mo>+</mo><mtext>Nguồn khác cam kết</mtext></mrow></math></div>
+<p>Ví dụ: LNST 1.800, khấu hao 1.000, chủ đầu tư cam kết thêm 200 mỗi năm: nguồn trả nợ 3.000/năm. Nếu dự án có tài sản khấu hao 10 năm nhưng thời hạn vay 5 năm, cả 5 năm khấu hao đều được tính vào nguồn trả nợ. Khác với CFADS ở handbook thẩm định: CFADS là dòng tiền trước nghĩa vụ nợ, gồm cả phần sẽ trả lãi; nguồn trả nợ trong bài tập thường chỉ dùng để trả gốc, vì lãi đã trừ khi tính LNST.</p>
+<h3>6.2. Thời hạn cho vay và thời gian trả nợ</h3>
+<div class="eq"><math display="block"><mrow><mtext>Thời hạn cho vay</mtext><mo>=</mo><mtext>Thời gian ân hạn</mtext><mo>+</mo><mfrac><mtext>Số tiền vay</mtext><mtext>Nguồn trả nợ mỗi năm</mtext></mfrac></mrow></math></div>
+<p>Vay 10.000, ân hạn 1 năm, nguồn trả nợ 3.000/năm: thời hạn = 1 + 3,33 = 4,33 năm, khoảng 4 năm 4 tháng.</p>
+<p>Nguồn không đều: cộng dồn đến khi đủ. Vay 9.000, nguồn trả nợ các năm 2.000; 2.500; 3.000; 3.500, phát sinh đều trong năm. Sau 3 năm trả được 7.500, còn 1.500. Thời gian trả nợ = 3 + 1.500 / 3.500 = 3,43 năm.</p>
+<h3>6.3. Mức cho vay dự án</h3>
+<p>Tổng mức đầu tư 40.000; chủ đầu tư góp 12.000; nhà cung cấp thiết bị cho trả chậm 3.000; quy định nội bộ giả định cho vay tối đa 70 % tổng mức đầu tư.</p>
+<div class="eq"><math display="block"><mrow><mtext>Mức cho vay</mtext><mo>=</mo><mo>min</mo><mo>(</mo><mn>40.000</mn><mo>−</mo><mn>12.000</mn><mo>−</mo><mn>3.000</mn><mo>;</mo><mn>70</mn><mi>%</mi><mo>×</mo><mn>40.000</mn><mo>)</mo><mo>=</mo><mn>25.000</mn></mrow></math></div>
+<h3>6.4. NPV, IRR, thời gian hoàn vốn</h3>
+<p>Dòng tiền: năm 0: −10.000; năm 1: 3.000; năm 2: 3.500; năm 3: 4.000; năm 4: 4.000. Chi phí vốn 12 %.</p>
+<table class="small"><tr><th>Năm</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th></tr>
+<tr><td>Dòng tiền</td><td class="n">−10.000</td><td class="n">3.000</td><td class="n">3.500</td><td class="n">4.000</td><td class="n">4.000</td></tr>
+<tr><td>Cộng dồn</td><td class="n">−10.000</td><td class="n">−7.000</td><td class="n">−3.500</td><td class="n">500</td><td class="n">4.500</td></tr>
+<tr><td>Chiết khấu 12 %</td><td class="n">−10.000</td><td class="n">2.678,57</td><td class="n">2.790,18</td><td class="n">2.847,12</td><td class="n">2.542,07</td></tr>
+<tr><td>Cộng dồn chiết khấu</td><td class="n">−10.000</td><td class="n">−7.321,43</td><td class="n">−4.531,25</td><td class="n">−1.684,13</td><td class="n">857,94</td></tr></table>
+<ul><li>NPV = 857,94.</li>
+<li>IRR: thử r = 15 % được NPV dương, r = 17 % được NPV âm; nội suy rồi tinh chỉnh được IRR = 15,81 %.</li>
+<li>Hoàn vốn giản đơn = 2 + 3.500 / 4.000 = 2,88 năm.</li>
+<li>Hoàn vốn có chiết khấu = 3 + 1.684,13 / 2.542,07 = 3,66 năm.</li></ul>
+<div class="ex"><b class="t">Ví dụ 6.1. NPV có thuế và vốn lưu động</b>
+<p>Máy móc 4.000 khấu hao đều 4 năm, không giá trị thanh lý; VLĐ ban đầu 500, thu hồi cuối năm 4. Chênh lệch thu chi bằng tiền 1.800/năm; thuế 20 %; chi phí vốn 10 %.</p>
+<div class="eq"><math display="block"><mrow><mtext>Dòng tiền năm 1–4</mtext><mo>=</mo><mo>(</mo><mn>1.800</mn><mo>−</mo><mn>1.000</mn><mo>)</mo><mo>×</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>20</mn><mi>%</mi><mo>)</mo><mo>+</mo><mn>1.000</mn><mo>=</mo><mn>1.640</mn></mrow></math>
+<math display="block"><mrow><mi>NPV</mi><mo>=</mo><mo>−</mo><mn>4.500</mn><mo>+</mo><mn>1.640</mn><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mn>1,1</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><mn>0,1</mn></mfrac><mo>+</mo><mfrac><mn>500</mn><msup><mn>1,1</mn><mn>4</mn></msup></mfrac><mo>=</mo><mn>1.040,09</mn></mrow></math></div></div>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Quên thu hồi vốn lưu động ở năm cuối, hoặc quên chi vốn lưu động ở năm 0.</li>
+<li>Trừ cả lãi vay khi tính dòng tiền dự án để chiết khấu bằng WACC. Lãi vay đã nằm trong WACC.</li>
+<li>Nội suy IRR giữa hai lãi suất cách xa nhau cho kết quả lệch. Chọn hai điểm sát nhau.</li></ul></div>
+<h3>6.5. DSCR và lãi trong thời gian xây dựng</h3>
+<div class="eq"><math display="block"><mrow><mi>DSCR</mi><mo>=</mo><mfrac><mrow><mtext>LNST</mtext><mo>+</mo><mtext>Khấu hao</mtext><mo>+</mo><mtext>Lãi vay</mtext></mrow><mrow><mtext>Gốc</mtext><mo>+</mo><mtext>Lãi vay</mtext></mrow></mfrac></mrow></math></div>
+<p>LNST 2.000, khấu hao 1.500, lãi 600, gốc 2.000: DSCR = 4.100 / 2.600 = 1,58 lần. Đây là dạng rút gọn của bài tập; handbook thẩm định dùng CFADS.</p>
+<p><b>Lãi trong thời gian xây dựng (IDC – INTEREST DURING CONSTRUCTION):</b> mỗi đợt giải ngân chịu lãi từ ngày giải ngân đến ngày dự án vận hành (hoặc ngày đề bài chỉ định). IDC được vốn hóa vào chi phí đầu tư nếu chưa trả. Ví dụ đầy đủ ở Master Case C.4.</p>
+</section>
+
+<!-- ================= CHƯƠNG 7 ================= -->
+<section id="c7">
+<h2>Chương 7. Thấu chi, thẻ tín dụng, tiền gửi</h2>
+<h3>7.1. Lãi thấu chi</h3>
+<p>Lãi tính trên số dư âm cuối ngày. Số dư dương không được bù trừ. Cách làm giống lãi tích số của hạn mức.</p>
+<div class="ex"><b class="t">Ví dụ 7.1</b>
+<p>Hạn mức thấu chi 50 triệu đồng, lãi 12 %. Số dư cuối ngày tháng 8/2027: 01–05: +10; 06–12: −20; 13–20: −35; 21–25: +5; 26–31: −15 (triệu đồng).</p>
+<div class="eq"><math display="block"><mrow><mtext>Tích số âm</mtext><mo>=</mo><mn>20</mn><mo>×</mo><mn>7</mn><mo>+</mo><mn>35</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>15</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>510</mn></mrow></math>
+<math display="block"><mrow><mtext>Lãi</mtext><mo>=</mo><mfrac><mrow><mn>510.000.000</mn><mo>×</mo><mn>12</mn><mi>%</mi></mrow><mn>365</mn></mfrac><mo>=</mo><mn>167.671</mn><mspace width="0.3em"/><mtext>đồng</mtext></mrow></math></div></div>
+
+<h3>7.2. Thẻ tín dụng</h3>
+<p>Thông tư 18/2024/TT-NHNN quy định khung hoạt động thẻ. Ngày sao kê, hạn thanh toán, lãi suất, phí và quy tắc miễn lãi là điều khoản của từng ngân hàng. Đề thi luôn cho các điều kiện này. Quy tắc thường gặp:</p>
+<ul><li><b>Miễn lãi:</b> giao dịch mua hàng được miễn lãi nếu trả đủ dư nợ sao kê trước hạn thanh toán. Số ngày miễn lãi = hạn thanh toán − ngày giao dịch.</li>
+<li><b>Trả một phần hoặc trả trễ:</b> mất miễn lãi. Lãi tính trên từng giao dịch từ ngày giao dịch đến ngày thanh toán, sau đó trên dư nợ còn lại.</li>
+<li><b>Rút tiền mặt:</b> chịu phí ngay và chịu lãi từ ngày rút, không có miễn lãi.</li></ul>
+<div class="ex"><b class="t">Ví dụ 7.2. Thời gian miễn lãi</b>
+<p>Sao kê ngày 20 hằng tháng, hạn thanh toán 15 ngày sau sao kê. Giao dịch 21/03 thuộc sao kê 20/04, hạn 05/05: miễn lãi 45 ngày. Giao dịch 20/03 thuộc sao kê 20/03, hạn 04/04: miễn lãi 15 ngày. Chênh 30 ngày chỉ vì giao dịch cách nhau một ngày.</p></div>
+<div class="ex"><b class="t">Ví dụ 7.3. Chi phí thực của rút tiền mặt</b>
+<p>Rút 3 triệu đồng, phí 4 % (tối thiểu 100.000 đồng), lãi 28 %/năm, trả sau 20 ngày.</p>
+<div class="eq"><math display="block"><mrow><mtext>Chi phí</mtext><mo>=</mo><mn>120.000</mn><mo>+</mo><mn>3.000.000</mn><mo>×</mo><mn>28</mn><mi>%</mi><mo>×</mo><mfrac><mn>20</mn><mn>365</mn></mfrac><mo>=</mo><mn>166.027</mn><mspace width="0.3em"/><mtext>đồng</mtext></mrow></math>
+<math display="block"><mrow><mtext>Chi phí năm hóa</mtext><mo>=</mo><mfrac><mn>166.027</mn><mn>3.000.000</mn></mfrac><mo>×</mo><mfrac><mn>365</mn><mn>20</mn></mfrac><mo>=</mo><mn>101</mn><mi>%</mi></mrow></math></div></div>
+<div class="box warn"><b class="t">Bẫy</b><ul>
+<li>Trả gần đủ (thiếu một ít) vẫn mất toàn bộ miễn lãi: lãi tính trên cả giao dịch từ ngày giao dịch, không chỉ trên phần còn thiếu.</li>
+<li>Giao dịch đúng ngày sao kê thuộc sao kê đó hay kỳ sau tùy quy ước. Đọc kỹ đề.</li></ul></div>
+
+<h3>7.3. Tiền gửi</h3>
+<p>Tiết kiệm có kỳ hạn tự động tái tục cả gốc và lãi là ghép lãi theo kỳ. Gửi 500 ngày 01/03/2027, kỳ hạn 6 tháng, 5 %/năm, lãi trả cuối kỳ theo ngày thực tế:</p>
+<div class="eq"><math display="block"><mrow><msub><mtext>Lãi</mtext><mn>1</mn></msub><mo>=</mo><mn>500</mn><mo>×</mo><mn>5</mn><mi>%</mi><mo>×</mo><mfrac><mn>184</mn><mn>365</mn></mfrac><mo>=</mo><mn>12,60</mn></mrow></math>
+<math display="block"><mrow><mtext>Giá trị 01/03/2028</mtext><mo>=</mo><mn>512,60</mn><mo>×</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>5</mn><mi>%</mi><mo>×</mo><mfrac><mn>182</mn><mn>365</mn></mfrac><mo>)</mo><mo>=</mo><mn>525,38</mn></mrow></math></div>
+<p>Lợi suất cả năm 5,08 %, cao hơn 5 % vì lãi kỳ đầu được tính lãi ở kỳ sau.</p>
+<div class="box warn"><b class="t">Bẫy</b><p>Tái tục chỉ gốc (lãi rút ra) thì không có ghép lãi. Đọc đề xem tái tục gốc hay gốc và lãi.</p></div>
+</section>
+
+<!-- ================= MASTER CASE ================= -->
+<section id="cc">
+<h2>Master Case. Minh Phát, năm vận hành đầu tiên</h2>
+<p class="lead">Tiếp nối hai handbook trước. Đơn vị: tỷ đồng, trừ khi ghi khác. Lãi tính theo ngày thực tế, năm 365 ngày, tính ngày đầu, bỏ ngày cuối. Mọi số liệu là giả định.</p>
+<h3>C.1. Bối cảnh</h3>
+<ul><li>BIDV đã duyệt: hạn mức vốn lưu động 25; vay dự án 42 lãi suất 9 %/năm, trả gốc tăng dần 4,50 · 7,00 · 7,50 · 7,50 · 7,75 · 7,75.</li>
+<li>Năm 2027: dây chuyền lắp đặt từ tháng 1, vận hành từ 01/07/2027. Năm vận hành đầu tiên tính từ 01/07/2027 đến 30/06/2028.</li>
+<li>Gốc năm 1 (4,50) trả 2 kỳ bằng nhau vào 01/01/2028 và 01/07/2028; lãi trả cùng kỳ.</li>
+<li>Chủ doanh nghiệp đã vay mua nhà 3,39 tỷ đồng, 20 năm, lãi suất 9 %/năm, trả niên kim hằng tháng.</li></ul>
+
+<h3>C.2. Hạn mức tháng 10/2027</h3>
+<p>Dư nợ cuối 30/09 là 18. Lãi suất 7,2 % đến hết 15/10; từ 16/10 điều chỉnh lên 7,8 %. Giao dịch: ngày 05 rút 5; ngày 12 trả 6; ngày 20 rút 7; ngày 27 đề nghị rút 3; ngày 30 trả 4.</p>
+<table class="small"><tr><th>Ngày</th><th class="n">Dư nợ cuối ngày</th><th class="n">Số ngày</th><th class="n">Lãi suất</th><th class="n">Tích số</th></tr>
+<tr><td>01–04</td><td class="n">18</td><td class="n">4</td><td class="n">7,2 %</td><td class="n">72</td></tr>
+<tr><td>05–11</td><td class="n">23</td><td class="n">7</td><td class="n">7,2 %</td><td class="n">161</td></tr>
+<tr><td>12–15</td><td class="n">17</td><td class="n">4</td><td class="n">7,2 %</td><td class="n">68</td></tr>
+<tr><td>16–19</td><td class="n">17</td><td class="n">4</td><td class="n">7,8 %</td><td class="n">68</td></tr>
+<tr><td>20–26</td><td class="n">24</td><td class="n">7</td><td class="n">7,8 %</td><td class="n">168</td></tr>
+<tr><td>27–29</td><td class="n">25</td><td class="n">3</td><td class="n">7,8 %</td><td class="n">75</td></tr>
+<tr><td>30–31</td><td class="n">21</td><td class="n">2</td><td class="n">7,8 %</td><td class="n">42</td></tr></table>
+<ul><li>Ngày 27: hạn mức khả dụng = 25 − 24 = 1. Ngân hàng chỉ giải ngân 1, phần 2 còn lại Minh Phát phải tìm nguồn khác. Đây là lý do của mục C.5.</li></ul>
+<div class="eq"><math display="block"><mrow><mtext>Lãi tháng 10</mtext><mo>=</mo><mfrac><mrow><mn>301</mn><mo>×</mo><mn>7,2</mn><mi>%</mi><mo>+</mo><mn>353</mn><mo>×</mo><mn>7,8</mn><mi>%</mi></mrow><mn>365</mn></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Lãi tháng 10</mtext><mo>=</mo><mn>0,13481</mn><mspace width="0.3em"/><mtext>tỷ đồng</mtext><mo>=</mo><mn>134,81</mn><mspace width="0.3em"/><mtext>triệu đồng</mtext></mrow></math>
+<math display="block"><mrow><mtext>Dư nợ bình quân</mtext><mo>=</mo><mfrac><mn>654</mn><mn>31</mn></mfrac><mo>=</mo><mn>21,10</mn></mrow></math></div>
+<figure class="fig">
+<svg viewBox="0 0 640 235" width="90%">
+<g font-size="11">
+<line x1="60" y1="200" x2="600" y2="200" stroke="#999"/><line x1="60" y1="30" x2="60" y2="200" stroke="#999"/>
+<g fill="#506a64" text-anchor="end" font-size="10"><text x="54" y="204">0</text><text x="54" y="140">10</text><text x="54" y="76">20</text><text x="54" y="44">25</text></g>
+<line x1="60" y1="40" x2="600" y2="40" stroke="#c0392b" stroke-dasharray="4 3"/><text x="66" y="34" font-size="10" fill="#c0392b">Hạn mức 25</text>
+<path d="M60,200 V84.8 H128 V52.8 H247 V91.2 H383 V46.4 H502 V40 H553 V65.6 H587 V200 Z" fill="#7fa7c9" stroke="#1e5a86"/>
+<line x1="315" y1="30" x2="315" y2="200" stroke="#b8860b" stroke-dasharray="4 3"/><text x="320" y="118" font-size="10" fill="#8a5a00">16/10: lãi suất 7,2 % → 7,8 %</text>
+<g fill="#17302b" font-size="10" text-anchor="middle"><text x="94" y="78">18</text><text x="187" y="47">23</text><text x="281" y="86">17</text><text x="442" y="62">24</text><text x="527" y="34">25</text><text x="570" y="60">21</text></g>
+<g fill="#506a64" font-size="10" text-anchor="middle"><text x="60" y="214">1</text><text x="128" y="214">5</text><text x="247" y="214">12</text><text x="383" y="214">20</text><text x="502" y="214">27</text><text x="587" y="214">31</text></g>
+<text x="330" y="230" font-size="10" fill="#506a64" text-anchor="middle">Ngày trong tháng 10/2027</text>
+</g></svg>
+<figcaption>Hình C.1. Dư nợ hạn mức cuối ngày tháng 10/2027 (tỷ đồng). Từ ngày 27, dư nợ chạm hạn mức.</figcaption></figure>
+
+<h3>C.3. Cho vay từng lần: lô giấy nhập khẩu</h3>
+<p>Tháng 8/2027 Minh Phát nhận đơn hàng lớn ngoài kế hoạch, cần nhập một lô giấy. Hạn mức đang dùng gần hết, nên đề nghị vay từng lần.</p>
+<table class="small"><tr><th>Khoản mục</th><th>Cách tính</th><th class="n">Tỷ đồng</th></tr>
+<tr><td>Giá CIF</td><td>400.000 USD × 25.500</td><td class="n">10,200</td></tr>
+<tr><td>Thuế nhập khẩu</td><td>10,200 × 3 %</td><td class="n">0,306</td></tr>
+<tr><td>Thuế giá trị gia tăng khâu nhập khẩu</td><td>(10,200 + 0,306) × 10 %</td><td class="n">1,051</td></tr>
+<tr><td>Thông quan, vận chuyển</td><td></td><td class="n">0,150</td></tr>
+<tr><th>Tổng nhu cầu vốn</th><th></th><th class="n">11,707</th></tr></table>
+<p>Minh Phát góp 3,00. Quy định nội bộ giả định: cho vay tối đa 75 % tổng nhu cầu. Tài sản bảo đảm: chính lô hàng, tỷ lệ cho vay 65 % giá CIF; sổ tiết kiệm của công ty 2,00, tỷ lệ 90 %.</p>
+<div class="eq"><math display="block"><mrow><mtext>Theo nhu cầu</mtext><mo>=</mo><mn>11,707</mn><mo>−</mo><mn>3,00</mn><mo>=</mo><mn>8,707</mn></mrow></math>
+<math display="block"><mrow><mtext>Theo tỷ lệ</mtext><mo>=</mo><mn>75</mn><mi>%</mi><mo>×</mo><mn>11,707</mn><mo>=</mo><mn>8,780</mn></mrow></math>
+<math display="block"><mrow><mtext>Theo tài sản bảo đảm</mtext><mo>=</mo><mn>10,20</mn><mo>×</mo><mn>65</mn><mi>%</mi><mo>+</mo><mn>2,00</mn><mo>×</mo><mn>90</mn><mi>%</mi><mo>=</mo><mn>8,430</mn></mrow></math>
+<math display="block"><mrow><mtext>Mức cho vay</mtext><mo>=</mo><mn>8,430</mn></mrow></math></div>
+<ul><li>Tài sản bảo đảm là giới hạn chặt nhất. Minh Phát phải góp 11,707 − 8,430 = 3,277, thêm 0,277 so với dự kiến.</li>
+<li>Giải ngân 20/08/2027 để thanh toán cho người bán, trả gốc và lãi ngày 18/12/2027 (120 ngày), lãi suất 7,5 %: lãi = 8,43 × 7,5 % × 120 / 365 = 0,208 tỷ đồng.</li>
+<li>Nguồn trả nợ: doanh thu đơn hàng thu về trước 18/12 dự kiến 13,0, đủ trả 8,638.</li></ul>
+
+<h3>C.4. Khoản vay dự án</h3>
+<h4>Lãi trong thời gian lắp đặt</h4>
+<table class="small"><tr><th>Đợt</th><th>Ngày giải ngân</th><th class="n">Số tiền</th><th class="n">Số ngày đến 01/07/2027</th><th class="n">Lãi 9 %</th></tr>
+<tr><td>1 (40 %)</td><td>15/01/2027</td><td class="n">16,80</td><td class="n">167</td><td class="n">0,692</td></tr>
+<tr><td>2 (40 %)</td><td>15/03/2027</td><td class="n">16,80</td><td class="n">108</td><td class="n">0,447</td></tr>
+<tr><td>3 (20 %)</td><td>15/05/2027</td><td class="n">8,40</td><td class="n">47</td><td class="n">0,097</td></tr>
+<tr><th>Cộng</th><th></th><th class="n">42,00</th><th></th><th class="n">1,237</th></tr></table>
+<p>Lãi thời gian lắp đặt 1,237 không có trong dòng tiền dự án ở handbook thẩm định. Minh Phát phải trả bằng vốn chủ, hoặc vốn hóa vào chi phí đầu tư nếu hợp đồng cho phép.</p>
+<h4>Tách gốc và lãi năm vận hành thứ nhất</h4>
+<table class="small"><tr><th>Kỳ</th><th>Ngày trả</th><th class="n">Dư nợ tính lãi</th><th class="n">Số ngày</th><th class="n">Lãi</th><th class="n">Gốc</th></tr>
+<tr><td>1</td><td>01/01/2028</td><td class="n">42,00</td><td class="n">184</td><td class="n">1,906</td><td class="n">2,25</td></tr>
+<tr><td>2</td><td>01/07/2028</td><td class="n">39,75</td><td class="n">182</td><td class="n">1,784</td><td class="n">2,25</td></tr>
+<tr><th>Năm 1</th><th></th><th></th><th class="n">366</th><th class="n">3,690</th><th class="n">4,50</th></tr></table>
+<p>Handbook thẩm định ước lãi năm 1 là 42 × 9 % = 3,78. Trả gốc nửa năm một lần làm lãi thực tế thấp hơn 0,09, dù năm 2028 nhuận có 366 ngày trong kỳ.</p>
+
+<h3>C.5. Chiết khấu bộ hối phiếu</h3>
+<p>Ngày 15/11/2027, Minh Phát giao hàng cho tập đoàn thực phẩm và nhận 3 hối phiếu kỳ hạn đã được chấp nhận. Hạn mức chỉ còn khả dụng khoảng 1–4, không đủ cho chi phí nguyên liệu quý 4. BIDV chiết khấu có bảo lưu quyền truy đòi (khoản 2 Điều 9 Thông tư 81/2025). Lãi suất chiết khấu 8,4 %; phí 0,05 % mệnh giá, tối thiểu 2 triệu đồng mỗi tờ.</p>
+<table class="small"><tr><th>Tờ</th><th class="n">Mệnh giá (tỷ)</th><th>Đến hạn</th><th class="n">n</th><th class="n">Tiền chiết khấu (triệu)</th><th class="n">Phí (triệu)</th><th class="n">Nhận (triệu)</th><th class="n">Lãi suất thực</th></tr>
+<tr><td>1</td><td class="n">4,0</td><td>14/01/2028</td><td class="n">60</td><td class="n">55,23</td><td class="n">2,00</td><td class="n">3.942,77</td><td class="n">8,83 %</td></tr>
+<tr><td>2</td><td class="n">3,5</td><td>13/02/2028</td><td class="n">90</td><td class="n">72,49</td><td class="n">2,00</td><td class="n">3.425,51</td><td class="n">8,82 %</td></tr>
+<tr><td>3</td><td class="n">2,5</td><td>14/03/2028</td><td class="n">120</td><td class="n">69,04</td><td class="n">2,00</td><td class="n">2.428,96</td><td class="n">8,90 %</td></tr>
+<tr><th>Cộng</th><th class="n">10,0</th><th></th><th></th><th class="n">196,77</th><th class="n">6,00</th><th class="n">9.797,23</th><th></th></tr></table>
+<ul><li>Phí 0,05 % của cả ba tờ đều không vượt 2 triệu đồng (tờ 1 vừa đúng 2,00), nên mỗi tờ trả mức tối thiểu.</li>
+<li>So sánh: nếu vay đúng 9.797,23 triệu đồng từ hạn mức ở 7,8 % đến đúng ngày đáo hạn từng tờ, lãi là 178,72 triệu đồng. Chiết khấu tốn 202,77 triệu đồng, đắt hơn 24,05 triệu đồng.</li>
+<li>Vẫn chọn chiết khấu vì hạn mức không còn chỗ. Chiết khấu có truy đòi không chuyển rủi ro người mua sang ngân hàng: nếu tập đoàn thực phẩm không trả, Minh Phát phải hoàn trả.</li></ul>
+
+<h3>C.6. Chậm trả kỳ gốc đầu tiên</h3>
+<p>Kỳ 01/01/2028 gồm gốc 2,25 và lãi 1,9055. Tiền hàng về chậm, Minh Phát trả ngày 21/01/2028, chậm 20 ngày. Hợp đồng áp mức trần của khoản 4 Điều 13 Thông tư 39.</p>
+<div class="eq"><math display="block"><mrow><mtext>Lãi gốc quá hạn</mtext><mo>=</mo><mn>2,25</mn><mo>×</mo><mn>13,5</mn><mi>%</mi><mo>×</mo><mfrac><mn>20</mn><mn>365</mn></mfrac><mo>=</mo><mn>16,64</mn><mspace width="0.3em"/><mtext>triệu đồng</mtext></mrow></math>
+<math display="block"><mrow><mtext>Lãi chậm trả lãi</mtext><mo>=</mo><mn>1,9055</mn><mo>×</mo><mn>10</mn><mi>%</mi><mo>×</mo><mfrac><mn>20</mn><mn>365</mn></mfrac><mo>=</mo><mn>10,44</mn><mspace width="0.3em"/><mtext>triệu đồng</mtext></mrow></math>
+<math display="block"><mrow><mtext>Phải trả ngày 21/01</mtext><mo>=</mo><mn>2.250</mn><mo>+</mo><mn>1.905,53</mn><mo>+</mo><mn>16,64</mn><mo>+</mo><mn>10,44</mn><mo>=</mo><mn>4.182,61</mn><mspace width="0.3em"/><mtext>triệu đồng</mtext></mrow></math></div>
+<p>Chi phí trực tiếp chỉ 27 triệu đồng. Hậu quả lớn hơn là khoản nợ bị chuyển quá hạn trong 20 ngày, ghi nhận trên CIC và có thể vi phạm cam kết tài chính. Kỳ trả nợ này đã biết từ khi ký hợp đồng. Nếu lập kế hoạch dòng tiền và giữ lại một phần tiền chiết khấu nhận ngày 15/11, Minh Phát đã tránh được.</p>
+
+<h3>C.7. Chủ doanh nghiệp: vay nhà và thẻ tín dụng</h3>
+<h4>Vay nhà 3.390 triệu đồng, 240 tháng, i = 0,75 %</h4>
+<div class="eq"><math display="block"><mrow><mi>A</mi><mo>=</mo><mn>3.390</mn><mo>×</mo><mfrac><mn>0,0075</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>1,0075</mn><mrow><mo>−</mo><mn>240</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>30,50</mn></mrow></math>
+<math display="block"><mrow><msub><mtext>Gốc</mtext><mn>60</mn></msub><mo>=</mo><mo>(</mo><mn>30,501</mn><mo>−</mo><mn>25,425</mn><mo>)</mo><mo>×</mo><msup><mn>1,0075</mn><mn>59</mn></msup><mo>=</mo><mn>7,89</mn></mrow></math>
+<math display="block"><mrow><msub><mi>D</mi><mn>60</mn></msub><mo>=</mo><mn>30,501</mn><mo>×</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mn>1,0075</mn><mrow><mo>−</mo><mn>180</mn></mrow></msup></mrow><mn>0,0075</mn></mfrac><mo>=</mo><mn>3.007,17</mn></mrow></math></div>
+<ul><li>Kỳ 1: lãi 25,43, gốc 5,08. Kỳ 60: lãi 22,61, gốc 7,89.</li>
+<li>Sau 5 năm, trả 1.830 nhưng dư nợ chỉ giảm 383. Tất toán lúc này cần 3.007,17 cộng phí trả nợ trước hạn (nếu 1 % là 30,07).</li></ul>
+<h4>Một kỳ sao kê thẻ tín dụng</h4>
+<p>Điều kiện giả định: sao kê ngày 15, hạn thanh toán ngày 30; lãi 27 %/năm; rút tiền mặt phí 4 %, tối thiểu 100.000 đồng, chịu lãi từ ngày rút. Ngày 03/09/2027 mua hàng 18 triệu đồng; ngày 10/09 rút tiền mặt 5 triệu đồng (phí 200.000 đồng). Sao kê 15/09: dư nợ 23,2 triệu đồng. Ngày 28/09 trả 10 triệu đồng.</p>
+<div class="eq"><math display="block"><mrow><mtext>Tích số</mtext><mo>=</mo><mn>18</mn><mo>×</mo><mn>25</mn><mo>+</mo><mn>5</mn><mo>×</mo><mn>18</mn><mo>+</mo><mn>13,2</mn><mo>×</mo><mn>17</mn><mo>=</mo><mn>764,4</mn><mspace width="0.3em"/><mtext>triệu đồng-ngày</mtext></mrow></math>
+<math display="block"><mrow><mtext>Lãi trên sao kê 15/10</mtext><mo>=</mo><mfrac><mrow><mn>764.400.000</mn><mo>×</mo><mn>27</mn><mi>%</mi></mrow><mn>365</mn></mfrac><mo>=</mo><mn>565.447</mn><mspace width="0.3em"/><mtext>đồng</mtext></mrow></math></div>
+<p>Nếu trả đủ 23,2 triệu đồng ngày 28/09, chỉ khoản rút tiền mặt chịu lãi: 5.000.000 × 27 % × 18 / 365 = 66.575 đồng. Trả thiếu làm chi phí lãi tăng gần 8,5 lần.</p>
+
+<h3>C.8. Kịch bản bất lợi: lãi suất tăng 2 điểm phần trăm từ năm 2</h3>
+<p>Từ 01/07/2028, lãi suất thả nổi của khoản vay dự án tăng từ 9 % lên 11 %. Lãi suất vay nhà tăng từ 9 % lên 11 % từ tháng 13.</p>
+<table class="small"><tr><th>Năm</th><th class="n">Dư nợ đầu năm</th><th class="n">Lãi 9 %</th><th class="n">Lãi 11 %</th><th class="n">CFADS cơ sở</th><th class="n">CFADS bất lợi</th><th class="n">DSCR cơ sở</th><th class="n">DSCR bất lợi</th></tr>
+<tr><td>1</td><td class="n">42,00</td><td class="n">3,78</td><td class="n">3,78</td><td class="n">9,96</td><td class="n">9,96</td><td class="n">1,20</td><td class="n">1,20</td></tr>
+<tr><td>2</td><td class="n">37,50</td><td class="n">3,38</td><td class="n">4,13</td><td class="n">12,88</td><td class="n">13,03</td><td class="n">1,24</td><td class="n"><b>1,17</b></td></tr>
+<tr><td>3</td><td class="n">30,50</td><td class="n">2,75</td><td class="n">3,36</td><td class="n">13,75</td><td class="n">13,87</td><td class="n">1,34</td><td class="n">1,28</td></tr>
+<tr><td>4</td><td class="n">23,00</td><td class="n">2,07</td><td class="n">2,53</td><td class="n">13,61</td><td class="n">13,71</td><td class="n">1,42</td><td class="n">1,37</td></tr>
+<tr><td>5</td><td class="n">15,50</td><td class="n">1,40</td><td class="n">1,71</td><td class="n">13,48</td><td class="n">13,54</td><td class="n">1,47</td><td class="n">1,43</td></tr>
+<tr><td>6</td><td class="n">7,75</td><td class="n">0,70</td><td class="n">0,85</td><td class="n">13,34</td><td class="n">13,37</td><td class="n">1,58</td><td class="n">1,55</td></tr></table>
+<p class="small">Lãi tính trên dư nợ đầu năm như handbook thẩm định. CFADS bất lợi tăng nhẹ vì lãi cao hơn làm giảm thuế.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 230" width="88%">
+<g font-size="11">
+<line x1="60" y1="200" x2="620" y2="200" stroke="#999"/><line x1="60" y1="20" x2="60" y2="200" stroke="#999"/>
+<g fill="#506a64" text-anchor="end" font-size="10"><text x="54" y="204">0</text><text x="54" y="154">0,5</text><text x="54" y="104">1,0</text><text x="54" y="84">1,2</text><text x="54" y="54">1,5</text></g>
+<line x1="60" y1="80" x2="620" y2="80" stroke="#b8860b" stroke-dasharray="4 3"/>
+<g fill="#1e5a86"><rect x="85" y="80" width="30" height="120"/><rect x="175" y="76" width="30" height="124"/><rect x="265" y="66" width="30" height="134"/><rect x="355" y="58" width="30" height="142"/><rect x="445" y="53" width="30" height="147"/><rect x="535" y="42" width="30" height="158"/></g>
+<g fill="#e3a54a"><rect x="117" y="80" width="30" height="120"/><rect x="207" y="83" width="30" height="117"/><rect x="297" y="72" width="30" height="128"/><rect x="387" y="63" width="30" height="137"/><rect x="477" y="57" width="30" height="143"/><rect x="567" y="45" width="30" height="155"/></g>
+<g text-anchor="middle" fill="#17302b" font-size="10"><text x="116" y="216">Năm 1</text><text x="206" y="216">Năm 2</text><text x="296" y="216">Năm 3</text><text x="386" y="216">Năm 4</text><text x="476" y="216">Năm 5</text><text x="566" y="216">Năm 6</text></g>
+<text x="222" y="96" font-size="10" fill="#c0392b" text-anchor="middle">1,17</text>
+<g font-size="10"><rect x="400" y="14" width="10" height="10" fill="#1e5a86"/><text x="414" y="23">Lãi suất 9 %</text><rect x="490" y="14" width="10" height="10" fill="#e3a54a"/><text x="504" y="23">11 % từ năm 2</text><line x1="290" y1="19" x2="312" y2="19" stroke="#b8860b" stroke-dasharray="4 3"/><text x="316" y="23" fill="#8a5a00">DSCR 1,2</text></g>
+</g></svg>
+<figcaption>Hình C.2. DSCR khoản vay dự án khi lãi suất tăng 2 điểm phần trăm từ năm 2. Năm 2 xuống 1,17, dưới cam kết 1,2.</figcaption></figure>
+<ul><li><b>Dự án:</b> DSCR năm 2 giảm còn 1,17, vi phạm cam kết DSCR tối thiểu 1,2 trong hợp đồng. Tài khoản dự phòng trả nợ 8,28 (handbook thẩm định) che được phần thiếu, nhưng ngân hàng cần xử lý vi phạm cam kết: miễn trừ một lần hoặc yêu cầu bổ sung vốn.</li>
+<li><b>Vay nhà:</b> dư nợ sau 12 kỳ là 3.326,52. Trả góp mới cho 228 kỳ còn lại ở 11 %/12 = 34,84 triệu đồng/tháng, tăng 4,34. DTI của chủ doanh nghiệp tăng từ 50,0 % lên 55,1 %, vượt ngưỡng 50 %.</li>
+<li><b>Hạn mức:</b> mỗi điểm phần trăm lãi suất trên dư nợ bình quân 21,10 làm tăng chi phí khoảng 0,21 tỷ đồng/năm.</li>
+<li><b>Bài học:</b> rủi ro lãi suất tác động đồng thời lên doanh nghiệp và chủ doanh nghiệp. Hai khoản vay cần thẩm định cùng nhóm khách hàng liên quan, như handbook thẩm định đã nêu.</li></ul>
+</section>
+
+<!-- ================= TỜ TỔNG HỢP ================= -->
+<section id="cd">
+<h2>Tờ tổng hợp công thức và sơ đồ tư duy</h2>
+<table class="small">
+<tr><th style="width:24%">Dạng</th><th>Công thức</th><th style="width:24%">Ghi nhớ</th></tr>
+<tr><td>Lãi theo ngày</td><td>Σ D<sub>k</sub> × n<sub>k</sub> × r<sub>k</sub> / 365</td><td>n = ngày trả − ngày giải ngân</td></tr>
+<tr><td>Lãi gốc quá hạn</td><td>Gốc quá hạn × ≤ 150 % × r × ngày chậm / 365</td><td>150 % nhân vào lãi suất</td></tr>
+<tr><td>Lãi chậm trả lãi</td><td>Tiền lãi chậm × ≤ 10 % × ngày chậm / 365</td><td>Trần riêng 10 %/năm</td></tr>
+<tr><td>EAR</td><td>(1 + r/m)<sup>m</sup> − 1</td><td>So sánh sản phẩm</td></tr>
+<tr><td>Gốc đều</td><td>Tổng lãi = P × i × (n + 1) / 2</td><td>Kỳ đầu nặng nhất</td></tr>
+<tr><td>Niên kim</td><td>A = P × i / (1 − (1 + i)<sup>−n</sup>)</td><td>Gốc<sub>k</sub> = (A − Pi)(1 + i)<sup>k−1</sup></td></tr>
+<tr><td>Dư nợ niên kim</td><td>D<sub>k</sub> = A × (1 − (1 + i)<sup>−(n−k)</sup>) / i</td><td>Số tiền tất toán</td></tr>
+<tr><td>Cho vay từng lần</td><td>min(nhu cầu − VTC − vốn khác; tỷ lệ × nhu cầu; Σ TSBĐ × LTV)</td><td>Giới hạn chặt nhất</td></tr>
+<tr><td>Vòng quay VLĐ</td><td>Doanh thu thuần / VLĐ bình quân</td><td>Không dùng doanh thu bán hàng</td></tr>
+<tr><td>Hạn mức</td><td>Chi phí cần tài trợ / vòng quay − vốn chủ − vốn khác</td><td>Rồi so với TSBĐ</td></tr>
+<tr><td>Dư nợ bình quân</td><td>Tổng tích số / số ngày trong kỳ</td><td>Không chia 365</td></tr>
+<tr><td>Chiết khấu thương mại</td><td>F × d × n / 365</td><td>F là giá trị đến hạn</td></tr>
+<tr><td>Hiện giá</td><td>F / (1 + d × n / 365)</td><td>Khách nhận nhiều hơn</td></tr>
+<tr><td>Lãi suất thực chiết khấu</td><td>(tiền CK + phí) / số nhận × 365 / n</td><td>Phí tối thiểu theo từng tờ</td></tr>
+<tr><td>Thời hạn cho vay dự án</td><td>Ân hạn + vốn vay / nguồn trả nợ năm</td><td>Nguồn không đều: cộng dồn</td></tr>
+<tr><td>Hoàn vốn</td><td>Năm trước khi hoàn + phần thiếu / dòng tiền năm sau</td><td>Có chiết khấu: dùng dòng đã chiết khấu</td></tr>
+<tr><td>DSCR bài tập</td><td>(LNST + KH + lãi) / (gốc + lãi)</td><td>Thẩm định: CFADS / nghĩa vụ</td></tr>
+<tr><td>Lãi xây dựng</td><td>Σ đợt × r × ngày đến vận hành / 365</td><td>Trả bằng vốn chủ hoặc vốn hóa</td></tr>
+<tr><td>Thẻ: miễn lãi</td><td>Hạn thanh toán − ngày giao dịch</td><td>Trả thiếu mất toàn bộ miễn lãi</td></tr></table>
+
+<h4>Bảng đếm ngày: số thứ tự ngày trước ngày 1 của tháng (năm thường)</h4>
+<table class="cal small"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><td>0</td><td>31</td><td>59</td><td>90</td><td>120</td><td>151</td><td>181</td><td>212</td><td>243</td><td>273</td><td>304</td><td>334</td></tr></table>
+<p class="small">Số ngày = (mốc tháng + ngày) của ngày trả − (mốc tháng + ngày) của ngày giải ngân. Năm nhuận cộng 1 cho mọi tháng từ tháng 3. Qua năm: cộng 365 (hoặc 366) cho ngày thuộc năm sau.</p>
+
+<h4>Đề cho gì, dùng gì</h4>
+<table class="small"><tr><th style="width:42%">Dấu hiệu trong đề</th><th>Dạng và mục</th></tr>
+<tr><td>Bảng giao dịch rút, trả trong tháng</td><td>Lãi tích số, dư nợ bình quân, hạn mức khả dụng (4.3)</td></tr>
+<tr><td>"Không trả", "chuyển nợ quá hạn"</td><td>Lãi chậm trả (1.2)</td></tr>
+<tr><td>"Trả đều hằng tháng số tiền bằng nhau"</td><td>Niên kim (2.2)</td></tr>
+<tr><td>Vốn tự có, mua chịu, tài sản bảo đảm, một phương án</td><td>Cho vay từng lần (3.2)</td></tr>
+<tr><td>Giá vốn, vòng quay, vốn chủ tham gia</td><td>Hạn mức (4.2)</td></tr>
+<tr><td>Hối phiếu, thương phiếu, kỳ phiếu, "còn n ngày"</td><td>Chiết khấu (5.2–5.5)</td></tr>
+<tr><td>Dòng tiền nhiều năm, chi phí vốn</td><td>NPV, IRR, hoàn vốn (6.4)</td></tr>
+<tr><td>Ngày sao kê, hạn thanh toán</td><td>Thẻ tín dụng (7.2)</td></tr></table>
+
+<h4>Năm bẫy lặp lại nhiều nhất</h4>
+<ol class="small"><li>Năm 360 hay 365 ngày; đếm thừa một ngày.</li>
+<li>Doanh thu bán hàng hay doanh thu thuần.</li>
+<li>Mệnh giá hay giá trị đến hạn.</li>
+<li>Phí tối thiểu từng tờ hay cả bộ.</li>
+<li>150 % nhân vào lãi suất, và trần 10 % cho tiền lãi chậm trả.</li></ol>
+
+<figure class="fig">
+<svg viewBox="0 0 640 300" width="94%">
+<g font-size="11" text-anchor="middle">
+<g stroke="#9db4c6"><line x1="320" y1="150" x2="110" y2="45"/><line x1="320" y1="150" x2="320" y2="35"/><line x1="320" y1="150" x2="530" y2="45"/><line x1="320" y1="150" x2="560" y2="160"/><line x1="320" y1="150" x2="500" y2="265"/><line x1="320" y1="150" x2="140" y2="265"/><line x1="320" y1="150" x2="80" y2="160"/></g>
+<ellipse cx="320" cy="150" rx="88" ry="30" fill="#0f3f63"/><text x="320" y="147" fill="#fff" font-weight="700">Bài tập lãi vay</text><text x="320" y="162" fill="#fff" font-size="10">365 ngày · tích số</text>
+<g fill="#e7eff6" stroke="#1e5a86">
+<rect x="40" y="22" width="140" height="44" rx="6"/><rect x="250" y="12" width="140" height="44" rx="6"/><rect x="460" y="22" width="140" height="44" rx="6"/>
+<rect x="490" y="138" width="140" height="44" rx="6"/><rect x="430" y="243" width="140" height="44" rx="6"/><rect x="70" y="243" width="140" height="44" rx="6"/><rect x="10" y="138" width="140" height="44" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="110" y="40">1. Nền tảng</text><text x="320" y="30">2. Lịch trả nợ</text><text x="530" y="40">3. Từng lần</text><text x="560" y="156">4. Hạn mức</text><text x="500" y="261">5. Chiết khấu</text><text x="140" y="261">6. Dự án</text><text x="80" y="156">7. Thẻ, thấu chi</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="110" y="56">Lãi ngày · 150 % · 10 %</text><text x="320" y="46">Gốc đều · niên kim · Dₖ</text><text x="530" y="56">min của 3 giới hạn</text><text x="560" y="172">Vòng quay · tích số</text><text x="500" y="277">F × d × n/365 · phí</text><text x="140" y="277">NPV · IRR · IDC</text><text x="80" y="172">Miễn lãi · tiền mặt</text></g>
+</g></svg>
+<figcaption>Hình D.1. Sơ đồ tư duy của handbook.</figcaption></figure>
+</section>
+</body></html>
