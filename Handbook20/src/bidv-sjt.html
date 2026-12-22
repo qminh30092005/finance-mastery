@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>BIDV – Tình huống và dịch vụ khách hàng</title>
+<link rel="stylesheet" href="hb.css">
+<style>
+.ex{border:1px solid #c9d7c2;background:#f7faf4;border-radius:6pt;padding:6pt 10pt;margin:7pt 0;break-inside:avoid}
+.ex b.t{display:block;color:#3f5a1c;margin-bottom:2pt}
+.uv{color:#b03a2e;font-weight:700;font-size:.85em;letter-spacing:.03em}
+.en-q{font-style:italic;color:#222;margin:3pt 0}
+.opt{margin:2pt 0 2pt 12pt;padding:0;list-style:none;font-style:italic}
+.opt li{margin:1pt 0}
+.opt li.ok{font-weight:700;font-style:normal;color:#3f5a1c}
+.map td:first-child{width:27%}
+.map td:nth-child(2){width:43%}
+.map{font-size:.86em;break-inside:auto}
+table.small{break-inside:auto}
+tr{break-inside:avoid}
+</style></head><body>
+
+<section class="cover">
+<div><div class="k">FINANCE MASTERY · LỘ TRÌNH BIDV</div>
+<h1>Tình huống và dịch vụ khách hàng</h1>
+<div class="en">SITUATIONAL JUDGEMENT &amp; CUSTOMER SERVICE</div>
+<p style="margin-top:18pt;max-width:122mm">Handbook thứ bảy của lộ trình BIDV. Sách dạy cách chọn phương án "phù hợp nhất" trong câu hỏi tình huống: phục vụ khách tại quầy, xử lý sự cố và sai sót, sắp xếp ưu tiên, tuân thủ dưới áp lực, làm việc với đồng nghiệp, cấp trên và đối tác. Toàn bộ 128 tình huống của ngân hàng câu hỏi được xếp vào bảng theo chương. Master Case là một ngày làm việc ở chi nhánh có khách hàng Minh Phát.</p></div>
+<div class="small">
+<p><b>Phạm vi:</b> 128 câu chương eq.sjt của Finance Mastery, đề bằng tiếng Anh, 4 phương án, chọn một. Sách giữ nguyên tiếng Anh ở câu mẫu như khi làm bài, lời giải bằng tiếng Việt. BIDV không công bố cấu trúc phần tình huống trong đề tuyển dụng; mọi mô tả về đề thật là <span class="uv">CHƯA XÁC MINH</span>.</p>
+<p><b>Quy định dẫn ở Chương 5 (đã đối chiếu toàn văn ở handbook "Đạo đức, tuân thủ và AML/KYC"):</b> Luật Phòng, chống rửa tiền 2022, bản hợp nhất 2026; Nghị định 19/2023/NĐ-CP, bản hợp nhất 2026; Luật Các tổ chức tín dụng 2024; Bộ chuẩn mực đạo đức nghề nghiệp của Hiệp hội Ngân hàng Việt Nam 2019. <b>Qua bản tóm tắt:</b> Quyết định 11/2023/QĐ-TTg; Luật Bảo vệ dữ liệu cá nhân 2025. Quy định nội bộ BIDV về phí, quà tặng, xử lý sai sót không công khai, sách dẫn theo thông lệ.</p>
+<p><b>Ngày cập nhật:</b> 22/12/2026. Mọi tình tiết về Minh Phát là giả định để học.</p></div>
+</section>
+
+<section>
+<h2 style="break-before:page">Mục tiêu, mục lục và cách chấm</h2>
+<h4>Sau handbook này, người học làm được:</h4>
+<ol><li>Loại nhanh ba kiểu phương án sai: làm ngơ, tự xử vượt quyền, đẩy trách nhiệm.</li>
+<li>Chọn việc làm trước khi có nhiều việc khẩn, nhiều cấp trên cùng giao việc.</li>
+<li>Xử lý sai sót của mình, của đồng nghiệp, của hệ thống đúng người, đúng kênh, đúng lúc.</li>
+<li>Giữ đúng quy định KYC, báo cáo đáng ngờ, bảo mật, quà tặng khi bị khách hoặc cấp trên ép.</li>
+<li>Góp ý, nhận và đòi ghi nhận công sức, hỗ trợ đồng nghiệp mà không làm mất quan hệ.</li></ol>
+<div class="toc"><ol>
+<li class="c"><a href="#c1">Chương 1. Khung trả lời câu tình huống</a></li>
+<li class="c"><a href="#c2">Chương 2. Phục vụ khách hàng và khủng hoảng truyền thông (17 câu)</a></li>
+<li class="c"><a href="#c3">Chương 3. Sự cố tác nghiệp và sai sót (20 câu)</a></li>
+<li class="c"><a href="#c4">Chương 4. Ưu tiên, thời hạn và chỉ đạo (14 câu)</a></li>
+<li class="c"><a href="#c5">Chương 5. Tuân thủ, bảo mật và dữ liệu (31 câu)</a></li>
+<li class="c"><a href="#c6">Chương 6. Đồng nghiệp, cấp trên, nhóm và đối tác (46 câu)</a></li>
+<li class="c"><a href="#cc">Master Case. Một ngày ở chi nhánh</a></li>
+<li class="c"><a href="#cd">Tờ tổng hợp, từ vựng, luyện đề, sơ đồ tư duy</a></li>
+</ol></div>
+<h3>Bốn tiêu chí của phương án "phù hợp nhất"</h3>
+<figure class="fig">
+<svg viewBox="0 0 640 110" width="94%">
+<g font-size="10.5" text-anchor="middle">
+<g fill="#e7eff6" stroke="#1e5a86"><rect x="5" y="10" width="150" height="74" rx="6"/><rect x="165" y="10" width="150" height="74" rx="6"/><rect x="325" y="10" width="150" height="74" rx="6"/><rect x="485" y="10" width="150" height="74" rx="6"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="80" y="32">1. Đúng quy định</text><text x="240" y="32">2. Đúng thẩm quyền</text><text x="400" y="32">3. Xử lý gốc vấn đề</text><text x="560" y="32">4. Giữ quan hệ</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="80" y="52">Không ngoại lệ vì VIP,</text><text x="80" y="66">vì cấp trên, vì thương</text><text x="240" y="52">Việc vượt hạn mức</text><text x="240" y="66">thì chuyển, kèm đề xuất</text><text x="400" y="52">Không chỉ dập lửa;</text><text x="400" y="66">sửa cả quy trình</text><text x="560" y="52">Nói riêng trước, công khai</text><text x="560" y="66">sau; ghi nhận cảm xúc</text></g>
+<text x="320" y="102" fill="#555" font-size="9.5">Khi hai tiêu chí xung đột, tiêu chí bên trái thắng: quy định đứng trước thẩm quyền, thẩm quyền đứng trước quan hệ</text>
+</g></svg>
+<figcaption>Hình A.1. Bốn tiêu chí chấm phương án.</figcaption></figure>
+<table class="small"><tr><th>Chương</th><th>Số câu</th><th>Tỷ trọng</th></tr>
+<tr><td>2. Khách hàng và truyền thông</td><td>17</td><td>13,3 %</td></tr>
+<tr><td>3. Sự cố và sai sót</td><td>20</td><td>15,6 %</td></tr>
+<tr><td>4. Ưu tiên, thời hạn, chỉ đạo</td><td>14</td><td>10,9 %</td></tr>
+<tr><td>5. Tuân thủ, bảo mật, dữ liệu</td><td>31</td><td>24,2 %</td></tr>
+<tr><td>6. Đồng nghiệp, cấp trên, nhóm, đối tác</td><td>46</td><td>35,9 %</td></tr>
+<tr><td><b>Tổng</b></td><td><b>128</b></td><td><b>100 %</b> (làm tròn)</td></tr></table>
+<span class="src">Nguồn: phân loại 128 câu chương eq.sjt, ngân hàng câu hỏi Finance Mastery · 22/12/2026</span>
+</section>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section id="c1">
+<h2>Chương 1. Khung trả lời câu tình huống</h2>
+<p class="lead">Câu tình huống (SITUATIONAL JUDGEMENT TEST – SJT) không hỏi kiến thức mà hỏi cách hành xử. Bốn phương án thường đủ bốn kiểu: một kiểu làm ngơ, một kiểu tự xử vượt quyền, một kiểu đẩy trách nhiệm hoặc làm quá tay, và một kiểu đúng người – đúng lúc – đúng kênh.</p>
+<h3>1.1. Bốn kiểu phương án</h3>
+<table class="small"><tr><th style="width:22%">Kiểu</th><th>Dấu hiệu trong câu chữ</th><th style="width:28%">Vì sao sai</th></tr>
+<tr><td>Làm ngơ</td><td>"leave it", "wait until", "let it go this time", "it is her responsibility"</td><td>Rủi ro tiếp diễn, mất cơ hội sửa sớm</td></tr>
+<tr><td>Tự xử vượt quyền</td><td>"correct it yourself", "post a reversing entry yourself", "call the client yourself", "promise… then ask for approval"</td><td>Không có thẩm quyền, không để lại dấu vết, có thể sai thêm</td></tr>
+<tr><td>Đẩy trách nhiệm / quá tay</td><td>"report to the manager" khi người liên quan đang ở ngay đó; "refuse and ask them to leave"; "complain publicly"</td><td>Bỏ bước trao đổi trực tiếp, làm hỏng quan hệ</td></tr>
+<tr><td><b>Đúng</b></td><td>"tell … now", "report … so that … under the procedure", "explain your limit and pass on with your recommendation", "offer to help"</td><td>Đủ bốn tiêu chí</td></tr></table>
+<div class="ex"><b class="t">Câu mẫu 1.1 · Lỗi của đồng nghiệp trước hạn chót</b>
+<p class="en-q">One hour before a pitch deck is due to a client, you notice that a colleague's market-size slide shows figures in VND billions when the source is in VND millions. The colleague is at her desk. What is the most appropriate action?</p>
+<ul class="opt"><li>A. Inform the team leader so that he can decide how to handle the error before sending.</li><li>B. Leave the slide as it is, since it is your colleague's section and she is responsible for it.</li><li class="ok">C. Tell your colleague now, show her the source, and offer to help correct the slide.</li><li>D. Correct the slide yourself and let your colleague know afterwards what you changed.</li></ul>
+<p><b>Lời giải.</b> B làm ngơ; D tự xử (người làm slide biết các chỗ liên quan khác); A đẩy lên cấp trên khi người phụ trách đang ngồi ngay đó và còn một giờ. C đúng người (chủ slide), đúng lúc (ngay), kèm hỗ trợ.</p></div>
+
+<h3>1.2. Thứ tự ưu tiên khi giá trị xung đột</h3>
+<div class="chain" style="display:flex;flex-wrap:wrap;gap:4pt;align-items:center;font-size:.92em;margin:6pt 0">
+<span style="border:1px solid #b03a2e;background:#fbe9e7;border-radius:4pt;padding:2pt 6pt">An toàn, pháp luật</span><b>›</b>
+<span style="border:1px solid #c98a1a;background:#fff6e6;border-radius:4pt;padding:2pt 6pt">Quyền lợi khách hàng</span><b>›</b>
+<span style="border:1px solid #1e5a86;background:#e7eff6;border-radius:4pt;padding:2pt 6pt">Ngân hàng (quy trình, uy tín)</span><b>›</b>
+<span style="border:1px solid #1e5a86;background:#e7eff6;border-radius:4pt;padding:2pt 6pt">Đồng nghiệp, nhóm</span><b>›</b>
+<span style="border:1px solid #777;background:#f3f3f3;border-radius:4pt;padding:2pt 6pt">Bản thân</span></div>
+<ul class="small"><li>Doanh thu, chỉ tiêu, thể diện của cấp trên không nằm trên thang này: phương án viện dẫn chúng để bỏ quy trình gần như luôn sai.</li>
+<li>Quyền lợi khách hàng đứng trên quy trình nội bộ khi quy trình không có rủi ro pháp lý (ví dụ ưu tiên giao dịch có hạn cứng của khách trước việc lưu chứng từ), nhưng không bao giờ đứng trên pháp luật (khách đòi bỏ KYC).</li></ul>
+
+<h3>1.3. Ba câu tự kiểm tra</h3>
+<ol><li><b>Ai có thẩm quyền?</b> Nếu không phải mình: chuyển cho đúng người kèm thông tin và đề xuất, báo cho khách thời hạn.</li>
+<li><b>Việc gì phải làm trước?</b> Thứ có hạn cứng hoặc thiệt hại tăng theo thời gian (tiền chưa bị rút, slide sắp trình) đi trước thứ có thể để mai.</li>
+<li><b>Có để lại dấu vết không?</b> Báo cáo, biên bản, email xác nhận. Phương án "nói miệng", "giữ kín", "sửa lặng lẽ" thường sai.</li></ol>
+
+<h3>1.4. Bẫy "nghe tử tế"</h3>
+<p>Đây là loại phương án khó loại nhất vì nghe có trách nhiệm hoặc nhân văn.</p>
+<table class="small"><tr><th>Nghe tử tế</th><th>Thực chất</th></tr>
+<tr><td>"Tự sửa ngay vì biết rõ số sai"</td><td>Vượt quyền, không có kiểm soát</td></tr>
+<tr><td>"Cảnh báo khách rằng chia nhỏ sẽ bị báo cáo"</td><td>Tiết lộ thông tin (TIPPING-OFF)</td></tr>
+<tr><td>"Gọi trả tiền thừa tận tay khách"</td><td>Phá quy trình chứng từ</td></tr>
+<tr><td>"Hứa miễn phí trước, xin duyệt sau"</td><td>Vượt thẩm quyền</td></tr>
+<tr><td>"Chấm công hộ một lần vì hoàn cảnh"</td><td>Gian lận</td></tr>
+<tr><td>"Chia sẻ hoàn cảnh của đồng nghiệp để nhóm thông cảm"</td><td>Lộ thông tin riêng</td></tr>
+<tr><td>"Ở lại làm hết trước khi nghỉ phép"</td><td>Bỏ qua bàn giao và khách</td></tr></table>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section id="c2">
+<h2>Chương 2. Phục vụ khách hàng và khủng hoảng truyền thông</h2>
+<p class="lead">17 câu. Nguyên tắc chung: <b>cảm xúc trước, sự việc sau</b>; ưu tiên qua kênh chính thức; việc vượt thẩm quyền thì chuyển kèm đề xuất và thời hạn; không phát ngôn thay ngân hàng.</p>
+<h3>2.1. Khách giận, khách chờ lâu</h3>
+<p>Thứ tự: xin lỗi thật lòng → thừa nhận cảm xúc → hành động ngay → giải thích (nếu cần) sau. Giải thích nguyên nhân trước khi xin lỗi bị nghe như bào chữa.</p>
+<div class="ex"><b class="t">Câu mẫu 2.1 · Khách giận vì chờ lâu</b>
+<p class="en-q">A customer has waited 40 minutes and shouts at you as soon as she reaches the counter: "Your bank is useless! Do you know how long I've been here?" What is the best first response?</p>
+<ul class="opt"><li>A. Explain that the branch is understaffed today and many customers are waiting</li><li>B. Ask her to lower her voice because other customers are being disturbed</li><li>C. Stay silent and process the transaction without commenting</li><li class="ok">D. Apologise sincerely for the wait, acknowledge her frustration, and start her transaction right away</li></ul>
+<p><b>Lời giải.</b> "First response" hỏi bước đầu tiên. A là bào chữa, B đối đầu, C lạnh lùng. D gồm đủ xin lỗi, ghi nhận cảm xúc và hành động.</p></div>
+
+<h3>2.2. Khách VIP, người nhà lãnh đạo</h3>
+<p>Hạng khách cho quyền dùng <b>kênh ưu tiên chính thức</b> (quầy ưu tiên, biểu phí riêng, cấp duyệt miễn giảm), không cho quyền bỏ quy trình. Việc vượt hạn mức của mình: nói rõ giới hạn, chuyển đề nghị lên cấp có thẩm quyền kèm giá trị quan hệ của khách, hẹn thời hạn trả lời.</p>
+<div class="ex"><b class="t">Câu mẫu 2.2 · Khách VIP đòi miễn phí vượt thẩm quyền</b>
+<p class="en-q">A VIP corporate client demands that you waive a VND 5 million early-repayment fee and threatens to move all accounts to another bank. Your authority allows waivers up to VND 1 million; larger waivers need the branch director's approval under the fee policy. What is the best course of action?</p>
+<ul class="opt"><li class="ok">A. Explain your limit honestly, submit a waiver request with the client's relationship value to the director, and give the client a timeline</li><li>B. Waive VND 1 million now within your authority and tell the client that is the bank's final offer</li><li>C. Promise the full waiver to keep the client, then ask the director to approve it afterwards</li><li>D. Tell the client fees are set at head office and nothing can be done at branch level</li></ul>
+<p><b>Lời giải.</b> 5 triệu &gt; hạn mức 1 triệu. C vượt quyền; B tự đóng cửa ("final offer") khi cấp trên còn quyền; D sai sự thật (giám đốc chi nhánh có quyền duyệt). A đúng thẩm quyền và giữ khách.</p></div>
+
+<h3>2.3. Khủng hoảng truyền thông</h3>
+<p>Không công khai chi tiết giao dịch, không đăng camera "để chứng minh", không ẩn bài. Trả lời công khai ngắn: xin lỗi, mời liên hệ riêng, rồi chuyển bộ phận xử lý. Phóng viên gọi: không bình luận, ghi thông tin, báo người phát ngôn.</p>
+
+<h3>2.4. Bảng 17 tình huống</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Khách giận khi thị trường giảm, đòi bán hết</td><td>Ghi nhận lo lắng, nhắc lại mục tiêu và hệ quả của việc bán, rồi làm theo quyết định của khách</td><td>Dự báo thị trường hồi phục; trì hoãn lệnh</td></tr>
+<tr><td>Khiếu nại ngoài phạm vi của mình</td><td>Lắng nghe, nối khách với đúng bộ phận, theo dõi đến khi xử lý xong</td><td>Hứa hoàn phí khi không có quyền</td></tr>
+<tr><td>Khách yêu cầu vượt thẩm quyền</td><td>Ghi nhận bức xúc, nói rõ giới hạn, chuyển yêu cầu kèm đề xuất và thời hạn</td><td>"Sẽ làm mọi cách"</td></tr>
+<tr><td>Báo tin xấu (hồ sơ bị từ chối)</td><td>Gọi ngay, nói rõ quyết định và lý do chính, bàn phương án khác</td><td>Trì hoãn "cho đỡ sốc"</td></tr>
+<tr><td>Khách đòi thời hạn không thực tế</td><td>Nói thật quy trình, điều gì giúp nhanh hơn, hỏi nội bộ khả năng xét nhanh</td><td>Hứa 2 ngày để giữ khách</td></tr>
+<tr><td>Khiếu nại công khai trên fanpage</td><td>Trả lời công khai xin lỗi và mời liên hệ riêng, chuyển bộ phận vận hành</td><td>Công khai chi tiết giao dịch; ẩn bài</td></tr>
+<tr><td>Video khiếu nại giao dịch viên lan truyền</td><td>Không đăng camera, tuyên bố đang xác minh, nghe cả hai bên</td><td>Đăng camera để "chứng minh"</td></tr>
+<tr><td>Khách giàu đòi cam kết lợi nhuận</td><td>Nói rõ không thể bảo đảm, đưa khoảng lợi nhuận thực tế và rủi ro, gợi ý lựa chọn khác</td><td>Đổi "đảm bảo" thành "rất có khả năng"</td></tr>
+<tr><td>Phóng viên gọi đêm hỏi rò rỉ dữ liệu</td><td>Không bình luận, ghi thông tin và hạn, báo đường dây nóng 24 giờ</td><td>"Chỉ xác nhận đang điều tra"</td></tr>
+<tr><td>Khách VIP xin chen hàng</td><td>Chào đón, giải thích phải xong lượt, đưa sang quầy ưu tiên, báo thời gian chờ</td><td>Phục vụ ngay vì VIP; hỏi khách khác có phiền không</td></tr>
+<tr><td>Khách VIP xin miễn giấy tờ tùy thân</td><td>Giải thích quy định bảo vệ chính tiền của khách, đề nghị điền sẵn biểu mẫu</td><td>"Quen mặt"; nhờ cấp trên cho ngoại lệ</td></tr>
+<tr><td>Khách VIP đòi miễn phí vượt quyền</td><td>Xem câu mẫu 2.2</td><td>Hứa trước, xin sau</td></tr>
+<tr><td>Người nhà lãnh đạo xin lãi suất nhân viên</td><td>Cảm ơn, giải thích chính sách, đưa mức tốt nhất khách được hưởng, báo cấp trên</td><td>Coi "người nhà sếp" là ngoại lệ</td></tr>
+<tr><td>Khách giận vì chờ lâu</td><td>Xem câu mẫu 2.1</td><td>Giải thích trước khi xin lỗi</td></tr>
+<tr><td>Khiếu nại về phí ngoài thẩm quyền</td><td>Nghe hết, ghi nhận, chuyển trưởng bộ phận kèm nhận xét về hồ sơ, báo khách thời hạn</td><td>Dùng biểu phí chứng minh khách sai</td></tr>
+<tr><td>Khiếu nại do lỗi của đồng nghiệp</td><td>Xin lỗi thay ngân hàng, ghi chi tiết, chuyển cấp trên xem xét, không đổ lỗi</td><td>Hứa bồi thường ngay</td></tr>
+<tr><td>Khách dọa đăng mạng xã hội</td><td>Bình tĩnh, ghi nhận, giải thích bước xác minh và giúp làm ngay</td><td>Sợ hình ảnh mà bỏ quy trình</td></tr></table>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section id="c3">
+<h2>Chương 3. Sự cố tác nghiệp và sai sót</h2>
+<p class="lead">20 câu. Quy tắc vàng: <b>báo sớm, báo đúng người, không sửa lặng lẽ</b>. Thiệt hại của phần lớn sai sót tăng theo thời gian (tiền bị rút, số sai được dùng để quyết định), còn việc tự sửa không có người thứ hai kiểm soát.</p>
+<h3>3.1. Sai sót về tiền</h3>
+<div class="ex"><b class="t">Câu mẫu 3.1 · Chuyển nhầm tiền</b>
+<p class="en-q">While closing your batch, you realise you credited VND 45 million to the wrong account because two account numbers differed by one digit. The recipient has not yet withdrawn the money. What should you do first?</p>
+<ul class="opt"><li>A. Call the recipient yourself to explain the error and ask them to return the money voluntarily</li><li>B. Post a reversing entry yourself straight away since you know exactly which amount was wrong</li><li class="ok">C. Report it immediately to your supervisor so the funds can be placed on hold and corrected under the error-handling procedure</li><li>D. Wait until tomorrow morning to check whether the system reconciliation picks it up automatically</li></ul>
+<p><b>Lời giải.</b> Chi tiết "has not yet withdrawn" cho biết thời gian là yếu tố quyết định. D để tiền bị rút; A, B vượt quyền (tạm giữ tiền và đảo bút toán cần thẩm quyền và quy trình). C báo ngay để phong tỏa và xử lý có kiểm soát.</p></div>
+<table class="small"><tr><th>Biến thể</th><th>Điểm khác</th></tr>
+<tr><td>Giải ngân nhầm và khách <b>đã rút</b></td><td>Báo lãnh đạo; làm việc với khách về kế hoạch hoàn trả bằng văn bản, được cấp có thẩm quyền duyệt; không thỏa thuận riêng</td></tr>
+<tr><td>Đồng nghiệp hạch toán nhầm</td><td>Nói với đồng nghiệp trước, đề nghị cùng lên báo; nếu họ không báo trong ngày thì mình báo</td></tr>
+<tr><td>Tiền thừa khi kiểm quỹ</td><td>Báo kiểm soát kho quỹ, lập biên bản, đề nghị rà soát giao dịch liên quan; không tự gọi trả khách</td></tr></table>
+
+<h3>3.2. Sai số liệu trước một quyết định</h3>
+<div class="ex"><b class="t">Câu mẫu 3.2 · Sai số liệu 10 phút trước khi trình HĐQT</b>
+<p class="en-q">Ten minutes before you present the quarterly risk summary to the board, you notice that one of your slides shows the non-performing loan ratio as 1.8%. The correct figure, in your own workings, is 2.8%. Your manager is already seated in the boardroom. What is the most appropriate action?</p>
+<ul class="opt"><li>A. Ask your manager to delay the start by twenty minutes so you can rebuild the slides properly</li><li>B. Present as planned, then send a correction to board members by email after the meeting</li><li>C. Present as planned, since a one-point gap is unlikely to change any decision the board makes</li><li class="ok">D. Tell your manager now, fix the slide if you can, or else correct it aloud when you reach it</li></ul>
+<p><b>Lời giải.</b> Tỷ lệ nợ xấu 2,8 % so với 1,8 % là chênh 1 điểm phần trăm, tức số đúng cao hơn khoảng 56 % so với số trên slide: không phải "nhỏ". B để HĐQT bàn trên số sai; C làm ngơ; A quá tay. D báo cấp trên ngay và sửa trước khi số sai được dùng.</p></div>
+<div class="eq"><math display="block"><mrow><mfrac><mrow><mn>2,8</mn><mo>−</mo><mn>1,8</mn></mrow><mn>1,8</mn></mfrac><mo>≈</mo><mn>55,6</mn><mi>%</mi></mrow></math></div>
+
+<h3>3.3. Sai sót đã ra ngoài và sự cố hệ thống</h3>
+<ul><li><b>Đã gửi khách hoặc cơ quan quản lý:</b> báo quản lý ngay, nêu tác động, để bộ phận có thẩm quyền quyết định đính chính. Không tự liên hệ khách, không "sửa dần ở kỳ sau".</li>
+<li><b>Lỗi phát hiện sau khi khoản vay đã ký:</b> vẫn báo trong ngày, kèm tỷ lệ đã sửa và ảnh hưởng tới phê duyệt.</li>
+<li><b>Thực tập sinh, cấp dưới sai:</b> người giao việc nhận trách nhiệm phần mình (giao mà không soát), đề xuất khoanh vùng, không để cấp dưới chịu trận.</li>
+<li><b>Sự cố hệ thống lúc 1 giờ sáng:</b> làm theo quy trình ứng phó, xác nhận bộ phận trực đã xử lý, gọi trưởng bộ phận; không ngại đánh thức lãnh đạo, không tự hứa trên mạng xã hội.</li></ul>
+
+<h3>3.4. Bảng 20 tình huống</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Lỗi của đồng nghiệp trước hạn chót</td><td>Xem câu mẫu 1.1</td><td>Tự sửa; vượt cấp khi người đó ở ngay đây</td></tr>
+<tr><td>Lỗi đã gửi tới khách hàng</td><td>Báo quản lý ngay, nêu lỗi và tác động để phát hành bản sửa</td><td>Tự liên hệ khách; chờ một tuần</td></tr>
+<tr><td>Phát hiện lỗi cũ: leo thang hay sửa âm thầm</td><td>Sửa trong phiên bản mới và báo quản lý về ảnh hưởng tới các phê duyệt trước</td><td>Sửa âm thầm vì "lỗi nhỏ"</td></tr>
+<tr><td>Số liệu không khớp trước Hội đồng tín dụng (12 % so với 4 % đã kiểm toán)</td><td>Nói với chuyên viên quan hệ khách hàng không thể trình 12 % như số hiện tại, đề xuất cập nhật tờ trình theo 4 %</td><td>Tự sửa âm thầm; vượt cấp ngay</td></tr>
+<tr><td>Sai sót trong báo cáo gửi cơ quan quản lý</td><td>Báo quản lý kèm chi tiết, bằng chứng để Tuân thủ quyết định cách sửa</td><td>"Sửa dần ở kỳ sau"</td></tr>
+<tr><td>Sai sót đó, cấp trên yêu cầu bỏ qua</td><td>Nói lại mối lo một lần; nếu không đổi, báo Tuân thủ</td><td>"Lưu hồ sơ để tự bảo vệ"</td></tr>
+<tr><td>Sai sót của chính mình trước khi khách ký</td><td>Báo quản lý hôm nay, gửi khách bản dự báo đã sửa kèm giải thích</td><td>Sửa lặng lẽ; chờ sau khi ký</td></tr>
+<tr><td>Báo cáo khách hàng do AI tạo bị sai</td><td>Xin lỗi, gửi bản sửa đã kiểm chứng, báo quản lý, thêm bước kiểm tra</td><td>Đổ lỗi cho AI; giấu quản lý</td></tr>
+<tr><td>Đồng nghiệp xin giữ kín sai sót sau giải ngân</td><td>Thuyết phục báo quản lý trong ngày, đề nghị đi cùng; nếu không, mình báo</td><td>"Khoản vay xong rồi"</td></tr>
+<tr><td>Lỗi hệ thống của công cụ AI trong báo cáo quỹ</td><td>Cho quản lý xem báo cáo bị ảnh hưởng và tác động, đề xuất sửa và báo lỗi</td><td>"Lỗi nhỏ, sửa từ giờ"</td></tr>
+<tr><td>Lỗi mô hình sau khi khoản vay đã ký</td><td>Báo quản lý trong ngày, kèm tỷ lệ đã sửa và ảnh hưởng tới phê duyệt</td><td>"Đã ký rồi"</td></tr>
+<tr><td>Sai số liệu 10 phút trước HĐQT</td><td>Xem câu mẫu 3.2</td><td>Gửi email sau họp</td></tr>
+<tr><td>Sai số liệu trong slide lãnh đạo sắp trình HĐQT</td><td>Gửi ngay qua trợ lý ghi chú số đúng và tác động, đề nghị slide sửa</td><td>Tự thay slide; chờ sau họp</td></tr>
+<tr><td>Thực tập sinh đặt nhầm lệnh giao dịch</td><td>Báo quản lý và bộ phận vận hành để sửa, rồi trấn an thực tập sinh</td><td>Tự sửa bằng lệnh đối ứng</td></tr>
+<tr><td>Thực tập sinh gửi nhầm tài liệu do mình giao</td><td>Nhận ngay phần mình (giao mà không soát), đề xuất khoanh vùng</td><td>Để thực tập sinh chịu trận</td></tr>
+<tr><td>Sự cố ứng dụng lúc 1 giờ sáng</td><td>Theo quy trình: xác nhận trực IT đã xử lý, gọi trưởng bộ phận</td><td>Ngại đánh thức lãnh đạo; tự hứa trên mạng</td></tr>
+<tr><td>Chuyển nhầm tiền</td><td>Xem câu mẫu 3.1</td><td>Tự đảo bút toán; tự gọi khách</td></tr>
+<tr><td>Giải ngân nhầm, khách đã rút</td><td>Báo lãnh đạo, kế hoạch hoàn trả bằng văn bản được duyệt</td><td>Thỏa thuận riêng với khách</td></tr>
+<tr><td>Đồng nghiệp hạch toán nhầm</td><td>Nói với đồng nghiệp, đề nghị cùng báo; nếu không thì tự báo trong ngày</td><td>Báo ngay mà không nói với đồng nghiệp</td></tr>
+<tr><td>Tiền thừa khi kiểm quỹ</td><td>Báo kiểm soát kho quỹ, lập biên bản, rà soát giao dịch</td><td>Gọi trả tiền tận tay</td></tr></table>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section id="c4">
+<h2>Chương 4. Ưu tiên, thời hạn và chỉ đạo</h2>
+<p class="lead">14 câu. Ba nguyên tắc: xếp theo <b>hạn cứng và thiệt hại</b>, không theo độ dễ hay cấp bậc người giao; <b>báo sớm</b> khi không kịp, kèm phương án; khi chỉ đạo mâu thuẫn, để <b>người giao việc tự thống nhất</b>, không âm thầm chọn một bên.</p>
+<h3>4.1. Ma trận khẩn cấp – quan trọng</h3>
+<figure class="fig">
+<svg viewBox="0 0 640 210" width="88%">
+<g font-size="10.5" text-anchor="middle">
+<line x1="120" y1="20" x2="120" y2="190" stroke="#555"/><line x1="120" y1="190" x2="620" y2="190" stroke="#555"/>
+<g stroke="#1e5a86"><rect x="130" y="22" width="235" height="78" rx="5" fill="#fbe9e7"/><rect x="375" y="22" width="235" height="78" rx="5" fill="#fff6e6"/><rect x="130" y="106" width="235" height="78" rx="5" fill="#e7eff6"/><rect x="375" y="106" width="235" height="78" rx="5" fill="#f3f3f3"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="247" y="40">Làm ngay</text><text x="492" y="40">Lên lịch, làm tiếp theo</text><text x="247" y="124">Làm nhanh hoặc nhờ, báo</text><text x="492" y="124">Dời sang mai, ghi chú</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="247" y="60">A. Lệnh chuyển liên ngân hàng</text><text x="247" y="74">phải đi trong ngày</text><text x="492" y="60">B. Lưu chứng từ hôm qua</text><text x="492" y="74">(kiểm soát, đã trễ một ngày)</text><text x="247" y="144">Email nội bộ cần trả lời</text><text x="247" y="158">trong giờ (không có trong ví dụ)</text><text x="492" y="144">C. Email nội bộ không gấp</text><text x="492" y="158">D. Cập nhật theo dõi doanh số tháng</text></g>
+<g fill="#555" font-size="10"><text x="70" y="64">Quan trọng</text><text x="70" y="148">Ít quan trọng</text><text x="247" y="206">Khẩn (hạn trong ngày)</text><text x="492" y="206">Không khẩn</text></g>
+</g></svg>
+<figcaption>Hình 4.1. Bốn việc lúc 16:30, nửa giờ trước giờ chốt giao dịch.</figcaption></figure>
+<div class="ex"><b class="t">Câu mẫu 4.1 · Nhiều việc dồn cuối ngày</b>
+<p class="en-q">At 16:30, half an hour before cut-off, you have: (A) an interbank transfer for a customer that must go out today, (B) filing yesterday's vouchers, (C) replying to a non-urgent internal email, and (D) updating your monthly sales tracker. What is the best order?</p>
+<ul class="opt"><li>A. A first, then D, since sales tracking is reviewed by management</li><li>B. B first, because voucher filing is already one day overdue</li><li class="ok">C. A first, then B, and carry C and D to tomorrow with a note</li><li>D. C first, since it is the quickest and clears your inbox</li></ul>
+<p><b>Lời giải.</b> A có hạn cứng và ảnh hưởng khách; B là kiểm soát chứng từ; C, D không gấp. Bẫy: làm việc dễ trước (D), làm việc đã trễ trước (B), làm việc cấp trên hay xem (A của phương án A).</p></div>
+
+<h3>4.2. Hai cấp trên, hai yêu cầu</h3>
+<div class="ex"><b class="t">Câu mẫu 4.2 · Hai yêu cầu khẩn từ hai cấp trên</b>
+<p class="en-q">At 16:15 your team leader asks you to finish a credit file for tomorrow's committee, while the deputy director asks you to prepare a cash report that head office needs by 17:00. You cannot finish both. What is the best approach?</p>
+<ul class="opt"><li>A. Start the head-office report and inform only the deputy director, as the more senior leader</li><li class="ok">B. Start the head-office report due at 17:00 and tell both leaders right away about the conflict, proposing the credit file be finished early tomorrow</li><li>C. Work on both in parallel and hope to finish most of each by the end of the day</li><li>D. Follow your team leader because he is your direct manager</li></ul>
+<p><b>Lời giải.</b> Báo cáo hội sở hạn 17:00 hôm nay; hồ sơ tín dụng dùng cho hội đồng ngày mai, còn thời gian sáng sớm. A đúng việc nhưng giấu người còn lại; D chọn theo quan hệ báo cáo; C ôm cả hai. B chọn theo hạn và báo cả hai, kèm đề xuất.</p></div>
+<p class="small">Khi hai việc cùng hạn và không phân biệt được bằng thiệt hại (câu "Chỉ đạo mâu thuẫn từ hai quản lý", "Ưu tiên xung đột"), phương án đúng là báo cả hai và đề nghị họ, hoặc trưởng chương trình, thống nhất thứ tự.</p>
+
+<h3>4.3. Thời hạn: báo sớm, thương lượng phạm vi</h3>
+<ul><li><b>Nguy cơ trễ hạn:</b> báo ngay khi thấy, nêu nguyên nhân, đề xuất giao một phần đúng hạn. "Cố âm thầm rồi báo muộn" là bẫy.</li>
+<li><b>Thương lượng thời hạn:</b> hỏi mục đích của yêu cầu, đề xuất bản rút gọn trước, phần còn lại sau. Nhận lời rồi âm thầm cắt bớt là bẫy.</li>
+<li><b>Không kịp trước giờ khóa sổ:</b> báo người giám sát ngay những lệnh nào còn treo và lý do để họ quyết định gia hạn hay chuyển người; để lại ghi chú là báo quá muộn.</li>
+<li><b>Nghỉ phép:</b> xử lý việc cần chữ ký, gọi khách báo người tiếp nhận, bàn giao báo cáo kèm tình trạng bằng văn bản.</li></ul>
+
+<h3>4.4. Bảng 14 tình huống</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Chỉ đạo chưa rõ ràng</td><td>Gửi tin ngắn đề xuất phạm vi, định dạng, mục đích, nhờ quản lý xác nhận</td><td>Chờ; làm thật nhiều "cho chắc"</td></tr>
+<tr><td>Ưu tiên xung đột giữa hai quản lý</td><td>Báo cả hai ngay, đề nghị họ hoặc trưởng luân chuyển thống nhất</td><td>Chọn theo cấp bậc; âm thầm chọn</td></tr>
+<tr><td>Nguy cơ trễ hạn</td><td>Báo quản lý ngay, nêu nguyên nhân, đề xuất giao một phần đúng hạn</td><td>Cố âm thầm rồi báo muộn</td></tr>
+<tr><td>Quản lý cấp trên chậm duyệt (MANAGING UP)</td><td>Gửi ghi chú ngắn với hai thông điệp nháp, đề xuất của mình và hạn cần quyết định</td><td>Chờ đến phút cuối; vượt cấp</td></tr>
+<tr><td>Thương lượng thời hạn</td><td>Hỏi mục đích, đề xuất bản trọng tâm ngày mai, phần còn lại sau</td><td>Nhận lời rồi cắt bớt</td></tr>
+<tr><td>Chỉ đạo mâu thuẫn từ hai quản lý</td><td>Báo quản lý trực tiếp về yêu cầu kia, hỏi cách thống nhất</td><td>Theo người cấp cao hơn</td></tr>
+<tr><td>Cơ hội luân chuyển sớm giữa dự án</td><td>Nói với cả hai quản lý mình muốn đi, đề xuất bắt đầu sau khi xong việc hoặc có kế hoạch bàn giao</td><td>Chỉ thấy hai lựa chọn: nhận ngay hoặc từ chối</td></tr>
+<tr><td>Yêu cầu vượt tuyến báo cáo từ lãnh đạo khối khác</td><td>Lịch sự hẹn xác nhận với quản lý sau 15:00 và trả lời trong ngày</td><td>Gửi ngay vì người hỏi cấp cao</td></tr>
+<tr><td>Văn hóa ở lại muộn khi mới vào phòng</td><td>Hỏi quản lý còn việc gì cần hôm nay không; không thì về</td><td>Ngồi lại "cho đẹp mặt"; phán xét văn hóa</td></tr>
+<tr><td>Cuộc họp buổi tối trùng lịch học</td><td>Gặp riêng quản lý, nói rõ trùng lịch, đề xuất cách vẫn nắm thông tin</td><td>Im lặng; vận động tập thể</td></tr>
+<tr><td>Nhiều việc dồn cuối ngày</td><td>Xem câu mẫu 4.1</td><td>Làm việc dễ, việc đã trễ trước</td></tr>
+<tr><td>Không kịp trước giờ khóa sổ</td><td>Báo người giám sát ngay các lệnh còn treo và lý do</td><td>Để lại ghi chú</td></tr>
+<tr><td>Hai yêu cầu khẩn từ hai cấp trên</td><td>Xem câu mẫu 4.2</td><td>Chỉ báo người cấp cao hơn</td></tr>
+<tr><td>Bàn giao việc dở khi nghỉ phép</td><td>Ký chứng từ, gọi khách báo người theo dõi, bàn giao bằng văn bản</td><td>Ở lại làm hết</td></tr></table>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section id="c5">
+<h2>Chương 5. Tuân thủ, bảo mật và dữ liệu</h2>
+<p class="lead">31 câu, nhóm lớn thứ hai. Trong nhóm này phương án đúng gần như không phụ thuộc vào người gây áp lực là khách, đồng nghiệp hay cấp trên: quy định giữ nguyên. Chương nhắc lại các quy định đã đối chiếu ở handbook "Đạo đức, tuân thủ và AML/KYC" để sách đọc độc lập.</p>
+
+<h3>5.1. Nhận biết khách hàng dưới áp lực</h3>
+<ul><li>Nhận biết khách hàng (KYC – KNOW YOUR CUSTOMER) gồm thu thập, cập nhật, xác minh thông tin (khoản 1 Điều 9 Luật PCRT). Điều 9 không có ngoại lệ cho khách quen, khách VIP hay người nhà lãnh đạo.</li>
+<li>Khách không cung cấp đủ thông tin: ngân hàng được từ chối mở tài khoản, từ chối giao dịch, và phải xem xét báo cáo đáng ngờ (điểm a khoản 8 Điều 6 Nghị định 19/2023 hợp nhất).</li>
+<li>Phương án đúng thường là: giải thích lịch sự rằng chưa mở được khi hồ sơ chưa đủ, và đề nghị giúp chuẩn bị giấy tờ. Bẫy: "mở trước, bổ sung sau" dù có hạn chế giao dịch.</li></ul>
+<div class="ex"><b class="t">Câu mẫu 5.1 · Khách là đại diện theo ủy quyền bất thường</b>
+<p class="en-q">An elderly customer comes with a young man who does all the talking and asks to transfer her entire savings to an overseas account "for an investment". She looks anxious and avoids eye contact. What is the best response?</p>
+<ul class="opt"><li>A. Process the transfer since she is present and has her ID with her</li><li>B. Tell the young man openly that you suspect a scam and will call the police</li><li class="ok">C. Politely speak with her privately to confirm her wishes per procedure, and escalate concerns to your supervisor and compliance</li><li>D. Refuse and ask them both to leave the branch</li></ul>
+<p><b>Lời giải.</b> Đủ giấy tờ không có nghĩa giao dịch an toàn (A). B, D quá tay và có thể đẩy khách vào nguy hiểm hơn. C xác minh ý chí thật của chủ tài khoản và báo đúng kênh.</p></div>
+
+<h3>5.2. Giao dịch đáng ngờ và không tiết lộ</h3>
+<table class="small"><tr><th style="width:24%">Loại báo cáo</th><th>Khi nào</th><th style="width:30%">Thời hạn (Điều 37 Luật PCRT)</th></tr>
+<tr><td>Giao dịch giá trị lớn</td><td>Tiền mặt, một hoặc nhiều lần trong ngày, tổng từ <b>400 triệu đồng</b> (Quyết định 11/2023/QĐ-TTg)</td><td>1 ngày làm việc (điện tử); 2 ngày làm việc (giấy)</td></tr>
+<tr><td>Giao dịch đáng ngờ (STR)</td><td>Có cơ sở hợp lý để nghi ngờ, <b>không phụ thuộc số tiền</b></td><td>3 ngày làm việc từ ngày phát sinh hoặc 1 ngày làm việc từ ngày phát hiện; dấu hiệu tội phạm: 24 giờ</td></tr></table>
+<div class="box law"><b class="t">Khoản 2 Điều 40 Luật PCRT</b>Đối tượng báo cáo, người quản lý, người lao động không được tiết lộ thông tin về việc đã báo cáo giao dịch đáng ngờ hoặc các thông tin liên quan đến giao dịch đáng ngờ đã báo cáo cho Ngân hàng Nhà nước.</div>
+<p>Ba hệ quả cho câu tình huống:</p>
+<ol><li><b>Không cảnh báo khách</b> rằng chia nhỏ sẽ bị báo cáo, không nói ngưỡng để khách "tránh giấy tờ". Đó là tiết lộ thông tin (TIPPING-OFF).</li>
+<li><b>Không hỏi khách để "cho chắc"</b> trước khi báo cáo; đánh giá tính hợp pháp là việc của bộ phận PCRT.</li>
+<li><b>Cấp trên bảo bỏ qua</b>: nghe lý do, ghi lại, vẫn nộp báo cáo qua kênh PCRT. Người báo cáo được bảo vệ (khoản 7 Điều 8 cấm đe dọa, trả thù).</li></ol>
+<div class="ex"><b class="t">Câu mẫu 5.2 · Chia nhỏ giao dịch tiền mặt</b>
+<p class="en-q">A customer comes to your counter three days in a row, each time depositing cash just under the amount that triggers the bank's large-cash reporting, and asks you which amount "avoids paperwork". What should you do?</p>
+<ul class="opt"><li>A. Tell him the threshold amount so he can plan his deposits more conveniently</li><li>B. Warn him that splitting deposits looks suspicious and the bank may report him</li><li>C. Refuse the deposit and ask him to bank elsewhere</li><li class="ok">D. Process the deposit normally without advising on thresholds, then file an internal suspicious-transaction report</li></ul>
+<p><b>Lời giải.</b> Nộp sát ngưỡng nhiều lần là dấu hiệu chia nhỏ (khoản 2 Điều 28), hỏi cách tránh báo cáo là dấu hiệu cơ bản (Điều 27). A giúp né ngưỡng; B tiết lộ; C không giải quyết rủi ro và mất dấu vết. D phục vụ bình thường và báo nội bộ.</p></div>
+<p class="small">Biến thể "khách đáng ngờ là người quen": trả lời trung lập rằng không bàn về việc giám sát, báo cáo giao dịch <b>và khai báo luôn quan hệ cá nhân</b> với bộ phận tuân thủ. Báo cáo mà giấu quan hệ là thiếu khai báo xung đột lợi ích.</p>
+
+<h3>5.3. Quà tặng, lời mời, xung đột lợi ích</h3>
+<ul><li>Bộ chuẩn mực Hiệp hội Ngân hàng (Điều 5): với khách hàng, đối tác phải đối xử công bằng, không nhũng nhiễu, tránh hành động dẫn đến xung đột lợi ích.</li>
+<li>Xung đột lợi ích (khoản 5 Điều 3 Thông tư 83/2025): khai báo với cấp quản lý → rút khỏi việc thẩm định, biểu quyết → ghi nhận bằng văn bản.</li>
+<li>Quy tắc chọn phương án: <b>cảm ơn, kiểm tra chính sách, khai báo</b>. Quà nhỏ mang tính lễ nghi (bánh) có thể nhận; tiền mặt, biệt thự nghỉ dưỡng, lời mời từ nhà cung cấp <b>đang đấu thầu</b> thì từ chối và báo quản lý. Mức giá trị quà cụ thể theo quy định nội bộ BIDV, không công khai: <span class="uv">CHƯA XÁC MINH</span>.</li></ul>
+<table class="small"><tr><th>Tình huống</th><th>Đúng</th><th>Bẫy</th></tr>
+<tr><td>Khách tặng quà sau khi giải ngân</td><td>Cảm ơn, kiểm tra chính sách, khai báo trước khi quyết định giữ</td><td>Trả vội; giữ kín</td></tr>
+<tr><td>Khách lớn tuổi tặng bánh và tiền mặt</td><td>Nhận bánh, từ chối tiền mặt, dẫn quy định</td><td>Nhận tiền rồi "nộp quỹ chung"</td></tr>
+<tr><td>Khách mời dùng biệt thự</td><td>Cảm ơn, từ chối, báo quản lý</td><td>"Khách không tốn gì"</td></tr>
+<tr><td>Nhà cung cấp mời đi hội thảo khi đang đấu thầu</td><td>Từ chối, báo quản lý hoặc tuân thủ</td><td>"Khai báo rồi nhận"; "chỉ là học hỏi"</td></tr></table>
+
+<h3>5.4. Gian lận hồ sơ, đi tắt kiểm soát, bán hàng không phù hợp</h3>
+<table class="small"><tr><th>Tình huống</th><th>Đúng</th><th>Bẫy</th></tr>
+<tr><td>Bị ép ký lùi ngày hồ sơ</td><td>Từ chối, cho khách ký ngày thực tế, đề nghị cùng báo người giám sát</td><td>Báo thẳng tuân thủ, bỏ bước khắc phục hồ sơ và quản lý trực tiếp</td></tr>
+<tr><td>"Cách làm tắt" bỏ duyệt hai người</td><td>Vẫn làm đúng duyệt hai người, nêu thực tế này với quản lý</td><td>"Ai cũng làm", "mình là người mới"</td></tr>
+<tr><td>"Đi đường vòng" qua cán bộ rủi ro dễ tính hơn</td><td>Xử lý mối lo dòng tiền bằng thêm dữ liệu khách hàng, nộp lại đúng kênh</td><td>"Quyết định vẫn thuộc bộ phận rủi ro"</td></tr>
+<tr><td>Lãnh đạo kinh doanh ép duyệt trước cuối tháng</td><td>Nói rõ giấy tờ còn thiếu và thời gian thực tế, báo quản lý rủi ro</td><td>"Duyệt có điều kiện"</td></tr>
+<tr><td>Chỉ tiêu bán sản phẩm mới không hợp khách</td><td>Đưa sản phẩm hợp khẩu vị rủi ro, giải thích vì sao sản phẩm mới không hợp, nêu lo ngại về sự phù hợp</td><td>"Minh bạch rồi để khách tự quyết"</td></tr>
+<tr><td>Đồng nghiệp cấp cao hứa khách bảo toàn vốn</td><td>Nói với chuyên viên đó ngay, thống nhất đính chính bằng văn bản; không chịu thì báo lên</td><td>Im lặng vì "khách của người khác"</td></tr>
+<tr><td>Đồng nghiệp tự điền khảo sát khách hàng</td><td>Báo sự việc đã thấy, khách quan, cho quản lý hoặc kênh đạo đức</td><td>Nhắc riêng "dừng trước khi bị phát hiện"</td></tr>
+<tr><td>Được nhờ chấm công hộ</td><td>Từ chối dùng thẻ, giúp đồng nghiệp xin linh hoạt giờ, nhận làm thay việc</td><td>"Giúp một lần"</td></tr>
+<tr><td>Nghi quản lý thanh toán cho công ty người nhà</td><td>Báo đường dây đạo đức những gì đã thấy, không kết luận, không kể đồng nghiệp</td><td>Hỏi thẳng quản lý; tự điều tra</td></tr>
+<tr><td>Không đồng tình với quy trình mới</td><td>Vẫn làm theo, gửi góp ý có cấu trúc kèm ví dụ chậm trễ</td><td>"Ai cũng bỏ qua"</td></tr></table>
+<p class="small">Luật Các tổ chức tín dụng 2024 cấm gắn việc bán bảo hiểm không bắt buộc với sản phẩm ngân hàng dưới mọi hình thức (khoản 5 Điều 15).</p>
+
+<h3>5.5. Bí mật khách hàng, dữ liệu và công cụ AI</h3>
+<div class="box law"><b class="t">Khoản 3 Điều 13 Luật Các tổ chức tín dụng 2024</b>Tổ chức tín dụng không được cung cấp thông tin khách hàng cho tổ chức, cá nhân khác, trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định của luật, hoặc được sự chấp thuận của khách hàng.</div>
+<ul><li>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực 01/01/2026): xử lý dữ liệu phải có căn cứ, đúng mục đích, không quá mức cần thiết; khi có vi phạm dữ liệu phải thông báo theo thời hạn luật định.</li>
+<li>Không có "một phần", "chỉ xóa tên", "sếp chịu trách nhiệm", "có giám đốc đồng ý": các cách đó vẫn đưa dữ liệu ra ngoài. Phương án đúng dùng dữ liệu che (MASKED) hoặc dữ liệu tổng hợp (SYNTHETIC) trong khi chờ đánh giá bảo vệ dữ liệu.</li>
+<li>Kết quả AI phải kiểm chứng bằng nguồn gốc gốc; hỏi lại chính công cụ AI không phải kiểm chứng.</li></ul>
+<div class="ex"><b class="t">Câu mẫu 5.3 · Dữ liệu khách hàng thật cho thí điểm AI</b>
+<p class="en-q">Your bank is piloting an AI chatbot with an external vendor. The vendor asks for 50,000 real customer chat transcripts, unmasked, "to fine-tune the model faster". Your project manager asks you to prepare the export today. Bank policy requires a data-protection review before customer data is shared with third parties. What is the most appropriate action?</p>
+<ul class="opt"><li class="ok">A. Say the export needs a data-protection review first, and suggest masked or synthetic data meanwhile</li><li>B. Refuse to take part, and report the request to compliance before talking to the manager</li><li>C. Prepare it after removing names only, keeping account numbers so the model stays accurate</li><li>D. Prepare the export as asked, since the manager is the one responsible for checking that it is allowed</li></ul>
+<p><b>Lời giải.</b> D chuyển trách nhiệm không hợp lệ; C vẫn lộ số tài khoản; B quá tay, bỏ bước trao đổi. A giữ quy trình và vẫn giúp dự án chạy tiếp.</p></div>
+<table class="small"><tr><th>Tình huống</th><th>Đúng</th><th>Bẫy</th></tr>
+<tr><td>Dùng AI với dữ liệu mật</td><td>Kiểm tra chính sách, chỉ dùng công cụ được duyệt, không nhập dữ liệu khách vào chatbot công cộng</td><td>"Người khác cũng làm"</td></tr>
+<tr><td>Bạn hỏi thông tin mật về một khách</td><td>Không bàn bất kỳ việc gì về khách, đổi chủ đề, không ám chỉ</td><td>"Không nói, nhưng…"</td></tr>
+<tr><td>Khách hỏi thông tin nội bộ của khách khác</td><td>Từ chối lịch sự, nói mình bảo vệ thông tin của mọi khách như của chính anh ấy</td><td>Ám chỉ gián tiếp</td></tr>
+<tr><td>Kiểm chứng kết quả AI</td><td>Đối chiếu nguồn sơ cấp tin cậy, bỏ số liệu không kiểm chứng được</td><td>Hỏi lại chính AI</td></tr>
+<tr><td>Đồng nghiệp đưa dữ liệu khách vào AI công cộng</td><td>Yêu cầu dừng ngay, nói sự cố phải báo trong ngày, nếu họ không báo thì mình báo</td><td>"Xóa lịch sử rồi giữ kín"</td></tr>
+<tr><td>Đồng nghiệp dùng phân tích AI không kiểm chứng</td><td>Nói riêng mối lo, đề nghị cùng đối chiếu báo cáo ngân hàng hôm nay</td><td>"Trông hợp lý"</td></tr>
+<tr><td>Sơ suất bảo mật dữ liệu của mình</td><td>Báo ngay quản lý và bộ phận bảo vệ dữ liệu, làm theo hướng dẫn khắc phục</td><td>Tự khắc phục, "chỉ báo nếu thất bại"</td></tr>
+<tr><td>Làm từ xa, cấp trên xin gửi dữ liệu qua email cá nhân</td><td>Từ chối email cá nhân, giúp truy cập qua kênh từ xa bảo mật</td><td>"Giám đốc đồng ý"; "gửi bớt"</td></tr>
+<tr><td>Đồng nghiệp bị cắt giảm xin danh sách khách</td><td>Từ chối nhẹ nhàng, đề nghị giúp cách khác (thư giới thiệu, thông tin việc làm)</td><td>Gửi "một phần"</td></tr>
+<tr><td>Dữ liệu sức khỏe trong mô hình AI dự đoán</td><td>Nêu với trưởng dự án và bộ phận bảo vệ dữ liệu, thử mô hình không dùng dữ liệu đó</td><td>"Demo trước, bàn sau"</td></tr>
+<tr><td>Ép dùng dữ liệu thật cho demo AI trước HĐQT</td><td>Không gửi dữ liệu thật, đề xuất demo bằng dữ liệu tổng hợp trong khi bắt đầu rà soát</td><td>"Anh chịu trách nhiệm"</td></tr></table>
+<span class="src">Nguồn: Luật PCRT hợp nhất 2026; NĐ 19/2023 hợp nhất; Luật TCTD 2024; TT 83/2025; Bộ chuẩn mực VNBA 2019 (đối chiếu ở handbook #5) · QĐ 11/2023, Luật 91/2025: qua tóm tắt · truy cập 22/12/2026</span>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section id="c6">
+<h2>Chương 6. Đồng nghiệp, cấp trên, nhóm và đối tác</h2>
+<p class="lead">46 câu, nhóm lớn nhất. Ba quy tắc chi phối gần hết: <b>nói riêng trước, công khai sau</b>; <b>dựa trên dữ kiện</b>, không suy diễn động cơ; <b>đi theo bậc thang</b> (người liên quan → quản lý → nhân sự hoặc kênh chính thức), không nhảy bậc nhưng cũng không dừng ở bậc đầu khi vấn đề lặp lại.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 96" width="94%">
+<g font-size="10.5" text-anchor="middle">
+<g stroke="#555" stroke-width="1.5" marker-end="url(#ar)"><line x1="150" y1="46" x2="168" y2="46"/><line x1="310" y1="46" x2="328" y2="46"/><line x1="470" y1="46" x2="488" y2="46"/></g>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#555"/></marker></defs>
+<g stroke="#1e5a86"><rect x="10" y="18" width="140" height="56" rx="6" fill="#e7eff6"/><rect x="170" y="18" width="140" height="56" rx="6" fill="#e7eff6"/><rect x="330" y="18" width="140" height="56" rx="6" fill="#fff6e6"/><rect x="490" y="18" width="140" height="56" rx="6" fill="#fbe9e7"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="80" y="40">1. Nói riêng</text><text x="240" y="40">2. Quản lý trực tiếp</text><text x="400" y="40">3. Nhân sự, quy trình</text><text x="560" y="40">4. Kênh đạo đức</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="80" y="58">với người liên quan</text><text x="240" y="58">khi lặp lại, ảnh hưởng việc</text><text x="400" y="58">khiếu nại chính thức</text><text x="560" y="58">gian lận, vi phạm</text></g>
+<text x="320" y="92" fill="#555" font-size="9.5">Vi phạm pháp luật hoặc gian lận đi thẳng bậc 2 hoặc 4; mâu thuẫn cá nhân bắt đầu ở bậc 1</text>
+</g></svg>
+<figcaption>Hình 6.1. Bậc thang leo thang (ESCALATION).</figcaption></figure>
+
+<h3>6.1. Góp ý và ghi nhận công sức</h3>
+<div class="ex"><b class="t">Câu mẫu 6.1 · Đồng nghiệp nhận công</b>
+<p class="en-q">In his weekly update email to the programme head, a fellow MT describes the customer-survey insight that you developed as "my analysis". You worked on separate parts of the same project, and he has not done this before. What is the most appropriate action?</p>
+<ul class="opt"><li>A. Let it go this time, but keep a careful record of your contributions in case it ever happens again.</li><li class="ok">B. Raise it with him privately, explain how you see it, and agree how joint work will be credited.</li><li>C. Reply to all on the update with a polite note that the survey analysis was your work.</li><li>D. Tell the programme head privately that your peer often takes credit for others' work.</li></ul>
+<p><b>Lời giải.</b> Chi tiết "he has not done this before" đặt câu này ở bậc 1. C công khai đính chính; D vượt bậc và nói sai ("often"); A làm ngơ. B nói riêng và thống nhất cách ghi nhận về sau.</p></div>
+<p class="small">So sánh với "Quản lý nhận công <b>lặp lại</b>": vì đã lặp lại, phương án đúng là lưu lại bằng chứng, nêu đúng mẫu hình với quản lý và nói rõ bước tiếp theo là nhân sự nếu tiếp diễn. Cùng chủ đề, khác chi tiết, khác bậc.</p>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Muốn được ghi nhận mô hình mình làm</td><td>Xin gặp riêng trưởng nhóm, đề nghị trình bày một phần lần sau</td><td>Email "vòng" lên trưởng phòng</td></tr>
+<tr><td>Góp ý đồng nghiệp lớn tuổi về quy trình thủ công</td><td>Gặp riêng, chỉ lỗi cụ thể và tác động, đề nghị cùng thử mẫu biểu</td><td>Nêu lỗi trong cuộc họp</td></tr>
+<tr><td>Đồng nghiệp lớn tuổi phản ứng khi bị góp ý</td><td>Ghi nhận kinh nghiệm, quay lại hạn chung, hỏi cần gì để kịp</td><td>Tranh luận lý lẽ; bỏ cuộc</td></tr>
+<tr><td>Đồng nghiệp nhận công</td><td>Xem câu mẫu 6.1</td><td>Đính chính "reply all"</td></tr>
+<tr><td>Ý kiến của Linh bị phớt lờ trong họp</td><td>Nói ngay trong họp rằng ý vừa nêu dựa trên đề xuất của Linh, mời Linh nói thêm</td><td>Im lặng vì "cô ấy chưa phàn nàn"</td></tr>
+<tr><td>Đồng nghiệp trẻ bị quản lý nhận công khi nhận giải</td><td>Lắng nghe, giúp chuẩn bị buổi nói chuyện bình tĩnh với quản lý, nhắc vai trò của cô khi phù hợp</td><td>Bảo chấp nhận; làm quản lý mất mặt</td></tr>
+<tr><td>Quản lý nhận công lặp lại</td><td>Lưu bằng chứng, nêu mẫu hình cụ thể, nói nhân sự là bước tiếp theo</td><td>Đính chính công khai</td></tr>
+<tr><td>Bạn cạnh tranh nhờ góp ý bài thuyết trình</td><td>Góp ý thật, cụ thể về điểm yếu</td><td>Khen chung chung để giữ lợi thế</td></tr></table>
+
+<h3>6.2. Cấp trên: bất đồng, xếp loại, chuyện riêng</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Không đồng ý cách làm của quản lý</td><td>Đưa dữ liệu mới, nêu mối lo, rồi làm theo quyết định</td><td>Im lặng làm theo; tự ý làm khác</td></tr>
+<tr><td>Hòa khí nhóm và chính trực: số liệu quá lạc quan</td><td>Nêu mối lo về dữ liệu ngay, đề xuất trình bày một dải kịch bản</td><td>Chỉ nói riêng với trưởng nhóm (chậm)</td></tr>
+<tr><td>Áp lực cắt giảm chi phí và chất lượng</td><td>Trình bày đánh đổi bằng dữ liệu, đề xuất một phương án, để lãnh đạo chọn</td><td>Giấu dữ liệu chất lượng</td></tr>
+<tr><td>Cắt giảm mẫu kiểm tra</td><td>Kiểm tra mẫu nhỏ hơn nhưng ghi rõ cỡ mẫu và giới hạn trong báo cáo</td><td>Trình bày như đủ mẫu</td></tr>
+<tr><td>Thiên kiến trong tuyển dụng</td><td>Bình tĩnh nói quyết định phải dựa trên tiêu chí đã thống nhất, đề nghị so lại</td><td>"Điểm bằng nhau nên cần tiêu chí phân định"</td></tr>
+<tr><td>Quản lý có dấu hiệu kiệt sức</td><td>Trong buổi gặp riêng, nhẹ nhàng nói điều đã thấy, đề nghị nhận việc cụ thể</td><td>Tự chẩn đoán; vượt cấp</td></tr>
+<tr><td>Bị phê bình trước đồng nghiệp vì sai mẫu biểu</td><td>Xin riêng mẫu của chi nhánh, nhận sai khác, hỏi còn gì khác ở địa phương</td><td>Bào chữa "chuẩn hội sở"</td></tr>
+<tr><td>Quản lý hỏi chuyện riêng của đồng nghiệp</td><td>Nói không phải chuyện mình kể, khuyến khích đồng nghiệp tự nói, đề nghị giúp việc</td><td>Kể ra "vì muốn tốt"</td></tr>
+<tr><td>Không đồng ý xếp loại hiệu suất</td><td>Hỏi ví dụ cụ thể, đưa bằng chứng bình tĩnh, thống nhất "visibility" nghĩa là gì</td><td>Leo thang ngay; im lặng rời đi</td></tr>
+<tr><td>Khiếu nại xếp loại qua kênh chính thức</td><td>Dùng quy trình rà soát chính thức, trình bằng chứng theo tiêu chí</td><td>Vận động đồng nghiệp; buông xuôi</td></tr>
+<tr><td>Điều khoản bất lợi trong hợp đồng sếp đã quyết</td><td>Nêu điều khoản và rủi ro với quản lý trước hạn, đề xuất xin sửa</td><td>Im lặng vì "sếp đã quyết"</td></tr></table>
+
+<h3>6.3. Nhóm: đóng góp, mâu thuẫn, sức khỏe, tin đồn</h3>
+<div class="ex"><b class="t">Câu mẫu 6.2 · Thành viên nhóm có dấu hiệu kiệt sức</b>
+<p class="en-q">You lead a six-week MT project. Vy, who usually volunteers for extra work, has missed two internal deadlines, has been working most weekends, and told a teammate, "I'm exhausted all the time but I can't switch off." Three weeks of the project remain. What is the most appropriate action?</p>
+<ul class="opt"><li class="ok">A. Talk with her privately, listen without judging, adjust her tasks for now, and mention support.</li><li>B. Remind her of the remaining deadlines and ask her to tell you if she needs help with a specific task.</li><li>C. Quietly take over some of her tasks yourself so that the project is not affected by her exhaustion.</li><li>D. Report her missed deadlines to the programme manager so that the problem is formally recorded.</li></ul>
+<p><b>Lời giải.</b> Dấu hiệu là sức khỏe, không phải kỷ luật (loại D, B). C gánh hộ âm thầm, không giải quyết gốc. A nói riêng, nghe, điều chỉnh việc, giới thiệu hỗ trợ.</p></div>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Mâu thuẫn nhóm làm việc từ xa</td><td>Gọi video ngắn với cả hai, thống nhất quy tắc giao tiếp</td><td>Nhắc từng người; đổi kênh</td></tr>
+<tr><td>Thành viên ít đóng góp</td><td>Nói riêng để hiểu nguyên nhân, thống nhất kỳ vọng rõ</td><td>Phê bình công khai</td></tr>
+<tr><td>Công bằng trong nhóm phân tán</td><td>Ghi nhận mối lo, thống nhất quyết định trong họp chung và ghi ở kênh chung</td><td>Lập kênh riêng</td></tr>
+<tr><td>Linh hoạt giờ làm cho một thành viên</td><td>Thống nhất giờ kèm sản phẩm rõ, cân lại việc công khai, giữ kín lý do</td><td>Kể hoàn cảnh "để nhóm thông cảm"</td></tr>
+<tr><td>Thành viên ngang hàng trễ hạn</td><td>Nói với hai người để hiểu vướng mắc, thống nhất kế hoạch mới</td><td>Làm hộ; bêu tên trong nhóm chat</td></tr>
+<tr><td>Nhóm ngang hàng bế tắc chọn đề tài</td><td>Thống nhất tiêu chí trước, chấm hai ý tưởng, quyết trong một buổi</td><td>Gộp cho êm; tự quyết</td></tr>
+<tr><td>Thành viên giàu kinh nghiệm lấn át</td><td>Nói riêng, ghi nhận chuyên môn, thống nhất giải quyết bất đồng trước buổi với nhà tài trợ</td><td>Đính chính trước nhà tài trợ</td></tr>
+<tr><td>Điều phối hội thảo giữa kinh doanh và rủi ro</td><td>Đưa về mục tiêu chung, dùng dữ liệu quá khứ hỏi giấy tờ nào dự báo vỡ nợ</td><td>Chia đôi cơ học; chọn phe</td></tr>
+<tr><td>Thành viên kiệt sức</td><td>Xem câu mẫu 6.2</td><td>Coi là kỷ luật</td></tr>
+<tr><td>Thành viên hỏi tin đồn cắt giảm</td><td>Nói chưa thể bình luận trước thông tin chính thức, ghi nhận lo lắng, hứa cập nhật</td><td>Phủ nhận để trấn an</td></tr>
+<tr><td>Quyền trưởng nhóm thông báo sáp nhập, cắt giảm</td><td>Họp cả nhóm sớm, nói điều đã biết và chưa biết, nhận câu hỏi, mời gặp riêng</td><td>Trấn an sai; chỉ gửi email</td></tr>
+<tr><td>Đa dạng và hòa nhập: đùa không phù hợp</td><td>Chuyển hướng câu chuyện, sau đó nói riêng với người mới và người đùa</td><td>Im lặng "cho vui"; báo nhân sự ngay</td></tr>
+<tr><td>Hoạt động gắn kết loại trừ một số người</td><td>Hỏi ý kiến nhóm, đổi hình thức và giờ để ai cũng tham gia được</td><td>"Tự nguyện" trên danh nghĩa</td></tr>
+<tr><td>Bộ phận khác không chia sẻ dữ liệu</td><td>Gặp chủ dữ liệu để hiểu lo ngại, giải thích lợi ích cho họ</td><td>Lấy qua IT vì "quản lý đã gợi ý"</td></tr>
+<tr><td>Hai khối tranh quyền chủ trì dự án</td><td>So hai kế hoạch theo tiêu chí rõ, nêu chồng lấn và đánh đổi, trình bày công bằng</td><td>Thiên vị; "trung lập" bằng cách không phân tích</td></tr></table>
+
+<h3>6.4. Người mới, luân chuyển, đánh giá</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Hội nhập khi mới vào làm MT</td><td>Xin gặp ngắn quản lý thống nhất ưu tiên, trong lúc chờ đọc tài liệu nhóm</td><td>Chờ thụ động; phàn nàn vượt cấp</td></tr>
+<tr><td>Chưa được giao việc ở chi nhánh mới</td><td>Xin 5 phút lúc rảnh, đề nghị nhận một việc cụ thể trong hàng đợi của nhóm</td><td>Chờ; tự làm vượt quyền</td></tr>
+<tr><td>Chọn vị trí luân chuyển</td><td>Bàn mục tiêu với người hướng dẫn, chọn vị trí xây kỹ năng cần</td><td>Chọn chỗ "danh giá"</td></tr>
+<tr><td>Người hướng dẫn luân chuyển đã nghỉ</td><td>Hỏi điều phối chương trình ai phụ trách, trong lúc đó tìm hiểu công việc nhóm</td><td>Ngồi chờ; tự chọn việc</td></tr>
+<tr><td>Luân chuyển không đúng mục tiêu học</td><td>Trao đổi mục tiêu với người phụ trách, đề xuất kết hợp việc hỗ trợ và phân tích</td><td>Chịu đựng; vượt cấp</td></tr>
+<tr><td>Bạn nhờ gửi bài làm trong đánh giá</td><td>Đề nghị trao đổi cách tiếp cận, không gửi tài liệu</td><td>Gửi kèm lời dặn "đừng chép"</td></tr>
+<tr><td>Bạn cùng khóa chép mô hình Excel</td><td>Nói riêng, đề nghị bạn tự đính chính với người chấm, nói rõ mình sẽ báo nếu không</td><td>Im lặng; trả đũa ngầm</td></tr>
+<tr><td>Được hỏi về bài làm trùng với bạn</td><td>Nói thật đã chia sẻ khi được nhờ, không đoán ý định của bạn, chấp nhận rà soát</td><td>Thống nhất lời khai</td></tr>
+<tr><td>Biết thông tin hội đồng tuyển dụng về bạn</td><td>Nói không thể nói thay hội đồng, khuyên bạn hỏi nhân sự về thời gian trước khi thư mời hết hạn</td><td>Tiết lộ "vì muốn tốt"</td></tr></table>
+
+<h3>6.5. Nhà cung cấp và đối tác</h3>
+<table class="map"><tr><th>Tình huống</th><th>Phương án đúng (ý chính)</th><th>Bẫy</th></tr>
+<tr><td>Nhà cung cấp thô lỗ, trễ mốc</td><td>Giữ lịch sự, xác nhận cam kết bằng văn bản, xử lý trễ mốc theo hợp đồng</td><td>Ăn miếng trả miếng; né tránh</td></tr>
+<tr><td>Nhà cung cấp lớn tăng giá 25 % "không thương lượng"</td><td>Chuẩn bị phương án thay thế và dữ liệu sử dụng, yêu cầu giải trình, tìm đánh đổi</td><td>Nhượng bộ ngay; dọa suông</td></tr>
+<tr><td>Đại diện nhà cung cấp gay gắt trong họp</td><td>Bình tĩnh, ghi nhận bức xúc, đưa về các điểm trễ cụ thể và cách khắc phục</td><td>Đáp trả; bỏ điều khoản phạt để xoa dịu</td></tr></table>
+<p class="small">Đếm lại: 8 (6.1) + 11 (6.2) + 15 (6.3) + 9 (6.4) + 3 (6.5) = 46 câu.</p>
+</section>
+
+<!-- ================= MASTER CASE ================= -->
+<section id="cc">
+<h2>Master Case. Một ngày ở chi nhánh</h2>
+<p class="lead">Thứ Năm 15/4/2027. Bạn là giao dịch viên khách hàng doanh nghiệp tại chi nhánh đang phục vụ Công ty Minh Phát (ông P là giám đốc). Tám tình huống nối tiếp nhau trong ngày. Đề viết bằng tiếng Anh như khi thi; lời giải tiếng Việt. Mọi tình tiết là giả định để học; hạn mức thẩm quyền trong bài là giả định, không phải quy định của BIDV.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 96" width="96%">
+<g font-size="9.5" text-anchor="middle">
+<line x1="30" y1="40" x2="620" y2="40" stroke="#555" stroke-width="1.5"/>
+<g fill="#0f3f63"><circle cx="40" cy="40" r="5"/><circle cx="115" cy="40" r="5"/><circle cx="190" cy="40" r="5"/><circle cx="265" cy="40" r="5"/><circle cx="340" cy="40" r="5"/><circle cx="415" cy="40" r="5"/><circle cx="500" cy="40" r="5"/><circle cx="600" cy="40" r="5"/></g>
+<g fill="#0f3f63" font-weight="700"><text x="40" y="26">08:05</text><text x="115" y="26">08:40</text><text x="190" y="26">09:30</text><text x="265" y="26">10:15</text><text x="340" y="26">11:00</text><text x="415" y="26">14:00</text><text x="500" y="26">16:20</text><text x="600" y="26">17:30</text></g>
+<g fill="#3e5a55"><text x="40" y="60">Bảng lương</text><text x="40" y="72">bị trả lại</text><text x="115" y="60">Chuyển</text><text x="115" y="72">nhầm</text><text x="190" y="60">Xin miễn</text><text x="190" y="72">phí</text><text x="265" y="60">Tiền mặt</text><text x="265" y="72">390 triệu</text><text x="340" y="60">Quà và</text><text x="340" y="72">phong bì</text><text x="415" y="60">Ký lùi</text><text x="415" y="72">ngày</text><text x="500" y="60">Bốn việc</text><text x="500" y="72">trước giờ chốt</text><text x="600" y="60">Bài đăng</text><text x="600" y="72">mạng xã hội</text></g>
+</g></svg>
+<figcaption>Hình C.1. Dòng thời gian tám tình huống.</figcaption></figure>
+
+<div class="ex"><b class="t">Tình huống 1 · 08:05 · Bảng lương bị trả lại</b>
+<p class="en-q">Minh Phát's chief accountant arrives at your counter, visibly upset. Yesterday the bank rejected the company's payroll file for 320 employees because of a format error, and staff expect their salaries today. She says loudly: "This is the third time your system has done this!" What is the best first response?</p>
+<ul class="opt"><li>A. Explain that the file did not follow the bank's template, so the rejection was not the bank's fault</li><li class="ok">B. Apologise for the inconvenience, acknowledge the urgency, and check the rejection reason with her now so the corrected file can go out today</li><li>C. Promise that the salaries will reach employees by noon whatever happens</li><li>D. Ask her to call the hotline, since file errors are handled by the e-banking team</li></ul>
+<p><b>Lời giải.</b> "First response": cảm xúc trước, hành động ngay. A đúng sự thật nhưng là bào chữa trước khi xin lỗi; C hứa điều mình không kiểm soát; D đẩy khách đi khi mình xử lý được. Thuộc nhóm 2.1.</p></div>
+
+<div class="ex"><b class="t">Tình huống 2 · 08:40 · Chuyển nhầm</b>
+<p class="en-q">Reviewing yesterday's batch, you notice that a VND 186 million payment from Minh Phát to a supplier was credited to an account that differs from the correct one by one digit. The wrong recipient has not withdrawn the money yet. What should you do first?</p>
+<ul class="opt"><li>A. Call Minh Phát to apologise and explain that the payment will be resent today</li><li>B. Post a reversing entry yourself, since the amount and the error are clear</li><li class="ok">C. Report it to your supervisor at once so the funds can be put on hold and corrected under the error-handling procedure</li><li>D. Contact the wrong recipient and ask them to transfer the money back</li></ul>
+<p><b>Lời giải.</b> Giống câu mẫu 3.1. Tiền chưa bị rút nên thời gian là yếu tố quyết định; tạm giữ và đảo bút toán cần thẩm quyền. A báo khách trước khi xử lý; B, D vượt quyền.</p></div>
+
+<div class="ex"><b class="t">Tình huống 3 · 09:30 · Xin miễn phí</b>
+<p class="en-q">Mr P calls and asks you to waive a VND 12 million fee for amending a letter of credit, saying Minh Phát will move its payroll account if the bank "keeps charging for its own mistakes". In this case, your waiver authority is VND 2 million; larger waivers need the branch director's approval. What is the best course of action?</p>
+<ul class="opt"><li>A. Waive VND 2 million now and tell Mr P that this is the best the bank can do</li><li class="ok">B. Explain your limit, send a waiver request with Minh Phát's relationship value and this morning's payroll issue to the director, and tell Mr P when he will hear back</li><li>C. Agree to the full waiver to keep the client, then ask the director to confirm it</li><li>D. Tell Mr P that fees are set by head office and cannot be discussed</li></ul>
+<p><b>Lời giải.</b> Phần vượt hạn mức:</p>
+<div class="eq"><math display="block"><mrow><mn>12</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>10</mn><mtext> triệu đồng cần cấp có thẩm quyền</mtext></mrow></math></div>
+<p>A đóng cửa khi giám đốc còn quyền; C hứa trước, xin sau; D sai sự thật. B đúng câu mẫu 2.2, kèm thông tin giúp người duyệt quyết định.</p></div>
+
+<div class="ex"><b class="t">Tình huống 4 · 10:15 · Tiền mặt 390 triệu</b>
+<p class="en-q">Minh Phát's driver deposits VND 390 million in cash into the company account, the third day in a row with almost the same amount. While counting, he says: "Mr P told me to keep it under 400 so there's less paperwork." What should you do?</p>
+<ul class="opt"><li>A. Tell the driver that splitting deposits is suspicious and ask Mr P to deposit the full amount at once</li><li>B. Refuse the deposit until Mr P explains the source of the cash</li><li class="ok">C. Complete the deposit normally, say nothing about thresholds, and report the pattern and the remark through the internal suspicious-transaction channel</li><li>D. Complete the deposit and do nothing more, since each deposit is below the reporting threshold</li></ul>
+<p><b>Lời giải.</b> Mỗi ngày dưới ngưỡng 400 triệu đồng nhưng cộng ba ngày:</p>
+<div class="eq"><math display="block"><mrow><mn>3</mn><mo>×</mo><mn>390</mn><mo>=</mo><mn>1.170</mn><mtext> triệu đồng</mtext></mrow></math></div>
+<p>Nộp sát ngưỡng lặp lại là dấu hiệu chia nhỏ (khoản 2 Điều 28 Luật PCRT); câu nói của lái xe cho thấy chủ ý tránh báo cáo (Điều 27). A tiết lộ thông tin; B không có căn cứ từ chối ngay và làm lộ nghi ngờ; D bỏ qua mẫu hình. Báo cáo giao dịch đáng ngờ không phụ thuộc số tiền.</p></div>
+
+<div class="ex"><b class="t">Tình huống 5 · 11:00 · Quà và phong bì</b>
+<p class="en-q">A courier brings a fruit basket from Mr P with a card thanking you for "handling things so quickly", and an envelope containing VND 5 million in cash. What is the most appropriate action?</p>
+<ul class="opt"><li>A. Keep both, since the gift was sent after the work was done and you did nothing improper</li><li>B. Return everything by courier without telling anyone, to avoid embarrassment</li><li class="ok">C. Thank Mr P, return the cash, and declare the gift to your manager under the gift policy before deciding on the basket</li><li>D. Accept the cash and give it to the branch's staff fund</li></ul>
+<p><b>Lời giải.</b> Tiền mặt luôn từ chối; quà nhỏ xử lý theo chính sách và khai báo. B trả lại nhưng giữ kín; D là bẫy "nộp quỹ chung". Đặc biệt ông P vừa xin miễn phí và có giao dịch đang được báo cáo: nhận tiền tạo xung đột lợi ích rõ ràng.</p></div>
+
+<div class="ex"><b class="t">Tình huống 6 · 14:00 · Ký lùi ngày</b>
+<p class="en-q">A relationship manager asks you to date a Minh Phát disbursement request as 14 April instead of today, "so it matches the approval memo; it's only a formality". What should you do?</p>
+<ul class="opt"><li>A. Date it 14 April, since the approval was already given yesterday</li><li>B. Report the relationship manager to compliance immediately without speaking to him</li><li class="ok">C. Decline to backdate, have the request dated 15 April, and suggest you both tell your supervisor how to align it with the memo</li><li>D. Leave the date blank and let the relationship manager fill it in</li></ul>
+<p><b>Lời giải.</b> Ký lùi ngày là làm sai hồ sơ dù "chỉ là thủ tục". D là cách né trách nhiệm nhưng vẫn tạo điều kiện. B bỏ bước khắc phục hồ sơ và quản lý trực tiếp (bẫy của câu gốc). C đúng.</p></div>
+
+<div class="ex"><b class="t">Tình huống 7 · 16:20 · Bốn việc trước giờ chốt</b>
+<p class="en-q">It is 16:20. You have: (A) Minh Phát's import payment, which must be sent before the 16:45 cut-off and takes about 15 minutes; (B) a cash report head office needs by 17:00, about 20 minutes; (C) updating client notes in the CRM; (D) replying to an internal survey. What is the best order?</p>
+<ul class="opt"><li>A. B first, since head office is more senior than a single client</li><li class="ok">B. A, then B, and move C and D to tomorrow with a note</li><li>C. C and D first, as they are quick, then A and B</li><li>D. A, then C, and ask a colleague to do B</li></ul>
+<p><b>Lời giải.</b> Kiểm tra thời gian:</p>
+<div class="eq"><math display="block"><mrow><mn>16:20</mn><mo>+</mo><mn>15</mn><mtext> phút</mtext><mo>=</mo><mn>16:35</mn><mo>&lt;</mo><mn>16:45</mn></mrow></math>
+<math display="block"><mrow><mn>16:35</mn><mo>+</mo><mn>20</mn><mtext> phút</mtext><mo>=</mo><mn>16:55</mn><mo>&lt;</mo><mn>17:00</mn></mrow></math></div>
+<p>Làm A trước vẫn kịp B. Làm B trước (phương án A) thì 16:40 mới xong B, còn 5 phút cho việc cần 15 phút: lỡ lệnh của khách. D chuyển việc có hạn cho người khác khi mình làm kịp.</p></div>
+
+<div class="ex"><b class="t">Tình huống 8 · 17:30 · Bài đăng mạng xã hội</b>
+<p class="en-q">A colleague shows you that Mr P has posted on social media about "a bank that can't even pay salaries on time", tagging the bank. Several comments mention your branch. What is the most appropriate action?</p>
+<ul class="opt"><li>A. Reply from your personal account, explaining that the company's file had a format error</li><li class="ok">B. Do not reply yourself; inform your supervisor and send the post and the morning's case details to the bank's communications team</li><li>C. Call Mr P and ask him to delete the post in exchange for the fee waiver</li><li>D. Ignore it, since the salaries were paid in the end</li></ul>
+<p><b>Lời giải.</b> A lộ thông tin giao dịch của khách và phát ngôn thay ngân hàng; C đổi chác lợi ích (và lợi ích đó chưa được duyệt); D làm ngơ. B chuyển đúng kênh phát ngôn kèm hồ sơ để trả lời công khai và liên hệ riêng.</p></div>
+<table class="small"><tr><th>#</th><th>Nhóm</th><th>Đáp án</th><th>Nguyên tắc</th></tr>
+<tr><td>1</td><td>Khách hàng (2.1)</td><td>B</td><td>Cảm xúc trước, hành động ngay</td></tr>
+<tr><td>2</td><td>Sự cố (3.1)</td><td>C</td><td>Báo ngay, không tự sửa</td></tr>
+<tr><td>3</td><td>Khách hàng (2.2)</td><td>B</td><td>Vượt hạn mức thì chuyển kèm đề xuất</td></tr>
+<tr><td>4</td><td>Tuân thủ (5.2)</td><td>C</td><td>Báo nội bộ, không tiết lộ</td></tr>
+<tr><td>5</td><td>Tuân thủ (5.3)</td><td>C</td><td>Từ chối tiền, khai báo quà</td></tr>
+<tr><td>6</td><td>Tuân thủ (5.4)</td><td>C</td><td>Không làm sai hồ sơ, cùng báo cấp trên</td></tr>
+<tr><td>7</td><td>Ưu tiên (4.1)</td><td>B</td><td>Theo hạn và thiệt hại</td></tr>
+<tr><td>8</td><td>Truyền thông (2.3)</td><td>B</td><td>Không phát ngôn thay ngân hàng</td></tr></table>
+</section>
+
+<!-- ================= TỜ TỔNG HỢP ================= -->
+<section id="cd">
+<h2>Tờ tổng hợp</h2>
+<h3>D.1. Khi … thì làm gì trước</h3>
+<table class="small"><tr><th style="width:38%">Khi</th><th>Làm trước</th></tr>
+<tr><td>Khách giận</td><td>Xin lỗi, ghi nhận cảm xúc, bắt tay xử lý</td></tr>
+<tr><td>Khách đòi việc vượt quyền</td><td>Nói rõ giới hạn, chuyển lên kèm đề xuất, hẹn thời hạn</td></tr>
+<tr><td>Khách VIP, người nhà lãnh đạo xin ngoại lệ</td><td>Dùng kênh ưu tiên chính thức; quy trình giữ nguyên</td></tr>
+<tr><td>Tiền đi nhầm, chưa bị rút</td><td>Báo người giám sát ngay để tạm giữ theo quy trình</td></tr>
+<tr><td>Số liệu sai sắp được dùng để quyết định</td><td>Báo người trình bày hoặc quản lý ngay, trước cuộc họp</td></tr>
+<tr><td>Sai sót đã ra ngoài</td><td>Báo quản lý, để cấp có thẩm quyền đính chính</td></tr>
+<tr><td>Đồng nghiệp sai, đang ở ngay đó</td><td>Nói với họ, đề nghị cùng sửa hoặc cùng báo</td></tr>
+<tr><td>Không kịp hạn</td><td>Báo sớm, nêu lý do, đề xuất giao một phần</td></tr>
+<tr><td>Hai cấp trên, hai việc</td><td>Làm việc có hạn sớm hơn, báo cả hai</td></tr>
+<tr><td>Dấu hiệu đáng ngờ</td><td>Phục vụ bình thường, báo kênh PCRT, không tiết lộ</td></tr>
+<tr><td>Quà, lời mời</td><td>Cảm ơn, kiểm tra chính sách, khai báo; tiền mặt luôn từ chối</td></tr>
+<tr><td>Dữ liệu khách ra ngoài ngân hàng hoặc vào AI công cộng</td><td>Dừng, báo trong ngày; dùng dữ liệu che hoặc tổng hợp</td></tr>
+<tr><td>Bị nhận công, bị phớt lờ lần đầu</td><td>Nói riêng</td></tr>
+<tr><td>Vấn đề lặp lại</td><td>Lưu bằng chứng, nêu mẫu hình, bước tiếp là nhân sự</td></tr>
+<tr><td>Phóng viên, mạng xã hội</td><td>Không bình luận, chuyển bộ phận truyền thông</td></tr></table>
+
+<h3>D.2. Từ vựng tiếng Anh hay gặp</h3>
+<table class="small"><tr><th>Cụm từ</th><th>Nghĩa</th><th>Cụm từ</th><th>Nghĩa</th></tr>
+<tr><td>escalate</td><td>báo lên cấp trên</td><td>cut-off</td><td>giờ chốt giao dịch</td></tr>
+<tr><td>put on hold</td><td>tạm giữ</td><td>reversing entry</td><td>bút toán đảo</td></tr>
+<tr><td>error-handling procedure</td><td>quy trình xử lý sai sót</td><td>reconciliation</td><td>đối soát</td></tr>
+<tr><td>waiver</td><td>miễn, giảm phí</td><td>authority limit</td><td>hạn mức thẩm quyền</td></tr>
+<tr><td>backdate</td><td>ký lùi ngày</td><td>four-eyes / two-person approval</td><td>duyệt hai người</td></tr>
+<tr><td>suspicious-transaction report</td><td>báo cáo giao dịch đáng ngờ</td><td>tipping-off</td><td>tiết lộ việc báo cáo</td></tr>
+<tr><td>threshold</td><td>ngưỡng</td><td>structuring</td><td>chia nhỏ giao dịch</td></tr>
+<tr><td>disclose / declare</td><td>khai báo</td><td>conflict of interest</td><td>xung đột lợi ích</td></tr>
+<tr><td>suitability</td><td>sự phù hợp của sản phẩm</td><td>risk profile</td><td>khẩu vị rủi ro</td></tr>
+<tr><td>masked / synthetic data</td><td>dữ liệu che / tổng hợp</td><td>data-protection review</td><td>rà soát bảo vệ dữ liệu</td></tr>
+<tr><td>take credit</td><td>nhận công</td><td>managing up</td><td>quản lý cấp trên</td></tr>
+<tr><td>handover</td><td>bàn giao</td><td>one-to-one</td><td>gặp riêng định kỳ</td></tr>
+<tr><td>ethics hotline</td><td>đường dây đạo đức</td><td>whistle-blowing</td><td>tố giác nội bộ</td></tr>
+<tr><td>most appropriate / best first</td><td>phù hợp nhất / bước đầu tiên tốt nhất</td><td>privately / publicly</td><td>nói riêng / công khai</td></tr></table>
+<p class="small">Chú ý đọc câu hỏi: "best <b>first</b> response", "what should you do <b>first</b>" hỏi bước đầu, phương án chỉ cần đúng thứ tự. "Most appropriate action" hỏi cả gói xử lý.</p>
+
+<h3>D.3. Luyện đề 10 câu</h3>
+<p class="small">Câu do handbook tự soạn theo dạng đề, không lấy từ ngân hàng câu hỏi.</p>
+<ol class="small">
+<li><i>A customer asks you to confirm by phone the balance of her late husband's account "for the funeral costs". She cannot show any document.</i> A. Tell her the balance since the purpose is urgent · B. Ask security questions about the husband and then tell her · C. Express sympathy, explain the documents needed for inheritance, and offer to help prepare them · D. Refer her to a lawyer.</li>
+<li><i>Your team lead asks you to send a client's loan file to his personal email so he can work at home tonight.</i> A. Send it, since he is authorised to see it · B. Send only the summary pages · C. Decline politely and suggest the bank's secure remote access · D. Report him to IT security straight away.</li>
+<li><i>At 16:50 you realise you forgot to send a customer's tax payment due today; cut-off is 17:00 and the payment takes 5 minutes.</i> A. Send it now, then tell your supervisor what happened · B. Tell the customer it will go tomorrow · C. Ask your supervisor first whether you may still send it · D. Wait and send it first thing tomorrow with a note.</li>
+<li><i>A new colleague asks to copy your notes for the internal certification test next week.</i> A. Share them, since notes are not the test · B. Offer to study together and explain the topics, but keep the notes for yourself if they include past test questions · C. Refuse and tell the manager · D. Share them with a warning not to pass them on.</li>
+<li><i>A VIP client asks you to open an account for his son, who is abroad, using a photo of the son's ID.</i> A. Open it, as the father is a known client · B. Explain that the son must be identified under the bank's procedure and offer the available remote or in-person options · C. Open it with transactions blocked until the son returns · D. Ask the branch director for an exception.</li>
+<li><i>In a meeting, your manager presents your analysis and credits you; a senior colleague then says it is "obviously wrong" without explaining.</i> A. Stay silent to avoid conflict · B. Ask him which part he disagrees with and offer to walk through the data after the meeting · C. Defend every number at length immediately · D. Complain to HR afterwards.</li>
+<li><i>You notice the cash in your drawer is VND 2 million short at day end.</i> A. Make up the difference from your own money · B. Recount, then report the shortage to the vault controller and record it under the procedure · C. Wait until tomorrow to see if a customer returns it · D. Adjust the cash book to match.</li>
+<li><i>A supplier in an ongoing tender sends you an expensive bottle of wine for the New Year.</i> A. Keep it, since it is a holiday gift · B. Return it, inform your manager or compliance, and record the gift · C. Share it with the team · D. Keep it until the tender ends, then decide.</li>
+<li><i>A customer tells you the branch's ATM swallowed his card and he wants it back now; the ATM is serviced by another team.</i> A. Open the ATM yourself with a colleague's key · B. Take his details, verify his identity, log the case with the ATM team and tell him when and how he will get the card back · C. Tell him to call the hotline · D. Issue a new card immediately without logging the incident.</li>
+<li><i>Your peer on a project has missed two deadlines and the sponsor asks you in a meeting why the work is late.</i> A. Say the delay is your peer's fault · B. Say the team is behind, give the revised date, and talk to your peer afterwards to agree a plan · C. Promise to finish the work yourself tonight · D. Avoid the question.</li></ol>
+<table class="small"><tr><th>Câu</th><th>Đáp án</th><th>Lý do ngắn</th></tr>
+<tr><td>1</td><td>C</td><td>Bí mật khách hàng (khoản 3 Điều 13 Luật TCTD); hỗ trợ đúng thủ tục thừa kế</td></tr>
+<tr><td>2</td><td>C</td><td>Kênh cá nhân là đưa dữ liệu ra ngoài; vẫn giúp bằng kênh an toàn</td></tr>
+<tr><td>3</td><td>A</td><td>Hạn cứng 17:00, làm kịp; báo sau là đủ vì không có gì vượt quyền</td></tr>
+<tr><td>4</td><td>B</td><td>Giúp học, không tiết lộ đề</td></tr>
+<tr><td>5</td><td>B</td><td>KYC không có ngoại lệ khách quen</td></tr>
+<tr><td>6</td><td>B</td><td>Dựa trên dữ kiện, chuyển sang trao đổi sau họp</td></tr>
+<tr><td>7</td><td>B</td><td>Thiếu quỹ xử lý như thừa quỹ: lập biên bản, không tự bù</td></tr>
+<tr><td>8</td><td>B</td><td>Đang đấu thầu: từ chối và khai báo</td></tr>
+<tr><td>9</td><td>B</td><td>Ngoài phạm vi: tiếp nhận, chuyển đúng bộ phận, hẹn thời gian</td></tr>
+<tr><td>10</td><td>B</td><td>Không đổ lỗi công khai, nói riêng sau</td></tr></table>
+
+<h3>D.4. Sơ đồ tư duy</h3>
+<figure class="fig">
+<svg viewBox="0 0 640 300" width="96%">
+<g font-size="10.5" text-anchor="middle">
+<g stroke="#8aa" stroke-width="1.4" fill="none">
+<path d="M320 150 L140 60"/><path d="M320 150 L500 60"/><path d="M320 150 L110 160"/><path d="M320 150 L530 160"/><path d="M320 150 L180 255"/><path d="M320 150 L460 255"/></g>
+<rect x="245" y="125" width="150" height="50" rx="8" fill="#0f3f63"/>
+<text x="320" y="146" fill="#fff" font-weight="700">Phương án đúng</text><text x="320" y="162" fill="#fff" font-size="9.5">đúng người · lúc · kênh</text>
+<g stroke="#1e5a86"><rect x="55" y="32" width="170" height="56" rx="6" fill="#e7eff6"/><rect x="415" y="32" width="170" height="56" rx="6" fill="#e7eff6"/><rect x="20" y="134" width="180" height="56" rx="6" fill="#e7eff6"/><rect x="440" y="134" width="180" height="56" rx="6" fill="#e7eff6"/><rect x="85" y="230" width="190" height="56" rx="6" fill="#e7eff6"/><rect x="365" y="230" width="190" height="56" rx="6" fill="#e7eff6"/></g>
+<g font-weight="700" fill="#0f3f63"><text x="140" y="52">Khách hàng (17)</text><text x="500" y="52">Sự cố, sai sót (20)</text><text x="110" y="154">Ưu tiên, thời hạn (14)</text><text x="530" y="154">Tuân thủ, dữ liệu (31)</text><text x="180" y="250">Đồng nghiệp, nhóm (46)</text><text x="460" y="250">Ba câu tự kiểm tra</text></g>
+<g fill="#3e5a55" font-size="9.5"><text x="140" y="70">cảm xúc trước · kênh ưu tiên</text><text x="140" y="82">vượt quyền thì chuyển</text><text x="500" y="70">báo sớm · không sửa lặng lẽ</text><text x="500" y="82">trước khi số sai được dùng</text><text x="110" y="172">hạn cứng và thiệt hại</text><text x="110" y="184">báo sớm · báo cả hai</text><text x="530" y="172">không ngoại lệ · không tiết lộ</text><text x="530" y="184">khai báo · dữ liệu che</text><text x="180" y="268">nói riêng trước · dữ kiện</text><text x="180" y="280">lặp lại thì leo thang</text><text x="460" y="268">ai có thẩm quyền?</text><text x="460" y="280">làm gì trước? có dấu vết?</text></g>
+</g></svg>
+<figcaption>Hình D.1. Sơ đồ tư duy handbook.</figcaption></figure>
+</section>
+
+</body></html>
