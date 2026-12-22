@@ -1,144 +1,39 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finance Mastery — Ôn thi tài chính và ngân hàng</title>
-<link rel="icon" href="finance-mastery.svg"><link rel="preload" as="image" href="summit12.jpg">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Mastery</title><link rel="icon" href="finance-mastery.svg">
 <script>if(/^#(lib|mine|products|notes|progress|transfer|home)(\?|$)/.test(location.hash))location.replace('study.html'+location.hash)</script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#072822;color:#fff8eb;font:19px/1.45 "Times New Roman",serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #da993f;outline-offset:5px}
-.cover{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;padding:28px 6vw 34px}
-.cover:before,.cover:after{content:"";position:absolute;inset:0;z-index:-1}
-.cover:before{background:url(summit12.jpg) 60% center/cover}
-.cover:after{background:linear-gradient(90deg,#031c1be8,#031c1b72 47%,transparent 80%),linear-gradient(#071c1d55,transparent 28%,transparent 67%,#021916c9)}
-header,footer,.brand,.cta,.bottom,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-size:clamp(23px,2.35vw,38px);letter-spacing:-.04em;gap:11px}.brand img{border-radius:22%;box-shadow:0 0 0 1px #fcd9a36b}.brand i,h1 i{color:#f9d39a}
-header>a:last-child{border:1px solid #fff7;border-radius:40px;padding:9px 20px;background:#092a253b}
-.intro{align-self:center;padding:70px 0;max-width:900px}
-small{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
-h1,h2{font-weight:400;letter-spacing:-.049em;text-wrap:balance}
-h1{font-size:clamp(56px,7.2vw,122px);line-height:1.02;margin:24px 0 30px}
-.intro p{max-width:475px;font-size:clamp(18px,1.6vw,24px);margin:0 0 36px;color:#f5f3e9}
-.cta{width:fit-content;gap:36px;padding:13px 26px;border-radius:60px;color:#0b332e;background:#ffe2b1;font-size:21px}
-.cta span,.line span{font-size:25px}
-.bottom{border-top:1px solid #f7e7cc55;padding-top:22px;font-size:16px;color:#f6e8d1}
-#goals{background:#f6f3eb;color:#103932;padding:90px 7vw;display:grid;grid-template-columns:4fr 5fr;gap:6vw}
-h2{font-size:clamp(42px,5vw,84px);line-height:1.07;margin:24px 0}
-.line{padding:25px 0;border-top:1px solid #123a343d}.line:last-child{border-bottom:1px solid #123a343d}.line b{font-size:32px;font-weight:400;display:block;letter-spacing:-.035em}.line p{margin:5px 0;color:#456159;font-size:18px}
-footer{padding:26px 6vw;font-size:16px}
-@media(max-width:760px){#goals{display:block;padding-block:54px}.cover:before{background-position:83% center}.cover:after{background:linear-gradient(90deg,#031c1bdf,#031c1b33),linear-gradient(transparent,#041e1a60)}header>a:last-child{font-size:15px;padding:7px 11px}.brand img{width:34px;height:34px}.brand{gap:6px;font-size:21px}.intro{padding:60px 0}.intro p{max-width:85%}h1{font-size:clamp(40px,10vw,67px)}.bottom{font-size:14px}.bottom span{display:none}.cover{padding:22px 5vw}.line b{font-size:28px}small{font-size:11px}.cta{font-size:19px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@keyframes rise{from{opacity:0;transform:translateY(20px)}}@keyframes zoom{from{transform:scale(1.065)}}.cover:before{animation:zoom 14s ease-out both}.intro>*{animation:rise .8s ease-out backwards}.intro h1{animation-delay:.09s}.intro p{animation-delay:.18s}.cta{animation-delay:.27s;transition:transform .25s,background .25s}.cta:hover{transform:translateY(-3px);background:white}.line{transition:padding .25s}.line:hover{padding-left:12px}}
-.cover:before{animation:none}.cover:after{z-index:-1;background:linear-gradient(90deg,#031919bd,transparent 79%),linear-gradient(#071d1c60,transparent 32%,transparent 72%,#021d1aa6)}
-#flight{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% center;z-index:-1;pointer-events:none}
-.intro{max-width:none}.intro h1{animation:none;font-size:clamp(42px,6.05vw,120px);line-height:1.07;margin:0 0 38px;text-shadow:0 3px 24px #09161235}
-h1 span,h1 i{display:block}
-#film{color:inherit;display:flex;align-items:center;gap:12px;background:none;border:0;font:15px "Times New Roman",serif;cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
-#film b{border:1px solid #fff8;border-radius:50%;display:grid;place-items:center;width:38px;height:38px;font-size:18px;font-weight:400}
-#film em{width:100px;height:2px;background:#fff5}
-#film em:before{content:"";display:block;height:100%;width:var(--played,0%);background:#ffe3b2}
-@media(max-width:760px){.intro h1{font-size:clamp(35px,8.6vw,56px);max-width:95%}.intro{align-self:end;padding:22vh 0 7vh}.cover:after{background:linear-gradient(#051e1c55,transparent 33%,#041c1c99 73%,#041c1cb0)}#film em{width:42px}#film{gap:6px}#flight{object-position:91% center}}
-@media(prefers-reduced-motion:no-preference){
-@keyframes focusIn{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.intro h1 span,.intro h1 i{animation:focusIn 1.25s .38s backwards cubic-bezier(.18,.75,.2,1)}
-.intro h1 i{animation-delay:.79s}.intro .cta{animation-delay:.2s}
-}
-#flight{object-position:var(--point,85%) center}
-.cover:after{transition:opacity .65s}
-.flying:after{opacity:.44}
-.flying .intro h1{opacity:0;visibility:hidden}
-.flying .intro .cta{background:#0b211db5;color:white;border:1px solid #fff8}
-.flying #flight{object-position:var(--point,50%) center}
-@media(prefers-reduced-motion:no-preference){
-.cover:not(.flying) .intro h1{transition:opacity 1s}
-.cover.flying h1 span,.cover.flying h1 i{animation:none}
-}
-#film{padding:7px 15px 7px 8px;background:#06211fcc;border:1px solid #ffffff66;border-radius:40px;min-height:46px}#film strong{font-size:17px;font-weight:400;white-space:nowrap}#film b{border:none;width:26px;height:26px}#film:hover{background:#12544c}
-#fallback{position:absolute;bottom:105px;right:6vw;padding:10px;background:#092f2b;border-radius:9px}#fallback a{text-decoration:underline}
-@media(max-width:760px){#film{font-size:0;gap:4px;padding-right:10px}#film em,#film output{display:none}#film strong{font-size:15px}.bottom{gap:4px}.bottom>a{font-size:13px}}
-#flight{will-change:transform}
-#film em:before{transition:width .21s linear}
-.filmKeys{display:flex;gap:6px;align-items:center}
-.filmKeys button,#film{width:34px;height:34px;min-height:0;border:1px solid #ffffff55;border-radius:50%;padding:0;display:grid;place-items:center;background:#001b1938;color:white;cursor:pointer}
-.filmKeys button:hover,#film:hover{background:#092e29b0}
-.filmKeys svg{display:block;width:15px;height:15px}
-.filmKeys button:focus-visible{outline:2px solid #ffd599;outline-offset:3px}
-.bottom{border:none;padding:0;position:absolute;bottom:21px;left:5vw;right:22px}
-.cover{grid-template-rows:auto 1fr}
-@media(pointer:coarse){.filmKeys button,#film{width:40px;height:40px}}
-#flight{object-position:var(--point,60%) center}
-.cover:not(.flying) .intro h1{transition:opacity 1.85s ease}
-.cover:after{transition:opacity 1.5s ease}
-@media(min-width:760px){.intro h1{font-size:min(6.8vw,118px)}}
-@media(max-width:759px){.intro h1{font-size:clamp(34px,9vw,57px)}.intro{align-self:end;padding-bottom:9vh}}
-.cover:before{background-position:60% center}
-@media(min-width:760px){.cover:after{background:linear-gradient(90deg,#031917cb 0%,#071c1e64 36%,transparent 64%),linear-gradient(#071d1c66,transparent 26%,transparent 70%,#071d1cb8)}.intro h1{font-size:min(6.4vw,118px);letter-spacing:-.047em}.intro h1 i{color:#ffe0ad}}
-</style></head><body>
-<main><section class=cover id=top><video id="flight" muted playsinline preload="metadata" poster="summit12.jpg" aria-hidden="true"></video>
-<header><a class=brand href="#top"><img width=46 height=46 src="finance-mastery.svg" alt=""><span>Finance <i>Mastery</i></span></a><a href="#goals">Lộ trình ôn thi ↓</a></header>
-<div class=intro><h1 lang="en"><span>Where Ambition </span><i>Meets Mastery.</i></h1>
-<a class=cta href="study.html">Bắt đầu học <span>→</span></a></div>
-<div class=bottom><a href="#goals">Khám phá 6 lộ trình　↓</a><div class="filmKeys"><button id="film" type="button" aria-label="Phát"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3l14 9-14 9Z"/></svg></button><button id="restart" title="Tua về đầu" aria-label="Tua về đầu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div></div><div hidden id="fallback">Video chưa phát được. <a href="summit12.mp4" download="Finance-Mastery.mp4">Tải MP4</a></div></section>
-<section id=goals><div><small>06 lộ trình</small><h2>Bạn đang ôn<br>cho kỳ thi nào?</h2></div><div>
-<a class=line href="study.html?goal=mt"><div><b>MT Finance</b><p>Tư duy định lượng, lập luận và tình huống kinh doanh.</p></div><span>↗</span></a>
-<a class=line href="study.html?goal=gens"><div><b>GenS SSI</b><p>Phân tích dữ liệu, tư duy logic và công nghệ chứng khoán.</p></div><span>↗</span></a>
-<a class=line href="study.html?goal=vcb"><div><b>Vietcombank</b><p>Sản phẩm VCB, tài chính doanh nghiệp và tín dụng.</p></div><span>↗</span></a>
-<a class=line href="study.html?goal=bidv"><div><b>BIDV</b><p>Sản phẩm BIDV, thẩm định tín dụng và bài tập lãi vay.</p></div><span>↗</span></a>
-<a class=line href="study.html?goal=case-mastery"><div><b>Business Case</b><p>24 dạng case, khung phân tích và bài thực hành có dữ liệu.</p></div><span>↗</span></a>
-<a class=line href="study.html?goal=cma"><div><b>CMA / FP&amp;A</b><p>Kế toán quản trị, dự báo, mô hình và đối tác kinh doanh.</p></div><span>↗</span></a>
-</div></section></main><footer>Finance Mastery<a href="#top">Về đầu trang ↑</a></footer><script>
-const v=document.querySelector('#flight'),btn=document.querySelector('#film'),motion=matchMedia('(prefers-reduced-motion: reduce)')
-const list=['summit12.mp4','summit12.webm'],fallback=document.querySelector('#fallback')
-let index=0,running=false,failed=false,timer,attempt=0
-const mobileCrop=matchMedia('(max-aspect-ratio: 16/9)')
-const ease=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)}
-function frame(t){
- if(mobileCrop.matches){
- const aim=50+10*ease((t-11.6)/2.3)+2*ease((t-16)/8)
- v.style.setProperty('--point',aim.toFixed(2)+'%')
- }
-}
-let frameId
-function follow(){
- if(v.paused||v.ended)return
- if(v.requestVideoFrameCallback)frameId=v.requestVideoFrameCallback((_,m)=>{frame(m.mediaTime);follow()})
- else frameId=requestAnimationFrame(()=>{frame(v.currentTime);follow()})
-}
-function stopFollow(){if(frameId==null)return;if(v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(frameId);else cancelAnimationFrame(frameId)}
-function paint(){
- const t=v.currentTime||0,active=running&&!v.paused&&!v.ended&&!failed
- v.closest('.cover').classList.toggle('flying',(active||running)&&t<21.25)
-
- const label=failed?'Thử lại':active?'Tạm dừng':t&&!v.ended?'Tiếp tục':'Phát'
- if(btn.title!==label){
- btn.title=label;btn.setAttribute('aria-label',label)
- btn.querySelector('path').setAttribute('d',active?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l14 9-14 9Z')
- }
-}
-document.querySelector('#restart').onclick=()=>{
- if(failed){index=0;play(true);return}
- if(v.readyState>0)v.currentTime=0
- frame(0);play()
-}
-function next(){
- clearTimeout(timer);running=false
- if(index+1<list.length){index++;play(true);return}
- failed=true;v.pause();v.style.visibility='hidden';fallback.hidden=false;paint()
-}
-function play(change=false){
- const n=++attempt
- clearTimeout(timer);failed=false;fallback.hidden=true;v.style.visibility='visible'
- if(change||!v.hasAttribute('src'))v.src=list[index]
- if(v.ended)v.currentTime=0
- v.muted=true
- timer=setTimeout(()=>{if(!running&&n===attempt)next()},13000)
- v.play()?.catch(e=>{if(n!==attempt||e.name==='AbortError')return
- if(e.name==='NotAllowedError'){clearTimeout(timer);running=false;paint()}
- else if(!v.error)next()
- })
-}
-v.onplay=()=>{running=true;paint()};v.onplaying=()=>{clearTimeout(timer);running=true;stopFollow();follow();paint()}
-v.onpause=v.onended=()=>{running=false;stopFollow();frame(v.currentTime);paint()}
-v.ontimeupdate=paint
-v.onerror=()=>{if(!failed)next()}
-btn.onclick=()=>{if(failed){index=0;play(true)}else if(running)v.pause();else play()}
-motion.onchange=()=>{if(motion.matches)v.pause()}
-frame(25);if(!motion.matches&&!navigator.connection?.saveData)play()
-</script></body></html>
+*{box-sizing:border-box}body{margin:0;background:#032626;color:#fff5e2;font-family:"Times New Roman","Liberation Serif",serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
+.cover{height:100vh;height:100svh;min-height:340px;isolation:isolate;position:relative;overflow:hidden;background:url(fm-ui/lion/poster.jpg) 80% center/cover}
+#flight,.veil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center;z-index:-1}
+.veil{z-index:0;pointer-events:none;background:linear-gradient(90deg,#002727dc,#0024258f 24%,#09242721 50%,transparent 70%)}
+header,.brand,.cta,.keys,.route{display:flex;align-items:center}
+header{position:absolute;left:4.5%;right:3.5%;top:4.4%;justify-content:space-between}
+.brand{font:bold clamp(19px,2.21vw,5vh) "Times New Roman",serif;gap:.5em;text-shadow:0 1px 6px #03151688}
+.brand img{width:1.73em}.route{gap:.55em;font-size:clamp(15px,1.44vw,3.1vh);text-shadow:0 1px 5px #021419}
+i{color:#f3cd86}.intro{position:absolute;left:5.2%;top:54%;transform:translateY(-43%)}
+h1{font-size:min(5.75vw,10.2vh);font-weight:400;letter-spacing:-.018em;line-height:.91;margin:0 0 .62em}h1 i{display:block;font-size:1.025em}
+.cta{width:fit-content;gap:.65em;font-size:clamp(17px,min(1.8vw,3.2vh),70px);font-weight:700;padding:.55em 1.2em;background:linear-gradient(100deg,#efcb81,#f3d99e);border-radius:4em;color:#082c29}
+.keys{position:absolute;right:3.1%;bottom:4.5%;gap:clamp(10px,1vw,36px)}
+button{cursor:pointer;border-radius:50%;width:clamp(40px,2.66vw,96px);aspect-ratio:1;border:1px solid #f7daa0;background:#02181799;color:#ffe2ae;padding:0;display:grid;place-items:center}
+button svg{width:52%}.cta:hover,button:hover{filter:brightness(1.12)}#goals img{display:block;width:100%}
+.intro,header,.veil{transition:opacity 2.08s linear}.flying .intro,.flying header,.flying .veil{opacity:0;visibility:hidden;transition:none}
+#fallback{position:absolute;bottom:10%;left:6%}
+@media(max-aspect-ratio:1/1){.intro{top:auto;bottom:13%;transform:none}.cover .veil{background:linear-gradient(0deg,#021e20ec,transparent 48%,transparent 80%,#011b2080)}h1{font-size:min(10.7vw,7vh);margin-bottom:.38em}.route{font-size:14px}.brand{font-size:18px}.keys{bottom:3%}}
+@media(prefers-reduced-motion:reduce){.intro,header,.veil{transition:none}}
+</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"></head><body>
+<main><section class="cover" id="top"><video id="flight" muted playsinline preload="metadata" poster="fm-ui/lion/poster.jpg" aria-hidden="true"></video>
+<div class="veil"></div>
+<header><a class="brand" href="#top"><img src="finance-mastery.svg" alt=""><span>Finance <i>Mastery</i></span></a><a class="route" href="#goals">Lộ trình ôn thi <span>↓</span></a></header>
+<div class="intro"><h1 lang="en">Where Ambition <i>Meets Mastery.</i></h1><a class="cta" href="study.html">Bắt đầu học <span>→</span></a></div>
+<div class="keys"><a href="study.html" class="enter">Vào học ↓</a><button id="film" title="Phát" aria-label="Phát"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l14 9-14 9Z"/></svg></button>
+<button id="restart" title="Tua về đầu" aria-label="Tua về đầu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4a8 8 0 1 1-7.6 5M15 1l-4 3 4 4"/></svg></button></div>
+<div id="fallback" hidden><a href="study.html">Vào Góc học tập</a></div></section>
+<section id=goals><div><h2>Bạn đang ôn cho kỳ thi nào?</h2></div><div>
+<a class=line href="study.html?goal=mt"><div><b>MT Finance</b></div><span>↗</span></a>
+<a class=line href="study.html?goal=gens"><div><b>GenS SSI</b></div><span>↗</span></a>
+<a class=line href="study.html?goal=vcb"><div><b>Vietcombank</b></div><span>↗</span></a>
+<a class=line href="study.html?goal=bidv"><div><b>BIDV</b></div><span>↗</span></a>
+<a class=line href="study.html?goal=case-mastery"><div><b>Business Case</b></div><span>↗</span></a>
+<a class=line href="study.html?goal=cma"><div><b>FP&amp;A</b></div><span>↗</span></a>
+</div></section></main><footer>Finance Mastery<a href="#top">Về đầu trang ↑</a></footer><script src="fm-ui/lion/player.js?v=24"></script></body></html>

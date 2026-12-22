@@ -170,7 +170,21 @@ el('#pin').onclick=()=>{if(!doc)return;if(+localStorage[key+'pin']===page)localS
 el('#jump').onclick=()=>move(+localStorage[key+'pin'])
 el('#bigger').onclick=()=>{zoom=Math.min(3,zoom+.25);paint()};el('#smaller').onclick=()=>{zoom=Math.max(.5,zoom-.25);paint()}
 el('#shut').onclick=()=>dialog.close();dialog.onclose=()=>{document.dispatchEvent(new CustomEvent('resume20'));note.hidden=true;drawing=null;pen20(false);for(const n of active)discard(n);leaves=[];sheet.replaceChildren();loadId++;doc?.destroy();doc=null;if(tmp)URL.revokeObjectURL(tmp)}
+const afterPDF=tool20('Ngân hàng đề →',()=>{
+ const dest=afterPDF.dataset.dest
+ if(!dest)return
+ dialog.close()
+ location.hash=dest
+})
+afterPDF.classList.add('fmPractice')
 window.readPDF=async(file,title,id,start)=>{
+ const route=new URLSearchParams(location.hash.split('?')[1])
+ const lesson=location.hash.startsWith('#topic?')&&route.get('tab')!=='practice'&&route.has('goal')&&route.has('id')
+ afterPDF.hidden=!lesson
+ afterPDF.textContent=route.get('goal')==='case-mastery'?'Thực hành →':'Ngân hàng đề →'
+ route.set('tab','practice')
+ for(const key of ['sub','q'])route.delete(key)
+ afterPDF.dataset.dest=lesson?'topic?'+route.toString():''
 
  let seq=++loadId;tmp=null;key='page23:'+id;zoom=1;sections=[];sizes=[];toggle20(narrow()||localStorage.hide20==='yes');sidebar.replaceChildren();showDone();try{({notes={},marks=[]}=JSON.parse(localStorage[key+'marks20']||'{}'))}catch{notes={};marks=[]}el('b').textContent=title;el('a').href=typeof file==='string'?file:(tmp=URL.createObjectURL(file));sheet.textContent='Đang mở tài liệu…';dialog.showModal()
  try{let data=typeof file==='string'?new Uint8Array(await (await fetch(file,{cache:"reload"})).arrayBuffer()):new Uint8Array(await file.arrayBuffer())
