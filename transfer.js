@@ -1,9 +1,9 @@
 const programIds=['mt','gens','vcb','bidv','case-mastery','cma']
-const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|hide20|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:[\w-]+|plan:[\w-]+|(?:fmcase10-|fm10:|sol:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
+const ours=k=>/^(?:fmXP|mt_bank_studio_v1|track|lastGuide|nDone|nLesson|hide20|prodBank|prodScore|prodLast(?:vcb|bidv)|recent:[\w-]+|plan:[\w-]+|(?:caselab:|fm-labs:|fm-ui:|fmcase10-|fm10:|sol:|prodNote:|prodRead:|note2:|topic:|page23:|part23|read).+)$/.test(k)
 function snapshot(){return Object.fromEntries(Object.keys(localStorage).filter(ours).map(k=>[k,localStorage[k]]))}
 function transferData(){
  screenEl.innerHTML=`<section><h1>Sao lưu và chuyển thiết bị</h1><p>Bản web và bản offline lưu riêng trong trình duyệt. Để chuyển dữ liệu, xuất bản sao tại nơi bạn đang học rồi nhập bản sao ở nơi mới.</p>
- <ul class=ideas><li>Bao gồm kết quả, lịch sử làm bài, ghi chú, dấu trang, mục tiêu và tài liệu bạn đã nạp.</li><li>Tệp sao lưu không mã hóa. Hãy giữ riêng và chỉ nhập bản do bạn tạo.</li><li>Khi khôi phục, dữ liệu học tập và tài liệu cá nhân trên trình duyệt này sẽ bị thay thế. Nên xuất bản sao hiện tại trước.</li></ul>
+ <ul class=ideas><li>Bao gồm kết quả, lịch sử làm bài, ghi chú, dấu trang, mục tiêu và tài liệu bạn đã nạp.</li><li>Kho sách riêng dùng tệp gốc riêng. Tệp sao lưu không mã hóa. Hãy giữ riêng và chỉ nhập bản do bạn tạo.</li><li>Khi khôi phục, dữ liệu học tập và tài liệu cá nhân trên trình duyệt này sẽ bị thay thế. Nên xuất bản sao hiện tại trước.</li></ul>
  <div class=opts><button id=backup class=go>Xuất bản sao ZIP</button><button id=restore>Nhập bản sao ZIP</button></div><input hidden type=file accept=".zip" id=importData><p role=status id=transferState></p></section>`
  const status=$('transferState')
  async function perform(fn){$('backup').disabled=$('restore').disabled=true;try{status.textContent='Đang xử lý…';await fn()}catch(e){status.textContent='Chưa hoàn tất. '+e.message}finally{if($('backup'))$('backup').disabled=$('restore').disabled=false}}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <script src="fm-ui/format.js?v=26"></script><script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=26"></script><meta charset="utf-8" />
+  <script src="fm-ui/format.js?v=27"></script><script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=27"></script><meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="finance-mastery.svg"><title>Finance Mastery — Luyện thi Management Trainee &amp; Ngân hàng</title><style>header .fmHome{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff6e4;font:normal clamp(25px,3vw,34px)/1 "Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap}.fmHome i{color:#edca8b}.fmHome img{border-radius:22%;box-shadow:0 0 0 1px #e6bb7755}.fmHome:hover{opacity:.9}img.fmLogo{border-radius:22%;flex:none;display:block}.boot .fmLogo{margin:auto}</style>
 
@@ -1475,7 +1475,7 @@ body .equation math :is(mn,mo,mtext),body .symbol math :is(mn,mo,mtext){font-sty
 body .equation math mtext,body .symbol math mtext{font-family:"Times New Roman",serif!important}
 body .equation math annotation,body .symbol math annotation{display:none!important}
 body .equation .katex-mathml,body .symbol .katex-mathml{position:static!important;clip:auto!important;width:auto!important;height:auto!important;overflow:visible!important}
-</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"><link rel="stylesheet" href="fm-ui/practice.css?v=26"></head>
+</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"><link rel="stylesheet" href="fm-ui/practice.css?v=27"></head>
 <body>
   <div id="app" class="app-shell">
     <div class="boot-screen">
@@ -1809,7 +1809,7 @@ function createSession({ programId, kind, title, qids, minutes, lang = 'vi', rou
     const q = DATA.qById.get(id);
     const ids = (q.options || []).map((o) => o.id);
     // Keep order for True/False/Cannot say or fixed scales or VCB 2026 real questions
-    const keepFixed =
+    const keepFixed = q.fixedOrder ||
       q.chapter === 'arg.verbal' ||
       Boolean(q.sourceTag && q.sourceTag.startsWith('VCB 2026')) ||
       ids.length <= 3;
@@ -4858,7 +4858,7 @@ function openStartModal(config) {
     toast('Không đủ câu hỏi phù hợp để tạo bài.');
     return;
   }
-  if(fmEmbedded&&config.fromTopic)return launchSession({...config,lang:['vcb','bidv'].includes(config.programId)?'vi':'en'});
+  if(fmEmbedded&&(config.fromTopic||config.kind==='review'))return launchSession({...config,lang:['vcb','bidv'].includes(config.programId)?'vi':'en'});
   const viReadyCount = qs.filter((q) => Boolean(q.vi) || isNativeVietnamese(q)).length;
   const viPct = Math.round((viReadyCount / qs.length) * 100);
   const allNativeVi = qs.every((q) => isNativeVietnamese(q));
@@ -5086,6 +5086,7 @@ function render() {
   }
 
   if(fmEmbedded){
+    if(!['cases','review'].includes(route.page))return window.frameElement.fmReturn();
     appRoot.className='';
     appRoot.innerHTML=pageHtml;
     return;
@@ -5560,6 +5561,7 @@ appRoot.addEventListener('click', async (e) => {
     return;
   }
   if (btn.hasAttribute('data-close-case')) {
+    if(fmEmbedded)return window.frameElement.fmReturn()
     viewsUiState.activeCaseId = null;
     render();
     return;
@@ -5962,9 +5964,22 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#read-'))
 // Boot
 initData().then(() => {
  if(fmEmbedded&&fmRestoreAttempt())return;
+ if(fmEmbedded&&window.frameElement.fmConfig27){
+  const config=window.frameElement.fmConfig27
+  loadState().activeTargetId=config.programId;saveState()
+  if(config.caseId){
+   if(!DATA.cases.some(c=>c.id===config.caseId)){appRoot.textContent='Không tải được Case.';return}
+   viewsUiState.activeCaseId=config.caseId;route.page='cases';return render()
+  }
+  if(!config.qids?.length||config.qids.some(id=>!DATA.qById.has(id))){
+   appRoot.textContent='Không tải đủ câu hỏi của đề. Hãy quay lại kho.';return
+  }
+  return launchSession(config)
+ }
  if(fmEmbedded&&new URLSearchParams(parent.location.hash.split('?')[1]).has('attempt')){
    appRoot.textContent='Không tải được lượt làm này trong trình duyệt hiện tại.';return
  }
+ if(!fmEmbedded&&window===window.parent&&fmEntry==='#mock')return location.replace('study.html#mock?goal='+encodeURIComponent(localStorage.track||'mt'));
  if(!fmEmbedded&&window===window.parent&&fmEntry.startsWith('#drill?'))return location.replace('study.html'+fmEntry);
  const h=location.hash.slice(1), sets=[["num-a-007"], ["num-a-013", "num-a-014"], ["num-a-009", "num-c-013"], ["num-a-010", "num-d-021"], ["gap-apt-002", "num-a-008"]];
  const pid=['mt','gens','vcb','bidv','cma'].includes(localStorage.track)?localStorage.track:'mt';
@@ -6003,4 +6018,4 @@ initData().then(() => {
 })();
   </script>
 </body>
-<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=26"></script><script src="fflate.js"></script><script src="office.js"></script></html>
+<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=27"></script><script src="fflate.js"></script><script src="office.js"></script></html>

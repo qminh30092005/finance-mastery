@@ -33,19 +33,20 @@ async function programPage(){
  const goal=target.value,tab=fm21Params().get('tab')||'theory'
  screenEl.innerHTML='<main class="desk20 fm21"><p>Đang tải lộ trình…</p></main>'
  let data;try{data=await fm21Topics()}catch(e){screenEl.innerHTML='<main class="desk20 fm21"><p>Không tải được bảng chủ đề. '+esc(e.message)+'</p></main>';return}
- if(!location.hash.startsWith('#room'))return
+ if(!/^#(room|legacyRoom)/.test(location.hash)||target.value!==goal)return
  const prog=data.programs.find(p=>p.id===goal),list=data.topics.filter(t=>t.programs.includes(goal))
- const links=[['#archive?goal='+goal,'Lưu trữ'],...(EXAM21.includes(goal)?[['#mock?goal='+goal,'Thi thử tổng hợp'],...(goal==='cma'?[]:[['#lab?goal='+goal,'Luyện chuyên đề']])]:[]),...(['bidv','vcb'].includes(goal)?[['#products','So sánh sản phẩm']]:[]),['#mine?goal='+goal,'Nạp tài liệu']]
+ const links=EXAM21.includes(goal)?[['#mock?goal='+goal,'MOCK TEST']]:[]
 
- screenEl.innerHTML='<main class="desk20 fm21"><a href="#home">← Góc học tập</a><div class="head21"><div><h1>'+esc(goal==='cma'?'FP&A':roomNames[goal]||prog?.name||goal)+'</h1></div><p class="links21">'+links.map(([h,v])=>'<a href="'+h+'">'+v+'</a>').join('')+'</p></div>'
+
+ screenEl.innerHTML='<main class="desk20 fm21"><a href="#home">← Góc học tập</a><div class="head21"><div><h1>'+esc(goal==='cma'?'FP&A':roomNames[goal]||prog?.name||goal)+'</h1></div><p class="links21">'+links.map(([h,v])=>'<a href="'+h+'">'+icon27(1)+v+'</a>').join('')+'</p></div>'
   +'<nav class="tabs21 big21 trio26" role="tablist" aria-label="Chế độ học">'+TABS21.filter(([k])=>k!=="solutions").map(([k,v])=>'<a role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" href="#room?goal='+goal+'&tab='+k+'"><b>'+(goal==='case-mastery'&&k==='practice'?'Thực hành':v)+'</b></a>').join('')+'</nav><div id="pg21"></div></main>'
- const box=document.getElementById('pg21');if(EXAM21.includes(goal)&&tab!=='analysis')fm22Card(goal,list,box,tab)
- if(tab==='analysis'){fmEvaluation26(box,null,goal);return}
- if(tab==='practice'&&EXAM21.includes(goal)){
-  const packs=document.createElement('div');box.before(packs);fmPacks(packs,goal).catch(()=>{})
+ decorate27(screenEl);const box=document.getElementById('pg21');if(EXAM21.includes(goal)&&tab!=='analysis')fm22Card(goal,list,box,tab)
+ if(tab==='analysis'){screenEl.querySelector('.head21')?.remove();fmEvaluation26(box,null,goal);return}
+ if(tab==='practice'&&EXAM21.includes(goal)&&!fm21Params().has('group')){
+  const packs=document.createElement('div');box.after(packs);fmPacks(packs,goal).catch(()=>{})
  }
  if(!list.length){box.innerHTML='<p>Chưa có chủ đề cho lộ trình này.</p>';return}
- const areas=new Map();for(const t of list){if(!areas.has(t.area))areas.set(t.area,[]);areas.get(t.area).push(t)}
+ const areas=new Map();for(const t of list){const k=section27(t);if(!areas.has(k))areas.set(k,[]);areas.get(k).push(t)}
  let seriesCount=0
  if(tab!=='theory'&&['mt','gens'].includes(goal)){
   try{seriesCount=(await fm21Questions(['logic.series'],goal)).length}catch{box.textContent='Chưa tải được ngân hàng đề.';return}
@@ -56,12 +57,12 @@ async function programPage(){
   n++;const q=t.id==='logic.series'&&['mt','gens'].includes(goal)?seriesCount:t.questions[goal]||0,r=fm21Read(t),planned=t.status==='planned',href='#topic?goal='+goal+'&id='+encodeURIComponent(t.id)+'&tab='+tab
   let right=''
   if(tab==='theory')right=(r.pages?r.pages+' trang':'')+'<small>'+r.label+'</small>'
-  else if(tab==='practice')right=q?q+' câu<small>Chọn bộ câu →</small>':'<small>'+(CASELAB21.includes(t.id)?'Bài có chấm':isLab21(t)?'Bài luyện cuối sách':'Chưa có câu')+'</small>'
+  else if(tab==='practice')right=q?q+' câu<small>Chọn bộ câu →</small>':'<small>'+(caseIds27(goal,t.id).length?'Đề PDF':CASELAB21.includes(t.id)?'Bài có chấm':isLab21(t)?'Bài luyện cuối sách':'Chưa có câu')+'</small>'
   else if(tab==='solutions')right=q?q+' lời giải<small>Xem →</small>':'<small>Chưa có câu</small>'
   else right=''
   const lead=href
-  const name=goal==='mt'&&typeof mtName==='function'&&t.titleEn?mtName(t.id,t.titleEn):t.title
-  return '<a class="module20'+(planned?' planned21':'')+'" href="'+lead+'"><i>'+String(n).padStart(2,'0')+'</i><span><strong>'+esc(name)+'</strong></span><span class="state20">'+right+'</span></a>'
+  const name=fmDisplay(t,goal)
+  return '<a class="module20'+(planned?' planned21':'')+'" href="'+lead+'"><i>'+icon27([11,7,5,3,6,9,12,2,11,9][(n-1)%10])+'</i><span><strong>'+esc(name)+'</strong></span><span class="state20">'+right+'</span></a>'
  }
  box.innerHTML=fmGroups(areas,row,goal,tab)
 }
@@ -77,8 +78,8 @@ async function topicPage(){
   return
  }
  const base='#topic?goal='+goal+'&id='+encodeURIComponent(id)+'&tab={tab}'
- screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'&tab='+tab+'">← '+esc(goal==='cma'?'FP&A':roomNames[goal]||goal)+'</a>　<small>'+esc(t.area)+'</small><h1 class="title21">'+esc(fmDisplay(t,goal))+'</h1>'+fm21Head(goal,tab,base)+'<div id="tp21"></div></main>'
- const box=document.getElementById('tp21');
+ screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'&tab='+tab+'">← '+esc(goal==='cma'?'FP&A':roomNames[goal]||goal)+'</a>　<small>'+esc(area27(goal,section27(t)))+'</small><h1 class="title21">'+esc(fmDisplay(t,goal))+'</h1>'+fm21Head(goal,tab,base)+'<div id="tp21"></div></main>'
+ const box=document.getElementById('tp21');decorate27(screenEl);
  try{localStorage['fm-ui:recent']=JSON.stringify({goal,id,title:fmDisplay(t,goal),tab})}catch{}
  fmSteps(box,data,goal,t,tab);
  ({theory:topicTheory,practice:topicPractice,solutions:topicSolutions,analysis:fmEvaluation26}[tab]||topicTheory)(box,t,goal,p)
@@ -86,23 +87,28 @@ async function topicPage(){
 function fm21Docs(t,goal){return personalDB().then(db=>new Promise(ok=>{const r=db.transaction('docs').objectStore('docs').getAll();r.onsuccess=()=>{db.close();ok(r.result.filter(d=>(d.topic===t.id||d.lesson===t.id)&&(!d.goal||d.goal===goal)))};r.onerror=()=>{db.close();ok([])}})).catch(()=>[])}
 function topicTheory(box,t,goal,p){
  const sub=p.get('sub')||'handbook',base='#topic?goal='+goal+'&id='+encodeURIComponent(t.id)+'&tab=theory&sub='
- box.innerHTML='<div class="sub21"><a class="'+(sub==='handbook'?'on':'')+'" href="'+base+'handbook">Handbook</a><a class="'+(sub==='mine'?'on':'')+'" href="'+base+'mine">Tài liệu của tôi</a></div><div id="th21"></div>'
+ box.innerHTML='<div class="sub21"><a class="'+(sub==='handbook'?'on':'')+'" href="'+base+'handbook">Handbook</a><a class="'+(sub==='extra'?'on':'')+'" href="'+base+'extra">Tài liệu chuyên đề</a><a class="'+(sub==='mine'?'on':'')+'" href="'+base+'mine">Sách tự nạp</a></div><div id="th21"></div>'
  const el=document.getElementById('th21')
+ decorate27(box)
+ if(sub==='extra'){
+  el.innerHTML='<div class="extras27">'+specials27(t,goal)+'</div>'
+  bindChecks27(el);return
+ }
  if(sub==='handbook'){
   const r=fm21Read(t)
-  el.innerHTML=t.handbook?'<section class="card21"><p><b>'+r.pages+' trang</b> · '+r.label+'</p><p><a class="go" href="'+encodeURI(t.handbook)+'" data-title="'+esc(t.title)+'">'+(r.done?'Đọc lại':'Đọc handbook')+'</a></p></section>'
+  el.innerHTML=t.handbook?'<section class="card21"><p><b>'+r.pages+' trang</b> · '+r.label+'</p><p><a class="go" href="'+encodeURI(t.handbook)+'" data-title="'+esc(fmDisplay(t,goal))+'">'+(r.done?'Đọc lại':'Đọc handbook')+'</a></p></section>'
    :'<section class="card21"><h2>Handbook</h2><p>'+(t.status==='planned'?'Topic này thuộc lộ trình đang soạn.':'Handbook cho topic này đang được soạn.')+'</p>'+(t.source?'<p><small>Nguồn dự kiến: '+esc(t.source)+'</small></p>':'')+'</section>'
   if(t.handbook){
    const b=document.createElement('button');b.type='button';b.textContent='Bản đọc dễ nhìn';b.className='readBtn26'
    b.onclick=()=>fmReadText26(t,goal)
    el.querySelector('.go').after(b)
   }
-  if(t.legacyBook)el.insertAdjacentHTML('beforeend','<p class="note21">Sách gốc của topic nằm trong <a href="#archive?goal='+goal+'">Lưu trữ</a>.</p>')
+  el.insertAdjacentHTML('beforeend','<p class="note21"><a href="#archive?goal='+goal+'">Sách gốc & dữ liệu</a>　·　<a href="#mine?goal='+goal+'&topic='+encodeURIComponent(t.id)+'">＋ Nạp tài liệu</a></p>')
   return
  }
  el.innerHTML='<p>Đang đọc tài liệu đã nạp…</p>'
  fm21Docs(t,goal).then(docs=>{if(!el.isConnected)return;
-  el.innerHTML='<section class="card21"><h2>Tài liệu của tôi</h2>'+(docs.length?'':'<p>Chưa có tài liệu nào gắn với topic này trong trình duyệt.</p>')+'<div id="my21"></div><p><a href="#mine?goal='+goal+'&topic='+encodeURIComponent(t.id)+'">＋ Nạp tài liệu vào topic này</a></p></section>'
+  el.innerHTML='<section class="card21"><h2>Sách tự nạp</h2>'+(docs.length?'':'<p>Chưa có tài liệu nào gắn với bài này trong trình duyệt.</p>')+'<div id="my21"></div><p><a href="#mine?goal='+goal+'&topic='+encodeURIComponent(t.id)+'">＋ Nạp tài liệu vào bài này</a></p></section>'
   const list=document.getElementById('my21')
   for(const d of docs){const row=document.createElement('div');row.className='doc17';const b=document.createElement('button');b.innerHTML='<small>'+esc(d.file.name.split('.').pop().toUpperCase())+'</small><span>'+esc(d.title)+'</span>';b.onclick=()=>/\.pdf$/i.test(d.file.name)?readPDF(d.file,d.title,'personal'+d.id):officeView(d.file,d.title);row.append(b);list.append(row)}
    khoTopic(t,el)
@@ -199,18 +205,20 @@ function archivePage(){
  const goal=fm21Params().get('goal')||target.value
  screenEl.innerHTML='<main class="desk20 fm21"><p>Đang tải Lưu trữ…</p></main>'
  fm21Topics().then(data=>{
+  if(!location.hash.startsWith('#archive')||target.value!==goal)return
   const ts=data.topics.filter(t=>t.programs.includes(goal)),seen=new Set(),groups=new Map()
   const add=(g,file,title)=>{if(!file||seen.has(file))return;seen.add(file);if(!groups.has(g))groups.set(g,[]);groups.get(g).push([file,title])}
   for(const t of ts)add('Sách gốc theo topic',t.legacyBook,t.title)
   for(const a of books)if(a[3]?.includes(goal)&&a[6]!=='Giáo trình mới'&&!String(a[4]).startsWith('Handbook20/'))add(a[6]||'Giáo trình',a[4],a[1])
   const body=[...groups].map(([g,items])=>'<details class="shelf19"'+(groups.size<3?' open':'')+'><summary>'+esc(g)+'<small>'+items.length+' tài liệu</small></summary><div>'+items.map(([f,title])=>'<div class="doc17"><a href="'+encodeURI(f)+'" data-title="'+esc(title)+'" target="_blank"><small>'+esc(f.split('.').pop().toUpperCase())+'</small><span>'+esc(title)+'</span></a></div>').join('')+'</div></details>').join('')
-  screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'">← '+esc(roomNames[goal]||goal)+'</a><h1>Lưu trữ</h1><p>Sách gốc và tài liệu tham khảo dài. Bài học chính nằm trong handbook của từng topic.</p>'+(['case-mastery','cma'].includes(goal)?'<section class="card21"><h2>Dữ liệu thực hành</h2>'+(goal==='cma'?[['cma-microsoft.csv','Microsoft: doanh thu và lợi nhuận, năm tài chính 2025–2026'],['cma-forecast.csv','Số thực tế và hai bộ dự báo']]:[['promo-users.csv','Khuyến mãi: khách và nhóm thử'],['promo-orders.csv','Khuyến mãi: đơn hàng'],['promo-refunds.csv','Khuyến mãi: khoản hoàn'],['capacity-sensitivity.csv','Mở rộng công suất: bảng đối chiếu']]).map(([f,n])=>'<div class="doc17"><a href="data/case/'+f+'" download><small>CSV</small><span>'+n+'</span></a></div>').join('')+'</section>':'')+(body||(['case-mastery','cma'].includes(goal)?'':'<p>Chưa có tài liệu lưu trữ.</p>'))+'<section id="kho21"></section></main>'
+  screenEl.innerHTML='<main class="desk20 fm21"><a href="#room?goal='+goal+'">← '+esc(roomNames[goal]||goal)+'</a><h1>Sách gốc & dữ liệu</h1>'+(['case-mastery','cma'].includes(goal)?'<section class="card21"><h2>Dữ liệu thực hành</h2>'+(goal==='cma'?[['cma-microsoft.csv','Microsoft: doanh thu và lợi nhuận, năm tài chính 2025–2026'],['cma-forecast.csv','Số thực tế và hai bộ dự báo']]:[['promo-users.csv','Khuyến mãi: khách và nhóm thử'],['promo-orders.csv','Khuyến mãi: đơn hàng'],['promo-refunds.csv','Khuyến mãi: khoản hoàn'],['capacity-sensitivity.csv','Mở rộng công suất: bảng đối chiếu']]).map(([f,n])=>'<div class="doc17"><a href="data/case/'+f+'" download><small>CSV</small><span>'+n+'</span></a></div>').join('')+'</section>':'')+(body||(['case-mastery','cma'].includes(goal)?'':'<p>Chưa có tài liệu lưu trữ.</p>'))+'<section id="kho21"></section></main>'
+  if(['mt','gens','bidv','vcb'].includes(goal))document.getElementById('kho21').insertAdjacentHTML('beforebegin','<a class="pdf27" href="#lab?goal='+goal+'">'+icon27(5)+'Mục lục chuyên đề gốc →</a>')
   khoArchive(goal,document.getElementById('kho21'))
  })
 }
 
 function fmDisplay(t,g){
- return g==='mt'&&t.titleEn?(typeof mtName==='function'?mtName(t.id,t.titleEn):t.titleEn):t.title
+ return ['mt','gens','case-mastery','cma'].includes(g)&&t.titleEn?t.titleEn:t.title
 }
 function fmGroups(areas,row,goal,tab){
  const entries=Array.from(areas), p=fm21Params(), group=p.get('group')
@@ -218,16 +226,16 @@ function fmGroups(areas,row,goal,tab){
  const link='#room?goal='+encodeURIComponent(goal)+'&tab='+tab
  if(group!==null&&/^\d+$/.test(group)&&entries[group]){
   const [name,items]=entries[group]
-  return '<div class="fmRow"><h2>'+esc(name)+'</h2><a href="'+link+'">Tất cả nhóm ↑</a></div><div class="modules20">'+items.map(row).join('')+'</div>'
+  return '<div class="fmRow"><h2>'+esc(area27(goal,name))+'</h2><a href="'+link+'">Tất cả nhóm ↑</a></div><div class="modules20">'+items.map(row).join('')+'</div>'
  }
  return '<div class="fmAreas">'+entries.map(([name,items],n)=>
- '<a href="'+link+'&group='+n+'"><div><b>'+String(n+1).padStart(2,'0')+'</b><strong>'+esc(name)+'</strong><span>'+items.length+' bài　→</span></div><img alt="" src="fm-ui/art/'+encodeURIComponent(goal)+'-'+n+'.webp"></a>').join('')+'</div>'
+ '<a href="'+link+'&group='+n+'"><div><b>'+icon27([6,12,3,5,7,11][n]||0)+String(n+1).padStart(2,'0')+'</b><strong>'+esc(area27(goal,name))+'</strong><span>'+items.length+(tab==='practice'?' gói':' bài')+'　→</span></div><img alt="" src="fm-ui/art/'+encodeURIComponent(goal)+'-'+n+'.webp"></a>').join('')+'</div>'
 }
 function fmSteps(box,data,goal,t,tab){
  const items=data.topics.filter(v=>v.programs.includes(goal)),index=items.findIndex(x=>x.id===t.id)
  if(index<0)return
- const group=Array.from(new Set(items.map(v=>v.area))).indexOf(t.area)
- const room='#room?goal='+encodeURIComponent(goal)+'&tab=theory'
+ const group=Array.from(new Set(items.map(section27))).indexOf(section27(t))
+ const room='#room?goal='+encodeURIComponent(goal)+'&tab='+(tab==='practice'?'practice':'theory')
  const path=(id,mode)=>'#topic?goal='+encodeURIComponent(goal)+'&id='+encodeURIComponent(id)+'&tab='+mode
  const parent=box.closest('main'),back=parent.querySelector('a')
  back.href=room+'&group='+group
@@ -241,4 +249,15 @@ function fmSteps(box,data,goal,t,tab){
   analysis:'<a href="'+path(t.id,'practice')+'">Luyện lại</a><a href="'+path(t.id,'solutions')+'">Lời giải</a>'+jump
  }
  box.insertAdjacentHTML('afterend','<nav class="fmRow fmNext" aria-label="Điều hướng bài học">'+(actions[tab]||'')+'</nav>')
+}
+
+function section27(t){
+ const id=t.id,n=Number(id.split('.')[1])
+ if(id.startsWith('case.'))return n<=3?'Case Foundations':n<=7?'Market & Strategy':n<=13?'Marketing & Sales':n<=18?'Finance & M&A':n<=21?'Operations':'Execution & Presentation'
+ if(id.startsWith('cma.'))return n<=2?'Finance Foundations':[3,4,6].includes(n)?'Analytics & Forecasting':'Business Partnering'
+ if(/^(bidv|vcb)-/.test(id)){
+  const k=id.split('-')[1]
+  return ({product:'Sản phẩm và dịch vụ',pay:'Sản phẩm và dịch vụ',econ:'Kinh tế và tài chính',corpfin:'Kinh tế và tài chính',acct:'Kinh tế và tài chính',calc:'Tín dụng và thẩm định',credit:'Tín dụng và thẩm định',appraisal:'Tín dụng và thẩm định',security:'Tín dụng và thẩm định',law:'Pháp luật và tuân thủ',ethics:'Pháp luật và tuân thủ',reading:'Đọc hiểu và tiếng Anh',eng:'Đọc hiểu và tiếng Anh',sjt:'Tình huống và làm việc nhóm',team:'Tình huống và làm việc nhóm'})[k]||t.area
+ }
+ return t.area
 }

@@ -55,7 +55,7 @@ function tree20(){
  for(let num of nums){const b=document.createElement('button');b.textContent='Trang '+num+' · '+(notes[num]?.slice(0,42)||'Đã tô vàng');b.onclick=()=>{go20(num);if(notes[num])edit20(num)};sidebar.append(b)}}
  const id=key.match(/^page23:Handbook20\/(.*)\.pdf$/)?.[1]
  if(id&&window.handbook20?.[id]){
- for(const [title,url] of [['Tài liệu cùng chủ đề',id==='bidv-product'?'study.html#products':'study.html#lib?goal='+localStorage.track+'&topic='+id],['Luyện tập',id==='bidv-product'?'study.html#products':'Exam.html#read-'+id+'?practice']]){
+ for(const [title,url] of [['Tài liệu cùng chủ đề',id==='bidv-product'?'study.html#products':'study.html#lib?goal='+localStorage.track+'&topic='+id],['Luyện tập',id==='bidv-product'?'study.html#products':'study.html#topic?goal='+localStorage.track+'&id='+encodeURIComponent(id)+'&tab=practice']]){
  const a=document.createElement('a');a.className='more20';a.href=url;a.textContent=title;a.onclick=()=>dialog.close();sidebar.append(a)
  }}
  follow20()
