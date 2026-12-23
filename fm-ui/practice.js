@@ -14,7 +14,9 @@ function fmPracticePage(config){
  frame.fmConfig27=config
  frame.src='Exam.html?v=27&inline=1'+(mock?'#mock':location.hash)
  wrapper.append(frame)
- frame.fmReturn=()=>{if(frame.isConnected)location.replace(back)}
+ const studyURL=new URL(location.href)
+ studyURL.hash=back
+ frame.fmReturn=()=>{if(frame.isConnected)window.location.replace(studyURL.href)}
  frame.fmSession=(sid,stage)=>{
   if(!frame.isConnected)return
   if(sid!==p.get('attempt')){
