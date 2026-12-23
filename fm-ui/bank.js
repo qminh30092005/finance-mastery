@@ -61,8 +61,8 @@ async function fmPacks(host,g,t){
  if(!valid.length)return
  host.innerHTML='<details class="card21"><summary>Bộ đề có sẵn ('+valid.length+')</summary>'+valid.map(p=>{
   const type=types.find(x=>x.id===p.type)
-  const title=g==='mt'&&p.type==='english'?'English · Đề liên môn MT và ngân hàng':(g==='mt'?type?.en:'')||type?.name||p.type
-  return '<div class="doc17"><span>'+esc(title)+' · Đề '+p.no+'</span><a class="go" href="'+fm21Drill(g,t||{},{ids:p.qids,title:title+' · Đề '+p.no})+'&pack='+encodeURIComponent(p.id)+'">'+p.qids.length+' câu →</a></div>'
+  const title=g==='mt'&&p.type==='english'?'MOCK TEST '+String(p.no).padStart(2,'0'):((g==='mt'?type?.en:'')||type?.name||p.type)+' · Đề '+p.no
+  return '<div class="doc17"><span>'+esc(title)+'</span><a class="go" href="'+fm21Drill(g,t||{},{ids:p.qids,title})+'&pack='+encodeURIComponent(p.id)+'">'+p.qids.length+' câu →</a></div>'
  }).join('')+'</details>'
 }
 async function topicPractice(box,t,g){
