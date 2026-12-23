@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <script src="fm-ui/format.js?v=24"></script><script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=15"></script><meta charset="utf-8" />
+  <script src="fm-ui/format.js?v=26"></script><script src="mastery.js"></script><script src="katex.min.js"></script><script src="mt14.js?v=19"></script><script src="recover18.js"></script><script src="layout.js?v=26"></script><meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/svg+xml" href="finance-mastery.svg"><title>Finance Mastery — Luyện thi Management Trainee &amp; Ngân hàng</title><style>header .fmHome{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff6e4;font:normal clamp(25px,3vw,34px)/1 "Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap}.fmHome i{color:#edca8b}.fmHome img{border-radius:22%;box-shadow:0 0 0 1px #e6bb7755}.fmHome:hover{opacity:.9}img.fmLogo{border-radius:22%;flex:none;display:block}.boot .fmLogo{margin:auto}</style>
 
@@ -1475,7 +1475,7 @@ body .equation math :is(mn,mo,mtext),body .symbol math :is(mn,mo,mtext){font-sty
 body .equation math mtext,body .symbol math mtext{font-family:"Times New Roman",serif!important}
 body .equation math annotation,body .symbol math annotation{display:none!important}
 body .equation .katex-mathml,body .symbol .katex-mathml{position:static!important;clip:auto!important;width:auto!important;height:auto!important;overflow:visible!important}
-</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"></head>
+</style><link rel="stylesheet" href="fm-ui/interface.css?v=24"><link rel="stylesheet" href="fm-ui/practice.css?v=26"></head>
 <body>
   <div id="app" class="app-shell">
     <div class="boot-screen">
@@ -1490,6 +1490,32 @@ body .equation .katex-mathml,body .symbol .katex-mathml{position:static!importan
   <script>
 (function(){
 'use strict';
+const fmEmbedded=window.frameElement && new URLSearchParams(location.search).get('inline')==='1' && typeof window.frameElement.fmReturn==='function';
+const fmEntry=location.hash;
+if(fmEmbedded){
+ document.body.classList.add('inline25');
+ document.body.dataset.room=window.parent.document.body.dataset.room;
+ document.querySelector('.boot-screen p').textContent='Đang tải đề…';
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(!a||a.origin!==location.origin||!a.pathname.endsWith('/study.html'))return;
+  e.preventDefault();
+  window.parent.location.hash=a.hash||'#home';
+ },true);
+}
+function fmRestoreAttempt(){
+ const p=new URLSearchParams(window.parent.location.hash.split('?')[1]);
+ const goal=p.get('goal'),sid=p.get('attempt');
+ if(!sid||!['mt','gens','vcb','bidv','cma'].includes(goal))return false;
+ const session=findSession(goal,sid);
+ if(!session||!session.qids.length||session.qids.some(x=>!DATA.qById.has(x)))return false;
+ route.programId=goal;
+ route.sessionId=sid;
+ route.page=session.submittedAt?'review':'exam';
+ examUiState.index=Math.max(0,session.qids.findIndex(id=>!session.answers[id]));
+ render();
+ return true;
+}
 // ===== data.js =====
 // Data loader, localStorage state manager, and exam scoring engine
 
@@ -1877,7 +1903,11 @@ setInterval(trackTime, 1000);
 for (const ev of ['pointerdown', 'keydown', 'pointermove', 'scroll']) addEventListener(ev, () => { fmActiveAt = Date.now(); }, { passive: true, capture: true });
 addEventListener('pagehide', () => { if (route.page === 'exam') { trackTime(); saveState(); } });
 
+function fmMissing(session){
+ return session.qids.findIndex(id=>!DATA.qById.get(id)?.options?.some(o=>o.id===session.answers[id]))
+}
 function submitSession(session) {
+  if(!session.qids.length||fmMissing(session)!==-1)return null;
   if (session.submittedAt) return session;
   trackTime();
   const now = Date.now();
@@ -2359,7 +2389,7 @@ function renderFormula(rawExpr) {
 // Block markdown supporting paragraphs, bullet lists, numbered lists, and GFM tables
 function renderMarkdown(raw) {
   if (!raw) return '';
-  const lines = String(raw).replace(/\r/g,'').replace(/(?<=[:;.])\s*\((\d{1,2})\)\s+/g,'\n$1. ').replace(/^\s*\((\d+)\)\s+/gm,'$1. ').replace(/(?<=\S)\s+•\s+/g,'\n- ').replace(/^[ \t]*\*\*([^*\n]{3,155})\*\*(?=\s+[A-ZĐÀ-Ỹ]|\s*$)/gm,'§$1\n').replace(/^(?:#{1,6}\s+|\s*[-•]\s+(?=\*\*\d+\.))/gm,'').replace(/^\s*\*\*\s*(\d+)[.)]\s*([^*\n]+)\*\*\s*/gm,'\n§$1. $2\n').split('\n').map(x=>x.trim());
+  const lines = fmNumbers26(raw).replace(/\r/g,'').replace(/(?<=[:;.])\s*\((\d{1,2})\)\s+/g,'\n$1. ').replace(/^\s*\((\d+)\)\s+/gm,'$1. ').replace(/(?<=\S)\s+•\s+/g,'\n- ').replace(/^[ \t]*\*\*([^*\n]{3,155})\*\*(?=\s+[A-ZĐÀ-Ỹ]|\s*$)/gm,'§$1\n').replace(/^(?:#{1,6}\s+|\s*[-•]\s+(?=\*\*\d+\.))/gm,'').replace(/^\s*\*\*\s*(\d+)[.)]\s*([^*\n]+)\*\*\s*/gm,'\n§$1. $2\n').split('\n').map(x=>x.trim());
   const out = [];
   let i = 0;
 
@@ -3589,7 +3619,8 @@ function renderExamRoom(session) {
   const order = session.optionOrder[qid] || (q.options || []).map((o) => o.id);
   const picked = session.answers[qid] || null;
   const isFlagged = (session.flags || []).includes(qid);
-  const answeredCount = session.qids.filter((id) => Boolean(session.answers[id])).length;
+  const answeredCount = session.qids.filter(id=>DATA.qById.get(id)?.options.some(o=>o.id===session.answers[id])).length;
+  const send26=answeredCount===total?'data-exam-submit':'data-missing26';
 
   const hasStimulus = Boolean(resolved.passage || resolved.table || resolved.chart || (resolved.figure && resolved.figure.cells && resolved.figure.cells.length));
   const remMs = session.deadline ? session.deadline - Date.now() : null;
@@ -3649,7 +3680,7 @@ function renderExamRoom(session) {
       ${
         examUiState.index < total - 1
           ? `<button type="button" class="btn btn-primary" data-exam-nav="next">Câu tiếp →</button>`
-          : `<button type="button" class="btn btn-primary" data-exam-submit>Nộp bài (${answeredCount}/${total})</button>`
+          : `<button type="button" class="btn btn-primary" ${send26}>${answeredCount===total?"Nộp bài":"Đến câu chưa làm →"}</button>`
       }
     </div>
   </div>`;
@@ -3681,7 +3712,7 @@ function renderExamRoom(session) {
       <div class="row">
         ${
           remMs !== null
-            ? `<div class="exam-timer ${timerCls}" id="exam-timer-box">${formatTimer(remMs)}</div>`
+            ? `<div class="exam-timer ${timerCls}" id="exam-timer-box">${session.fmOvertime?'Quá giờ':formatTimer(remMs)}</div>`
             : `<div class="exam-timer" id="exam-timer-box">Tự do</div>`
         }
         <button type="button" class="btn btn-sm" data-exam-toggle-lang title="Chuyển ngôn ngữ hiển thị đề">
@@ -3693,7 +3724,7 @@ function renderExamRoom(session) {
         <button type="button" class="btn btn-sm ${examUiState.showScratch ? 'btn-primary' : ''}" data-exam-tool="scratch">
           ${icon('note', 15)} Nháp
         </button>
-        <button type="button" class="btn btn-sm btn-primary" data-exam-submit>Nộp bài</button>
+        <button type="button" class="btn btn-sm btn-primary" data-exam-submit ${answeredCount===total?"":"disabled"}>Nộp bài</button>
       </div>
     </header>
 
@@ -3708,12 +3739,7 @@ function renderExamRoom(session) {
           <div style="font-weight:600;margin-bottom:8px">Bảng câu hỏi</div>
           <div class="q-grid">${navDots}</div>
         </div>
-        <div class="small muted stack" style="gap:6px;padding-top:10px;border-top:1px solid var(--border)">
-          <div>• Nền xanh: đã chọn đáp án</div>
-          <div>• Chấm vàng góc phải: đã cắm cờ</div>
-          <div>• Nộp bài bất cứ lúc nào để chấm điểm &amp; xem lời giải chi tiết</div>
-        </div>
-        <button type="button" class="btn btn-primary" style="margin-top:auto" data-exam-submit>Nộp bài ngay</button>
+        <button type="button" class="btn btn-primary" style="margin-top:auto" ${send26}>${answeredCount===total?'Nộp bài':'Còn '+(total-answeredCount)+' câu chưa làm →'}</button>
       </aside>
     </div>
 
@@ -3798,13 +3824,14 @@ function fmBindOrigin(session,id){
  try{sessionStorage.setItem('fm-ui:origin:'+session.programId+':'+session.id,id)}catch{}
 }
 function fmOrigin(session){
+ if(session.fmTopic)return session.fmTopic
  try{return sessionStorage.getItem('fm-ui:origin:'+session.programId+':'+session.id)||''}catch{return ''}
 }
 function fmReviewLinks(session){
  const id=fmOrigin(session)
  if(!id)return ''
  const base='study.html#topic?goal='+encodeURIComponent(session.programId)+'&id='+encodeURIComponent(id)
- return '<a class="btn" href="'+base+'&tab=theory">Đọc lại</a><a class="btn" href="'+base+'&tab=solutions">Lời giải</a><a class="btn" href="'+base+'&tab=analysis">Phân tích</a><a class="btn btn-primary" href="'+base+'&tab=theory&advance=1">Bài tiếp theo →</a>'
+ return '<a class="btn" href="'+base+'&tab=theory">Đọc lại</a><a class="btn" href="'+base+'&tab=solutions">Lời giải</a><a class="btn" href="'+base+'&tab=analysis">Đánh giá</a><a class="btn btn-primary" href="'+base+'&tab=theory&advance=1">Bài tiếp theo →</a>'
 }
 
 function renderReviewView(session) {
@@ -3837,27 +3864,27 @@ function renderReviewView(session) {
     return it.status === examUiState.reviewFilter;
   });
 
-  const wrongQids = items.filter((it) => it.status === 'wrong' || it.status === 'blank').map((it) => it.q.id);
+  const wrongQids = items.filter((it) => it.status === 'wrong').map((it) => it.q.id);
 
   return `<div class="page-container">
     <div class="page-header">
       <div>
-        <h1>Chữa bài — ${esc(session.title)}</h1>
+        <h1>Kết quả · ${esc(session.title)}${session.fmOvertime?" (Quá giờ)":""}</h1>
         
         ${Number.isFinite(session.fmGain)?'<p><a href="study.html#progress">✦ +'+session.fmGain+' XP · Xem chuỗi ngày học</a></p>':''}<p>Hoàn thành ngày ${new Date(session.submittedAt || Date.now()).toLocaleString('vi-VN')} · Thời gian làm: <strong class="mono">${mins} phút ${secs} giây</strong></p>
       </div>
       <div class="row">
-        ${fmReviewLinks(session)}
-        <a class="btn" href="study.html#progress">Ôn câu sai</a><a class="btn" href="study.html">Trang học tập</a>
+        ${fmReviewLinks(session)||'<a href="study.html#progress" class="btn">Đánh giá</a>'}
+        ${fmEmbedded?'':'<a class="btn" href="study.html#progress">Đánh giá</a><a class="btn" href="study.html">Trang học tập</a>'}
         ${
           wrongQids.length
-            ? `<button type="button" class="btn btn-primary" data-redo-wrong="${esc(session.id)}">Làm lại ${wrongQids.length} câu sai / bỏ trống</button>`
+            ? `<button type="button" class="btn btn-primary" data-redo-wrong="${esc(session.id)}">Làm lại ${wrongQids.length} câu sai</button>`
             : ''
         }
       </div>
     </div>
 
-    <div class="grid-4" style="margin-bottom:20px">
+    <div class="grid-3" style="margin-bottom:20px">
       <div class="panel">
         <div class="small muted">Kết quả</div>
         <div class="mono" style="font-size:1.8rem;font-weight:700;color:${sc.pct >= 70 ? 'var(--ok)' : sc.pct >= 50 ? 'var(--warn)' : 'var(--bad)'}">${sc.pct}%</div>
@@ -3873,11 +3900,7 @@ function renderReviewView(session) {
         <div class="mono" style="font-size:1.8rem;font-weight:700;color:var(--bad)">${sc.wrong}</div>
         <div class="xs muted">Đã tự động lưu vào Nhật ký lỗi sai</div>
       </div>
-      <div class="panel">
-        <div class="small muted">Bỏ trống${sc.unverified ? ' / Chưa chốt ĐA' : ''}</div>
-        <div class="mono" style="font-size:1.8rem;font-weight:700;color:var(--ink-muted)">${sc.blank}${sc.unverified ? ` / ${sc.unverified}` : ''}</div>
-        <div class="xs muted">${(session.flags || []).length} câu cắm cờ</div>
-      </div>
+      ${sc.unverified?'<p>CHƯA XÁC MINH · '+sc.unverified+' câu không tính điểm</p>':''}
     </div>
 
     <div class="row between" style="margin-bottom:16px">
@@ -3885,7 +3908,6 @@ function renderReviewView(session) {
         ${[
           ['all', `Tất cả (${items.length})`],
           ['wrong', `Sai (${sc.wrong})`],
-          ['blank', `Bỏ trống (${sc.blank})`],
           ['right', `Đúng (${sc.correct})`],
           ['flagged', `Cắm cờ (${(session.flags || []).length})`],
         ]
@@ -3900,7 +3922,7 @@ function renderReviewView(session) {
       </button>
     </div>
 
-    <div class="stack">
+    <div class="stack feedback26">
       ${filtered
         .map(({ q, idx, picked, isFlagged, status }) => {
           const resolved = resolveQuestion(q, session.lang);
@@ -3935,7 +3957,9 @@ function renderReviewView(session) {
             })
             .join('');
 
-          return `<article class="panel">
+          return `<details class="panel item26">
+            <summary><strong>Câu ${idx+1}</strong> ${badge} <span>Bạn chọn　${picked ? LETTERS[order.indexOf(picked)] : '—'}</span>
+            <span>${status==='unverified'?'Chưa xác minh':'Đáp án　'+(LETTERS[order.indexOf(q.answer)]||'—')}</span> <b>Chữa bài　⌄</b></summary>
             <div class="row between" style="margin-bottom:10px">
               <div class="row">
                 <span class="tag mono">Câu ${idx + 1}</span>
@@ -3970,7 +3994,7 @@ function renderReviewView(session) {
             <div class="stem-box">${fmStem(q.id,renderMarkdown(resolved.stem))}</div>
             <div class="opts-list">${optsHtml}</div>
             ${renderExplanation(q, session)}
-          </article>`;
+          </details>`;
         })
         .join('')}
     </div>
@@ -4176,7 +4200,7 @@ function renderPracticeView(target) {
         <div class="field">
           <label>Số câu hỏi</label>
           <div class="chip-group">
-            ${[10, 15, 20, 30, 40]
+            ${[15, 30, 45]
               .map(
                 (n) =>
                   `<button type="button" class="chip ${viewsUiState.practiceCount === n ? 'active' : ''}" data-prac-count="${n}">${n} câu</button>`
@@ -4830,9 +4854,11 @@ function findSession(pid, sid) {
 function openStartModal(config) {
   const qs = (config.qids || []).map((id) => DATA.qById.get(id)).filter(Boolean);
   if (!qs.length) {
+    if(fmEmbedded&&!appRoot.hasChildNodes())appRoot.textContent='Không đủ câu hỏi phù hợp để tạo bài.';
     toast('Không đủ câu hỏi phù hợp để tạo bài.');
     return;
   }
+  if(fmEmbedded&&config.fromTopic)return launchSession({...config,lang:['vcb','bidv'].includes(config.programId)?'vi':'en'});
   const viReadyCount = qs.filter((q) => Boolean(q.vi) || isNativeVietnamese(q)).length;
   const viPct = Math.round((viReadyCount / qs.length) * 100);
   const allNativeVi = qs.every((q) => isNativeVietnamese(q));
@@ -4846,14 +4872,14 @@ function openStartModal(config) {
   modalRoot.innerHTML = `<div class="modal-backdrop" data-close-modal>
     <div class="modal-box" onclick="event.stopPropagation()">
       <h2 style="margin-bottom:6px">Chọn ngôn ngữ làm bài</h2>
-      <p class="small muted" style="margin-bottom:16px">${esc(config.title)} · <strong class="mono">${qs.length} câu</strong>${config.minutes ? ` · ${config.minutes} phút` : ' · Tự do thời gian'}</p>
+      <p class="small muted" style="margin-bottom:16px">${fmEmbedded&&fmEntry.startsWith('#drill?')?'':esc(config.title)+' · '}<strong class="mono">${qs.length} câu</strong>${config.minutes ? ` · ${config.minutes} phút` : ' · Tự do thời gian'}</p>
       <div class="stack" style="margin-bottom:16px">
         <button type="button" class="lang-opt" data-confirm-lang="vi" ${viPct === 0 ? 'disabled' : ''}>
           <strong>Tiếng Việt ${viPct === 100 ? '(100% có sẵn)' : `(${viPct}% đã dịch)`}</strong>
           <span class="small muted">Phù hợp khi mới học kiến thức hoặc luyện đề ngân hàng trong nước. Có thể chuyển nhanh VI/EN ngay trong lúc làm.</span>
         </button>
         <button type="button" class="lang-opt" data-confirm-lang="en">
-          <strong>English (Mô phỏng đề thi thật)</strong>
+          <strong>English</strong>
           <span class="small muted">Toàn bộ câu hỏi &amp; đáp án hiển thị tiếng Anh chuẩn đề MT / GenS SSI / SHL. Lời giải sau khi nộp vẫn bằng tiếng Việt.</span>
         </button>
       </div>
@@ -4874,6 +4900,7 @@ function openStartModal(config) {
   modalRoot.querySelectorAll('[data-close-modal]').forEach((el) => {
     el.addEventListener('click', () => {
       modalRoot.innerHTML = '';
+      if(fmEmbedded&&!appRoot.hasChildNodes())window.frameElement.fmReturn();
     });
   });
 }
@@ -4881,6 +4908,7 @@ function openStartModal(config) {
 function launchSession(config) {
   const session = createSession(config);
   fmBindOrigin(session,config.fromTopic);
+  if(config.fromTopic||config.fmPack){session.fmTopic=config.fromTopic||'';session.fmPack=config.fmPack||'';saveState()}
   examUiState.index = 0;
   examUiState.showCalc = false;
   examUiState.showScratch = false;
@@ -4901,7 +4929,7 @@ function startTimerIfNeeded() {
   stopTimer();
   if (route.page !== 'exam') return;
   const session = findSession(route.programId, route.sessionId);
-  if (!session || !session.deadline || session.submittedAt) return;
+  if (!session || !session.deadline || session.submittedAt || session.fmOvertime) return;
   timerInterval = setInterval(() => {
     const rem = session.deadline - Date.now();
     const box = document.getElementById('exam-timer-box');
@@ -4911,6 +4939,13 @@ function startTimerIfNeeded() {
     }
     if (rem <= 0) {
       stopTimer();
+      if(fmMissing(session)!==-1){
+        session.fmOvertime=true;
+        examUiState.index=fmMissing(session);
+        saveState();render();
+        toast('Hết giờ. Bài chưa nộp. Hãy hoàn thành các câu còn lại.');
+        return;
+      }
       submitSession(session);
       toast('Hết giờ! Hệ thống đã tự động nộp bài.');
       route.page = 'review';
@@ -4998,13 +5033,19 @@ function renderShell(mainHtml, activeTarget) {
 
 function render() {
   const state = loadState();
-  applyTheme(state.theme);
+  applyTheme(fmEmbedded?'light':state.theme);
+  if(fmEmbedded&&['exam','review'].includes(route.page)){
+    window.frameElement.fmSession(route.sessionId,route.page);
+  }
   const activeTarget = getTarget(state.activeTargetId);
 
   if (route.page === 'exam') {
     const session = findSession(route.programId, route.sessionId);
     appRoot.className = '';
+    const changed=appRoot.dataset.qid!==session?.qids[examUiState.index]
+    appRoot.dataset.qid=session?.qids[examUiState.index]||''
     appRoot.innerHTML = renderExamRoom(session);
+    if(changed)window.scrollTo(0,0);
     startTimerIfNeeded();
     return;
   }
@@ -5044,6 +5085,11 @@ function render() {
       pageHtml = renderDashboardView(activeTarget);
   }
 
+  if(fmEmbedded){
+    appRoot.className='';
+    appRoot.innerHTML=pageHtml;
+    return;
+  }
   appRoot.innerHTML = renderShell(pageHtml, activeTarget);
 }
 
@@ -5351,7 +5397,7 @@ appRoot.addEventListener('click', async (e) => {
     if (session) {
       const qids = session.qids.filter((id) => {
         const q = DATA.qById.get(id);
-        return q && !q.unverifiedAnswer && session.answers[id] !== q.answer;
+        return q && !q.unverifiedAnswer && session.answers[id] && session.answers[id] !== q.answer;
       });
       openStartModal({
         programId: session.programId,
@@ -5442,15 +5488,16 @@ appRoot.addEventListener('click', async (e) => {
     }
     if (btn.hasAttribute('data-exam-exit')) {
       saveState();
+      if(fmEmbedded)return window.frameElement.fmReturn();
       route.page = 'dashboard';
       toast('Đã lưu tạm tiến độ bài làm.');
       render();
       return;
     }
-    if (btn.hasAttribute('data-exam-submit')) {
-      const unanswered = session.qids.filter((id) => !session.answers[id]).length;
-      if (unanswered > 0 && !confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Vẫn nộp bài ngay chứ?`)) return;
-      submitSession(session);
+    if(btn.hasAttribute('data-exam-submit')||btn.hasAttribute('data-missing26')){
+      const missing=fmMissing(session)
+      if(missing!==-1){examUiState.index=missing;render();window.scrollTo(0,0);return}
+      if(!submitSession(session))return;
       examUiState.reviewFilter = 'all';
       route.page = 'review';
       window.scrollTo(0, 0);
@@ -5914,6 +5961,11 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#read-'))
 
 // Boot
 initData().then(() => {
+ if(fmEmbedded&&fmRestoreAttempt())return;
+ if(fmEmbedded&&new URLSearchParams(parent.location.hash.split('?')[1]).has('attempt')){
+   appRoot.textContent='Không tải được lượt làm này trong trình duyệt hiện tại.';return
+ }
+ if(!fmEmbedded&&window===window.parent&&fmEntry.startsWith('#drill?'))return location.replace('study.html'+fmEntry);
  const h=location.hash.slice(1), sets=[["num-a-007"], ["num-a-013", "num-a-014"], ["num-a-009", "num-c-013"], ["num-a-010", "num-d-021"], ["gap-apt-002", "num-a-008"]];
  const pid=['mt','gens','vcb','bidv','cma'].includes(localStorage.track)?localStorage.track:'mt';
  if(h==='stats'){loadState().activeTargetId=pid;route.page='stats'}
@@ -5922,7 +5974,23 @@ initData().then(() => {
  if(h==='resume'){let session=ps.sessions.filter(s=>!s.submittedAt&&!s.deadline).at(-1);if(session){route.page='exam';route.sessionId=session.id;route.programId=pid;examUiState.index=Math.max(0,session.qids.findIndex(id=>!session.answers[id]));return render()}}
  else{const last=new Map(ps.attempts.filter(a=>a.picked).map(a=>[a.qid,a.ok]));const requested=h==='retry'?[...last.keys()]:decodeURIComponent(h.slice(6)).split(',');let qids=requested.filter(id=>last.get(id)===false&&DATA.qById.has(id)).slice(0,10);render();if(qids.length)openStartModal({programId:pid,kind:'review',qids,minutes:0,title:'Ôn câu sai · '+qids.length+' câu'});else toast('Không còn câu sai trong nhóm này.');return}}
  if(h==='focus'||h==='focus-2'){if(h==='focus-2')localStorage['topic:numerical']='1';const st=loadState();st.activeTargetId='mt';learnUiState.selectedTypeId='numerical';learnUiState.tab='knowledge';route.page='learn';render();return}
- if(h.startsWith('drill?')){const p=new URLSearchParams(h.slice(6)),g=p.get('goal');if(['mt','gens','vcb','bidv','cma'].includes(g)){localStorage.track=g;loadState().activeTargetId=g;saveState();route.page='practice';render();const ids=(p.get('ids')||'').split(',').filter(id=>DATA.qById.has(id)),ch=(p.get('ch')||'').split(','),qids=ids.length?ids:pickPrioritizedQids(getQuestionsForProgram(g).filter(q=>ch.includes(q.chapter)),Number(p.get('n'))||15,g);history.replaceState(null,'','#practice');return openStartModal({fromTopic:p.get('fromTopic'),programId:g,kind:'practice',title:(p.get('title')||'Luyện topic')+' ('+qids.length+' câu)',qids,minutes:Math.max(10,Math.round(qids.length*1.2))})}}
+ if(h.startsWith('drill?')){
+  const p=new URLSearchParams(h.slice(6)),g=p.get('goal')
+  if(['mt','gens','vcb','bidv','cma'].includes(g)){
+   localStorage.track=g;loadState().activeTargetId=g;saveState()
+   route.page='practice';applyTheme('light');appRoot.replaceChildren()
+   const ch=(p.get('ch')||'').split(','),pool=getQuestionsForProgram(g)
+   const requested=[...new Set((p.get('ids')||'').split(',').filter(Boolean))]
+   const named=DATA.packs.find(x=>x.id===p.get('pack'))
+   const mixed=g==='mt'&&named?.type==='english'&&named.qids.join(',')===requested.join(',')
+   const allowed=new Set((mixed?named.qids.map(id=>DATA.qById.get(id)):pool).filter(q=>q&&q.verification!=='disputed'&&!q.unverifiedAnswer&&q.answer).map(q=>q.id))
+   const qids=requested.length?requested.filter(id=>allowed.has(id)):pickPrioritizedQids(pool.filter(q=>allowed.has(q.id)&&ch.includes(q.chapter)),Number(p.get('n'))||15,g)
+   if(!qids.length||requested.length&&requested.length!==qids.length){
+    appRoot.textContent='Không tải được đầy đủ gói câu hỏi. Hãy quay lại Ngân hàng đề.';return
+   }
+   return launchSession({fmPack:named?.id,fromTopic:p.get('fromTopic'),programId:g,kind:'practice',title:p.get('title')||'Ngân hàng đề',qids,minutes:p.get('timed')==='0'?null:Math.max(10,Math.round(qids.length*1.2)),lang:['vcb','bidv'].includes(g)?'vi':'en'})
+  }
+ }
  if(h.startsWith('read-'))return guide(h.slice(5).split('?')[0]);if(h==='mock'){if(['gens','bidv','vcb','mt','cma'].includes(localStorage.track)){loadState().activeTargetId=localStorage.track;saveState()}route.page='mock'}
  if(h==='sum'||/^p[0-4]$/.test(h)){
  const qids=h==='sum'?sets.flat():sets[Number(h[1])];
@@ -5935,4 +6003,4 @@ initData().then(() => {
 })();
   </script>
 </body>
-<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=24"></script><script src="fflate.js"></script><script src="office.js"></script></html>
+<script src="pdf.js"></script><script src="pdf.worker.js"></script><script src="reader.js?v=26"></script><script src="fflate.js"></script><script src="office.js"></script></html>

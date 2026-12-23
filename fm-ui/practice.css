@@ -1,0 +1,93 @@
+body:is([data-view=drill],[data-view=mock])>main{width:95%;max-width:1560px;padding:0;margin:0 auto}
+.practice25 .trail25{display:flex;align-items:center;gap:.65em;padding:14px 0;font-size:clamp(17px,1.4vw,23px);color:var(--tone)}
+.trail25 a{color:inherit;white-space:nowrap;text-decoration:none}
+.trail25 a:hover{text-decoration:underline}
+.trail25 strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail25 .return25{margin-left:auto}
+.practice25 iframe{display:block;width:100%;height:calc(100vh - 145px);height:calc(100dvh - 145px);min-height:460px;border:1px solid #10241920;border-radius:16px;background:var(--wash)}
+body.inline25{--primary:var(--tone);--primary-hover:color-mix(in srgb,var(--tone),black 16%);--primary-soft:var(--wash);--bg:var(--wash);--surface:#fffdf9;--surface-2:#faf9f5;--ink:#212b29;--ink-muted:#495857;--ink-2:#243432;--accent:var(--tone);--border:#10241921;--primary-border:var(--tone);background:var(--wash)}
+.inline25 .boot-screen{min-height:50vh}
+.inline25 .boot-screen :is(img,h1){display:none}
+.inline25 .exam-shell{min-height:100dvh}
+.inline25 .exam-topbar{background:var(--surface);padding:10px 16px}
+.inline25 .exam-title-group>div>strong{display:none}
+.inline25 .exam-nav-panel{background:#fffdf9}
+.inline25 .exam-pane{border-radius:12px}
+.inline25 .page-container{margin:auto;padding:clamp(12px,2vw,28px);max-width:1340px}
+.inline25 .page-header h1{color:var(--tone)}
+.inline25 .exam-footer .xs,.inline25 .lang-opt span,.inline25 .modal-box .xs{display:none}
+.inline25 #app:empty+#modal-root .modal-backdrop{background:transparent;align-items:start;padding-top:clamp(18px,8vh,72px)}
+.inline25 .lang-opt{color:var(--tone);font-size:19px}
+.inline25 .modal-box{box-shadow:0 6px 30px #1823170c}
+.inline25 .modal-box h2{color:var(--tone)}
+.inline25 .btn-primary{background:var(--tone);color:#fff;border-color:var(--tone)}
+.inline25 .btn-primary:hover{background:var(--primary-hover)}
+@media(max-width:650px){
+ .practice25 .trail25{padding:9px 0;gap:6px;flex-wrap:wrap;font-size:16px}
+ .trail25 strong{order:3;flex-basis:100%}
+ .trail25 span{display:none}
+ .practice25 iframe{height:calc(100dvh - 178px);border-radius:10px}
+ .inline25 .exam-topbar{position:static;gap:6px;padding:9px}
+ .inline25 .exam-stage,.inline25 .exam-stage.split{padding:9px}
+ .inline25 .exam-topbar .row{gap:5px}
+ .inline25 .exam-topbar .btn{padding:6px 9px}
+}
+/* The shell, embedded questions and controls use the same type as Preview. */
+html body,body :is(div,p,span,label,table,tr,td,th,button,input,select,textarea,option,details,summary,a,small,strong,h1,h2,h3,h4,nav,section,article,header,aside,main,li,dialog,svg text):not(math *,pre *,code *,[class*="katex"] *){font-family:"Times New Roman",Times,"Liberation Serif",serif!important}
+body .fm21 .tabs21.trio26{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-view=progress]>main{width:94%;max-width:1600px;padding:0;margin:auto}
+body .fm21:has(.evaluation26){max-width:1500px!important}
+.read26{border:1px solid var(--tone);padding:0;width:min(1180px,98vw);height:95dvh;max-width:100vw;border-radius:14px;background:var(--wash);color:var(--tone)}
+.read26[open]{display:flex;flex-direction:column}.read26::backdrop{background:#092222a6}
+.read26 iframe{flex:1;width:100%;border:0;min-height:0}
+.read26>.fmRow{padding:9px 15px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.read26 button,.evaluation26 button,.custom26 button,.custom26 select,.evaluation26 select{background:#fffdf8;color:var(--tone);padding:9px 15px;border-radius:10px;border:1px solid #724a2736;font:inherit;cursor:pointer}
+.read26 button.go,.choice26 button[aria-pressed=true],.evaluation26 .filtered{color:white;background:var(--tone)}
+.read26 button:hover,.choice26 button:hover{outline:1px solid var(--tone)}
+.setup26{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;margin:20px 0}.setup26 strong{display:block;margin-bottom:12px}
+.choice26,.filters26{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.choice26 button{border-radius:40px}
+.custom26 select{max-width:100%}.custom26 button:disabled{opacity:.4;cursor:default}
+.evaluation26{font-size:clamp(17px,1.35vw,23px);color:#37271d}
+.evaluation26 .head21 h1{font-style:normal!important;text-transform:none;letter-spacing:normal}
+.evaluation26 .head21 select{font-weight:bold;text-transform:uppercase;font-style:italic}
+.filters26{margin:18px 0;gap:12px}.filters26 select{flex:1 1 150px;min-width:0;text-overflow:ellipsis}
+.filters26 button,.table26 button,.table26 .choice26 button[aria-pressed=true]{padding:6px;background:none;border:0;border-radius:0;text-align:left}
+.filters26 button:hover,.table26 button:hover{text-decoration:underline}
+.table26 .choice26 button[aria-pressed=true]{font-weight:bold;color:var(--tone);box-shadow:0 3px var(--tone)}
+.charts26{display:grid;grid-template-columns:minmax(370px,38fr) minmax(0,62fr);gap:18px}
+.evaluation26 section{background:#fffdf8;padding:clamp(12px,1.5vw,25px);min-width:0;margin:0;border-radius:16px;border:1px solid #724a272a}
+.evaluation26 .fmRow,.custom26 .fmRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.evaluation26 h2,.evaluation26 h3,.custom26 h2{margin:0;font-size:1.3em;color:#37271d}
+.evaluation26 .fmRow span{font-size:.95em;color:#675c51}
+.ringbox26{display:flex;align-items:center;gap:8%;justify-content:center;padding-top:10px}
+.ring26{width:46%;max-width:215px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.ring26>div{display:grid;justify-items:center;align-content:center;width:79%;aspect-ratio:1;background:#fffdf8;border-radius:50%;font-size:.95em}
+.ring26 b{color:#176344;font-size:1.9em}
+.ringbox26>div+div{width:42%}.ringbox26 p{display:flex;align-items:center;gap:8px;margin:22px 0}
+.ringbox26 i{width:12px;height:12px;border-radius:4px;background:#176344}.ringbox26 p+p i{background:#bd5740}.ringbox26 p b{margin-left:auto}
+.trend26{width:100%;display:block;max-height:255px}.trend26 text{font-size:19px;fill:#684632;text-anchor:end}
+.trend26 g text{text-anchor:middle;fill:var(--tone);font-weight:bold}.trend26 g,.table26 tr[data-idx]{cursor:pointer}
+.evaluation26 .table26{margin-top:18px}.scroll26{overflow-x:auto}.table26 table{width:100%;font-size:1em;border-collapse:collapse}
+.table26 td,.table26 th{white-space:nowrap;text-align:center;border:none;border-bottom:1px solid #724a271a;padding:9px}
+.table26 th{background:var(--wash);color:#40322a}
+.table26 :is(td,th):first-child{text-align:left;white-space:normal;min-width:155px}
+.table26 tr:hover{background:var(--wash)}.table26 td:nth-child(3){color:#176344}.table26 td:nth-child(4){color:#ab3929}
+.table26 progress{width:min(15vw,255px);height:10px;margin-right:1em}
+.inline25 .item26{padding:13px 18px}.item26 summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:18px;color:var(--tone)}
+.item26[open] summary{margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.inline25 .exam-title-group>div>div:first-child{display:none}
+.inline25 .btn:disabled{opacity:.44;cursor:not-allowed}
+.inline25 .stem-box,.inline25 .opt-text,.inline25 .worked-context{font-size:1.18rem;line-height:1.55}
+.inline25 :is(.stem-box,.worked-context,.answer11) p{margin: .65em 0}
+body .equation math{display:block;min-width:max-content;margin:auto}
+@media(max-width:950px){.charts26{grid-template-columns:1fr}.ring26{width:140px}.table26 progress{display:none}.evaluation26 .head21 h1{font-size:29px}.evaluation26 .head21 select{max-width:100%}}
+@media(max-width:600px){.choice26,.filters26{gap:6px}.filters26 select{flex:1 1 42%;max-width:100%}.custom26 button,.read26 button,.evaluation26 select{padding:7px 10px}.charts26 section:has(.trend26){overflow-x:auto}.trend26{min-width:530px}.table26 td,.table26 th{padding:6px}.item26 summary{font-size:16px}.table26 .choice26 button{font-size:16px;padding:4px}.read26 strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.read26>.fmRow{padding:5px 7px}}
+
+body #screen .readBtn26{margin:7px 12px;color:var(--tone);background:var(--wash);border:1px solid currentColor;padding:9px 14px;border-radius:10px}
+body .read26 div button.go{background:var(--tone);color:white}
+body[data-view="progress"] .evaluation26 .head21 h1{font-style:normal!important;text-transform:none!important}
+body .fm21 .evaluation26 .head21 h1{font-style:normal!important;text-transform:none!important}
+body .fm21 .evaluation26 div.ringbox26 p{display:flex;align-items:center}
+body .fm21 .evaluation26 select{min-width:0}
+body .fm21 .setup26 .choice26 button[aria-pressed="true"]{background:var(--tone);color:#fff}
+.inline25 .item26 summary ~ .row:first-of-type > .row:first-child > span.tag:first-child{display:none}
