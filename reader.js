@@ -53,7 +53,7 @@ function tree20(){
  const nums=[...new Set([...Object.keys(notes).map(Number),...marks.map(x=>x.page)])].sort((a,b)=>a-b)
  if(nums.length){const h=document.createElement('h4');h.textContent='Trang đã chú thích';sidebar.append(h)
  for(let num of nums){const b=document.createElement('button');b.textContent='Trang '+num+' · '+(notes[num]?.slice(0,42)||'Đã tô vàng');b.onclick=()=>{go20(num);if(notes[num])edit20(num)};sidebar.append(b)}}
- const id=key.match(/^page23:Handbook20\/(.*)\.pdf$/)?.[1]
+ const id=base29.match(/^page23:Handbook20\/(.*)\.pdf$/)?.[1]
  if(id&&window.handbook20?.[id]){
  for(const [title,url] of [['Tài liệu cùng chủ đề',id==='bidv-product'?'study.html#products':'study.html#lib?goal='+localStorage.track+'&topic='+id],['Luyện tập',id==='bidv-product'?'study.html#products':'study.html#topic?goal='+localStorage.track+'&id='+encodeURIComponent(id)+'&tab=practice']]){
  const a=document.createElement('a');a.className='more20';a.href=url;a.textContent=title;a.onclick=()=>dialog.close();sidebar.append(a)
@@ -84,8 +84,8 @@ function coord(e,n){const r=n.getBoundingClientRect(),pct=x=>Math.min(100,Math.m
 sheet.onpointerdown=e=>{const n=e.target.closest('.leaf');if(!pen||!n||!e.isPrimary)return;e.preventDefault();sheet.setPointerCapture(e.pointerId);const [x,y]=coord(e,n);drawing={n,x,y,p:e.pointerId,m:{page:n.idx+1,x,y,w:0,h:0}};marks.push(drawing.m)}
 sheet.onpointermove=e=>{if(!drawing||drawing.p!==e.pointerId)return;let {n,x,y,m}=drawing,[u,v]=coord(e,n);Object.assign(m,{x:Math.min(x,u),y:Math.min(y,v),w:Math.abs(u-x),h:Math.abs(v-y)});redraw20(n)}
 sheet.onpointerup=sheet.onpointercancel=e=>{if(!drawing)return;const {m}=drawing;if(e.type==='pointercancel'||m.w<.4||m.h<.12)marks.pop();drawing=null;save20();pen20(false)}
-const finish=tool20('Hoàn thành',()=>{if(!doc)return;localStorage[key+'done20']=localStorage[key+'done20']==='1'?'0':'1';showDone()})
-function showDone(){finish.textContent=localStorage[key+'done20']==='1'?'✓ Đã học':'Hoàn thành';finish.setAttribute('aria-pressed',String(localStorage[key+'done20']==='1'))}
+const finish=tool20('Hoàn thành',()=>{if(!doc)return;localStorage[base29+'done20']=localStorage[base29+'done20']==='1'?'0':'1';showDone()})
+function showDone(){finish.textContent=localStorage[base29+'done20']==='1'?'✓ Đã học':'Hoàn thành';finish.setAttribute('aria-pressed',String(localStorage[base29+'done20']==='1'))}
 async function outline20(book,seq){
  let out=[]
  try{
@@ -116,7 +116,7 @@ async function draw(n){
  n.task=p.render({canvasContext:buf.getContext('2d'),viewport:view})
  await n.task.promise
  if(token===n.token){n.task=null;n.replaceChildren(buf);redraw20(n)
- if(key.startsWith('page23:Handbook20/')||key.startsWith('page23:SanPham/'))try{
+ if(key.includes('@29:')||key.startsWith('page23:Handbook20/')||key.startsWith('page23:SanPham/'))try{
  const links=await p.getAnnotations()
  for(const item of links){
  if(n.token!==token)return
@@ -177,7 +177,11 @@ const afterPDF=tool20('Ngân hàng đề →',()=>{
  location.hash=dest
 })
 afterPDF.classList.add('fmPractice')
-window.readPDF=async(file,title,id,start)=>{
+let base29
+const switch29=tool20('Bản gốc',()=>{})
+window.readPDF=async(file,title,id,start,original=false)=>{
+ switch29.hidden=true
+ base29='page23:'+id
  const route=new URLSearchParams(location.hash.split('?')[1])
  const lesson=location.hash.startsWith('#topic?')&&route.get('tab')!=='practice'&&route.has('goal')&&route.has('id')
  afterPDF.hidden=!lesson
@@ -186,8 +190,32 @@ window.readPDF=async(file,title,id,start)=>{
  for(const key of ['sub','q'])route.delete(key)
  afterPDF.dataset.dest=lesson?'topic?'+route.toString():''
 
- let seq=++loadId;tmp=null;key='page23:'+id;zoom=1;sections=[];sizes=[];toggle20(narrow()||localStorage.hide20==='yes');sidebar.replaceChildren();showDone();try{({notes={},marks=[]}=JSON.parse(localStorage[key+'marks20']||'{}'))}catch{notes={};marks=[]}el('b').textContent=title;el('a').href=typeof file==='string'?file:(tmp=URL.createObjectURL(file));sheet.textContent='Đang mở tài liệu…';dialog.showModal()
+ let seq=++loadId;tmp=null;key=base29;zoom=1;sections=[];sizes=[];toggle20(narrow()||localStorage.hide20==='yes');sidebar.replaceChildren();showDone();notes={};marks=[];el('b').textContent=title;el('a').href=typeof file==='string'?file:(tmp=URL.createObjectURL(file));sheet.textContent='Đang mở tài liệu…';dialog.showModal()
  try{let data=typeof file==='string'?new Uint8Array(await (await fetch(file,{cache:"reload"})).arrayBuffer()):new Uint8Array(await file.arrayBuffer())
+ if(seq!==loadId)return
+ const bundled=typeof file==='string'&&!file.includes(':')
+ let newer=null
+ if(bundled&&!original)try{newer=await edition29(data)}catch(e){console.warn(e);el('b').textContent=title+' · Bản gốc'}
+ if(seq!==loadId)return
+ if(newer||original){
+  switch29.hidden=false
+  switch29.textContent=original?'Bản trình bày mới':'Bản gốc'
+  switch29.onclick=()=>{
+   dialog.addEventListener('close',()=>readPDF(file,title,id,0,!original),{once:true})
+   dialog.close()
+  }
+ }
+ if(newer){
+  data=newer.bytes
+  el('a').href=tmp=URL.createObjectURL(newer.blob)
+  key=base29+'@29:'
+  if(start)start=newer.pages[start-1]||start
+  for(const suffix of ['','pin']){
+   const prev=Number(localStorage[base29+suffix])
+   if(!localStorage[key+suffix]&&prev>0&&newer.pages[prev-1])localStorage[key+suffix]=newer.pages[prev-1]
+  }
+ }
+ try{({notes={},marks=[]}=JSON.parse(localStorage[key+'marks20']||'{}'))}catch{notes={};marks=[]}
  const book=await pdfjsLib.getDocument({data,isEvalSupported:false,useSystemFonts:true}).promise
  if(seq!==loadId){book.destroy();return}const first=(await book.getPage(1)).getViewport({scale:1})
  if(seq!==loadId){book.destroy();return}

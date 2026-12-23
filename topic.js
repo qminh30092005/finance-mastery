@@ -23,7 +23,7 @@ function fm21Drill(goal,t,opt={}){
 function fm21Read(t){
  const b=t.handbook&&Object.values(handbook20).find(x=>x.path===t.handbook)
  if(!b)return {pages:0,label:t.status==='planned'?'Đang soạn':'Chưa có handbook'}
- const k='page23:'+b.path,p=localStorage[k]
+ const k='page23:'+b.path,p=localStorage[k+'@29:']||localStorage[k]
  return {pages:b.pages,scope:b.scope,done:localStorage[k+'done20']==='1',label:localStorage[k+'done20']==='1'?'Hoàn thành':p?'Đang đọc trang '+p:'Chưa học'}
 }
 function fm21Head(goal,active,extra=''){
@@ -38,7 +38,7 @@ async function programPage(){
  const links=EXAM21.includes(goal)?[['#mock?goal='+goal,'MOCK TEST']]:[]
 
 
- screenEl.innerHTML='<main class="desk20 fm21"><a href="#home">← Góc học tập</a><div class="head21"><div><h1>'+esc(goal==='cma'?'FP&A':roomNames[goal]||prog?.name||goal)+'</h1></div><p class="links21">'+links.map(([h,v])=>'<a href="'+h+'">'+icon27(1)+v+'</a>').join('')+'</p></div>'
+ screenEl.innerHTML='<main class="desk20 fm21"><a href="#home" class="lobby29"><span aria-hidden="true">←</span><i aria-hidden="true"></i>Góc học tập</a><div class="head21"><div><h1>'+esc(goal==='cma'?'FP&A':roomNames[goal]||prog?.name||goal)+'</h1></div><p class="links21">'+links.map(([h,v])=>'<a href="'+h+'">'+icon27(1)+v+'</a>').join('')+'</p></div>'
   +'<nav class="tabs21 big21 trio26" role="tablist" aria-label="Chế độ học">'+TABS21.filter(([k])=>k!=="solutions").map(([k,v])=>'<a role="tab" aria-selected="'+(k===tab)+'" class="'+(k===tab?'on':'')+'" href="#room?goal='+goal+'&tab='+k+'"><b>'+(goal==='case-mastery'&&k==='practice'?'Thực hành':v)+'</b></a>').join('')+'</nav><div id="pg21"></div></main>'
  decorate27(screenEl);const box=document.getElementById('pg21');if(EXAM21.includes(goal)&&tab!=='analysis')fm22Card(goal,list,box,tab)
  if(tab==='analysis'){screenEl.querySelector('.head21')?.remove();fmEvaluation26(box,null,goal);return}

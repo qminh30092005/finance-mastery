@@ -89,3 +89,21 @@ body math mi{font-style:italic}body math :is(mtext,mn,mo){font-style:normal}
  body #screen .module20 .state20{min-width:66px;font-size:14px}
  .module20 i{display:none}
 }
+
+/* Compact return controls inherit the current course colour. */
+body[data-view] #screen :is(.desk20>a:first-child,.back27,.links27>a:first-child,.trail25 .return25,.lobby29){
+ display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
+ padding:8px 15px!important;min-height:40px;box-sizing:border-box;vertical-align:middle;
+ text-transform:uppercase!important;letter-spacing:.035em;font:italic 700 clamp(15px,1.1vw,18px)/1.15 "Times New Roman",Times,"Liberation Serif",serif!important;
+ text-decoration:none!important;color:var(--tone)!important;
+ background:var(--card)!important;border:1px solid color-mix(in srgb,var(--tone) 36%,#fff7e8)!important;
+ border-radius:11px!important;box-shadow:none!important;transition:background .16s,color .16s
+}
+body[data-view] #screen :is(.desk20>a:first-child,.back27,.links27>a:first-child,.trail25 .return25,.lobby29):is(:hover,:focus-visible){
+ background:var(--tone)!important;color:white!important
+}
+body[data-view] #screen .lobby29>span{font:normal 24px/.83 "Times New Roman",serif!important;border-right:1px solid color-mix(in srgb,currentColor 33%,transparent);padding-right:10px}
+body[data-view] #screen .lobby29>i{width:7px;height:7px;flex:none;border-radius:1.5px;background:currentColor;box-shadow:9px 0 #deb46d,0 9px currentColor,9px 9px currentColor;margin:-9px 9px 0 0}
+body[data-view] #screen :is(.fmBar a,.fmRow a,.trail25 a,.links27 a,.fmSteps a,.fm21 a.go,.links21 a){text-decoration:none!important;border-bottom-color:transparent}
+body[data-view] #screen :is(.fmBar>div>a,.fmRow>a,.trail25 .fmSubject){font-weight:bold;font-style:italic;text-transform:uppercase;text-decoration:none!important}
+body[data-view] #screen :is(.fmBar>div>a,.fmRow>a):hover{background:var(--edge);border-radius:6px}
