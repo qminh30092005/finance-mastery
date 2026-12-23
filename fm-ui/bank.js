@@ -24,9 +24,10 @@ function fmBuilder(host,t,g,all,st){
  function draw(){
   const pool=qs.filter(q=>(!kind||q.subtopic===kind)&&levels.includes(q.difficulty))
   const buttons=(title,items)=>'<div><strong>'+title+'</strong><div class="choice26">'+items.map(([text,a,on,disabled])=>'<button type="button" data-c="'+a+'" aria-pressed="'+on+'" '+(disabled?'disabled':'')+'>'+text+'</button>').join('')+'</div></div>'
+  if(pool.length<size)size=lens.filter(n=>n<=pool.length).at(-1)||15
   let small=pool.length<size
   host.innerHTML='<div class="fmRow"><h2>Ngân hàng đề</h2><span>'+pool.length+' / '+qs.length+' câu phù hợp</span></div><div class="setup26">'+
-  buttons('Số câu hỏi',lens.map(n=>[n+' câu','n'+n,n===size]))+
+  buttons('Số câu hỏi',lens.map(n=>[n+' câu','n'+n,n===size,n>pool.length]))+
   buttons('Độ khó',[1,2,3,4].map(d=>[fmLevels[d],'d'+d,levels.includes(d),!diff.includes(d)]))+
   buttons('Thời gian',[['Tính giờ chuẩn','t1',timed],['Không giới hạn','t0',!timed]])+'</div>'+
   (types.length>1?'<select aria-label="Dạng bài"><option value="">Tất cả dạng bài</option>'+types.map(x=>'<option '+(x===kind?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>':'')+
@@ -66,6 +67,12 @@ async function fmPacks(host,g,t){
  }).join('')+'</details>'
 }
 async function topicPractice(box,t,g){
+ const caseHTML=casePractice27(t,g)
+ if(caseHTML){
+  box.innerHTML=caseHTML+'<div class="practice27"></div>';drafts27(box)
+  if(!t.questions[g]&&!isLab21(t))return
+  box=box.querySelector('.practice27')
+ }
  if(!t.questions[g]){
   if(isLab21(t))return caseLab(box,t,g)
   box.innerHTML='<p>Chưa có câu luyện cho chủ đề này.</p>';return

@@ -89,7 +89,9 @@ function tex13(raw){
 function mathType(raw,display=true){
  const v=String(raw).trim().replace(/^\$|\$$/g,'')
  const block=display||/[=+×÷≈^_≥≤]|\\(?:frac|sum|sqrt|times|approx|div)/.test(v)
- const tex=/\\(?:frac|sqrt|sum|begin|text|left|right|mathrm|times|cdot|dfrac|tfrac|mathbf)\b/.test(v)?v:tex13(v)
+ let tex=/\\(?:frac|sqrt|sum|begin|text|left|right|mathrm|times|cdot|dfrac|tfrac|mathbf)\b/.test(v)?v:tex13(v)
+ // Percent signs in authored fractions are literal percentages, not TeX comments.
+ tex=tex.replace(/(^|[^\\])%/g,'$1\\%')
  let markup
  try{markup=katex.renderToString(tex,{output:'mathml',displayMode:block,throwOnError:true,trust:false,strict:'ignore'})}
  catch(e){
