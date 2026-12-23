@@ -89,12 +89,13 @@ function tex13(raw){
 function mathType(raw,display=true){
  const v=String(raw).trim().replace(/^\$|\$$/g,'')
  const block=display||/[=+×÷≈^_≥≤]|\\(?:frac|sum|sqrt|times|approx|div)/.test(v)
- const tex=tex13(v)
+ const tex=/\\(?:frac|sqrt|sum|begin|text|left|right|mathrm|times|cdot|dfrac|tfrac|mathbf)\b/.test(v)?v:tex13(v)
  let markup
  try{markup=katex.renderToString(tex,{output:'mathml',displayMode:block,throwOnError:true,trust:false,strict:'ignore'})}
  catch(e){
   const clean=v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-  markup='<math data-repair="1"><mtext>'+clean+'</mtext></math>'
+  try{markup=katex.renderToString(v,{output:'mathml',displayMode:block,throwOnError:true,trust:false,strict:'ignore'})}
+  catch{markup='<math data-repair="1"><mtext>'+clean+'</mtext></math>'}
  }
  return '<span class="'+(block?'equation':'symbol')+'">'+markup+'</span>'
 }
@@ -103,11 +104,11 @@ function compose13(s,fmt){
 }
 function studyCase(s){
  s=s.replace(/BẪY ĐỀ THẬT VCB 2026|BẪY ĐỀ THẬT|BẪY THI|BẪY ĐỀ/g,'Dễ nhầm').replace(/hàng năm/g,'hằng năm').replace(/hàng tháng/g,'hằng tháng').replace(/tỉ lệ/g,'tỷ lệ')
- return s.replace(/https?:\/\/\S+|\$[^$\n]+\$|`[^`\n]+`|(?:^|[“"(•·]|[.!?;]\s+|:\s*|(?:^|\s)[–—-]\s+|^\d+[.)]\s+)(?:\s|\*)*(\p{Ll}[\p{L}]*)(?![\p{L}\d_])/gu,(m,w)=>!w||w==='iBank'||w==='eKYC'||(w.length===1&&w!=='ở'&&w!=='ý')?m:m.slice(0,-w.length)+w[0].toUpperCase()+w.slice(1))
+ return s.replace(/https?:\/\/\S+|\$[^$\n]+\$|`[^`\n]+`|(?:^|[“"(•·]|[.!?]\s+|:\s*|(?:^|\s)[–—-]\s+|^\d+[.)]\s+)(?:\s|\*)*(\p{Ll}[\p{L}]*)(?![\p{L}\d_])/gu,(m,w)=>!w||w==='iBank'||w==='eKYC'||(w.length===1&&w!=='ở'&&w!=='ý')?m:m.slice(0,-w.length)+w[0].toUpperCase()+w.slice(1))
 }
 function splitIdeas(s){
  const parts=s.replace(/(\d)\.\s+(?=[A-ZĐÀ-Ỹ])/gu,(m,n,i)=>i===0||/^\d+$/.test(s.slice(0,i+1))?m:n+'.\n').trim().split(/(\*\*[^*]+\*\*|\$[^$]+\$|`[^`]+`|https?:\/\/\S+)/g)
- return parts.map((t,i)=>i%2?t:t.replace(/(?<!\b\d{1,3}\.)(?<=[.!?;])\s+(?=[“"'*\p{L}\d]|$)/gu,'\n')).join('').split('\n').map(x=>x.trim().replace(/;$/,'')).filter(Boolean).map(studyCase)
+ return parts.map((t,i)=>i%2?t:t.replace(/(?<!\b\d{1,3}\.)(?<=[.!?])\s+(?=[“"'*\p{L}\d]|$)/gu,'\n')).join('').split('\n').map(x=>x.trim().replace(/;$/,'')).filter(Boolean).map(studyCase)
 }
 function ideas(s,fmt=x=>x){return '<ul class="ideas">'+splitIdeas(s).map(x=>'<li>'+(numberLine11(x)||fmt(x))+'</li>').join('')+'</ul>'}
 const quickMath=['\\frac{V_1-V_0}{V_0} \\times 100\\%','V_0=\\frac{V_1}{1+r}','\\Delta_{pp}=100(p_1-p_0)','g=(1+a)(1+b)-1','\\mathit{CAGR}=\\left(\\frac{V_n}{V_0}\\right)^{\\frac{1}{n}}-1']
