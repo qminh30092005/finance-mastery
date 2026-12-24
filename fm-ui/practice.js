@@ -12,7 +12,7 @@ function fmPracticePage(config){
  const frame=document.createElement('iframe')
  frame.title=title
  frame.fmConfig27=config
- frame.src='Exam.html?v=27&inline=1'+(mock?'#mock':location.hash)
+ frame.src='Exam.html?v=29&inline=1'+(mock?'#mock':location.hash)
  wrapper.append(frame)
  const studyURL=new URL(location.href)
  studyURL.hash=back

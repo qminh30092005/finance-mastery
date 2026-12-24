@@ -17,8 +17,8 @@ function tokens13(s){
      put(v.slice(last).replace(/^\s*\)/,''));continue
     }
    }
-   if((v.split('(').length!==v.split(')').length||/\b(?:hoặc|vì|nếu|nên|nhưng|khi|thì|nào|như|đang|rồi)\s/iu.test(v))&&/\p{L}{2}/u.test(v)&&!/[\\^]/.test(v)){put(prose15(v));continue}
-   if(/\(trọng số\s*=/i.test(v)||(/\p{L}{2,}/u.test(v)&&!/[=×÷^√∑Σ]/.test(v)&&/(?:\p{L}{2,}\s+){2}/u.test(v))){put(prose15(v));continue}
+   if((v.split('(').length!==v.split(')').length||/\b(?:hoặc|vì|nếu|nên|nhưng|khi|thì|nào|như|đang|rồi)\s/iu.test(v))&&/\p{L}{2}/u.test(v)&&!/[\\^]/.test(v)){put(prose15('@'+v).slice(1));continue}
+   if(/\(trọng số\s*=/i.test(v)||(/\p{L}{2,}/u.test(v)&&!/[=×÷^√∑Σ]/.test(v)&&/(?:\p{L}{2,}\s+){2}/u.test(v))){put(prose15('@'+v).slice(1));continue}
    if(v.trim().startsWith('=')&&/^=\w+\(/.test(v.trim())){put(v);continue}
    let prefix='',suffix='',w=v.trim()
    if(!w||w.length>370||/^\d{1,2}[/-]\d{1,2}[/-]\d{4}$/.test(w)){put(v);continue}
@@ -67,8 +67,20 @@ function oldTex15(raw){
  })
  }
  if(!t.includes('\\frac')&&!t.includes('://')){
- const atom=String.raw`(?:\\text\{[^{}]+\}|[A-Za-z]+(?:_\{[^{}]+\})?|\d+(?:[.,]\d+)*(?:\\%)?|\([^()]+\)|\[[^\[\]]+\])(?:\^(?:\{[^{}]+\}|[\da-zA-Z]))?`
- t=t.replace(new RegExp('('+atom+')\\s*/\\s*('+atom+')','g'),(_,a,b)=>'\\frac{'+a+'}{'+b+'}')
+ // A whole phrase (NPL amount), a number with its unit (1.500 tỷ) and a coefficient (0,95H) stay together above or below the line.
+ t=t.replace(/\^\s*([-−]?\d+(?:[.,]\d+)?|[-−][A-Za-z])/g,(_,a)=>'^{'+a+'}')
+ const txt=String.raw`\\text\{[^{}]+\}`,up=String.raw`(?<![A-Za-z\\])[A-Z]{2,}(?![a-z])`,num=String.raw`\d+(?:[.,]\d+)*(?:\\%)?`
+ const link=String.raw`(?!\\text\{\s*(?:vì|nên|khi|nếu|thì|là|và|hay|hoặc|do|với|từ|theo|bằng|cho|if|so|when|and|or|with|is|the|of|because)\b)`
+ const words=`(?:(?:${link}${txt}\\s*)?${up}\\s*${link}${txt}|${txt})(?:\\s*\\([A-Z]{2,}\\))?`,pow=String.raw`(?:\^(?:\{[^{}]+\}|[\da-zA-Z]))?`
+ const atom=String.raw`(?:${words}|\d+(?:[.,]\d+)*[A-Za-z](?![A-Za-z{])|[A-Za-z]+(?:_\{[^{}]+\})?|${num}|\((?:[^()]|\([^()]*\))+\)|\[[^\[\]]+\])`+pow
+ const unit=/^\\text\{\s*(?:năm|tháng|quý|ngày|tuần|giờ|phút|người|đồng|cổ phiếu|sản phẩm|year|month|quarter|day|week|hour|share|unit|không|giảm)\s*\}$|^(?:VND|USD|EUR|JPY|GBP|AUD|CHF|CNY|SGD|THB|KRW)$/i
+ t=t.replace(new RegExp(`(${num}\\s*${link}${txt}|${atom})\\s*/\\s*(${num}\\s*${txt}|${txt}\\s*${num}|${atom})`,'g'),(m,a,b)=>{
+ const lone=/^(\d[\d.,]*(?:\\%)?)(\s*\\text\{[^{}]+\})$/
+ const cur=/^(?:VND|USD|EUR|JPY|GBP|AUD|CHF|CNY|SGD|THB|KRW)(?![A-Z])/
+ if(b==='s'||cur.test(a)&&cur.test(b)||unit.test(b.replace(/\s*\d[\d.,]*(?:\\%)?$/,'').trim())||/^0\d$/.test(a.trim())&&/^\d\d$/.test(b))return a+'/'+b
+ const bu=lone.exec(b)
+ return bu&&!lone.test(a)?'\\frac{'+a+'}{'+bu[1]+'}'+bu[2]:'\\frac{'+a+'}{'+b+'}'
+ })
  }
  return t
 }
@@ -86,12 +98,32 @@ function tex13(raw){
  })
 }
 
-function mathType(raw,display=true){
+// Vietnamese decimals stay tight (0,09), % and abbreviations (PMT, WACC, VND) stay upright; only variables are italic.
+function neatTex(tex){
+ const keep=[]
+ return tex.replace(/\\(?:text|mathrm|mathit|mathbf|operatorname)\{[^{}]*\}/g,m=>'\u0001'+(keep.push(m)-1)+'\u0002')
+  .replace(/(\d)([.,])(?=\d)/g,'$1{$2}').replace(/\\%/g,'\\text{\\%}').replace(/(?<![\\A-Za-z])[A-Z]{2,}(?![a-z])/g,m=>'\\text{'+m+'}').replace(/(?<![\\A-Za-z])(If|Is|When|For|At|Let|Then|Vì|Do|Khi|Nếu|Tại|Với)(?=[\s\d(a-zA-Z])/g,'\\text{$1 }')
+  .replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[i])
+}
+// An equation in the middle of a sentence flows with the text; one that ends it keeps its own line.
+const mathUnit=/^\s*((?:nghìn |triệu |tỷ )?(?:đồng|USD|VND|EUR|JPY)(?:\/\p{L}+)?|triệu|tỷ|năm|tháng|quý|ngày|giờ|phút|lần|vòng|người|sản phẩm|điểm phần trăm|điểm cơ bản|điểm|units?|days|years|months|percentage points)[.,;]?\s*$/iu
+function mathBits(bits,fmt){
+ // A sentence that only carries a bracketed ratio, such as "the quick ratio (current assets ÷ liabilities)", stays a sentence.
+ bits=bits.map(([x,m])=>{const lead=String(x).split('(')[0].replace(/[A-Z]{3}\/[A-Z]{3}/g,'aa bb');return[x,m&&!/[\\$]/.test(x)&&/\(/.test(x)&&!/[=÷/×^_<>≈≤≥]/.test(lead)&&!/[=÷×+≈−]/.test(x.replace(/\([^()]*\)/g,''))&&(lead.match(/\p{L}+/gu)||[]).length>4&&(x.match(/\p{L}+/gu)||[]).length>8?false:m]})
+ const tail=bits.length>1&&bits.at(-2)[1]===true&&mathUnit.exec(bits.at(-1)[0])
+ if(tail)bits=[...bits.slice(0,-2),[bits.at(-2)[0].replace(/^\$|\$$/g,'')+' \\text{ '+tail[1]+'}',true]]
+ // A list of plain results (n = 5, accts = 4) reads as text, not as a stack of formulas.
+ const plain=/^\s*\p{L}[\p{L}\d_]*\s*=\s*[−-]?[\d.,]+%?\s*$/u
+ if(bits.filter(b=>b[1]===true&&plain.test(b[0])).length>1&&bits.every(b=>b[1]!==true||plain.test(b[0])))return bits.map(([x,m],i)=>!m?fmt(x):(bits[i-1]?.[1]===true?', ':'')+(m!==true||/^\s*\p{L}(?:_\S+)?\s*=/u.test(x)?mathType(x,false,true):x)).join('')
+ return bits.map(([x,m],i)=>!m?fmt(x):/^\s*,?\s*(?:[\p{L}\d(“"]|$)/u.test(bits[i+1]?.[0]||'.')&&bits.slice(i+1).some(b=>/\p{L}/u.test(b[0]))?mathType(x,false,true):mathType(x,m!=='inline')).join('')
+}
+function mathType(raw,display=true,flow=false){
  const v=String(raw).trim().replace(/^\$|\$$/g,'')
- const block=display||/[=+×÷≈^_≥≤]|\\(?:frac|sum|sqrt|times|approx|div)/.test(v)
+ const block=!flow&&(display||/[=+×÷≈^_≥≤]|\\(?:frac|sum|sqrt|times|approx|div)/.test(v))
  let tex=/\\(?:frac|sqrt|sum|begin|text|left|right|mathrm|times|cdot|dfrac|tfrac|mathbf)\b/.test(v)?v:tex13(v)
  // Percent signs in authored fractions are literal percentages, not TeX comments.
- tex=tex.replace(/(^|[^\\])%/g,'$1\\%')
+ tex=neatTex(tex.replace(/(^|[^\\])%/g,'$1\\%'))
+ if(flow)tex=tex.replace(/\\frac(?![a-z])/g,'\\dfrac')
  let markup
  try{markup=katex.renderToString(tex,{output:'mathml',displayMode:block,throwOnError:true,trust:false,strict:'ignore'})}
  catch(e){
@@ -102,7 +134,7 @@ function mathType(raw,display=true){
  return '<span class="'+(block?'equation':'symbol')+'">'+markup+'</span>'
 }
 function compose13(s,fmt){
- return tokens13(String(s)).map(([x,m])=>m?mathType(x,m!=='inline'):fmt(x)).join('')
+ return mathBits(tokens13(String(s)),fmt)
 }
 function studyCase(s){
  s=s.replace(/BẪY ĐỀ THẬT VCB 2026|BẪY ĐỀ THẬT|BẪY THI|BẪY ĐỀ/g,'Dễ nhầm').replace(/hàng năm/g,'hằng năm').replace(/hàng tháng/g,'hằng tháng').replace(/tỉ lệ/g,'tỷ lệ')
@@ -122,7 +154,7 @@ function numberLine11(v){
  if(!/[=×÷≈≥≤±√∑Σ^_+−]/.test(v)||v.includes('$')||v.includes('**')||v.includes('`'))return null
  let bits=tokens13(v)
  if(!bits.some(x=>x[1]))return null
- return bits.map(([x,m])=>m?mathType(x):x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('')
+ return mathBits(bits,x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 }
 function tidy15(root){
  for(const box of root.querySelectorAll('li,p,td,th,li strong,p strong,li b,p b,.equation,.ideas, .answer11, .pane, .formula-flow-step,h3')){
